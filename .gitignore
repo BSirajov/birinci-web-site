@@ -62,6 +62,7 @@ tools/.serve_site.*.pid
 tools/.serve_site.log
 tools/.serve_site.url
 tools/.feedback-outbox/
+tools/.cache/
 
 # Cloudflare Turnstile secret for the feedback form.
 # Copy private/turnstile.json.example and fill in the keys locally.
