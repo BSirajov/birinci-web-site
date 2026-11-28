@@ -14,6 +14,8 @@ docs/reviews/_ky_illu_inspect/
 .pytest_cache/
 _verify_list_view/
 .env
+.env.local
+.env.*.local
 deployment/
 releases/
 docs/local-work-sources/
