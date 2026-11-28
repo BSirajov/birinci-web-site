@@ -4842,6 +4842,13 @@ def _info_page_filename(html: str, rel_path: str) -> str:
     return posix.rsplit("/", 1)[-1] if posix else ""
 
 
+def _info_crumb_home_href(rel_path: str) -> str:
+    """Site-root Home href for a locale HTML path (e.g. en/sitemap.html → ../index.html)."""
+    parts = Path(str(rel_path or "").replace("\\", "/")).parts
+    depth = max(0, len(parts) - 1)
+    return f"{'../' * depth}index.html" if depth else "index.html"
+
+
 def ensure_info_page_breadcrumbs(html: str, lang: str, rel_path: str = "") -> str:
     """Keep sticky crumbs aligned with primary-nav IA.
 
@@ -4853,6 +4860,7 @@ def ensure_info_page_breadcrumbs(html: str, lang: str, rel_path: str = "") -> st
     filename = _info_page_filename(html, rel_path)
     home = _home_crumb_label(lang)
     about = _about_kicker_label(lang)
+    home_href = _info_crumb_home_href(rel_path or infer_html_rel_path(html, lang))
     items: list[tuple[str | None, str, bool]] | None = None
     if filename == "feedback.html":
         from legal_copy import page_for  # noqa: WPS433
@@ -4864,7 +4872,7 @@ def ensure_info_page_breadcrumbs(html: str, lang: str, rel_path: str = "") -> st
         if not page_title:
             return html
         items = [
-            ("index.html", home, False),
+            (home_href, home, False),
             (None, page_title, True),
         ]
     elif filename in ABOUT_LEGAL_NESTED_FILES:
@@ -4878,7 +4886,7 @@ def ensure_info_page_breadcrumbs(html: str, lang: str, rel_path: str = "") -> st
         if not page_title:
             return html
         items = [
-            ("index.html", home, False),
+            (home_href, home, False),
             ("about/mission-vision-values.html", about, False),
             (None, _legal_group_crumb_label(lang), False),
             (None, page_title, True),
@@ -4890,7 +4898,7 @@ def ensure_info_page_breadcrumbs(html: str, lang: str, rel_path: str = "") -> st
         loc = _load_locale(lang)
         title = str(((loc.get("ui") or {}).get("sitemap") or {}).get("page_title") or "Sitemap")
         items = [
-            ("index.html", home, False),
+            (home_href, home, False),
             (None, title, True),
         ]
     elif filename == "editorial-board.html" or "page-editorial-board" in html:
@@ -4900,7 +4908,7 @@ def ensure_info_page_breadcrumbs(html: str, lang: str, rel_path: str = "") -> st
         if not title:
             return html
         items = [
-            ("index.html", home, False),
+            (home_href, home, False),
             (None, about, False),
             (None, title, True),
         ]
@@ -4910,7 +4918,7 @@ def ensure_info_page_breadcrumbs(html: str, lang: str, rel_path: str = "") -> st
         if not title:
             return html
         items = [
-            ("index.html", home, False),
+            (home_href, home, False),
             (None, about, False),
             (None, title, True),
         ]

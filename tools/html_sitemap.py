@@ -721,9 +721,12 @@ def build_sitemap_page_html(index_html: str, lang: str) -> str:
     # Sitemap is not a story browser — drop the home tools / search bar.
     markup = _PAGE_TOOLBAR_RE.sub("", markup)
     # Sitemap is a top-level primary-nav item, not under About us.
+    # Home must target the site root (../index.html). Locale pages live one
+    # level down; German chrome skips patch_emitted_html rewrites when marked
+    # data-wisdom-generator="german-docx", so emit the correct href here.
     crumbs = render_breadcrumbs_nav(
         [
-            ("index.html", home, False),
+            ("../index.html", home, False),
             (None, copy["page_title"], True),
         ],
         lang,
