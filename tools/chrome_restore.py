@@ -112,7 +112,7 @@ SITE_ASSET_VERSION = "20261103titles"
 # All active story illustration text panels synchronized with their Word sources.
 ILLUSTRATION_ASSET_VERSION = "20261109panels1530"
 # Shared site.css / site.js (phone illustration-control chrome).
-SITE_CHROME_ASSET_VERSION = "20261119legalhero2"
+SITE_CHROME_ASSET_VERSION = "20261128footercredit"
 INVENTIONS_BRIDGE_ASSET_VERSION = "20260924bg"
 # Discoveries catalog JS (view=list URL cache-bust). Independent of site chrome.
 KT_INVENTIONS_JS_VERSION = "20261004qa1"
@@ -477,6 +477,16 @@ FOOTER_ABOUT_SHORT = {
     ),
 }
 
+# Middle footer column credit (after brand mark). Names match existing story
+# source attributions where available; see open questions for Cyrillic forms.
+FOOTER_CREATOR_CREDIT = {
+    "az": "Saytın yaradıcısı və idarəedicisi Bəxtiyar Siracovdur",
+    "en": "Website created and managed by Bakhtiyar Sirajov",
+    "ru": "Создатель и администратор сайта — Бахтияр Сираджов",
+    "ky": "Сайттын жаратуучусу жана башкаруучусу — Бахтияр Сиражов",
+    "de": "Website erstellt und betreut von Bakhtiyar Sirajov",
+}
+
 DISCOVERIES_HERO = {
     "az": (
         "Bu səhifədə bəşəriyyətin elm, mədəniyyət və mənəvi irsi haqqında məlumatlar "
@@ -800,6 +810,15 @@ _FOOTER_ABOUT_COL_RE = re.compile(
     r'(<div class="footer-col footer-col--about">)\s*'
     r'(?:<a class="footer-qr"[\s\S]*?</a>\s*)?'
     r'(<p class="footer-about">)',
+    re.I,
+)
+_FOOTER_CREATOR_RE = re.compile(
+    r'\s*<p\s+class="footer-creator"[^>]*>[\s\S]*?</p>',
+    re.I,
+)
+_FOOTER_BRAND_COL_RE = re.compile(
+    r'(<div class="footer-col footer-col--brand">)([\s\S]*?)(</div>\s*'
+    r'<div class="footer-col footer-col--contact")',
     re.I,
 )
 FOOTER_QR_ALT = {
@@ -2448,6 +2467,40 @@ def ensure_footer_about_html(html: str, lang: str) -> str:
     return _FOOTER_ABOUT_RE.sub(rf"\1{short}\3", html, count=1)
 
 
+def _footer_creator_credit_text(lang: str) -> str:
+    text = FOOTER_CREATOR_CREDIT.get(lang) or ""
+    if not text:
+        try:
+            ui = (_load_locale(lang).get("ui") or {})
+            text = str(ui.get("footer_creator_credit") or "")
+        except (OSError, json.JSONDecodeError, TypeError):
+            text = ""
+    if lang == "de" and not text:
+        text = _german_ui_copy("footer_creator_credit", "")
+    return text.strip()
+
+
+def ensure_footer_creator_credit(markup: str, lang: str = "az") -> str:
+    """Insert creator credit as the last element of the middle footer column."""
+    if "footer-col--brand" not in markup:
+        return markup
+    text = _footer_creator_credit_text(lang)
+    if not text:
+        return markup
+    markup = _FOOTER_CREATOR_RE.sub("", markup)
+    block = (
+        f'\n          <p class="footer-creator" lang="{html.escape(lang, quote=True)}">'
+        f"{html.escape(text)}</p>"
+    )
+
+    def repl(match: re.Match[str]) -> str:
+        inner = match.group(2).rstrip()
+        return f"{match.group(1)}{inner}{block}\n        {match.group(3)}"
+
+    updated, n = _FOOTER_BRAND_COL_RE.subn(repl, markup, count=1)
+    return updated if n else markup
+
+
 def _footer_qr_asset_href(rel_path: str) -> str:
     """Relative href from an HTML file to assets/qr/birinci-cloud-qr.png."""
     depth = Path(rel_path.replace("\\", "/")).as_posix().count("/")
@@ -3778,7 +3831,15 @@ def sync_site_js_i18n_blob(js: str, lang: str) -> str:
         if key in ui:
             blob_ui[key] = ui[key]
     # Keep nested packs (about / inventions / sitemap) and common footer keys current.
-    for key in ("about", "inventions", "sitemap", "footer_about", "footer_email_url", "hero_lead"):
+    for key in (
+        "about",
+        "inventions",
+        "sitemap",
+        "footer_about",
+        "footer_creator_credit",
+        "footer_email_url",
+        "hero_lead",
+    ):
         if key in ui:
             blob_ui[key] = ui[key]
     inventions = blob_ui.get("inventions")
@@ -4656,7 +4717,8 @@ def patch_emitted_html(
     # restoration would replace them with nonexistent German legal/about URLs.
     # Rebuild these pages through build_website.py --german-wisdom instead.
     if lang == "de" and 'data-wisdom-generator="german-docx"' in html:
-        return html
+        # Safe chrome only: do not rewrite DE-owned nav/legal URLs.
+        return ensure_footer_creator_credit(html, lang)
     rel_path = rel_path or infer_html_rel_path(html, lang, inventions=inventions)
     html = hide_empty_top_nav(html)
     html = ensure_discoveries_nav_link(html, lang)
@@ -4673,6 +4735,7 @@ def patch_emitted_html(
     html = ensure_footer_contact_html(html, lang)
     html = ensure_footer_legal_nav(html, lang, rel_path=rel_path)
     html = ensure_footer_logo_link(html)
+    html = ensure_footer_creator_credit(html, lang)
     html = ensure_brand_home_href(html)
     html = ensure_info_page_breadcrumbs(html, lang, rel_path=rel_path)
     html = ensure_breadcrumb_home_href(html)
@@ -5075,6 +5138,11 @@ _ROOT_ENTRY_SCRIPT = """\
     }
     var footerAbout = document.querySelector(".footer-about");
     if (footerAbout && L.footer_about) footerAbout.textContent = L.footer_about;
+    var footerCreator = document.querySelector(".footer-creator");
+    if (footerCreator && L.footer_creator_credit) {
+      footerCreator.textContent = L.footer_creator_credit;
+      footerCreator.setAttribute("lang", code);
+    }
     var storiesAll = document.querySelector("[data-nav-stories-all]");
     if (storiesAll) {
       if (L.stories_all_href) storiesAll.href = L.stories_all_href;
@@ -5323,6 +5391,9 @@ def _root_entry_locale_pack(lang: str) -> dict:
         "footer_about": FOOTER_ABOUT_SHORT.get(lang)
         or ui.get("footer_about")
         or DISCOVERIES_HERO.get(lang, ""),
+        "footer_creator_credit": FOOTER_CREATOR_CREDIT.get(lang)
+        or ui.get("footer_creator_credit")
+        or "",
         "search_index": f"{lang}/assets/search-index.js?v={ROOT_HOME_ASSET_VERSION}",
         "page_jump": PAGE_JUMP_NAV.get(lang, PAGE_JUMP_NAV["en"]),
         "page_title": data.get("site_name") or "Birİnci",
@@ -5513,6 +5584,7 @@ def write_root_home() -> None:
     html = ensure_shared_site_js_tags(html, "az", "index.html")
     html = ensure_story_sidebar_toc_assets(html, "az", "index.html")
     html = ensure_footer_legal_nav(html, "az", "index.html")
+    html = ensure_footer_creator_credit(html, "az")
     html = pin_asset_versions(html)
     html = ensure_seo_head(html, "az", "index.html")
     (ROOT / "index.html").write_text(html, encoding="utf-8")
@@ -5685,6 +5757,9 @@ def apply_all_html() -> int:
         sitemap = base / "sitemap.html"
         if sitemap.is_file():
             paths.append(sitemap)
+        manual = base / "user-manual.html"
+        if manual.is_file():
+            paths.append(manual)
         for legal_name in LEGAL_HTML_FILES:
             legal = base / legal_name
             if legal.is_file():
@@ -5698,6 +5773,15 @@ def apply_all_html() -> int:
         cat = base / "categories"
         if cat.is_dir():
             paths.extend(sorted(cat.glob("*.html")))
+        if lang == "de":
+            for section in ("stories", "authors"):
+                section_dir = base / section
+                if not section_dir.is_dir():
+                    continue
+                for path in sorted(section_dir.glob("*.html")):
+                    if section == "stories" and path.name == "compare.html":
+                        continue
+                    paths.append(path)
         for path in paths:
             if not path.is_file():
                 continue
