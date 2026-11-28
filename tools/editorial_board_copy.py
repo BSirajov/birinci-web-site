@@ -17,8 +17,8 @@ EDITORIAL_BOARD_UI: dict[str, dict[str, str]] = {
             "Siyahıda beş dil nəşri var; hər birinin məsul redaktoru göstərilir. "
             "İngilis dili redaktoru hələ adlandırılmayıb (…)."
         ),
-        # First-column header matches navbar lang_switcher_label; cells show flag + AZ/DE/…
-        "code_column": "Dil",
+        # First column = localized “Code”; cells still show flag + AZ/DE/… like the navbar.
+        "code_column": "Kod",
         "lang_column": "Dil",
         "editor_column": "Məsul redaktor",
     },
@@ -32,7 +32,7 @@ EDITORIAL_BOARD_UI: dict[str, dict[str, str]] = {
             "Die Liste nennt fünf Sprachausgaben; für jede ist eine verantwortliche Redaktion angegeben. "
             "Für Englisch steht noch kein Name (…)."
         ),
-        "code_column": "Sprache",
+        "code_column": "Code",
         "lang_column": "Sprache",
         "editor_column": "Verantwortliche Redaktion",
     },
@@ -46,7 +46,7 @@ EDITORIAL_BOARD_UI: dict[str, dict[str, str]] = {
             "The list covers five language editions; each has a responsible editor. "
             "The English edition editor is not yet named (…)."
         ),
-        "code_column": "Language",
+        "code_column": "Code",
         "lang_column": "Language",
         "editor_column": "Responsible editor",
     },
@@ -60,7 +60,7 @@ EDITORIAL_BOARD_UI: dict[str, dict[str, str]] = {
             "Тизмеде беш тил басылышы бар; ар биринин жооптуу редактору көрсөтүлгөн. "
             "Англис тилинин редактору азырынча аталган эмес (…)."
         ),
-        "code_column": "Тил",
+        "code_column": "Код",
         "lang_column": "Тил",
         "editor_column": "Жооптуу редактор",
     },
@@ -74,7 +74,7 @@ EDITORIAL_BOARD_UI: dict[str, dict[str, str]] = {
             "В списке пять языковых версий; у каждой указан ответственный редактор. "
             "Редактор английской версии пока не назван (…)."
         ),
-        "code_column": "Язык",
+        "code_column": "Код",
         "lang_column": "Язык",
         "editor_column": "Ответственный редактор",
     },
