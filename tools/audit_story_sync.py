@@ -33,7 +33,6 @@ def _docx_paragraphs(path, stem):
 def parse(path,lang):
     stem=path.stem
     paras=_docx_paragraphs(path, stem)
-    if lang=='en' and stem=='not-my-concern':paras=paras[paras.index('English')+1:]
     combined=[]
     for p in paras:
         if stem in POEMS and not str(p).strip():
