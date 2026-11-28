@@ -312,6 +312,10 @@ def build_sitemap_inner_html(lang: str) -> str:
     author_total = max(0, len(authors) - (1 if any(a.get("is_index") for a in authors) else 0))
     disc_href = _local_href(lang, "discoveries/discoveries-and-inventions.html")
     about_href = _local_href(lang, "about/mission-vision-values.html")
+    editorial_href = _local_href(lang, "about/editorial-board.html")
+    from editorial_board_copy import ui_for as editorial_ui_for  # noqa: WPS433
+
+    editorial = editorial_ui_for(lang)
     authors_index_href = "authors/index.html" if authors else ""
 
     def links(items: list[dict], href_for) -> str:
@@ -654,12 +658,18 @@ def build_sitemap_inner_html(lang: str) -> str:
         "    </section>\n"
         f'    <section class="sitemap-section sitemap-section--about" id="sitemap-about" aria-labelledby="sitemap-about-title">\n'
         f'      {section_head("sitemap-about-title", copy["about_section"])}\n'
-        '      <div class="sitemap-overview sitemap-overview--single">\n'
+        '      <div class="sitemap-overview">\n'
         f'        <a class="sitemap-card sitemap-card--about" href="{html.escape(about_href, quote=True)}">'
         f'{_orb_icon("about", 24)}'
         f'<p class="sitemap-card__kicker">{_esc(about.get("kicker", ""))}</p>'
         f'<h3>{_esc(_fallback_label(lang, about_href, about.get("page_title", copy["about_section"])))}</h3>'
         f'<p class="sitemap-card__desc">{_esc(about.get("page_description", copy["about_desc"]))}</p>'
+        "</a>\n"
+        f'        <a class="sitemap-card sitemap-card--about" href="{html.escape(editorial_href, quote=True)}">'
+        f'{_orb_icon("about", 24)}'
+        f'<p class="sitemap-card__kicker">{_esc(about.get("kicker", ""))}</p>'
+        f'<h3>{_esc(editorial.get("page_title", ""))}</h3>'
+        f'<p class="sitemap-card__desc">{_esc(editorial.get("page_description", ""))}</p>'
         "</a>\n"
         "      </div>\n"
         "    </section>\n"
