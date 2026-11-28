@@ -32,6 +32,14 @@ Voice roles when dialogue exists:
 
 If there is no character dialogue, record the whole story with **Tural** only (do not dual-cast).
 
+## Title pause
+
+After the spoken title, insert **1.8 seconds** of silence before the story body so listeners can tell the title from the story.
+
+- Default for every AZ story recording from now on unless the user changes it
+- Implement as real silence in the MP3 (do not rely only on the model’s natural gap)
+- Constant in tooling: `TITLE_PAUSE_SECONDS = 1.8` in `tools/generate_az_elevenlabs_audio.py`
+
 ## Site wiring
 
 The player loads `wisdom-stories/audio/{stem}.mp3` (see `assets/site.js`). Keep that contract.

@@ -25,6 +25,7 @@ Examples:
 Output default: {repo}/az/wisdom-stories/audio/{stem}.mp3
   (matches story stem; site player loads wisdom-stories/audio/{stem}.mp3)
 Manifest:       {out_dir}/manifest.json
+Title pause:    TITLE_PAUSE_SECONDS (default 1.8s silence after spoken title)
 
 This script does NOT wire the site player or enable audio buttons — plan only.
 """
@@ -35,7 +36,9 @@ import hashlib
 import json
 import os
 import re
+import subprocess
 import sys
+import tempfile
 import time
 import unicodedata
 import urllib.error
@@ -56,6 +59,9 @@ API_BASE = "https://api.elevenlabs.io/v1"
 DEFAULT_MODEL = "eleven_v4"
 DEFAULT_OUTPUT_FORMAT = "mp3_44100_128"  # Pro unlocks 192 kbps if desired
 DEFAULT_VOICE_ID = os.environ.get("ELEVENLABS_VOICE_ID", "").strip()
+# Fixed silence after the spoken title so listeners can separate title from body.
+# User default (29 Nov 2026 Asia/Baku): keep until explicitly changed.
+TITLE_PAUSE_SECONDS = 1.8
 # Placeholder — replace after Voice Library browse (language=az, model eleven_v4).
 # Do not ship a hard-coded voice without a listening QC pass.
 PILOT_STEMS = (
@@ -65,6 +71,120 @@ PILOT_STEMS = (
     "baklava",
     "hold-my-hand",
 )
+
+
+def split_title_body(text: str) -> tuple[str, str]:
+    """First line = title; remainder = body (may be empty)."""
+    raw = (text or "").strip()
+    if not raw:
+        return "", ""
+    if "\n" not in raw:
+        return raw, ""
+    title, body = raw.split("\n", 1)
+    return title.strip(), body.strip()
+
+
+def write_silence_mp3(path: Path, seconds: float = TITLE_PAUSE_SECONDS) -> Path:
+    """Write mono 44.1 kHz 128 kbps MP3 silence of the given length."""
+    seconds = max(0.0, float(seconds))
+    cmd = [
+        "ffmpeg",
+        "-y",
+        "-f",
+        "lavfi",
+        "-i",
+        "anullsrc=r=44100:cl=mono",
+        "-t",
+        f"{seconds:.3f}",
+        "-c:a",
+        "libmp3lame",
+        "-b:a",
+        "128k",
+        str(path),
+    ]
+    subprocess.run(cmd, check=True, capture_output=True)
+    return path
+
+
+def concat_mp3_files(parts: list[Path], dest: Path) -> None:
+    if not parts:
+        raise ValueError("no mp3 parts to concat")
+    if len(parts) == 1:
+        dest.write_bytes(parts[0].read_bytes())
+        return
+    lst = dest.with_suffix(".concat.txt")
+    lines = []
+    for p in parts:
+        esc = str(p).replace("\\", "/").replace("'", r"'\''")
+        lines.append(f"file '{esc}'")
+    lst.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    try:
+        subprocess.run(
+            [
+                "ffmpeg",
+                "-y",
+                "-f",
+                "concat",
+                "-safe",
+                "0",
+                "-i",
+                str(lst),
+                "-c",
+                "copy",
+                str(dest),
+            ],
+            check=True,
+            capture_output=True,
+        )
+    finally:
+        lst.unlink(missing_ok=True)
+
+
+def build_story_mp3_with_title_pause(
+    *,
+    api_key: str,
+    voice_id: str,
+    text: str,
+    model_id: str,
+    output_format: str,
+    dest: Path,
+    title_pause_seconds: float = TITLE_PAUSE_SECONDS,
+) -> bytes:
+    """TTS title, insert fixed silence, TTS body; write dest and return bytes."""
+    title, body = split_title_body(text)
+    if not title:
+        raise ValueError("story text has no title line")
+    with tempfile.TemporaryDirectory(prefix="el_title_pause_") as td:
+        work = Path(td)
+        parts: list[Path] = []
+        title_path = work / "title.mp3"
+        title_path.write_bytes(
+            tts_request(
+                api_key=api_key,
+                voice_id=voice_id,
+                text=title,
+                model_id=model_id,
+                output_format=output_format,
+            )
+        )
+        parts.append(title_path)
+        if body:
+            silence_path = work / "silence.mp3"
+            write_silence_mp3(silence_path, title_pause_seconds)
+            parts.append(silence_path)
+            body_path = work / "body.mp3"
+            body_path.write_bytes(
+                tts_request(
+                    api_key=api_key,
+                    voice_id=voice_id,
+                    text=body,
+                    model_id=model_id,
+                    output_format=output_format,
+                )
+            )
+            parts.append(body_path)
+        concat_mp3_files(parts, dest)
+    return dest.read_bytes()
 
 
 def load_dotenv(repo: Path) -> None:
@@ -265,17 +385,21 @@ def main(argv: list[str] | None = None) -> int:
         ):
             skipped += 1
             continue
-        print(f"Generating {j['stem']} ({j['chars']} chars)…")
-        audio = tts_request(
+        print(
+            f"Generating {j['stem']} ({j['chars']} chars, "
+            f"title_pause={TITLE_PAUSE_SECONDS}s)…"
+        )
+        audio = build_story_mp3_with_title_pause(
             api_key=api_key,
             voice_id=args.voice_id,
             text=j["text"],
             model_id=args.model,
             output_format=args.output_format,
+            dest=out_path,
+            title_pause_seconds=TITLE_PAUSE_SECONDS,
         )
         if not audio or len(audio) < 64:
             raise RuntimeError(f"Empty audio for {j['stem']}")
-        out_path.write_bytes(audio)
         manifest[j["stem"]] = {
             "stem": j["stem"],
             "title": j["title"],
@@ -285,6 +409,7 @@ def main(argv: list[str] | None = None) -> int:
             "model": args.model,
             "voice_id": args.voice_id,
             "output_format": args.output_format,
+            "title_pause_seconds": TITLE_PAUSE_SECONDS,
             "bytes": len(audio),
             "file": out_path.name,
         }
