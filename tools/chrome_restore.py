@@ -112,7 +112,7 @@ SITE_ASSET_VERSION = "20261103titles"
 # All active story illustration text panels synchronized with their Word sources.
 ILLUSTRATION_ASSET_VERSION = "20261109panels1530"
 # Shared site.css / site.js (phone illustration-control chrome).
-SITE_CHROME_ASSET_VERSION = "20261128editorial1"
+SITE_CHROME_ASSET_VERSION = "20261128editorial2"
 INVENTIONS_BRIDGE_ASSET_VERSION = "20260924bg"
 # Discoveries catalog JS (view=list URL cache-bust). Independent of site chrome.
 KT_INVENTIONS_JS_VERSION = "20261004qa1"
@@ -4891,17 +4891,8 @@ def ensure_info_page_breadcrumbs(html: str, lang: str, rel_path: str = "") -> st
             (None, _legal_group_crumb_label(lang), False),
             (None, page_title, True),
         ]
-    elif filename in LEGAL_HTML_FILES or "page-legal" in html:
-        # Unknown legal slug — leave authored crumbs alone.
-        return html
-    elif "page-sitemap" in html or filename == "sitemap.html":
-        loc = _load_locale(lang)
-        title = str(((loc.get("ui") or {}).get("sitemap") or {}).get("page_title") or "Sitemap")
-        items = [
-            (home_href, home, False),
-            (None, title, True),
-        ]
     elif filename == "editorial-board.html" or "page-editorial-board" in html:
+        # Before the page-legal catch-all: Editorial Board reuses legal-hero CSS.
         from editorial_board_copy import ui_for as editorial_ui_for  # noqa: WPS433
 
         title = str(editorial_ui_for(lang).get("page_title") or "")
@@ -4910,6 +4901,16 @@ def ensure_info_page_breadcrumbs(html: str, lang: str, rel_path: str = "") -> st
         items = [
             (home_href, home, False),
             (None, about, False),
+            (None, title, True),
+        ]
+    elif filename in LEGAL_HTML_FILES or "page-legal" in html:
+        # Unknown legal slug — leave authored crumbs alone.
+        return html
+    elif "page-sitemap" in html or filename == "sitemap.html":
+        loc = _load_locale(lang)
+        title = str(((loc.get("ui") or {}).get("sitemap") or {}).get("page_title") or "Sitemap")
+        items = [
+            (home_href, home, False),
             (None, title, True),
         ]
     elif "page-about" in html or filename == "mission-vision-values.html":

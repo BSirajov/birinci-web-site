@@ -69,6 +69,8 @@ def build_main(lang: str) -> str:
     ui = ui_for(lang)
     title = ui["page_title"]
     lead = ui["lead"]
+    panel_title = ui["panel_title"]
+    panel_body = ui["panel_body"]
     rows = "".join(
         "<li class=\"editorial-board__item\">"
         f'<span class="editorial-board__lang">{_e(row["language"])}</span>'
@@ -76,32 +78,37 @@ def build_main(lang: str) -> str:
         "</li>"
         for row in editors_for(lang)
     )
+    # Same legal-hero structure as Feedback (legal-page.css / .page-legal).
     return f"""
-<div class="about-page about-page--editorial">
-  <section class="intro">
-    <div class="intro__atmosphere" aria-hidden="true"></div>
-    <div class="intro__content intro__content--text-only">
-      <div class="intro__copy">
-        <h1 class="intro__brand" id="editorial-hero-title">{_title_html(title)}</h1>
-        <p class="intro__lead">{_e(lead)}</p>
+<div class="inventions-page-body stories-page-body"><div class="page-home__content">
+<div class="legal-page">
+  <header class="hero legal-hero">
+    <div class="hero-wrap">
+      <section>
+        <h1 id="page-title">{_title_html(title)}</h1>
+        <p class="page-hero-subtitle" id="page-hero-subtitle" role="doc-subtitle">{_e(lead)}</p>
+      </section>
+      <aside class="hero-panel" aria-label="{_eq(panel_title)}">
+        <div class="panel-card">
+          <h2 class="panel-title">{_e(panel_title)}</h2>
+          <div class="panel-copy"><p>{_e(panel_body)}</p></div>
+        </div>
+      </aside>
+    </div>
+  </header>
+  <section class="editorial-board" aria-labelledby="page-title">
+    <div class="editorial-board__table" role="table" aria-label="{_eq(title)}">
+      <div class="editorial-board__head" role="row">
+        <span class="editorial-board__lang" role="columnheader">{_e(ui["lang_column"])}</span>
+        <span class="editorial-board__name" role="columnheader">{_e(ui["editor_column"])}</span>
       </div>
+      <ul class="editorial-board__list" role="rowgroup">
+        {rows}
+      </ul>
     </div>
   </section>
-
-  <div class="about-main">
-    <section class="editorial-board" aria-labelledby="editorial-hero-title">
-      <div class="editorial-board__table" role="table" aria-label="{_eq(title)}">
-        <div class="editorial-board__head" role="row">
-          <span class="editorial-board__lang" role="columnheader">{_e(ui["lang_column"])}</span>
-          <span class="editorial-board__name" role="columnheader">{_e(ui["editor_column"])}</span>
-        </div>
-        <ul class="editorial-board__list" role="rowgroup">
-          {rows}
-        </ul>
-      </div>
-    </section>
-  </div>
 </div>
+</div></div>
 """
 
 
@@ -112,8 +119,9 @@ def _set_body_attrs(markup: str, lang: str) -> str:
         attrs = re.sub(r'\sid="[^"]*"', "", attrs, count=1, flags=re.I)
         attrs = re.sub(r'\sdata-lang="[^"]*"', "", attrs, count=1, flags=re.I)
         attrs = re.sub(r'\sdata-lang-page="[^"]*"', "", attrs, count=1, flags=re.I)
+        # page-legal unlocks Feedback/legal-hero CSS; page-home matches Feedback gutter.
         return (
-            f'<body class="page-about page-editorial-board" id="top" '
+            f'<body class="page-home page-legal page-about page-editorial-board" id="top" '
             f'data-lang="{lang}" data-lang-page="{EDITORIAL_BOARD_PAGE}"{attrs}>'
         )
 

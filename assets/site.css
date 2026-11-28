@@ -6309,14 +6309,11 @@ body.articles-drawer-open .articles-drawer-backdrop:not([hidden]) {
 .page-about .about-page {
   width: 100%;
 }
-.page-editorial-board .intro__content--text-only {
-  grid-template-columns: 1fr;
-  max-width: 46rem;
-}
+/* Editor list under the shared Feedback/legal-hero column. */
 .page-editorial-board .editorial-board {
   margin: 0 auto;
-  max-width: 46rem;
-  padding: 0 1.25rem 2rem;
+  max-width: var(--legal-column-max, 46rem);
+  padding: 0.35rem var(--legal-gutter, 20px) 2.5rem;
 }
 .page-editorial-board .editorial-board__table {
   border: 1px solid var(--line, rgba(0, 78, 140, 0.16));
