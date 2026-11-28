@@ -711,9 +711,10 @@ def build_sitemap_page_html(index_html: str, lang: str) -> str:
     # Sitemap is not a story browser — drop the home tools / search bar.
     markup = _PAGE_TOOLBAR_RE.sub("", markup)
     # Sitemap is a top-level primary-nav item, not under About us.
+    # Site-root language chooser (same as brand / sitemap home card), not {lang}/index.
     crumbs = render_breadcrumbs_nav(
         [
-            ("index.html", home, False),
+            ("../index.html", home, False),
             (None, copy["page_title"], True),
         ],
         lang,

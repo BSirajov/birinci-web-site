@@ -4718,7 +4718,9 @@ def patch_emitted_html(
     # Rebuild these pages through build_website.py --german-wisdom instead.
     if lang == "de" and 'data-wisdom-generator="german-docx"' in html:
         # Safe chrome only: do not rewrite DE-owned nav/legal URLs.
-        return ensure_footer_creator_credit(html, lang)
+        html = ensure_footer_creator_credit(html, lang)
+        # Keep breadcrumb Home on the site-root chooser (../index.html).
+        return ensure_breadcrumb_home_href(html)
     rel_path = rel_path or infer_html_rel_path(html, lang, inventions=inventions)
     html = hide_empty_top_nav(html)
     html = ensure_discoveries_nav_link(html, lang)
