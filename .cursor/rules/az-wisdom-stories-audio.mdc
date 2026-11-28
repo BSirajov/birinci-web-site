@@ -1,0 +1,23 @@
+---
+description: Where AZ wisdom-story MP3s must be saved and how they are named
+alwaysApply: true
+---
+
+# Azerbaijani wisdom-stories audio
+
+Save all generated audio for Azerbaijani stories here:
+
+`C:\dev\birinci-web-site\az\wisdom-stories\audio`
+
+(or `{repo}/az/wisdom-stories/audio` on any machine).
+
+## Naming
+
+- File name **must match the story stem**: `{stem}.mp3`
+- Example: story `humanity` → `az/wisdom-stories/audio/humanity.mp3`
+- Do **not** use voice-prefixed names (e.g. `elevenlabs-humanity-tural-amalya.mp3`) as the site file
+- Do **not** write production player files under `audio/elevenlabs/` or `audio/pilot/` unless the user asks for a scratch/pilot path
+
+## Site wiring
+
+The player loads `wisdom-stories/audio/{stem}.mp3` (see `assets/site.js`). Keep that contract.

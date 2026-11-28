@@ -22,7 +22,8 @@ Examples:
   python generate_az_elevenlabs_audio.py --repo c:/dev/birinci-web-site --stem friend-of-allah
   python generate_az_elevenlabs_audio.py --repo c:/dev/birinci-web-site --all --force
 
-Output default: {repo}/az/wisdom-stories/audio/elevenlabs/{stem}.mp3
+Output default: {repo}/az/wisdom-stories/audio/{stem}.mp3
+  (matches story stem; site player loads wisdom-stories/audio/{stem}.mp3)
 Manifest:       {out_dir}/manifest.json
 
 This script does NOT wire the site player or enable audio buttons — plan only.
@@ -188,7 +189,7 @@ def main(argv: list[str] | None = None) -> int:
         "--out-dir",
         type=Path,
         default=None,
-        help="Default: {repo}/az/wisdom-stories/audio/elevenlabs",
+        help="Default: {repo}/az/wisdom-stories/audio (stem.mp3 per story)",
     )
     ap.add_argument("--model", default=DEFAULT_MODEL, choices=sorted(MODEL_LIMITS) + ["eleven_v4_turbo"])
     ap.add_argument("--voice-id", default=DEFAULT_VOICE_ID, help="ElevenLabs voice_id")
@@ -204,7 +205,7 @@ def main(argv: list[str] | None = None) -> int:
     repo = args.repo.resolve()
     load_dotenv(repo)
     api_key = os.environ.get("ELEVENLABS_API_KEY", "").strip()
-    out_dir = args.out_dir or (repo / "az" / "wisdom-stories" / "audio" / "elevenlabs")
+    out_dir = args.out_dir or (repo / "az" / "wisdom-stories" / "audio")
     out_dir.mkdir(parents=True, exist_ok=True)
     manifest_path = out_dir / "manifest.json"
     manifest: dict = {}
