@@ -23,6 +23,7 @@ from editorial_board_copy import (  # noqa: E402
     editors_for,
     ui_for,
 )
+from i18n_config import LANG_LABELS, language_by_code  # noqa: E402
 
 _TITLE_RE = re.compile(r"<title>.*?</title>", re.I | re.S)
 _META_DESC_RE = re.compile(
@@ -48,6 +49,9 @@ _TW_DESC_RE = re.compile(
     re.I,
 )
 
+# Same order as ensure_lang_switcher_dropdown: for other in sorted(LIVE_LANGS)
+SELECTOR_LANG_ORDER = tuple(sorted(LIVE_LANGS))
+
 
 def _e(text: str) -> str:
     return html.escape(str(text or ""), quote=False)
@@ -65,19 +69,148 @@ def _title_html(title: str) -> str:
     return _e(title)
 
 
+def _switcher_label(code: str) -> str:
+    """Short code shown in the navbar language selector (AZ, DE, …)."""
+    return str(LANG_LABELS.get(code) or code.upper())
+
+
+def _switcher_title(code: str) -> str:
+    """Native name used as the selector option title attribute."""
+    row = language_by_code(code) or {}
+    return str(row.get("name") or _switcher_label(code))
+
+
+def _sort_header(label: str, key: str, *, aria_sort: str = "none") -> str:
+    if aria_sort == "ascending":
+        arrow = "▲"
+    elif aria_sort == "descending":
+        arrow = "▼"
+    else:
+        arrow = "◇"
+    return (
+        f'<th scope="col" class="editorial-board__col editorial-board__col--{key}" '
+        f'data-sort-key="{key}" aria-sort="{aria_sort}">'
+        f'<button type="button" class="editorial-board__sort" data-sort-key="{key}">'
+        f'<span class="editorial-board__sort-label">{_e(label)}</span>'
+        f'<span class="editorial-board__sort-arrow" aria-hidden="true">{arrow}</span>'
+        f"</button></th>"
+    )
+
+
+def _code_cell(code: str, flag_src: str) -> str:
+    short = _switcher_label(code)
+    title = _switcher_title(code)
+    return (
+        f'<td class="editorial-board__col editorial-board__col--code" '
+        f'data-sort-value="{_eq(code)}" data-lang="{_eq(code)}">'
+        f'<span class="editorial-board__code" title="{_eq(title)}">'
+        f'<img class="lang-switcher__flag" src="{_eq(flag_src)}" '
+        f'alt="" width="20" height="14" decoding="async" />'
+        f"<span>{_e(short)}</span>"
+        f"</span></td>"
+    )
+
+
+def _board_script(lang: str) -> str:
+    order_json = ",".join(SELECTOR_LANG_ORDER)
+    # Minimal page-scoped sort: code column uses selector order; others use Intl.Collator.
+    return f"""
+<script>
+(function () {{
+  var table = document.getElementById("editorial-board-table");
+  if (!table) return;
+  var tbody = table.tBodies[0];
+  if (!tbody) return;
+  var order = (table.getAttribute("data-lang-order") || "{order_json}").split(",");
+  var collator = new Intl.Collator("{_eq(lang)}" || document.documentElement.lang || "en", {{
+    sensitivity: "base",
+    numeric: true
+  }});
+  var headers = table.querySelectorAll("thead th[data-sort-key]");
+
+  function cellValue(row, key) {{
+    var cell = row.querySelector('[data-sort-key="' + key + '"], .editorial-board__col--' + key);
+    if (!cell) return "";
+    return cell.getAttribute("data-sort-value") || cell.textContent.trim();
+  }}
+
+  function compare(a, b, key, dir) {{
+    var av = cellValue(a, key);
+    var bv = cellValue(b, key);
+    var result = 0;
+    if (key === "code") {{
+      var ai = order.indexOf(av);
+      var bi = order.indexOf(bv);
+      if (ai < 0) ai = order.length;
+      if (bi < 0) bi = order.length;
+      result = ai - bi;
+    }} else {{
+      result = collator.compare(av, bv);
+    }}
+    return dir === "descending" ? -result : result;
+  }}
+
+  function setArrow(th, state) {{
+    var arrow = th.querySelector(".editorial-board__sort-arrow");
+    if (!arrow) return;
+    arrow.textContent = state === "ascending" ? "▲" : state === "descending" ? "▼" : "◇";
+  }}
+
+  function sortBy(key, dir) {{
+    var rows = Array.prototype.slice.call(tbody.rows);
+    rows.sort(function (a, b) {{ return compare(a, b, key, dir); }});
+    rows.forEach(function (row) {{ tbody.appendChild(row); }});
+    headers.forEach(function (th) {{
+      var thKey = th.getAttribute("data-sort-key");
+      var state = thKey === key ? dir : "none";
+      th.setAttribute("aria-sort", state);
+      setArrow(th, state);
+    }});
+  }}
+
+  headers.forEach(function (th) {{
+    var btn = th.querySelector(".editorial-board__sort");
+    if (!btn) return;
+    btn.addEventListener("click", function () {{
+      var key = th.getAttribute("data-sort-key");
+      var current = th.getAttribute("aria-sort");
+      var next = current === "ascending" ? "descending" : "ascending";
+      sortBy(key, next);
+    }});
+  }});
+}})();
+</script>
+"""
+
+
 def build_main(lang: str) -> str:
     ui = ui_for(lang)
     title = ui["page_title"]
     lead = ui["lead"]
     panel_title = ui["panel_title"]
     panel_body = ui["panel_body"]
-    rows = "".join(
-        "<li class=\"editorial-board__item\">"
-        f'<span class="editorial-board__lang">{_e(row["language"])}</span>'
-        f'<span class="editorial-board__name">{_e(row["name"])}</span>'
-        "</li>"
-        for row in editors_for(lang)
-    )
+    # about/editorial-board.html → depth 2, same prefix as the page lang switcher.
+    flag_prefix = "../../flags/"
+    order_attr = ",".join(SELECTOR_LANG_ORDER)
+    rows_html = []
+    for row in editors_for(lang, order=SELECTOR_LANG_ORDER):
+        code = row["code"]
+        rows_html.append(
+            "<tr>"
+            + _code_cell(code, f"{flag_prefix}{code}.svg")
+            + (
+                f'<td class="editorial-board__col editorial-board__col--language" '
+                f'data-sort-value="{_eq(row["language"])}">'
+                f'<span class="editorial-board__lang">{_e(row["language"])}</span></td>'
+            )
+            + (
+                f'<td class="editorial-board__col editorial-board__col--name" '
+                f'data-sort-value="{_eq(row["name"])}">'
+                f'<span class="editorial-board__name">{_e(row["name"])}</span></td>'
+            )
+            + "</tr>"
+        )
+    rows = "\n        ".join(rows_html)
     # Same legal-hero structure as Feedback (legal-page.css / .page-legal).
     return f"""
 <div class="inventions-page-body stories-page-body"><div class="page-home__content">
@@ -97,18 +230,25 @@ def build_main(lang: str) -> str:
     </div>
   </header>
   <section class="editorial-board" aria-labelledby="page-title">
-    <div class="editorial-board__table" role="table" aria-label="{_eq(title)}">
-      <div class="editorial-board__head" role="row">
-        <span class="editorial-board__lang" role="columnheader">{_e(ui["lang_column"])}</span>
-        <span class="editorial-board__name" role="columnheader">{_e(ui["editor_column"])}</span>
-      </div>
-      <ul class="editorial-board__list" role="rowgroup">
+    <div class="editorial-board__scroll">
+      <table class="editorial-board__table" id="editorial-board-table"
+        aria-label="{_eq(title)}" data-lang-order="{_eq(order_attr)}">
+        <thead>
+          <tr>
+            {_sort_header(ui["code_column"], "code", aria_sort="ascending")}
+            {_sort_header(ui["lang_column"], "language")}
+            {_sort_header(ui["editor_column"], "name")}
+          </tr>
+        </thead>
+        <tbody>
         {rows}
-      </ul>
+        </tbody>
+      </table>
     </div>
   </section>
 </div>
 </div></div>
+{_board_script(lang)}
 """
 
 
