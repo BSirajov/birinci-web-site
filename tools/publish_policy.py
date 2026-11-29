@@ -16,6 +16,12 @@ PUBLISH_DISCOVERIES_ENV = "BIRINCI_PUBLISH_DISCOVERIES"
 def _audio_controls_enabled() -> bool:
     """The one Listen switch lives in assets/site.js."""
     site_js = Path(__file__).resolve().parents[1] / "assets" / "site.js"
+    if not site_js.is_file():
+        raise FileNotFoundError(
+            f"Missing {site_js}: checkout must include assets/ "
+            "(deploy-runtime sparse-checkout needs tools + assets so "
+            "AUDIO_CONTROLS_ENABLED can be read)."
+        )
     match = re.search(
         r"const AUDIO_CONTROLS_ENABLED = (true|false)",
         site_js.read_text(encoding="utf-8"),

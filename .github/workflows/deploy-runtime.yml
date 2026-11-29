@@ -28,7 +28,10 @@ jobs:
         with:
           ref: ${{ github.event.workflow_run.head_sha }}
           persist-credentials: false
-          sparse-checkout: tools
+          # tools/ for deploy scripts; assets/ for publish_policy (AUDIO_CONTROLS_ENABLED in site.js)
+          sparse-checkout: |
+            tools
+            assets
       - name: Reject a superseded source commit
         env:
           GH_TOKEN: ${{ github.token }}
