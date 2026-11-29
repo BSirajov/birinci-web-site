@@ -13,6 +13,16 @@ FORBIDDEN = {'docs', 'tools', 'tests', 'api', 'tmp', 'backup', 'backups',
              '_backups', '_reviews', 'releases', 'staging', 'node_modules'}
 SECRET = re.compile(rb'-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----|\bghp_[A-Za-z0-9]{36}\b|\bgithub_pat_[A-Za-z0-9_]{60,}\b')
 
+
+def _runtime_extensions():
+    """MP3s are runtime only while Listen publish is on (see publish_policy)."""
+    from publish_policy import OMIT_AUDIO_FROM_PUBLISH  # noqa: WPS433
+
+    if OMIT_AUDIO_FROM_PUBLISH:
+        return EXTENSIONS
+    return EXTENSIONS | {'.mp3'}
+
+
 def allowed(name, edition):
     p = PurePosixPath(name)
     if not name or p.as_posix() != name or p.is_absolute() or '\\' in name or ':' in name:
@@ -34,7 +44,7 @@ def allowed(name, edition):
     else:
         return False
     roots = LANGS | {'assets', 'flags'} | ({'offline-assets'} if edition == 'offline' else set())
-    return len(p.parts) > 1 and p.parts[0] in roots and p.suffix.lower() in EXTENSIONS
+    return len(p.parts) > 1 and p.parts[0] in roots and p.suffix.lower() in _runtime_extensions()
 
 def digest(path):
     h = hashlib.sha256()

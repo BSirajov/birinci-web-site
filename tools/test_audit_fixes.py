@@ -21,3 +21,13 @@ def test_temporary_catalog_and_secret_are_never_runtime():
     assert allowed('en/assets/story-previews/mature-person.webp', 'online')
     # Build the signature from pieces so this fixture is not itself a key file.
     assert SIGNATURE.search(b'-----BEGIN ' + b'OPENSSH PRIVATE KEY-----')
+
+
+def test_story_mp3_allowed_when_listen_publish_is_on():
+    from publish_policy import OMIT_AUDIO_FROM_PUBLISH
+
+    # This restore PR flips AUDIO_CONTROLS_ENABLED; MP3s must pass the online
+    # runtime allowlist or audit_publish_tree fails with runtime-policy.
+    assert OMIT_AUDIO_FROM_PUBLISH is False
+    assert allowed('az/wisdom-stories/audio/being-human.mp3', 'online')
+    assert not allowed('docs/secret.mp3', 'online')
