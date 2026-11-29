@@ -1825,12 +1825,25 @@ def dedupe_home_apply_view(html: str) -> str:
 
 
 _STORY_TTS_GROUP_RE = re.compile(
-    r"[ \t]*<div class=\"story__action-group\">\s*"
-    r"<span class=\"tools-bar__label\">[^<]*</span>\s*"
+    r"[ \t]*<div class=\"story__action-group(?:\s+story__action-group--audio)?\">\s*"
+    r"(?:<span class=\"tools-bar__label\">[^<]*</span>\s*)?"
     r"<div class=\"tools-bar__views\"[^>]*>"
     r"(?:(?!</div>).)*data-story-tts(?:(?!</div>).)*</div>\s*"
     r"</div>\s*",
     re.I | re.S,
+)
+# Leftover shells: "Səs"/Audio text label with an empty views row (no buttons).
+_EMPTY_AUDIO_LABEL_GROUP_RE = re.compile(
+    r"[ \t]*<div class=\"story__action-group(?:\s+story__action-group--audio)?\">\s*"
+    r"<span class=\"tools-bar__label\">[^<]*</span>\s*"
+    r"<div class=\"tools-bar__views\"[^>]*>\s*</div>\s*"
+    r"</div>\s*",
+    re.I | re.S,
+)
+_STORY_ACTION_GROUP_BLOCK_RE = re.compile(
+    r"<div class=\"story__action-group(?:\s+story__action-group--audio)?\">"
+    r"[\s\S]*?</div>\s*</div>",
+    re.I,
 )
 _PAGE_LISTEN_FIELD_RE = re.compile(
     r"[ \t]*<div class=\"tools-bar__field\"[^>]*>\s*"
@@ -2099,15 +2112,40 @@ def ensure_story_listen_markup(markup: str, lang: str) -> str:
 
     Buttons are always visible (including KY). Interactivity is gated by
     AUDIO_CONTROLS_ENABLED in assets/site.js (disabled until voices are ready).
+    Audio groups use Listen/Stop icon buttons only — no inert text label.
     """
     labels = _story_listen_labels(lang)
     audio = html.escape(labels["audio"])
     listen = html.escape(labels["listen"])
     stop = html.escape(labels["stop"])
     disabled = "" if AUDIO_CONTROLS_ENABLED else ' disabled aria-disabled="true"'
+    # Remove empty "Səs" shells; drop inert text labels from audio groups that
+    # already have Listen/Stop (icon buttons are the control).
+    markup = _EMPTY_AUDIO_LABEL_GROUP_RE.sub("", markup)
+
+    def _normalize_audio_group(match: re.Match[str]) -> str:
+        block = match.group(0)
+        if "data-story-tts" not in block and "data-discovery-tts" not in block:
+            return block
+        block = re.sub(
+            r'<div class="story__action-group(?:\s+story__action-group--audio)?"',
+            '<div class="story__action-group story__action-group--audio"',
+            block,
+            count=1,
+            flags=re.I,
+        )
+        block = re.sub(
+            r"\s*<span class=\"tools-bar__label\">[^<]*</span>\s*",
+            "\n            ",
+            block,
+            count=1,
+            flags=re.I,
+        )
+        return block
+
+    markup = _STORY_ACTION_GROUP_BLOCK_RE.sub(_normalize_audio_group, markup)
     group = (
-        f'          <div class="story__action-group">\n'
-        f'            <span class="tools-bar__label">{audio}</span>\n'
+        f'          <div class="story__action-group story__action-group--audio">\n'
         f'            <div class="tools-bar__views" role="group" aria-label="{audio}">\n'
         f'              <button type="button" class="story-tts tools-bar__view-btn tools-bar__view-btn--icon" '
         f'data-story-tts data-tts-mode="listen" aria-pressed="false" title="{listen}" aria-label="{listen}"{disabled}>'

@@ -1615,20 +1615,44 @@ window.__BIRINCI_STORY_ICONS__ = {"text": "<svg class=\"tools-bar__glyph\" viewB
       .replace(/&/g, "&amp;")
       .replace(/"/g, "&quot;")
       .replace(/</g, "&lt;");
+  const normalizeStoryAudioChrome = (root = document) => {
+    // Drop inert "Səs"/Audio text labels; Listen/Stop icon buttons are the control.
+    root.querySelectorAll(".story__action-group").forEach((group) => {
+      const hasTts = group.querySelector(
+        "[data-story-tts], [data-discovery-tts], [data-article-tts], [data-lightbox-tts]"
+      );
+      const label = group.querySelector(":scope > .tools-bar__label");
+      if (hasTts) {
+        group.classList.add("story__action-group--audio");
+        if (label) label.remove();
+        return;
+      }
+      // Leftover empty audio shells: label only, no buttons.
+      if (
+        label &&
+        !group.querySelector("button") &&
+        !group.querySelector("[data-images-mode], [data-texts-mode]")
+      ) {
+        group.remove();
+      }
+    });
+  };
+
   const mountStoryTts = () => {
     applyAudioFlags();
     const listen = tUi("listen", "Mətni dinlə");
     const stop = tUi("stop", "Dayandır");
     const audioLabel = tUi("story_audio_label", "Səs");
     const disabledAttrs = audioControlDisabledAttrs();
+    normalizeStoryAudioChrome(document);
     // Mount Listen markup always; AUDIO_CONTROLS_ENABLED gates visibility + clicks.
     document.querySelectorAll("article.story").forEach((story) => {
       const actions = story.querySelector(".story__actions");
       if (!actions || actions.querySelector("[data-story-tts]")) return;
       const wrap = document.createElement("div");
+      // Audio group: clickable Listen/Stop icon buttons only (no inert "Səs" text label).
       wrap.innerHTML = `
-        <div class="story__action-group">
-          <span class="tools-bar__label">${escListen(audioLabel)}</span>
+        <div class="story__action-group story__action-group--audio">
           <div class="tools-bar__views" role="group" aria-label="${escListen(audioLabel)}">
             <button type="button" class="story-tts tools-bar__view-btn tools-bar__view-btn--icon" data-story-tts data-tts-mode="listen" aria-pressed="false" title="${escListen(listen)}" aria-label="${escListen(listen)}"${disabledAttrs}>${STORY_ICONS.listen}</button>
             <button type="button" class="story-tts tools-bar__view-btn tools-bar__view-btn--icon" data-story-tts data-tts-mode="stop" aria-pressed="true" title="${escListen(stop)}" aria-label="${escListen(stop)}"${disabledAttrs}>${STORY_ICONS.stop}</button>
@@ -1685,6 +1709,7 @@ window.__BIRINCI_STORY_ICONS__ = {"text": "<svg class=\"tools-bar__glyph\" viewB
       setAudioButtonEnabled(btn, AUDIO_CONTROLS_ENABLED);
       card.appendChild(btn);
     });
+    normalizeStoryAudioChrome(document);
     hideAudioChrome(document);
     if (typeof window.__birinciSyncPlayVisibleUi === "function") {
       window.__birinciSyncPlayVisibleUi();
@@ -7411,8 +7436,7 @@ window.__BIRINCI_STORY_ICONS__ = {"text": "<svg class=\"tools-bar__glyph\" viewB
       const imageLabel = escapeHtml(tUi("story_image_label", "Şəkil"));
       const textLabel = escapeHtml(tUi("story_text_label", "Mətn"));
       const audioToggle = `
-          <div class="story__action-group">
-            <span class="tools-bar__label">${audioLabel}</span>
+          <div class="story__action-group story__action-group--audio">
             <div class="tools-bar__views" role="group" aria-label="${audioLabel}">
             <button type="button" class="story-tts tools-bar__view-btn tools-bar__view-btn--icon" data-story-tts data-tts-mode="listen" aria-pressed="false" title="${escapeHtml(tUi("listen", "Mətni dinlə"))}" aria-label="${escapeHtml(tUi("listen", "Mətni dinlə"))}"${audioControlDisabledAttrs()}>
               ${STORY_ICONS.listen}
@@ -9822,8 +9846,7 @@ window.__BIRINCI_STORY_ICONS__ = {"text": "<svg class=\"tools-bar__glyph\" viewB
             <h2 class="text-lightbox__title"></h2>
           </div>
           <div class="text-lightbox__tts">
-            <div class="story__action-group">
-              <span class="tools-bar__label">${tUi("story_audio_label", "Səsləndir")}</span>
+            <div class="story__action-group story__action-group--audio">
               <div class="tools-bar__views" role="group" aria-label="${tUi("story_audio_label", "Səsləndir")}">
             <button type="button" class="story-tts tools-bar__view-btn tools-bar__view-btn--icon" data-story-tts data-lightbox-tts data-tts-mode="listen" aria-pressed="false" title="${tUi("listen", "Mətni dinlə")}" aria-label="${tUi("listen", "Mətni dinlə")}"${audioControlDisabledAttrs()}>
               ${STORY_ICONS.listen}
