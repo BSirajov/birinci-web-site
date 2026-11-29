@@ -53,10 +53,9 @@ def _getaddrinfo_ipv4_first(*args, **kwargs):  # type: ignore[no-untyped-def]
 
 socket.getaddrinfo = _getaddrinfo_ipv4_first  # type: ignore[assignment]
 
-try:
-    import edge_tts
-except ImportError as exc:  # pragma: no cover
-    raise SystemExit("Install edge-tts first: pip install edge-tts") from exc
+# edge-tts is only needed for MP3 synthesis. link_story_audio / --link-only must
+# import this module in CI without that optional dependency installed.
+edge_tts = None  # type: ignore[assignment]
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -953,6 +952,14 @@ async def synthesize_chunk(
             last_err = exc
             if out_path.exists():
                 out_path.unlink(missing_ok=True)
+    global edge_tts
+    if edge_tts is None:
+        try:
+            import edge_tts as _edge_tts
+        except ImportError as exc:  # pragma: no cover
+            raise SystemExit("Install edge-tts first: pip install edge-tts") from exc
+        edge_tts = _edge_tts
+
     for attempt in range(1, MAX_RETRIES + 1):
         try:
             communicate = edge_tts.Communicate(
