@@ -1,0 +1,128 @@
+Birİnci Full Site QA — 2026-11-29T19:54:07.964832+00:00
+Root: C:\dev\birinci-web-site
+Mode: structural only (Playwright skipped)
+=== Structural / cache / deploy ===
+[PASS] build_website.py entrypoint present — tools\build_website.py
+[PASS] local CPython 3.14 bytecode backup present — tools\_bytecode_backup\build_website.cpython-314.pyc
+[PASS] 404.html site.css uses current site chrome stamp — ['20261128footercredit']
+Asset CSS/JS ?v= frequency (top): [('20261103titles', 910), ('20261128footercredit', 355), ('20261128footercreditc49fad7d3ebb', 118), ('20260924bg', 108), ('20261030qafixes', 9), ('20261005de', 9), ('20261031guard', 5), ('20261004qa1', 5)]
+[PASS] CSS/JS /assets/ refs have ?v= (except local-only force-local-http.js) — ok (129 pages)
+[PASS] CSS/JS ?v= is non-empty — ok
+[FAIL] CSS/JS ?v= stamps are on the known allowlist — 4 unknown: ['en\\stories\\compare.html:story-compare.js?v=20261109panels1530', 'ru\\stories\\compare.html:story-compare.js?v=20261109panels1530', 'ky\\stories\\compare.html:story-compare.js?v=20261109panels1530', 'de\\stories\\compare.html:story-compare.js?v=20261109panels1530']
+[PASS] same CSS/JS basename is not mixed on one page — ok
+[PASS] shared site.css/site.js use one chrome stamp — 20261128footercredit
+[PASS] Default inventions/search stamp is current SITE_ASSET_VERSION — [('20261103titles', 910), ('20261128footercredit', 355), ('20261128footercreditc49fad7d3ebb', 118)]
+[FAIL] deployment matches assets/site.css — src=64bb2d594a4e6f16 dep=121d0c19d015ebd9
+[FAIL] deployment matches assets/site.js — src=effae8c1ba39017d dep=ee9a72ed86f25428
+[PASS] deployment matches assets/inventions/kt-inventions.css — src=a59e5692d56010f6 dep=a59e5692d56010f6
+[PASS] deployment matches assets/inventions/inventions-bridge.css — src=e27ce38c6098937f dep=e27ce38c6098937f
+[PASS] deployment matches assets/inventions/kt-tokens.css — src=6e642794bb62016d dep=6e642794bb62016d
+[PASS] Landmark header en\index.html
+[PASS] Landmark main en\index.html
+[PASS] Landmark footer en\index.html
+[PASS] page-jump en\index.html
+[PASS] back-to-top en\index.html
+[PASS] go-to-bottom en\index.html
+[PASS] go-to-bottom above back-to-top markup en\index.html
+[PASS] Landmark header az\index.html
+[PASS] Landmark main az\index.html
+[PASS] Landmark footer az\index.html
+[PASS] page-jump az\index.html
+[PASS] back-to-top az\index.html
+[PASS] go-to-bottom az\index.html
+[PASS] go-to-bottom above back-to-top markup az\index.html
+[PASS] Landmark header de\index.html
+[PASS] Landmark main de\index.html
+[PASS] Landmark footer de\index.html
+[PASS] page-jump de\index.html
+[PASS] back-to-top de\index.html
+[PASS] go-to-bottom de\index.html
+[PASS] go-to-bottom above back-to-top markup de\index.html
+[PASS] Landmark header de\categories\hikmet-ve-heyat-dersleri.html
+[PASS] Landmark main de\categories\hikmet-ve-heyat-dersleri.html
+[PASS] Landmark footer de\categories\hikmet-ve-heyat-dersleri.html
+[PASS] page-jump de\categories\hikmet-ve-heyat-dersleri.html
+[PASS] back-to-top de\categories\hikmet-ve-heyat-dersleri.html
+[PASS] go-to-bottom de\categories\hikmet-ve-heyat-dersleri.html
+[PASS] go-to-bottom above back-to-top markup de\categories\hikmet-ve-heyat-dersleri.html
+[PASS] Landmark header en\categories\exlaq-ve-xarakter.html
+[PASS] Landmark main en\categories\exlaq-ve-xarakter.html
+[PASS] Landmark footer en\categories\exlaq-ve-xarakter.html
+[PASS] page-jump en\categories\exlaq-ve-xarakter.html
+[PASS] back-to-top en\categories\exlaq-ve-xarakter.html
+[PASS] go-to-bottom en\categories\exlaq-ve-xarakter.html
+[PASS] go-to-bottom above back-to-top markup en\categories\exlaq-ve-xarakter.html
+[PASS] Landmark header en\discoveries\discoveries-and-inventions.html
+[PASS] Landmark main en\discoveries\discoveries-and-inventions.html
+[PASS] Landmark footer en\discoveries\discoveries-and-inventions.html
+[PASS] page-jump en\discoveries\discoveries-and-inventions.html
+[PASS] back-to-top en\discoveries\discoveries-and-inventions.html
+[PASS] go-to-bottom en\discoveries\discoveries-and-inventions.html
+[PASS] go-to-bottom above back-to-top markup en\discoveries\discoveries-and-inventions.html
+[PASS] Landmark header ru\discoveries\discoveries-and-inventions.html
+[PASS] Landmark main ru\discoveries\discoveries-and-inventions.html
+[PASS] Landmark footer ru\discoveries\discoveries-and-inventions.html
+[PASS] page-jump ru\discoveries\discoveries-and-inventions.html
+[PASS] back-to-top ru\discoveries\discoveries-and-inventions.html
+[PASS] go-to-bottom ru\discoveries\discoveries-and-inventions.html
+[PASS] go-to-bottom above back-to-top markup ru\discoveries\discoveries-and-inventions.html
+[PASS] Landmark header ky\discoveries\discoveries-and-inventions.html
+[PASS] Landmark main ky\discoveries\discoveries-and-inventions.html
+[PASS] Landmark footer ky\discoveries\discoveries-and-inventions.html
+[PASS] page-jump ky\discoveries\discoveries-and-inventions.html
+[PASS] back-to-top ky\discoveries\discoveries-and-inventions.html
+[PASS] go-to-bottom ky\discoveries\discoveries-and-inventions.html
+[PASS] go-to-bottom above back-to-top markup ky\discoveries\discoveries-and-inventions.html
+[PASS] Landmark header en\about\mission-vision-values.html
+[PASS] Landmark main en\about\mission-vision-values.html
+[PASS] Landmark footer en\about\mission-vision-values.html
+[PASS] page-jump en\about\mission-vision-values.html
+[PASS] back-to-top en\about\mission-vision-values.html
+[PASS] go-to-bottom en\about\mission-vision-values.html
+[PASS] go-to-bottom above back-to-top markup en\about\mission-vision-values.html
+[PASS] Landmark header index.html
+[PASS] Landmark main index.html
+[PASS] Landmark footer index.html
+[PASS] page-jump index.html
+[PASS] back-to-top index.html
+[PASS] go-to-bottom index.html
+[PASS] go-to-bottom above back-to-top markup index.html
+[PASS] No Ocaq/video launch controls on Discoveries — []
+[PASS] CSS image/font urls resolve on disk — []
+[PASS] repo sitemap.xml Discoveries locs match publish policy — discoveries_locs=0 publish_discoveries=False
+[PASS] deployment sitemap.xml Discoveries locs match publish policy — discoveries_locs=0 publish_discoveries=False
+[PASS] az/assets/i18n.js present with matching lang — exists=True size=18670 lang_marker=True
+[PASS] az/assets/site.js stub absent (use shared /assets/site.js) — path=C:\dev\birinci-web-site\az\assets\site.js
+[PASS] en/assets/i18n.js present with matching lang — exists=True size=16618 lang_marker=True
+[PASS] en/assets/site.js stub absent (use shared /assets/site.js) — path=C:\dev\birinci-web-site\en\assets\site.js
+[PASS] ru/assets/i18n.js present with matching lang — exists=True size=26023 lang_marker=True
+[PASS] ru/assets/site.js stub absent (use shared /assets/site.js) — path=C:\dev\birinci-web-site\ru\assets\site.js
+[PASS] ky/assets/i18n.js present with matching lang — exists=True size=26445 lang_marker=True
+[PASS] ky/assets/site.js stub absent (use shared /assets/site.js) — path=C:\dev\birinci-web-site\ky\assets\site.js
+[PASS] de/assets/i18n.js present with matching lang — exists=True size=19045 lang_marker=True
+[PASS] de/assets/site.js stub absent (use shared /assets/site.js) — path=C:\dev\birinci-web-site\de\assets\site.js
+[PASS] translation_manifest audio flags match story MP3s on disk — drifts=0 sample=[]
+[PASS] az footer logo is home link
+[PASS] az footer has phone+address stubs and website+email links
+[PASS] en footer logo is home link
+[PASS] en footer has phone+address stubs and website+email links
+[PASS] ru footer logo is home link
+[PASS] ru footer has phone+address stubs and website+email links
+[PASS] ky footer logo is home link
+[PASS] ky footer has phone+address stubs and website+email links
+[PASS] de footer logo is home link
+[PASS] de footer has phone+address stubs and website+email links
+[PASS] ru home links to discoveries page
+[PASS] ky home links to discoveries page
+[PASS] page-jump not forced to position:relative via body > .page-jump stack rule
+[PASS] .page-jump keeps position:fixed
+[PASS] story body uses --font-body token
+[PASS] story body color uses --ink-soft
+[PASS] discovery entry sections use black text
+[PASS] discovery entries have spacing (margin-bottom)
+=== Playwright matrix ===
+[SKIP] Playwright matrix (--structural)
+=== Summary ===
+FAIL=3 WARN=0
+Manual remaining: physical devices (iOS Safari, Android Chrome, Samsung Internet), portrait/landscape, and real touch/lang-switcher on hardware.
+Wrote C:\dev\birinci-web-site\tools\_qa_report.txt

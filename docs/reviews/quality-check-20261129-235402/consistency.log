@@ -1,0 +1,33 @@
+{
+  "findings": 23,
+  "by_severity": {
+    "info": 23
+  },
+  "by_area": {
+    "page_parity": 1,
+    "stories": 21,
+    "assets": 1
+  },
+  "pages_per_lang": {
+    "az": 25,
+    "en": 26,
+    "ru": 25,
+    "ky": 25,
+    "de": 26
+  },
+  "stories_per_lang": {
+    "az": 251,
+    "en": 246,
+    "ru": 246,
+    "ky": 246,
+    "de": 246
+  },
+  "categories_per_lang": {
+    "az": 12,
+    "en": 12,
+    "ru": 12,
+    "ky": 12,
+    "de": 12
+  }
+}
+Wrote C:\dev\birinci-web-site\docs\reviews\project-consistency-20261119

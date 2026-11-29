@@ -1,15 +1,18 @@
 # Quality check — 2026-11-19
 
-**Discoveries is deferred (future work).** Do not treat Discoveries help/nav/SEO gaps as defects until that work is resumed.
+Findings: {'info': 2}
+By area: {'help_offline': 1, 'help_ui': 1}
+Help sections (EN): ['home', 'category', 'search', 'story', 'reading', 'comparison', 'languages', 'mobile', 'feedback', 'attachment', 'sitemap', 'footer', 'offline-install', 'offline-download', 'offline-test', 'offline-usb', 'help']
 
-## Fixes applied (1, 4, 6)
+## ERROR
 
-| # | Resolution |
-|---|------------|
-| 1 Offline | Separately published at `https://birinci.cloud/offline/`; QA accepts that URL |
-| 4 RU site.js | Four category pages re-pinned to `20261119langswitch1` |
-| 6 Offline screenshots | Four figures in all five Help manuals |
+_None._
 
-## Recheck
+## WARN
 
-Errors: **0**. Remaining non-Discoveries topics if revisited later: Listen/TTS vs Help “no audio”; DE Autoren directory docs.
+_None._
+
+## INFO
+
+- **[help_offline]** `*` — Help offline sections link to separately published birinci.cloud/offline/ (not in this repo)
+- **[help_ui]** `*` — Guide search/topic controls start hidden; JS should reveal
