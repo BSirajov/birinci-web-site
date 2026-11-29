@@ -6076,8 +6076,25 @@ body.articles-drawer-open .articles-drawer-backdrop:not([hidden]) {
 }
 .footer-col--brand {
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
+  gap: 0.85rem;
+}
+.footer-creator {
+  margin: 0;
+  padding-top: 0.7rem;
+  width: 100%;
+  max-width: 22rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.22);
+  color: rgba(255, 255, 255, 0.74);
+  font-family: inherit;
+  font-size: 0.72rem;
+  font-weight: 500;
+  line-height: 1.4;
+  text-align: center;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
 }
 .footer-logo {
   display: flex;
