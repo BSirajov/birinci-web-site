@@ -8656,11 +8656,12 @@ window.__BIRINCI_STORY_ICONS__ = {"text": "<svg class=\"tools-bar__glyph\" viewB
           preferName: /babek/i,
           langOk: (l) => /^az\b/i.test(l),
           nameOk: (n) => /azərbaycan|azerbaijani|babek/i.test(n),
-          fallbackLang: (l) => /^tr\b/i.test(l),
-          fallbackName: (n) => /turkish|türk/i.test(n),
+          // Never fall back to Turkish: iOS maps az-AZ → tr and it sounds wrong.
+          fallbackLang: () => false,
+          fallbackName: () => false,
           reject: (l, n) =>
-            /^en\b/i.test(l) ||
-            /english|david|zira|mark\b|susan|george|hazel|google us english|google uk english/i.test(
+            /^(en|tr)\b/i.test(l) ||
+            /english|turkish|türk|david|zira|mark\b|susan|george|hazel|google us english|google uk english/i.test(
               n
             ),
         },
@@ -9017,7 +9018,8 @@ window.__BIRINCI_STORY_ICONS__ = {"text": "<svg class=\"tools-bar__glyph\" viewB
         if (suppressError) return;
         const btn = activeBtn;
         const fromQueue = queueActive;
-        // MP3 missing/corrupt → browser speechSynthesis fallback.
+        // MP3 missing/corrupt → browser TTS only when a real AZ voice exists.
+        // Otherwise iOS speaks Turkish for az-AZ and sounds awful.
         activeSourceKey = "";
         stopAudioElement({ clearSrc: true });
         if (playerShell) {
@@ -9028,6 +9030,13 @@ window.__BIRINCI_STORY_ICONS__ = {"text": "<svg class=\"tools-bar__glyph\" viewB
         updatePlayButton(false);
         syncPlayVisibleButton();
         if (btn) {
+          if (pageLocaleCode() === "az" && !browserSupportsAzTts()) {
+            showNote(btn, audioFailedMessage);
+            if (fromQueue && typeof window.__birinciQueueAdvance === "function") {
+              window.__birinciQueueAdvance();
+            }
+            return;
+          }
           speakStory(btn, { fromQueue });
           return;
         }
@@ -9062,6 +9071,11 @@ window.__BIRINCI_STORY_ICONS__ = {"text": "<svg class=\"tools-bar__glyph\" viewB
           markPlaying(btn, false);
           updatePlayButton(false);
           if (btn) {
+            if (pageLocaleCode() === "az" && !browserSupportsAzTts()) {
+              showNote(btn, audioFailedMessage);
+              if (fromQueue) advanceQueue();
+              return;
+            }
             speakStory(btn, { fromQueue });
             return;
           }
@@ -9154,6 +9168,16 @@ window.__BIRINCI_STORY_ICONS__ = {"text": "<svg class=\"tools-bar__glyph\" viewB
       let voice = pickVoice(currentVoices());
       if (voice && spec.reject && spec.reject(voice.lang || "", String(voice.name || "").toLowerCase())) {
         voice = null;
+      }
+      // Without an Azerbaijani voice, utterance.lang=az-AZ becomes Turkish on iOS.
+      if (pageLocaleCode() === "az" && !voice && !hasAzVoice(currentVoices())) {
+        showNote(btn, unsupportedMessage);
+        markPlaying(btn, false);
+        syncPlayVisibleButton();
+        if (fromQueue && queueActive && typeof window.__birinciQueueAdvance === "function") {
+          window.__birinciQueueAdvance();
+        }
+        return;
       }
 
       if (!fromQueue) {

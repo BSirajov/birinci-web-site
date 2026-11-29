@@ -46,6 +46,9 @@ jobs:
       - name: Rebuild reviewed site from tracked sources and layouts
         run: python tools/build_website.py --lang all
 
+      - name: Confirm Listen hasAudio flags match on-disk MP3s
+        run: python tools/verify_story_audio_flags.py
+
       - name: Verify all reviewed story sources
         run: python tools/audit_story_sync.py --output docs/reviews/ci-story-sync.json
 

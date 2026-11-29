@@ -267,6 +267,16 @@ def main(argv=None):
         from chrome_restore import write_lang_i18n_from_locale
         for lang in langs:
             write_lang_i18n_from_locale(lang)
+        # build_reviewed_site regenerates stories-data.js from the manifest and
+        # drops hasAudio. Re-link from on-disk MP3s so Listen uses recordings
+        # instead of browser TTS (iOS falls back to Turkish for az-AZ).
+        from generate_story_audio import link_story_audio
+
+        for lang in langs:
+            if lang not in ("az", "en", "ru"):
+                continue
+            marked, pages = link_story_audio(lang)
+            print(f"{lang}: linked hasAudio={marked} category_pages={pages}")
     print(('Validated' if args.check else 'Built') + ' reviewed site: ' + json.dumps(counts))
     return 0
 

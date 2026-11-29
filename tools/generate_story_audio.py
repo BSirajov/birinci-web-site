@@ -1341,6 +1341,14 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
             "With no stems, uses the 10-story listening set across az/en/ru."
         ),
     )
+    parser.add_argument(
+        "--link-only",
+        action="store_true",
+        help=(
+            "Only mark hasAudio / data-audio from existing MP3s (no TTS). "
+            "Default langs: az/en/ru. Use after build_website.py rebuilds catalogs."
+        ),
+    )
     args = parser.parse_args(argv)
 
     selectors = sum(
@@ -1348,12 +1356,13 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
             bool(args.all),
             bool(args.stems),
             bool(args.stems_from_voice),
-            bool(args.pilot and not args.all and not args.stems and not args.stems_from_voice),
+            bool(args.link_only),
+            bool(args.pilot and not args.all and not args.stems and not args.stems_from_voice and not args.link_only),
         ]
     )
     if selectors != 1:
         parser.error(
-            "Provide exactly one of: story stem(s), --all, --stems-from-voice, or --pilot"
+            "Provide exactly one of: story stem(s), --all, --stems-from-voice, --link-only, or --pilot"
         )
     return args
 
@@ -1363,10 +1372,17 @@ def main() -> None:
     langs: tuple[str, ...]
     if args.lang:
         langs = (args.lang,)
-    elif args.pilot:
+    elif args.link_only or args.pilot:
         langs = PILOT_LANGS
     else:
         langs = ("az",)
+
+    if args.link_only:
+        # link_story_audio only needs on-disk MP3s + stories-data.js (no TTS voice).
+        for lang in langs:
+            marked, pages = link_story_audio(lang)
+            print(f"{lang}: linked hasAudio={marked} category_pages={pages}", flush=True)
+        return
 
     if args.all:
         stem_filter: set[str] | None = None
