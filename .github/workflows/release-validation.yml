@@ -1,0 +1,52 @@
+name: Release validation only
+on:
+  push:
+    branches: [qa/release-validation-20261130]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    if: github.ref == 'refs/heads/qa/release-validation-20261130'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install test dependencies
+        run: |
+          python -m pip install -r tools/requirements.txt -r api/requirements.txt
+          python -m playwright install --with-deps chromium
+          php -v
+          php -r 'exit(extension_loaded("fileinfo") && extension_loaded("mbstring") ? 0 : 1);'
+      - name: Linux tooling and intercepted PHP feedback tests
+        run: |
+          mkdir -p tmp/release-validation
+          python tools/audit_credentials.py
+          PHP_BIN="$(command -v php)" python -m pytest tools -q --junitxml=tmp/release-validation/tooling.xml
+      - name: API tests
+        working-directory: api
+        run: python -m pytest app -q --junitxml=../tmp/release-validation/api.xml
+      - name: Fixture audio and language/theme feedback tests
+        run: python tools/test_en_story_audio_player.py
+      - name: Build and audit runtime without publication
+        run: |
+          python tools/build_website.py --lang all
+          python tools/verify_story_audio.py --lang az --require-complete
+          python tools/build_deployment.py
+          python tools/full_site_qa.py --structural
+          python tools/audit_publish_tree.py --output tmp/release-validation/publish-audit.json
+      - name: Retain test results only
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-validation-results
+          path: |
+            tmp/release-validation/
+            tools/_qa_report.txt
+          if-no-files-found: warn
+          retention-days: 7

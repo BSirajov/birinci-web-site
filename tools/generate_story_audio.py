@@ -109,7 +109,7 @@ PILOT_STEMS = (
 PILOT_LANGS = ("az", "en", "ru")
 
 
-def configure_lang(lang: str) -> None:
+def configure_lang(lang: str, *, require_voice: bool = True) -> None:
     global LANG, DATA_JS, AUDIO_DIR, MANIFEST_JSON, ASSIGNMENTS_JSON
     global DEFAULT_VOICE, DEFAULT_DIALOGUE_VOICE, PROSODY_VERSION, AUDIO_CACHE_TAG
     if lang not in SUPPORTED_LANGS:
@@ -120,12 +120,12 @@ def configure_lang(lang: str) -> None:
     MANIFEST_JSON = AUDIO_DIR / "manifest.json"
     ASSIGNMENTS_JSON = AUDIO_DIR / "voice-assignments.json"
     voice = TTS_VOICES.get(lang)
-    if not voice:
+    if not voice and require_voice:
         raise SystemExit(
             f"No Edge/Azure neural voice is configured for {lang}. "
             "Story audio for this locale stays pending until a voice is available."
         )
-    DEFAULT_VOICE = voice
+    DEFAULT_VOICE = voice or ""
     DEFAULT_DIALOGUE_VOICE = TTS_DIALOGUE_VOICES.get(lang) or ""
     PROSODY_VERSION = _PROSODY_VERSIONS.get(lang, "v5-az-ssml")
     # Locale-agnostic cache-bust so EN/AZ/RU/KY share one query-string scheme.

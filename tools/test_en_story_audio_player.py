@@ -1,11 +1,14 @@
 # -*- coding: utf-8 -*-
 """Playwright: EN Wisdom Audio button — MP3 play/pause/resume/restart/stop/switch.
 
-TTS fallback is checked only when the MP3 is missing.
+Uses a generated WAV response at test MP3 URLs; production recordings and
+installed system speech voices are not required. Browser playback stays real.
 """
 from __future__ import annotations
 
 import threading
+import io
+import wave
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -39,24 +42,42 @@ def main() -> None:
         with sync_playwright() as p:
             browser = p.chromium.launch(headless=True)
             page = browser.new_page()
-            spoken = {"n": 0}
+            # Deterministic three-second PCM fixture, served only by Playwright.
+            payload = io.BytesIO()
+            with wave.open(payload, "wb") as wav:
+                wav.setnchannels(1)
+                wav.setsampwidth(2)
+                wav.setframerate(16000)
+                wav.writeframes(b"\0\0" * 16000 * 3)
+            page.route("**/__qa_audio_*.mp3", lambda route: route.fulfill(
+                status=200, content_type="audio/wav", body=payload.getvalue()))
+            page.route("**/__missing-en-test__.mp3", lambda route: route.fulfill(status=404))
             page.add_init_script(
                 """
                 (() => {
-                  const orig = window.speechSynthesis && window.speechSynthesis.speak
-                    ? window.speechSynthesis.speak.bind(window.speechSynthesis)
-                    : null;
                   window.__birinciTtsSpeakCount = 0;
-                  if (!orig) return;
-                  window.speechSynthesis.speak = function (u) {
-                    window.__birinciTtsSpeakCount = (window.__birinciTtsSpeakCount || 0) + 1;
-                    return orig(u);
-                  };
+                  const voice = {name:'QA English',lang:'en-US',localService:true};
+                  Object.defineProperty(window, 'SpeechSynthesisUtterance', {
+                    configurable:true, value:class {constructor(text){this.text=text;}}
+                  });
+                  Object.defineProperty(window, 'speechSynthesis', {
+                    configurable:true, value:{
+                      speaking:false,paused:false,
+                      getVoices:()=>[voice],addEventListener:()=>{},
+                      cancel(){this.speaking=false;},
+                      speak(u){window.__birinciTtsSpeakCount++;this.speaking=true;
+                        window.__qaLastUtterance=u;u.onstart?.();}
+                    }
+                  });
                 })();
                 """
             )
             page.goto(url, wait_until="domcontentloaded", timeout=60000)
             page.wait_for_selector(f"article.story#{STEM_A} [data-tts-mode='listen']")
+            page.evaluate("""([a,b]) => {
+              for (const stem of [a,b]) document.getElementById(stem).setAttribute(
+                'data-audio', '/__qa_audio_'+stem+'.mp3');
+            }""", [STEM_A, STEM_B])
 
             def listen(stem: str):
                 return page.locator(f"article.story#{stem} [data-tts-mode='listen']")
@@ -115,12 +136,7 @@ def main() -> None:
             resumed = audio_state()
             assert resumed["tts"] == 0, resumed
 
-            page.evaluate(
-                """() => {
-                  const el = document.querySelector("[data-audio-el]");
-                  if (el && el.duration) el.currentTime = Math.max(0, el.duration - 0.05);
-                }"""
-            )
+            # Natural completion avoids relying on preview-server range support.
             page.wait_for_function(
                 """() => {
                   const el = document.querySelector("[data-audio-el]");
@@ -143,7 +159,7 @@ def main() -> None:
             page.wait_for_function(
                 f"""() => {{
                   const el = document.querySelector("[data-audio-el]");
-                  return !!(el && el.src && el.src.includes("{STEM_B}") && !el.paused);
+                  return !!(el && el.currentSrc.includes("{STEM_B}") && !el.paused && el.readyState >= 2);
                 }}""",
                 timeout=15000,
             )
@@ -178,11 +194,46 @@ def main() -> None:
             )
             fallback = audio_state()
             assert fallback["tts"] >= 1, fallback
+            assert page.evaluate("window.__qaLastUtterance.lang") == "en-US"
+
+            # Explicitly unavailable speech API must show readable feedback.
+            page.reload(wait_until="domcontentloaded")
+            page.wait_for_selector(f"article.story#{STEM_A} [data-tts-mode='listen']")
+            page.evaluate("""() => {
+              Object.defineProperty(window,'speechSynthesis',{configurable:true,value:null});
+            }""")
+            listen(STEM_A).focus()
+            page.keyboard.press("Enter")
+            page.wait_for_function("""stem => {
+              const note=document.querySelector(`article.story#${stem} [data-story-tts-note]`);
+              return note && !note.hidden && getComputedStyle(note).display !== 'none'
+                && note.textContent.trim().length > 0;
+            }""", arg=STEM_A)
+            assert page.evaluate("window.__birinciTtsSpeakCount") == 0
+
+            for width in (390, 1280):
+                for scheme in ("light", "dark"):
+                    context = browser.new_context(
+                        viewport={"width": width, "height": 900}, color_scheme=scheme)
+                    context.add_init_script("""Object.defineProperty(window,'speechSynthesis',{
+                      configurable:true,value:null});""")
+                    sample = context.new_page()
+                    for lang in ("az", "en", "ru", "ky", "de"):
+                        sample.goto(f"{origin}/{lang}/index.html?view=list", wait_until="domcontentloaded")
+                        button = sample.locator('article.story:visible [data-tts-mode="listen"]').first
+                        button.wait_for()
+                        button.evaluate('(b)=>b.closest("article").removeAttribute("data-audio")')
+                        button.focus()
+                        sample.keyboard.press("Enter")
+                        sample.locator('article.story [data-story-tts-note]:visible').first.wait_for()
+                        assert sample.evaluate('document.documentElement.scrollWidth <= innerWidth + 1')
+                    context.close()
 
             browser.close()
-            print("OK: EN player play/pause/resume/restart/stop/switch; TTS only on missing MP3")
+            print("OK: fixture playback/pause/resume/restart/stop/switch; missing-file TTS; unavailable-API feedback; 20 locale/viewport/theme feedback checks")
     finally:
         server.shutdown()
+        server.server_close()
 
 
 if __name__ == "__main__":

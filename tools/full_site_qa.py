@@ -16,6 +16,7 @@ from contextlib import contextmanager
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from threading import Thread
+from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 REPORT = ROOT / "tools" / "_qa_report.txt"
@@ -478,7 +479,7 @@ def playwright_matrix() -> None:
     with preview_server() as base_url, sync_playwright() as p:
         browser = p.chromium.launch(headless=True)
         for rel, label in pages:
-            path = ROOT / rel
+            path = ROOT / urlsplit(rel).path
             if not path.exists():
                 check(f"Playwright page {rel}", False)
                 continue
@@ -582,8 +583,8 @@ def playwright_matrix() -> None:
                             data["storyFS"].replace("px", "")
                         )
                         check(
-                            "story line-height ~1.55",
-                            1.50 <= ratio <= 1.60,
+                            "story line-height matches approved 1.35 spacing",
+                            1.34 <= ratio <= 1.36,
                             f"ratio={ratio:.3f}",
                         )
 
