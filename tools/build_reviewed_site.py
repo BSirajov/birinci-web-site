@@ -51,8 +51,6 @@ def read_story(path, lang, stem, approved_title, keep_urls=False, preserve_break
             paragraphs.pop()
     else:
         paragraphs = [p.text.strip() for p in Document(path).paragraphs if p.text.strip()]
-    if lang == "en" and stem == "not-my-concern":
-        paragraphs = paragraphs[paragraphs.index("English") + 1:]
     if len(paragraphs) < 2:
         raise ValueError(f"Empty story: {path}")
     title = normalize(paragraphs[0])
