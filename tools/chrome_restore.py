@@ -3057,6 +3057,9 @@ def ensure_about_hero_html(html: str, lang: str) -> str:
     """Mission / Vision / Values hero uses the shared Wisdom-style .intro."""
     if "page-legal" in html:
         return html
+    # Editorial Board keeps its own intro; do not force the Mission hero onto it.
+    if "page-editorial-board" in html or "about-page--editorial" in html:
+        return html
     if "page-about" not in html and "about-page" not in html:
         return html
     html = _strip_hero_hearth_panel(html)
@@ -4358,6 +4361,17 @@ _ABOUT_NAV_ICONS = {
         '<path d="M14 18v-7"/><path d="M18 18v-7"/><path d="M3 22h18"/><path d="M6 18v-7"/>'
         "</svg></span>"
     ),
+    "users": (
+        '<span class="menu-icon menu-icon--users" aria-hidden="true" '
+        'style="--icon-from:#0ea5e9;--icon-to:#0369a1;--icon-glow:#7dd3fc">'
+        '<svg class="menu-icon__svg" viewBox="0 0 24 24" width="18" height="18" fill="none" '
+        'stroke="#fff" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round">'
+        '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>'
+        '<circle cx="9" cy="7" r="4"/>'
+        '<path d="M22 21v-2a4 4 0 0 0-3-3.87"/>'
+        '<path d="M16 3.13a4 4 0 0 1 0 7.75"/>'
+        "</svg></span>"
+    ),
 }
 
 
@@ -4370,6 +4384,15 @@ def _about_nav_copy(lang: str) -> dict:
     mission_desc = (about.get("page_description") or "").strip()
     if len(mission_desc) > 110:
         mission_desc = mission_desc[: mission_desc.rfind(" ", 0, 110)].rstrip(".,;:") + "…"
+    from editorial_board_copy import ui_for as editorial_ui_for  # noqa: WPS433
+
+    editorial = editorial_ui_for(lang)
+    editorial_title = editorial.get("nav_item") or editorial.get("page_title") or ""
+    editorial_desc = (editorial.get("page_description") or "").strip()
+    if len(editorial_desc) > 110:
+        editorial_desc = (
+            editorial_desc[: editorial_desc.rfind(" ", 0, 110)].rstrip(".,;:") + "…"
+        )
     group_title = str(ui.get("nav_legal_group") or ABOUT_LEGAL_GROUP_TITLE.get(lang) or "Legal")
     privacy = labels.get("footer_privacy") or ""
     terms = labels.get("footer_terms") or ""
@@ -4389,6 +4412,8 @@ def _about_nav_copy(lang: str) -> dict:
         "summary": about.get("kicker") or "",
         "mission_title": mission_title,
         "mission_desc": mission_desc,
+        "editorial_title": editorial_title,
+        "editorial_desc": editorial_desc,
         "feedback_title": labels.get("footer_feedback") or "",
         "feedback_desc": _lead("feedback"),
         "legal_title": group_title,
@@ -4466,6 +4491,7 @@ def _build_about_nav_dropdown(markup: str, lang: str, rel_path: str = "") -> str
         "            </div>\n"
         "          </div>"
     )
+    editorial_href = f"{prefix}about/editorial-board.html"
     # Sitemap stays a top-nav item only (data-nav-sitemap); not duplicated here.
     links = (
         _about_nav_link(
@@ -4474,6 +4500,13 @@ def _build_about_nav_dropdown(markup: str, lang: str, rel_path: str = "") -> str
             _ABOUT_NAV_ICONS["sparkles"],
             copy["mission_title"],
             copy["mission_desc"],
+        )
+        + _about_nav_link(
+            editorial_href,
+            "editorial-board",
+            _ABOUT_NAV_ICONS["users"],
+            copy["editorial_title"],
+            copy["editorial_desc"],
         )
         + legal_block
     )
@@ -4912,6 +4945,13 @@ def _info_page_filename(html: str, rel_path: str) -> str:
     return posix.rsplit("/", 1)[-1] if posix else ""
 
 
+def _info_crumb_home_href(rel_path: str) -> str:
+    """Site-root Home href for a locale HTML path (e.g. en/sitemap.html → ../index.html)."""
+    parts = Path(str(rel_path or "").replace("\\", "/")).parts
+    depth = max(0, len(parts) - 1)
+    return f"{'../' * depth}index.html" if depth else "index.html"
+
+
 def ensure_info_page_breadcrumbs(html: str, lang: str, rel_path: str = "") -> str:
     """Keep sticky crumbs aligned with primary-nav IA.
 
@@ -4923,6 +4963,7 @@ def ensure_info_page_breadcrumbs(html: str, lang: str, rel_path: str = "") -> st
     filename = _info_page_filename(html, rel_path)
     home = _home_crumb_label(lang)
     about = _about_kicker_label(lang)
+    home_href = _info_crumb_home_href(rel_path or infer_html_rel_path(html, lang))
     items: list[tuple[str | None, str, bool]] | None = None
     if filename == "feedback.html":
         from legal_copy import page_for  # noqa: WPS433
@@ -4934,7 +4975,7 @@ def ensure_info_page_breadcrumbs(html: str, lang: str, rel_path: str = "") -> st
         if not page_title:
             return html
         items = [
-            ("index.html", home, False),
+            (home_href, home, False),
             (None, page_title, True),
         ]
     elif filename in ABOUT_LEGAL_NESTED_FILES:
@@ -4948,10 +4989,22 @@ def ensure_info_page_breadcrumbs(html: str, lang: str, rel_path: str = "") -> st
         if not page_title:
             return html
         items = [
-            ("index.html", home, False),
+            (home_href, home, False),
             ("about/mission-vision-values.html", about, False),
             (None, _legal_group_crumb_label(lang), False),
             (None, page_title, True),
+        ]
+    elif filename == "editorial-board.html" or "page-editorial-board" in html:
+        # Before the page-legal catch-all: Editorial Board reuses legal-hero CSS.
+        from editorial_board_copy import ui_for as editorial_ui_for  # noqa: WPS433
+
+        title = str(editorial_ui_for(lang).get("page_title") or "")
+        if not title:
+            return html
+        items = [
+            (home_href, home, False),
+            (None, about, False),
+            (None, title, True),
         ]
     elif filename in LEGAL_HTML_FILES or "page-legal" in html:
         # Unknown legal slug — leave authored crumbs alone.
@@ -4960,7 +5013,7 @@ def ensure_info_page_breadcrumbs(html: str, lang: str, rel_path: str = "") -> st
         loc = _load_locale(lang)
         title = str(((loc.get("ui") or {}).get("sitemap") or {}).get("page_title") or "Sitemap")
         items = [
-            ("index.html", home, False),
+            (home_href, home, False),
             (None, title, True),
         ]
     elif "page-about" in html or filename == "mission-vision-values.html":
@@ -4969,7 +5022,7 @@ def ensure_info_page_breadcrumbs(html: str, lang: str, rel_path: str = "") -> st
         if not title:
             return html
         items = [
-            ("index.html", home, False),
+            (home_href, home, False),
             (None, about, False),
             (None, title, True),
         ]
@@ -5688,6 +5741,9 @@ def write_public_seo_files(*, include_discoveries: bool | None = None) -> None:
         about = ROOT / lang / "about" / "mission-vision-values.html"
         if about.is_file():
             urls.append(_public_url(f"{lang}/about/mission-vision-values.html"))
+        editorial = ROOT / lang / "about" / "editorial-board.html"
+        if editorial.is_file():
+            urls.append(_public_url(f"{lang}/about/editorial-board.html"))
         sitemap = ROOT / lang / "sitemap.html"
         if sitemap.is_file():
             urls.append(_public_url(f"{lang}/sitemap.html"))
@@ -5794,6 +5850,9 @@ def apply_all_html() -> int:
         about = base / "about" / "mission-vision-values.html"
         if about.is_file():
             paths.append(about)
+        editorial = base / "about" / "editorial-board.html"
+        if editorial.is_file():
+            paths.append(editorial)
         sitemap = base / "sitemap.html"
         if sitemap.is_file():
             paths.append(sitemap)

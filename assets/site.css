@@ -6326,6 +6326,108 @@ body.articles-drawer-open .articles-drawer-backdrop:not([hidden]) {
 .page-about .about-page {
   width: 100%;
 }
+/* Editor list under the shared Feedback/legal-hero column. */
+.page-editorial-board .editorial-board {
+  margin: 0 auto;
+  max-width: var(--legal-column-max, 46rem);
+  padding: 0.35rem var(--legal-gutter, 20px) 2.5rem;
+}
+.page-editorial-board .editorial-board__scroll {
+  border: 1px solid var(--line, rgba(0, 78, 140, 0.16));
+  border-radius: 18px;
+  background: var(--surface, #fff);
+  box-shadow: 0 12px 28px rgba(0, 78, 140, 0.08);
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.page-editorial-board .editorial-board__table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: auto;
+}
+.page-editorial-board .editorial-board__table th,
+.page-editorial-board .editorial-board__table td {
+  padding: 0.95rem 1.2rem;
+  text-align: left;
+  vertical-align: baseline;
+  white-space: nowrap;
+}
+.page-editorial-board .editorial-board__table thead th {
+  background: var(--nav-blue-deep, #004e8c);
+  color: #fff;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+.page-editorial-board .editorial-board__table tbody tr + tr td {
+  border-top: 1px solid var(--line, rgba(0, 78, 140, 0.12));
+}
+.page-editorial-board .editorial-board__col--code {
+  width: 1%;
+}
+.page-editorial-board .editorial-board__code {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: 700;
+  color: var(--ink, #132033);
+}
+.page-editorial-board .editorial-board__lang {
+  color: var(--ink-soft, #4b5b6c);
+  font-weight: 600;
+}
+.page-editorial-board .editorial-board__name {
+  color: var(--ink, #132033);
+  font-weight: 700;
+}
+.page-editorial-board .editorial-board__sort {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 700;
+  letter-spacing: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.page-editorial-board .editorial-board__sort:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+.page-editorial-board .editorial-board__sort-arrow {
+  display: inline-block;
+  min-width: 0.85em;
+  font-size: 0.75em;
+  line-height: 1;
+  opacity: 0.85;
+}
+.page-editorial-board .editorial-board__table th[aria-sort="none"] .editorial-board__sort-arrow {
+  opacity: 0.4;
+}
+/* Sticky first column when the table scrolls horizontally on narrow viewports. */
+@media (max-width: 640px) {
+  .page-editorial-board .editorial-board {
+    padding-inline: 1rem;
+  }
+  .page-editorial-board .editorial-board__table th:first-child,
+  .page-editorial-board .editorial-board__table td:first-child {
+    position: sticky;
+    left: 0;
+    z-index: 2;
+    background: var(--surface, #fff);
+    box-shadow: 4px 0 10px rgba(0, 78, 140, 0.08);
+  }
+  .page-editorial-board .editorial-board__table thead th:first-child {
+    z-index: 3;
+    background: var(--nav-blue-deep, #004e8c);
+    box-shadow: 4px 0 10px rgba(0, 40, 80, 0.28);
+  }
+}
 .page-about .about-hero,
 .page-inventions .about-hero,
 .page-home .about-hero,
