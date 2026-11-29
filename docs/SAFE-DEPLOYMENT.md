@@ -36,8 +36,11 @@ remain local, outside Git. USB packages can still be built with `tools/package.p
 ## Hosting setup
 
 Install `tools/deployment_receiver.py` and `tools/runtime_bundle.py` in a private
-directory beside `public_html`. Receiver updates are manual and reviewed: CI
-credentials cannot replace the receiver or run an unrestricted shell.
+directory beside `public_html` (on this host:
+`domains/birinci.cloud/.safe-deploy/bin/`). Receiver updates are manual and
+reviewed: CI credentials cannot replace the receiver or run an unrestricted shell.
+Re-copy both files whenever the runtime allowlist changes (for example when
+`.mp3` was added so Listen audio can publish).
 
 Each SSH authorized-key entry must specify a fixed forced command:
 
