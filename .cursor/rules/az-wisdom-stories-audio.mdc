@@ -1,0 +1,45 @@
+---
+description: Where AZ wisdom-story MP3s must be saved and how they are named
+alwaysApply: true
+---
+
+# Azerbaijani wisdom-stories audio
+
+Save all generated audio for Azerbaijani stories here:
+
+`C:\dev\birinci-web-site\az\wisdom-stories\audio`
+
+(or `{repo}/az/wisdom-stories/audio` on any machine).
+
+## Naming
+
+- File name **must match the story stem**: `{stem}.mp3`
+- Example: story `humanity` → `az/wisdom-stories/audio/humanity.mp3`
+- Do **not** use voice-prefixed names (e.g. `elevenlabs-humanity-tural-amalya.mp3`) as the site file
+- Do **not** write production player files under `audio/elevenlabs/` or `audio/pilot/` unless the user asks for a scratch/pilot path
+
+## Casting (ElevenLabs)
+
+Use **more than one voice only when the story has dialogue/conversation between characters**. Narration-only stories stay single-voice.
+
+Voice roles when dialogue exists:
+
+- Narration → **Tural**
+- One female character → **Amalya**
+- Two female characters → **Amalya** (main) + **Sarah – Mature, Reassuring, Confident** (secondary)
+- One male character → **Tural**
+- Two male characters → **Tural** (main) + **Arif** (secondary)
+
+If there is no character dialogue, record the whole story with **Tural** only (do not dual-cast).
+
+## Title pause
+
+After the spoken title, insert **1.8 seconds** of silence before the story body so listeners can tell the title from the story.
+
+- Default for every AZ story recording from now on unless the user changes it
+- Implement as real silence in the MP3 (do not rely only on the model’s natural gap)
+- Constant in tooling: `TITLE_PAUSE_SECONDS = 1.8` in `tools/generate_az_elevenlabs_audio.py`
+
+## Site wiring
+
+The player loads `wisdom-stories/audio/{stem}.mp3` (see `assets/site.js`). Keep that contract.

@@ -178,7 +178,7 @@ KNOWN_ASSET_STAMPS = frozenset(
 ) | ILLUSTRATION_STAMPS
 # Keep in sync with assets/site.js AUDIO_CONTROLS_ENABLED.
 # False = bake Listen/Stop as visible + disabled until suitable voices are ready.
-AUDIO_CONTROLS_ENABLED = False
+AUDIO_CONTROLS_ENABLED = True
 SITE_PUBLIC_ORIGIN = "https://birinci.cloud"
 _LANGUAGE_META = {str(row["code"]): row for row in implemented_languages()}
 LIVE_LANGS = tuple(_LANGUAGE_META)

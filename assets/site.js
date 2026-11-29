@@ -17,7 +17,7 @@ window.__BIRINCI_STORY_ICONS__ = {"text": "<svg class=\"tools-bar__glyph\" viewB
   // Flip to true when story audio files exist. One change re-enables Listen/Stop
   // buttons for Wisdom Stories and Discoveries (all locales). CSS key:
   // html.audio-buttons-enabled (see assets/site.css).
-  const AUDIO_CONTROLS_ENABLED = false;
+  const AUDIO_CONTROLS_ENABLED = true;
   // Dev in-page story edit. Source trees keep this true; build_deployment.py
   // forces false in deployment/assets/site.js so production never ships the UI.
   // Also honor EDIT_MODE / window__BIRINCI_EDIT_MODE__} from the local serve stack.

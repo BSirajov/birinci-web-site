@@ -61,7 +61,7 @@ Do **not** copy AZ WebPs. Mark `illustration_<lang>` in the manifest when done.
 | A — Shell / builder / switcher | **Done** (AZ, EN, RU, KY) |
 | B — Translate 250×N | AZ/EN/RU/KY **250 / 250** in `stories-data.js` |
 | B2 — Illustrations | Locale folders ready; do not copy AZ art into other langs blindly |
-| C — Audio | No audio files. Hidden Listen/Stop controls stay inert until `AUDIO_CONTROLS_ENABLED` in `assets/site.js` is set to `true` |
+| C — Audio | AZ wisdom-story MP3s are published; Listen is gated on via `AUDIO_CONTROLS_ENABLED` in `assets/site.js`. Locales without MP3s fall back to browser TTS |
 | D — Deploy | `python tools/build_deployment.py` writes a local `deployment/` copy (not in git) |
 | E — Discoveries | Locale trees live (121 articles); default publish + XML sitemap hide Discoveries |
 
