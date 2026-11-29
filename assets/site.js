@@ -18,10 +18,10 @@ window.__BIRINCI_STORY_ICONS__ = {"text": "<svg class=\"tools-bar__glyph\" viewB
   // buttons for Wisdom Stories and Discoveries (all locales). CSS key:
   // html.audio-buttons-enabled (see assets/site.css).
   const AUDIO_CONTROLS_ENABLED = true;
-  // Dev in-page story edit. Source trees keep this true; build_deployment.py
-  // forces false in deployment/assets/site.js so production never ships the UI.
-  // Also honor EDIT_MODE / window__BIRINCI_EDIT_MODE__} from the local serve stack.
-  const DEV_STORY_EDIT_BUILD_FLAG = true;
+  // Dev in-page story edit. Keep the implementation below, but hide the UI
+  // unless this flag (or an explicit window.__BIRINCI_EDIT_MODE__) is on.
+  // build_deployment.py also forces false in deployment/assets/site.js.
+  const DEV_STORY_EDIT_BUILD_FLAG = false;
   const DEV_STORY_EDIT_ENABLED =
     DEV_STORY_EDIT_BUILD_FLAG ||
     window.__BIRINCI_EDIT_MODE__ === true ||
@@ -11459,8 +11459,17 @@ window.__BIRINCI_STORY_ICONS__ = {"text": "<svg class=\"tools-bar__glyph\" viewB
     console.error("initStoryTts failed", err);
   }
   const initDevStoryEditor = () => {
-    // Local only. The panel stays hidden on production hosts.
-    if (!DEV_STORY_EDIT_ENABLED) return;
+    // Local only. The panel stays hidden when the build flag is off
+    // (implementation kept; flip DEV_STORY_EDIT_BUILD_FLAG to true to restore).
+    if (!DEV_STORY_EDIT_ENABLED) {
+      try {
+        if (document.body) document.body.classList.remove("dev-story-edit");
+        localStorage.setItem("birinci-dev-story-edit", "0");
+      } catch (_) {
+        /* ignore storage / DOM */
+      }
+      return;
+    }
 
     const host = (location.hostname || "").toLowerCase();
     const isLocal =
