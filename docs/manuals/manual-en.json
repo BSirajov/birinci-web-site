@@ -61,7 +61,7 @@
         "Select the story title itself to open the expanded reading dialog. Read the text, moral and any author or source information, scrolling inside the dialog as needed. The globe beside the title opens the separate multilingual comparison view. If the illustration appears before the text, scroll down to the text.",
         "Select an illustration to open it in a separate enlarged view. If it is hidden, restore it with the show-image control first. The enlarged view makes the title and moral within the illustration easier to read.",
         "Close the reading or illustration dialog with × or Esc. Clicking the shaded area outside the illustration also closes its dialog. You can then continue reading in the main story list.",
-        "This version does not offer audio playback, read-aloud features or an MP3 player."
+        "Use Listen to hear a story. Prepared recordings open in the mini player; when no recording is available, the browser’s read-aloud voice is used instead."
       ]
     },
     {

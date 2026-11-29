@@ -711,10 +711,15 @@ def build_sitemap_page_html(index_html: str, lang: str) -> str:
     # Sitemap is not a story browser — drop the home tools / search bar.
     markup = _PAGE_TOOLBAR_RE.sub("", markup)
     # Sitemap is a top-level primary-nav item, not under About us.
-    # Site-root language chooser (same as brand / sitemap home card), not {lang}/index.
+    # Home crumb targets the site-root chooser (same as brand logo), not the
+    # locale stories index. DE pages skip patch_emitted_html, so this must be
+    # correct here — bare index.html fails Site QA breadcrumbs.
+    home_href = "../index.html" if "../assets/" in markup else "index.html"
+    if "../../assets/" in markup:
+        home_href = "../../index.html"
     crumbs = render_breadcrumbs_nav(
         [
-            ("../index.html", home, False),
+            (home_href, home, False),
             (None, copy["page_title"], True),
         ],
         lang,
