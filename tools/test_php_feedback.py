@@ -1,4 +1,4 @@
-"""Real PHP HTTP integration tests; namespaced mail is intercepted, never sent."""
+"""Real PHP HTTP integration tests; SMTP is intercepted, never sent."""
 import base64
 import concurrent.futures
 import json
@@ -32,17 +32,41 @@ def endpoint(tmp_path):
     private = site / 'private'
     private.mkdir()
     shutil.copyfile(ROOT / 'private' / 'abuse-terms.json', private / 'abuse-terms.json')
+    credentials = tmp_path / 'private-feedback'
+    credentials.mkdir()
+    (credentials / 'smtp-password.txt').write_text('unit-test-only\n', encoding='utf-8')
     stub = tmp_path / 'mail-stub.php'
     stub.write_text('''<?php
 namespace Birinci\\Feedback;
-function mail($to, $subject, $body, $headers) {
-    file_put_contents(sys_get_temp_dir().'/mail.jsonl', json_encode([$to,$subject,$body,$headers])."\\n", FILE_APPEND|LOCK_EX);
-    return !file_exists(sys_get_temp_dir().'/fail-mail');
+function curl_version(){return ['protocols'=>['smtps']];}
+function curl_init($url){
+    if($url!=='smtps://smtp.hostinger.com:465')throw new \\Exception('Unexpected host');
+    return new \\stdClass();
 }
+function curl_setopt_array($handle,$options){$handle->options=$options;return true;}
+function curl_exec($handle){
+    $options=$handle->options;
+    if($options[CURLOPT_USERNAME]!=='info@birinci.cloud' ||
+       $options[CURLOPT_PASSWORD]!=='unit-test-only' ||
+       $options[CURLOPT_MAIL_FROM]!=='<info@birinci.cloud>' ||
+       $options[CURLOPT_MAIL_RCPT]!==['<info@birinci.cloud>'] ||
+       $options[CURLOPT_SSL_VERIFYPEER]!==true || $options[CURLOPT_SSL_VERIFYHOST]!==2){
+        throw new \\Exception('Unexpected SMTP configuration');
+    }
+    $wire=stream_get_contents($options[CURLOPT_INFILE]);
+    [$headers,$body]=explode("\\r\\n\\r\\n",$wire,2);
+    preg_match('/^Subject: (.+)$/m',$headers,$subject);
+    file_put_contents(sys_get_temp_dir().'/mail.jsonl',
+        json_encode(['info@birinci.cloud',trim($subject[1]),$body,$headers])."\\n",FILE_APPEND|LOCK_EX);
+    return !file_exists(sys_get_temp_dir().'/fail-mail') ? '' : false;
+}
+function curl_getinfo($handle,$option){return file_exists(sys_get_temp_dir().'/fail-mail')?535:250;}
+function curl_errno($handle){return 0;}
+function curl_close($handle){}
 ''', encoding='utf-8')
     with socket.socket() as sock:
         sock.bind(('127.0.0.1', 0)); port = sock.getsockname()[1]
-    args = [PHP, '-n', '-d', 'extension=fileinfo', '-d', 'extension=mbstring',
+    args = [PHP, '-n', '-d', 'extension=fileinfo', '-d', 'extension=mbstring', '-d', 'extension=curl',
             '-d', f'sys_temp_dir={state}',
             '-d', f'auto_prepend_file={stub}', '-d', 'upload_max_filesize=5M',
             '-d', 'post_max_size=6M', '-d', 'display_errors=0',
@@ -275,3 +299,19 @@ def test_published_php_copies_match_source():
     source=(ROOT/'tools/mail_feedback.php').read_text(encoding='utf-8')
     for lang in ['az','en','ru','ky','de']:
         assert (ROOT/lang/'mail-feedback.php').read_text(encoding='utf-8') == source
+
+
+def test_missing_production_smtp_password_never_reports_success(endpoint):
+    secret = endpoint[1].parent / 'private-feedback' / 'smtp-password.txt'
+    secret.unlink()
+    response = send(endpoint)
+    assert response.status_code == 500 and response.text == 'error:send'
+    assert not mail(endpoint)
+
+
+def test_authenticated_sender_and_visitor_reply_to(endpoint):
+    assert send(endpoint).text == 'success'
+    headers = mail(endpoint)[0][3]
+    assert '<info@birinci.cloud>' in headers
+    assert 'Reply-To: qa@example.org' in headers
+    assert 'noreply@birinci.cloud' not in headers

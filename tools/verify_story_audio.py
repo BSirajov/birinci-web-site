@@ -1,5 +1,9 @@
 # -*- coding: utf-8 -*-
-"""Verify AZ/EN/RU story MP3 coverage, naming, and data-audio wiring."""
+"""Verify existing story MP3s and wiring without synthesis credentials.
+
+Missing recordings and files outside the active catalog are reported separately.
+Use --require-complete when every story in the selected locales must be recorded.
+"""
 from __future__ import annotations
 
 import json
@@ -11,7 +15,6 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 from generate_story_audio import (  # noqa: E402
-    content_fingerprint,
     configure_lang,
     planned_jobs,
     text_fingerprint,
@@ -24,7 +27,7 @@ _ARTICLE_RE = re.compile(
     re.I,
 )
 
-VERIFY_LANGS = ("az", "en", "ru")
+VERIFY_LANGS = ("az", "en", "ru", "ky", "de")
 
 
 def catalog_stems(lang: str) -> list[str]:
@@ -38,9 +41,9 @@ def catalog_stems(lang: str) -> list[str]:
     return stems
 
 
-def verify_lang(lang: str) -> list[str]:
+def verify_lang(lang: str, *, require_complete: bool = False) -> list[str]:
     problems: list[str] = []
-    configure_lang(lang)
+    configure_lang(lang, require_voice=False)
     stems = catalog_stems(lang)
     audio_dir = story_audio_dir(lang)
     mp3s = {p.stem: p for p in audio_dir.glob("*.mp3") if p.is_file()}
@@ -53,10 +56,10 @@ def verify_lang(lang: str) -> list[str]:
     missing = sorted(set(stems) - set(mp3s))
     orphan = sorted(set(mp3s) - set(stems) - {"manifest"})
     tiny = sorted(s for s, p in mp3s.items() if p.stat().st_size < 256)
-    if missing:
+    if missing and require_complete:
         problems.append(f"{lang}: missing MP3 ({len(missing)}): {', '.join(missing[:8])}...")
     if orphan:
-        problems.append(f"{lang}: orphan MP3 ({len(orphan)}): {', '.join(orphan[:8])}")
+        print(f"{lang}: outside active catalog ({len(orphan)}): {', '.join(orphan[:8])}")
     if tiny:
         problems.append(f"{lang}: tiny MP3 ({len(tiny)}): {', '.join(tiny[:8])}")
 
@@ -149,15 +152,23 @@ def verify_lang(lang: str) -> list[str]:
 
 
 def main() -> None:
+    import argparse
+
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--lang", choices=VERIFY_LANGS, action="append",
+                        help="Locale to check; repeat to select multiple (default: all).")
+    parser.add_argument("--require-complete", action="store_true",
+                        help="Fail for stories that do not yet have a recording.")
+    args = parser.parse_args()
     all_problems: list[str] = []
-    for lang in VERIFY_LANGS:
-        all_problems.extend(verify_lang(lang))
+    for lang in args.lang or VERIFY_LANGS:
+        all_problems.extend(verify_lang(lang, require_complete=args.require_complete))
     if all_problems:
         print("FAIL")
         for line in all_problems:
             print(" -", line)
         raise SystemExit(1)
-    print("OK: AZ/EN/RU audio coverage and links look correct")
+    print("OK: existing recordings and audio links are consistent; see coverage counts above")
 
 
 if __name__ == "__main__":

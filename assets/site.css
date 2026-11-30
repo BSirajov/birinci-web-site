@@ -7908,7 +7908,7 @@ body.articles-drawer-open .articles-drawer-backdrop:not([hidden]) {
 }
 .story-tts__note,
 [data-story-tts-note] {
-  display: none;
+  display: block;
 }
 :is(.page-home, .page-category, .page-inventions) .tools-bar__field--filter {
   align-items: stretch;

@@ -42,7 +42,9 @@ the previous runtime for rollback. Rebuild `deployment/` before local preview;
 
 **Discoveries is dev-only by default.** `build_deployment.py` leaves the section out of the publish tree: it skips `{lang}/discoveries/` and `{lang}/discovery-articles/`, then removes the nav link, the home card, the sitemap chapter and the `sitemap.xml` entries from the copies. The root `sitemap.xml` also omits Discoveries unless you opt in (same flag), so accidentally uploading the repo root does not advertise unpublished URLs. The locale trees keep everything, so serving `az/`, `en/`, `ru/` or `ky/` locally still gives the full section. To publish it, add `--with-discoveries` (or set `BIRINCI_PUBLISH_DISCOVERIES=1`) and regenerate SEO with that env set.
 
-**Audio is planned and currently off.** Keep the playback, TTS, and Sources code in the repository. The public runtime omits playback controls, the TTS client, and Sources until audio is enabled. Private source material stays outside deployment.
+**Story audio is enabled.** The shared `AUDIO_CONTROLS_ENABLED` switch in `assets/site.js` controls playback and audio publication. Azerbaijani stories have MP3 recordings in `az/wisdom-stories/audio`, linked by story stem to the Listen buttons and mini player. Other locales currently use browser speech when a suitable voice is available; they do not yet have story MP3 recordings. Availability depends on the device and installed voices. Private source material stays outside deployment.
+
+Verify existing files and links with `python tools/verify_story_audio.py`. Missing recordings are reported as coverage gaps; use `--lang az --require-complete` to require complete Azerbaijani coverage. Verification does not require synthesis voices or credentials. Run `python tools/test_en_story_audio_player.py` for a browser regression using a generated test audio fixture and controlled speech voices; it does not require production English MP3s.
 
 **Local page text edit (dev only):** set `EDIT_MODE=1` (or double-click `start-story-edit.bat`). That starts the edit API on `http://127.0.0.1:8768`, serves the site on `http://127.0.0.1:8765` (or the next free Birİnci port), and opens a page with `?edit=1`. Use the **Edit mode** badge and **Dev page edit** panel (bottom-right) to turn editing on, change text, then **Save** / **Cancel** (or Ctrl+S / Esc). Editable surfaces: wisdom stories, home category cards, category heroes, About mission/vision/values body, Discoveries articles, and Prominent Figures. Saves update true sources (DOCX / `tools/locales` / `story-build-manifest`) plus the matching live HTML/JS; the panel shows a short diff after each save. `build_deployment.py` forces the editor flag off in `deployment/assets/site.js`, so production publish trees never activate it. Never enable this against production hosting.
 
@@ -69,6 +71,12 @@ deployment/                Generated publish tree (not in git)
 ```
 
 ## Optional
+
+### Feedback email
+
+The five language feedback handlers use authenticated SMTP at `smtp.hostinger.com:465` with verified implicit TLS. Login, From and recipient are `info@birinci.cloud`; Reply-To is the validated visitor email. PHP cURL with SMTPS support is required. SMTP rejection or missing configuration returns an error instead of falling back to PHP `mail()`.
+
+On each hosting site, store the mailbox password in `private-feedback/smtp-password.txt` beside `public_html`, outside its web root, readable by the PHP account only. The production and staging sites need separate private files. Never commit or include these files in a runtime archive. The receiver replaces `public_html` and leaves its sibling configuration directory intact. `tools/feedback_smtp_transport.php` is the shared transport template embedded in `tools/mail_feedback.php`; the five `{lang}/mail-feedback.php` copies must match that canonical source. SMTP acceptance does not guarantee inbox delivery, so a labelled live delivery test is required after publication.
 
 ```bash
 python tools/optional/elevenlabs_stories_to_mp3.py --lang ky --limit 2
