@@ -211,7 +211,8 @@ def test_parallel_processes_cannot_bypass_rate_limit(endpoint):
         + repr(json.dumps(FIELDS, ensure_ascii=True))
         + ',true); require ' + repr(str(parent/'site/en/mail-feedback.php').replace(chr(92), '/')) + ';',
         encoding='utf-8')
-    args = [PHP, '-n', '-d', 'extension=mbstring', '-d', f'sys_temp_dir={state}', '-d',
+    args = [PHP, '-n', '-d', 'extension=mbstring', '-d', 'extension=curl',
+            '-d', f'sys_temp_dir={state}', '-d',
             f'auto_prepend_file={parent / "mail-stub.php"}', '-f', str(wrapper)]
     if os.name == 'nt':
         args[2:2] = ['-d', f'extension_dir={Path(PHP).parent / "ext"}']
