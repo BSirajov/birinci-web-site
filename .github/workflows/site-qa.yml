@@ -2,7 +2,7 @@ name: Site QA
 
 on:
   push:
-    branches: [main, master]
+    branches: [main, master, qa/production-smtp-20261130]
   pull_request:
   workflow_dispatch:
 
