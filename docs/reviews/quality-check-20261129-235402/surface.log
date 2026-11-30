@@ -1,0 +1,12 @@
+{
+  "findings": 2,
+  "by_severity": {
+    "warn": 1,
+    "info": 1
+  },
+  "by_area": {
+    "help_missing": 1,
+    "assets": 1
+  }
+}
+Wrote C:\dev\birinci-web-site\docs\reviews\quality-check-20261119-full

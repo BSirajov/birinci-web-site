@@ -1,0 +1,633 @@
+{
+    "german":  [
+                   "german exit=0 seconds=3",
+                   {
+                       "value":  "PASS German Wisdom integration",
+                       "PSPath":  "C:\\dev\\birinci-web-site\\docs\\reviews\\quality-check-20261129-235402\\german.log",
+                       "PSParentPath":  "C:\\dev\\birinci-web-site\\docs\\reviews\\quality-check-20261129-235402",
+                       "PSChildName":  "german.log",
+                       "PSDrive":  "C",
+                       "PSProvider":  "Microsoft.PowerShell.Core\\FileSystem",
+                       "ReadCount":  1
+                   },
+                   {
+                       "value":  "{\"DOCX\": 255, \"images\": 255, \"preservation_hashes_checked\": 510, \"source_image_dimensions_checked\": 255, \"catalog_stories\": 246, \"story_redirects\": 246, \"public_html_audited\": 26, \"referenced_webp_dimensions_checked\": 277}",
+                       "PSPath":  "C:\\dev\\birinci-web-site\\docs\\reviews\\quality-check-20261129-235402\\german.log",
+                       "PSParentPath":  "C:\\dev\\birinci-web-site\\docs\\reviews\\quality-check-20261129-235402",
+                       "PSChildName":  "german.log",
+                       "PSDrive":  "C",
+                       "PSProvider":  "Microsoft.PowerShell.Core\\FileSystem",
+                       "ReadCount":  2
+                   },
+                   0
+               ],
+    "story_sync":  [
+                       "story_sync exit=0 seconds=10",
+                       {
+                           "value":  "{\"counts\": {\"az\": 251, \"en\": 246, \"ru\": 246, \"ky\": 246, \"de\": 246}, \"errors\": []}",
+                           "PSPath":  "C:\\dev\\birinci-web-site\\docs\\reviews\\quality-check-20261129-235402\\story_sync.log",
+                           "PSParentPath":  "C:\\dev\\birinci-web-site\\docs\\reviews\\quality-check-20261129-235402",
+                           "PSChildName":  "story_sync.log",
+                           "PSDrive":  "C",
+                           "PSProvider":  "Microsoft.PowerShell.Core\\FileSystem",
+                           "ReadCount":  1
+                       },
+                       0
+                   ],
+    "structural":  [
+                       "structural_qa exit=1 seconds=1",
+                       {
+                           "value":  "[PASS] translation_manifest audio flags match story MP3s on disk — drifts=0 sample=[]",
+                           "PSPath":  "C:\\dev\\birinci-web-site\\docs\\reviews\\quality-check-20261129-235402\\structural_qa.log",
+                           "PSParentPath":  "C:\\dev\\birinci-web-site\\docs\\reviews\\quality-check-20261129-235402",
+                           "PSChildName":  "structural_qa.log",
+                           "PSDrive":  "C",
+                           "PSProvider":  "Microsoft.PowerShell.Core\\FileSystem",
+                           "ReadCount":  1
+                       },
+                       {
+                           "value":  "[PASS] az footer logo is home link",
+                           "PSPath":  "C:\\dev\\birinci-web-site\\docs\\reviews\\quality-check-20261129-235402\\structural_qa.log",
+                           "PSParentPath":  "C:\\dev\\birinci-web-site\\docs\\reviews\\quality-check-20261129-235402",
+                           "PSChildName":  "structural_qa.log",
+                           "PSDrive":  "C",
+                           "PSProvider":  "Microsoft.PowerShell.Core\\FileSystem",
+                           "ReadCount":  2
+                       },
+                       {
+                           "value":  "[PASS] az footer has phone+address stubs and website+email links",
+                           "PSPath":  "C:\\dev\\birinci-web-site\\docs\\reviews\\quality-check-20261129-235402\\structural_qa.log",
+                           "PSParentPath":  "C:\\dev\\birinci-web-site\\docs\\reviews\\quality-check-20261129-235402",
+                           "PSChildName":  "structural_qa.log",
+                           "PSDrive":  "C",
+                           "PSProvider":  "Microsoft.PowerShell.Core\\FileSystem",
+                           "ReadCount":  3
+                       },
+                       {
+                           "value":  "[PASS] en footer logo is home link",
+                           "PSPath":  "C:\\dev\\birinci-web-site\\docs\\reviews\\quality-check-20261129-235402\\structural_qa.log",
+                           "PSParentPath":  "C:\\dev\\birinci-web-site\\docs\\reviews\\quality-check-20261129-235402",
+                           "PSChildName":  "structural_qa.log",
+                           "PSDrive":  "C",
+                           "PSProvider":  "Microsoft.PowerShell.Core\\FileSystem",
+                           "ReadCount":  4
+                       },
+                       {
+                           "value":  "[PASS] en footer has phone+address stubs and website+email links",
+                           "PSPath":  "C:\\dev\\birinci-web-site\\docs\\reviews\\quality-check-20261129-235402\\structural_qa.log",
+                           "PSParentPath":  "C:\\dev\\birinci-web-site\\docs\\reviews\\quality-check-20261129-235402",
+                           "PSChildName":  "structural_qa.log",
+                           "PSDrive":  "C",
+                           "PSProvider":  "Microsoft.PowerShell.Core\\FileSystem",
+                           "ReadCount":  5
+                       },
+                       {
+                           "value":  "[PASS] ru footer logo is home link",
+                           "PSPath":  "C:\\dev\\birinci-web-site\\docs\\reviews\\quality-check-20261129-235402\\structural_qa.log",
+                           "PSParentPath":  "C:\\dev\\birinci-web-site\\docs\\reviews\\quality-check-20261129-235402",
+                           "PSChildName":  "structural_qa.log",
+                           "PSDrive":  "C",
+                           "PSProvider":  "Microsoft.PowerShell.Core\\FileSystem",
+                           "ReadCount":  6
+                       },
+                       {
+                           "value":  "[PASS] ru footer has phone+address stubs and website+email links",
+                           "PSPath":  "C:\\dev\\birinci-web-site\\docs\\reviews\\quality-check-20261129-235402\\structural_qa.log",
+                           "PSParentPath":  "C:\\dev\\birinci-web-site\\docs\\reviews\\quality-check-20261129-235402",
+                           "PSChildName":  "structural_qa.log",
+                           "PSDrive":  "C",
+                           "PSProvider":  "Microsoft.PowerShell.Core\\FileSystem",
+                           "ReadCount":  7
+                       },
+                       {
+                           "value":  "[PASS] ky footer logo is home link",
+                           "PSPath":  "C:\\dev\\birinci-web-site\\docs\\reviews\\quality-check-20261129-235402\\structural_qa.log",
+                           "PSParentPath":  "C:\\dev\\birinci-web-site\\docs\\reviews\\quality-check-20261129-235402",
+                           "PSChildName":  "structural_qa.log",
+                           "PSDrive":  "C",
+                           "PSProvider":  "Microsoft.PowerShell.Core\\FileSystem",
+                           "ReadCount":  8
+                       },
+                       {
+                           "value":  "[PASS] ky footer has phone+address stubs and website+email links",
+                           "PSPath":  "C:\\dev\\birinci-web-site\\docs\\reviews\\quality-check-20261129-235402\\structural_qa.log",
+                           "PSParentPath":  "C:\\dev\\birinci-web-site\\docs\\reviews\\quality-check-20261129-235402",
+                           "PSChildName":  "structural_qa.log",
+                           "PSDrive":  "C",
+                           "PSProvider":  "Microsoft.PowerShell.Core\\FileSystem",
+                           "ReadCount":  9
+                       },
+                       {
+                           "value":  "[PASS] de footer logo is home link",
+                           "PSPath":  "C:\\dev\\birinci-web-site\\docs\\reviews\\quality-check-20261129-235402\\structural_qa.log",
+                           "PSParentPath":  "C:\\dev\\birinci-web-site\\docs\\reviews\\quality-check-20261129-235402",
+                           "PSChildName":  "structural_qa.log",
+                           "PSDrive":  "C",
+                           "PSProvider":  "Microsoft.PowerShell.Core\\FileSystem",
+                           "ReadCount":  10
+                       },
+                       {
+                           "value":  "[PASS] de footer has phone+address stubs and website+email links",
+                           "PSPath":  "C:\\dev\\birinci-web-site\\docs\\reviews\\quality-check-20261129-235402\\structural_qa.log",
+                           "PSParentPath":  "C:\\dev\\birinci-web-site\\docs\\reviews\\quality-check-20261129-235402",
+                           "PSChildName":  "structural_qa.log",
+                           "PSDrive":  "C",
+                           "PSProvider":  "Microsoft.PowerShell.Core\\FileSystem",
+                           "ReadCount":  11
+                       },
+                       {
+                           "value":  "[PASS] ru home links to discoveries page",
+                           "PSPath":  "C:\\dev\\birinci-web-site\\docs\\reviews\\quality-check-20261129-235402\\structural_qa.log",
+                           "PSParentPath":  "C:\\dev\\birinci-web-site\\docs\\reviews\\quality-check-20261129-235402",
+                           "PSChildName":  "structural_qa.log",
+                           "PSDrive":  "C",
+                           "PSProvider":  "Microsoft.PowerShell.Core\\FileSystem",
+                           "ReadCount":  12
+                       },
+                       {
+                           "value":  "[PASS] ky home links to discoveries page",
+                           "PSPath":  "C:\\dev\\birinci-web-site\\docs\\reviews\\quality-check-20261129-235402\\structural_qa.log",
+                           "PSParentPath":  "C:\\dev\\birinci-web-site\\docs\\reviews\\quality-check-20261129-235402",
+                           "PSChildName":  "structural_qa.log",
+                           "PSDrive":  "C",
+                           "PSProvider":  "Microsoft.PowerShell.Core\\FileSystem",
+                           "ReadCount":  13
+                       },
+                       {
+                           "value":  "[PASS] page-jump not forced to position:relative via body \u003e .page-jump stack rule",
+                           "PSPath":  "C:\\dev\\birinci-web-site\\docs\\reviews\\quality-check-20261129-235402\\structural_qa.log",
+                           "PSParentPath":  "C:\\dev\\birinci-web-site\\docs\\reviews\\quality-check-20261129-235402",
+                           "PSChildName":  "structural_qa.log",
+                           "PSDrive":  "C",
+                           "PSProvider":  "Microsoft.PowerShell.Core\\FileSystem",
+                           "ReadCount":  14
+                       },
+                       {
+                           "value":  "[PASS] .page-jump keeps position:fixed",
+                           "PSPath":  "C:\\dev\\birinci-web-site\\docs\\reviews\\quality-check-20261129-235402\\structural_qa.log",
+                           "PSParentPath":  "C:\\dev\\birinci-web-site\\docs\\reviews\\quality-check-20261129-235402",
+                           "PSChildName":  "structural_qa.log",
+                           "PSDrive":  "C",
+                           "PSProvider":  "Microsoft.PowerShell.Core\\FileSystem",
+                           "ReadCount":  15
+                       },
+                       {
+                           "value":  "[PASS] story body uses --font-body token",
+                           "PSPath":  "C:\\dev\\birinci-web-site\\docs\\reviews\\quality-check-20261129-235402\\structural_qa.log",
+                           "PSParentPath":  "C:\\dev\\birinci-web-site\\docs\\reviews\\quality-check-20261129-235402",
+                           "PSChildName":  "structural_qa.log",
+                           "PSDrive":  "C",
+                           "PSProvider":  "Microsoft.PowerShell.Core\\FileSystem",
+                           "ReadCount":  16
+                       },
+                       {
+                           "value":  "[PASS] story body color uses --ink-soft",
+                           "PSPath":  "C:\\dev\\birinci-web-site\\docs\\reviews\\quality-check-20261129-235402\\structural_qa.log",
+                           "PSParentPath":  "C:\\dev\\birinci-web-site\\docs\\reviews\\quality-check-20261129-235402",
+                           "PSChildName":  "structural_qa.log",
+                           "PSDrive":  "C",
+                           "PSProvider":  "Microsoft.PowerShell.Core\\FileSystem",
+                           "ReadCount":  17
+                       },
+                       {
+                           "value":  "[PASS] discovery entry sections use black text",
+                           "PSPath":  "C:\\dev\\birinci-web-site\\docs\\reviews\\quality-check-20261129-235402\\structural_qa.log",
+                           "PSParentPath":  "C:\\dev\\birinci-web-site\\docs\\reviews\\quality-check-20261129-235402",
+                           "PSChildName":  "structural_qa.log",
+                           "PSDrive":  "C",
+                           "PSProvider":  "Microsoft.PowerShell.Core\\FileSystem",
+                           "ReadCount":  18
+                       },
+                       {
+                           "value":  "[PASS] discovery entries have spacing (margin-bottom)",
+                           "PSPath":  "C:\\dev\\birinci-web-site\\docs\\reviews\\quality-check-20261129-235402\\structural_qa.log",
+                           "PSParentPath":  "C:\\dev\\birinci-web-site\\docs\\reviews\\quality-check-20261129-235402",
+                           "PSChildName":  "structural_qa.log",
+                           "PSDrive":  "C",
+                           "PSProvider":  "Microsoft.PowerShell.Core\\FileSystem",
+                           "ReadCount":  19
+                       },
+                       {
+                           "value":  "=== Playwright matrix ===",
+                           "PSPath":  "C:\\dev\\birinci-web-site\\docs\\reviews\\quality-check-20261129-235402\\structural_qa.log",
+                           "PSParentPath":  "C:\\dev\\birinci-web-site\\docs\\reviews\\quality-check-20261129-235402",
+                           "PSChildName":  "structural_qa.log",
+                           "PSDrive":  "C",
+                           "PSProvider":  "Microsoft.PowerShell.Core\\FileSystem",
+                           "ReadCount":  20
+                       },
+                       {
+                           "value":  "[SKIP] Playwright matrix (--structural)",
+                           "PSPath":  "C:\\dev\\birinci-web-site\\docs\\reviews\\quality-check-20261129-235402\\structural_qa.log",
+                           "PSParentPath":  "C:\\dev\\birinci-web-site\\docs\\reviews\\quality-check-20261129-235402",
+                           "PSChildName":  "structural_qa.log",
+                           "PSDrive":  "C",
+                           "PSProvider":  "Microsoft.PowerShell.Core\\FileSystem",
+                           "ReadCount":  21
+                       },
+                       {
+                           "value":  "=== Summary ===",
+                           "PSPath":  "C:\\dev\\birinci-web-site\\docs\\reviews\\quality-check-20261129-235402\\structural_qa.log",
+                           "PSParentPath":  "C:\\dev\\birinci-web-site\\docs\\reviews\\quality-check-20261129-235402",
+                           "PSChildName":  "structural_qa.log",
+                           "PSDrive":  "C",
+                           "PSProvider":  "Microsoft.PowerShell.Core\\FileSystem",
+                           "ReadCount":  22
+                       },
+                       {
+                           "value":  "FAIL=3 WARN=0",
+                           "PSPath":  "C:\\dev\\birinci-web-site\\docs\\reviews\\quality-check-20261129-235402\\structural_qa.log",
+                           "PSParentPath":  "C:\\dev\\birinci-web-site\\docs\\reviews\\quality-check-20261129-235402",
+                           "PSChildName":  "structural_qa.log",
+                           "PSDrive":  "C",
+                           "PSProvider":  "Microsoft.PowerShell.Core\\FileSystem",
+                           "ReadCount":  23
+                       },
+                       {
+                           "value":  "Manual remaining: physical devices (iOS Safari, Android Chrome, Samsung Internet), portrait/landscape, and real touch/lang-switcher on hardware.",
+                           "PSPath":  "C:\\dev\\birinci-web-site\\docs\\reviews\\quality-check-20261129-235402\\structural_qa.log",
+                           "PSParentPath":  "C:\\dev\\birinci-web-site\\docs\\reviews\\quality-check-20261129-235402",
+                           "PSChildName":  "structural_qa.log",
+                           "PSDrive":  "C",
+                           "PSProvider":  "Microsoft.PowerShell.Core\\FileSystem",
+                           "ReadCount":  24
+                       },
+                       {
+                           "value":  "Wrote C:\\dev\\birinci-web-site\\tools\\_qa_report.txt",
+                           "PSPath":  "C:\\dev\\birinci-web-site\\docs\\reviews\\quality-check-20261129-235402\\structural_qa.log",
+                           "PSParentPath":  "C:\\dev\\birinci-web-site\\docs\\reviews\\quality-check-20261129-235402",
+                           "PSChildName":  "structural_qa.log",
+                           "PSDrive":  "C",
+                           "PSProvider":  "Microsoft.PowerShell.Core\\FileSystem",
+                           "ReadCount":  25
+                       },
+                       1
+                   ],
+    "consistency":  [
+                        "consistency exit=0 seconds=2",
+                        {
+                            "value":  "    \"assets\": 1",
+                            "PSPath":  "C:\\dev\\birinci-web-site\\docs\\reviews\\quality-check-20261129-235402\\consistency.log",
+                            "PSParentPath":  "C:\\dev\\birinci-web-site\\docs\\reviews\\quality-check-20261129-235402",
+                            "PSChildName":  "consistency.log",
+                            "PSDrive":  "C",
+                            "PSProvider":  "Microsoft.PowerShell.Core\\FileSystem",
+                            "ReadCount":  1
+                        },
+                        {
+                            "value":  "  },",
+                            "PSPath":  "C:\\dev\\birinci-web-site\\docs\\reviews\\quality-check-20261129-235402\\consistency.log",
+                            "PSParentPath":  "C:\\dev\\birinci-web-site\\docs\\reviews\\quality-check-20261129-235402",
+                            "PSChildName":  "consistency.log",
+                            "PSDrive":  "C",
+                            "PSProvider":  "Microsoft.PowerShell.Core\\FileSystem",
+                            "ReadCount":  2
+                        },
+                        {
+                            "value":  "  \"pages_per_lang\": {",
+                            "PSPath":  "C:\\dev\\birinci-web-site\\docs\\reviews\\quality-check-20261129-235402\\consistency.log",
+                            "PSParentPath":  "C:\\dev\\birinci-web-site\\docs\\reviews\\quality-check-20261129-235402",
+                            "PSChildName":  "consistency.log",
+                            "PSDrive":  "C",
+                            "PSProvider":  "Microsoft.PowerShell.Core\\FileSystem",
+                            "ReadCount":  3
+                        },
+                        {
+                            "value":  "    \"az\": 25,",
+                            "PSPath":  "C:\\dev\\birinci-web-site\\docs\\reviews\\quality-check-20261129-235402\\consistency.log",
+                            "PSParentPath":  "C:\\dev\\birinci-web-site\\docs\\reviews\\quality-check-20261129-235402",
+                            "PSChildName":  "consistency.log",
+                            "PSDrive":  "C",
+                            "PSProvider":  "Microsoft.PowerShell.Core\\FileSystem",
+                            "ReadCount":  4
+                        },
+                        {
+                            "value":  "    \"en\": 26,",
+                            "PSPath":  "C:\\dev\\birinci-web-site\\docs\\reviews\\quality-check-20261129-235402\\consistency.log",
+                            "PSParentPath":  "C:\\dev\\birinci-web-site\\docs\\reviews\\quality-check-20261129-235402",
+                            "PSChildName":  "consistency.log",
+                            "PSDrive":  "C",
+                            "PSProvider":  "Microsoft.PowerShell.Core\\FileSystem",
+                            "ReadCount":  5
+                        },
+                        {
+                            "value":  "    \"ru\": 25,",
+                            "PSPath":  "C:\\dev\\birinci-web-site\\docs\\reviews\\quality-check-20261129-235402\\consistency.log",
+                            "PSParentPath":  "C:\\dev\\birinci-web-site\\docs\\reviews\\quality-check-20261129-235402",
+                            "PSChildName":  "consistency.log",
+                            "PSDrive":  "C",
+                            "PSProvider":  "Microsoft.PowerShell.Core\\FileSystem",
+                            "ReadCount":  6
+                        },
+                        {
+                            "value":  "    \"ky\": 25,",
+                            "PSPath":  "C:\\dev\\birinci-web-site\\docs\\reviews\\quality-check-20261129-235402\\consistency.log",
+                            "PSParentPath":  "C:\\dev\\birinci-web-site\\docs\\reviews\\quality-check-20261129-235402",
+                            "PSChildName":  "consistency.log",
+                            "PSDrive":  "C",
+                            "PSProvider":  "Microsoft.PowerShell.Core\\FileSystem",
+                            "ReadCount":  7
+                        },
+                        {
+                            "value":  "    \"de\": 26",
+                            "PSPath":  "C:\\dev\\birinci-web-site\\docs\\reviews\\quality-check-20261129-235402\\consistency.log",
+                            "PSParentPath":  "C:\\dev\\birinci-web-site\\docs\\reviews\\quality-check-20261129-235402",
+                            "PSChildName":  "consistency.log",
+                            "PSDrive":  "C",
+                            "PSProvider":  "Microsoft.PowerShell.Core\\FileSystem",
+                            "ReadCount":  8
+                        },
+                        {
+                            "value":  "  },",
+                            "PSPath":  "C:\\dev\\birinci-web-site\\docs\\reviews\\quality-check-20261129-235402\\consistency.log",
+                            "PSParentPath":  "C:\\dev\\birinci-web-site\\docs\\reviews\\quality-check-20261129-235402",
+                            "PSChildName":  "consistency.log",
+                            "PSDrive":  "C",
+                            "PSProvider":  "Microsoft.PowerShell.Core\\FileSystem",
+                            "ReadCount":  9
+                        },
+                        {
+                            "value":  "  \"stories_per_lang\": {",
+                            "PSPath":  "C:\\dev\\birinci-web-site\\docs\\reviews\\quality-check-20261129-235402\\consistency.log",
+                            "PSParentPath":  "C:\\dev\\birinci-web-site\\docs\\reviews\\quality-check-20261129-235402",
+                            "PSChildName":  "consistency.log",
+                            "PSDrive":  "C",
+                            "PSProvider":  "Microsoft.PowerShell.Core\\FileSystem",
+                            "ReadCount":  10
+                        },
+                        {
+                            "value":  "    \"az\": 251,",
+                            "PSPath":  "C:\\dev\\birinci-web-site\\docs\\reviews\\quality-check-20261129-235402\\consistency.log",
+                            "PSParentPath":  "C:\\dev\\birinci-web-site\\docs\\reviews\\quality-check-20261129-235402",
+                            "PSChildName":  "consistency.log",
+                            "PSDrive":  "C",
+                            "PSProvider":  "Microsoft.PowerShell.Core\\FileSystem",
+                            "ReadCount":  11
+                        },
+                        {
+                            "value":  "    \"en\": 246,",
+                            "PSPath":  "C:\\dev\\birinci-web-site\\docs\\reviews\\quality-check-20261129-235402\\consistency.log",
+                            "PSParentPath":  "C:\\dev\\birinci-web-site\\docs\\reviews\\quality-check-20261129-235402",
+                            "PSChildName":  "consistency.log",
+                            "PSDrive":  "C",
+                            "PSProvider":  "Microsoft.PowerShell.Core\\FileSystem",
+                            "ReadCount":  12
+                        },
+                        {
+                            "value":  "    \"ru\": 246,",
+                            "PSPath":  "C:\\dev\\birinci-web-site\\docs\\reviews\\quality-check-20261129-235402\\consistency.log",
+                            "PSParentPath":  "C:\\dev\\birinci-web-site\\docs\\reviews\\quality-check-20261129-235402",
+                            "PSChildName":  "consistency.log",
+                            "PSDrive":  "C",
+                            "PSProvider":  "Microsoft.PowerShell.Core\\FileSystem",
+                            "ReadCount":  13
+                        },
+                        {
+                            "value":  "    \"ky\": 246,",
+                            "PSPath":  "C:\\dev\\birinci-web-site\\docs\\reviews\\quality-check-20261129-235402\\consistency.log",
+                            "PSParentPath":  "C:\\dev\\birinci-web-site\\docs\\reviews\\quality-check-20261129-235402",
+                            "PSChildName":  "consistency.log",
+                            "PSDrive":  "C",
+                            "PSProvider":  "Microsoft.PowerShell.Core\\FileSystem",
+                            "ReadCount":  14
+                        },
+                        {
+                            "value":  "    \"de\": 246",
+                            "PSPath":  "C:\\dev\\birinci-web-site\\docs\\reviews\\quality-check-20261129-235402\\consistency.log",
+                            "PSParentPath":  "C:\\dev\\birinci-web-site\\docs\\reviews\\quality-check-20261129-235402",
+                            "PSChildName":  "consistency.log",
+                            "PSDrive":  "C",
+                            "PSProvider":  "Microsoft.PowerShell.Core\\FileSystem",
+                            "ReadCount":  15
+                        },
+                        {
+                            "value":  "  },",
+                            "PSPath":  "C:\\dev\\birinci-web-site\\docs\\reviews\\quality-check-20261129-235402\\consistency.log",
+                            "PSParentPath":  "C:\\dev\\birinci-web-site\\docs\\reviews\\quality-check-20261129-235402",
+                            "PSChildName":  "consistency.log",
+                            "PSDrive":  "C",
+                            "PSProvider":  "Microsoft.PowerShell.Core\\FileSystem",
+                            "ReadCount":  16
+                        },
+                        {
+                            "value":  "  \"categories_per_lang\": {",
+                            "PSPath":  "C:\\dev\\birinci-web-site\\docs\\reviews\\quality-check-20261129-235402\\consistency.log",
+                            "PSParentPath":  "C:\\dev\\birinci-web-site\\docs\\reviews\\quality-check-20261129-235402",
+                            "PSChildName":  "consistency.log",
+                            "PSDrive":  "C",
+                            "PSProvider":  "Microsoft.PowerShell.Core\\FileSystem",
+                            "ReadCount":  17
+                        },
+                        {
+                            "value":  "    \"az\": 12,",
+                            "PSPath":  "C:\\dev\\birinci-web-site\\docs\\reviews\\quality-check-20261129-235402\\consistency.log",
+                            "PSParentPath":  "C:\\dev\\birinci-web-site\\docs\\reviews\\quality-check-20261129-235402",
+                            "PSChildName":  "consistency.log",
+                            "PSDrive":  "C",
+                            "PSProvider":  "Microsoft.PowerShell.Core\\FileSystem",
+                            "ReadCount":  18
+                        },
+                        {
+                            "value":  "    \"en\": 12,",
+                            "PSPath":  "C:\\dev\\birinci-web-site\\docs\\reviews\\quality-check-20261129-235402\\consistency.log",
+                            "PSParentPath":  "C:\\dev\\birinci-web-site\\docs\\reviews\\quality-check-20261129-235402",
+                            "PSChildName":  "consistency.log",
+                            "PSDrive":  "C",
+                            "PSProvider":  "Microsoft.PowerShell.Core\\FileSystem",
+                            "ReadCount":  19
+                        },
+                        {
+                            "value":  "    \"ru\": 12,",
+                            "PSPath":  "C:\\dev\\birinci-web-site\\docs\\reviews\\quality-check-20261129-235402\\consistency.log",
+                            "PSParentPath":  "C:\\dev\\birinci-web-site\\docs\\reviews\\quality-check-20261129-235402",
+                            "PSChildName":  "consistency.log",
+                            "PSDrive":  "C",
+                            "PSProvider":  "Microsoft.PowerShell.Core\\FileSystem",
+                            "ReadCount":  20
+                        },
+                        {
+                            "value":  "    \"ky\": 12,",
+                            "PSPath":  "C:\\dev\\birinci-web-site\\docs\\reviews\\quality-check-20261129-235402\\consistency.log",
+                            "PSParentPath":  "C:\\dev\\birinci-web-site\\docs\\reviews\\quality-check-20261129-235402",
+                            "PSChildName":  "consistency.log",
+                            "PSDrive":  "C",
+                            "PSProvider":  "Microsoft.PowerShell.Core\\FileSystem",
+                            "ReadCount":  21
+                        },
+                        {
+                            "value":  "    \"de\": 12",
+                            "PSPath":  "C:\\dev\\birinci-web-site\\docs\\reviews\\quality-check-20261129-235402\\consistency.log",
+                            "PSParentPath":  "C:\\dev\\birinci-web-site\\docs\\reviews\\quality-check-20261129-235402",
+                            "PSChildName":  "consistency.log",
+                            "PSDrive":  "C",
+                            "PSProvider":  "Microsoft.PowerShell.Core\\FileSystem",
+                            "ReadCount":  22
+                        },
+                        {
+                            "value":  "  }",
+                            "PSPath":  "C:\\dev\\birinci-web-site\\docs\\reviews\\quality-check-20261129-235402\\consistency.log",
+                            "PSParentPath":  "C:\\dev\\birinci-web-site\\docs\\reviews\\quality-check-20261129-235402",
+                            "PSChildName":  "consistency.log",
+                            "PSDrive":  "C",
+                            "PSProvider":  "Microsoft.PowerShell.Core\\FileSystem",
+                            "ReadCount":  23
+                        },
+                        {
+                            "value":  "}",
+                            "PSPath":  "C:\\dev\\birinci-web-site\\docs\\reviews\\quality-check-20261129-235402\\consistency.log",
+                            "PSParentPath":  "C:\\dev\\birinci-web-site\\docs\\reviews\\quality-check-20261129-235402",
+                            "PSChildName":  "consistency.log",
+                            "PSDrive":  "C",
+                            "PSProvider":  "Microsoft.PowerShell.Core\\FileSystem",
+                            "ReadCount":  24
+                        },
+                        {
+                            "value":  "Wrote C:\\dev\\birinci-web-site\\docs\\reviews\\project-consistency-20261119",
+                            "PSPath":  "C:\\dev\\birinci-web-site\\docs\\reviews\\quality-check-20261129-235402\\consistency.log",
+                            "PSParentPath":  "C:\\dev\\birinci-web-site\\docs\\reviews\\quality-check-20261129-235402",
+                            "PSChildName":  "consistency.log",
+                            "PSDrive":  "C",
+                            "PSProvider":  "Microsoft.PowerShell.Core\\FileSystem",
+                            "ReadCount":  25
+                        },
+                        0
+                    ],
+    "audio_flags":  [
+                        "audio_flags exit=0 seconds=0",
+                        {
+                            "value":  "az: hasAudio ok (251 flagged, 262 mp3)",
+                            "PSPath":  "C:\\dev\\birinci-web-site\\docs\\reviews\\quality-check-20261129-235402\\audio_flags.log",
+                            "PSParentPath":  "C:\\dev\\birinci-web-site\\docs\\reviews\\quality-check-20261129-235402",
+                            "PSChildName":  "audio_flags.log",
+                            "PSDrive":  "C",
+                            "PSProvider":  "Microsoft.PowerShell.Core\\FileSystem",
+                            "ReadCount":  1
+                        },
+                        0
+                    ],
+    "surface":  [
+                    "surface exit=0 seconds=3",
+                    {
+                        "value":  "{",
+                        "PSPath":  "C:\\dev\\birinci-web-site\\docs\\reviews\\quality-check-20261129-235402\\surface.log",
+                        "PSParentPath":  "C:\\dev\\birinci-web-site\\docs\\reviews\\quality-check-20261129-235402",
+                        "PSChildName":  "surface.log",
+                        "PSDrive":  "C",
+                        "PSProvider":  "Microsoft.PowerShell.Core\\FileSystem",
+                        "ReadCount":  1
+                    },
+                    {
+                        "value":  "  \"findings\": 2,",
+                        "PSPath":  "C:\\dev\\birinci-web-site\\docs\\reviews\\quality-check-20261129-235402\\surface.log",
+                        "PSParentPath":  "C:\\dev\\birinci-web-site\\docs\\reviews\\quality-check-20261129-235402",
+                        "PSChildName":  "surface.log",
+                        "PSDrive":  "C",
+                        "PSProvider":  "Microsoft.PowerShell.Core\\FileSystem",
+                        "ReadCount":  2
+                    },
+                    {
+                        "value":  "  \"by_severity\": {",
+                        "PSPath":  "C:\\dev\\birinci-web-site\\docs\\reviews\\quality-check-20261129-235402\\surface.log",
+                        "PSParentPath":  "C:\\dev\\birinci-web-site\\docs\\reviews\\quality-check-20261129-235402",
+                        "PSChildName":  "surface.log",
+                        "PSDrive":  "C",
+                        "PSProvider":  "Microsoft.PowerShell.Core\\FileSystem",
+                        "ReadCount":  3
+                    },
+                    {
+                        "value":  "    \"warn\": 1,",
+                        "PSPath":  "C:\\dev\\birinci-web-site\\docs\\reviews\\quality-check-20261129-235402\\surface.log",
+                        "PSParentPath":  "C:\\dev\\birinci-web-site\\docs\\reviews\\quality-check-20261129-235402",
+                        "PSChildName":  "surface.log",
+                        "PSDrive":  "C",
+                        "PSProvider":  "Microsoft.PowerShell.Core\\FileSystem",
+                        "ReadCount":  4
+                    },
+                    {
+                        "value":  "    \"info\": 1",
+                        "PSPath":  "C:\\dev\\birinci-web-site\\docs\\reviews\\quality-check-20261129-235402\\surface.log",
+                        "PSParentPath":  "C:\\dev\\birinci-web-site\\docs\\reviews\\quality-check-20261129-235402",
+                        "PSChildName":  "surface.log",
+                        "PSDrive":  "C",
+                        "PSProvider":  "Microsoft.PowerShell.Core\\FileSystem",
+                        "ReadCount":  5
+                    },
+                    {
+                        "value":  "  },",
+                        "PSPath":  "C:\\dev\\birinci-web-site\\docs\\reviews\\quality-check-20261129-235402\\surface.log",
+                        "PSParentPath":  "C:\\dev\\birinci-web-site\\docs\\reviews\\quality-check-20261129-235402",
+                        "PSChildName":  "surface.log",
+                        "PSDrive":  "C",
+                        "PSProvider":  "Microsoft.PowerShell.Core\\FileSystem",
+                        "ReadCount":  6
+                    },
+                    {
+                        "value":  "  \"by_area\": {",
+                        "PSPath":  "C:\\dev\\birinci-web-site\\docs\\reviews\\quality-check-20261129-235402\\surface.log",
+                        "PSParentPath":  "C:\\dev\\birinci-web-site\\docs\\reviews\\quality-check-20261129-235402",
+                        "PSChildName":  "surface.log",
+                        "PSDrive":  "C",
+                        "PSProvider":  "Microsoft.PowerShell.Core\\FileSystem",
+                        "ReadCount":  7
+                    },
+                    {
+                        "value":  "    \"help_missing\": 1,",
+                        "PSPath":  "C:\\dev\\birinci-web-site\\docs\\reviews\\quality-check-20261129-235402\\surface.log",
+                        "PSParentPath":  "C:\\dev\\birinci-web-site\\docs\\reviews\\quality-check-20261129-235402",
+                        "PSChildName":  "surface.log",
+                        "PSDrive":  "C",
+                        "PSProvider":  "Microsoft.PowerShell.Core\\FileSystem",
+                        "ReadCount":  8
+                    },
+                    {
+                        "value":  "    \"assets\": 1",
+                        "PSPath":  "C:\\dev\\birinci-web-site\\docs\\reviews\\quality-check-20261129-235402\\surface.log",
+                        "PSParentPath":  "C:\\dev\\birinci-web-site\\docs\\reviews\\quality-check-20261129-235402",
+                        "PSChildName":  "surface.log",
+                        "PSDrive":  "C",
+                        "PSProvider":  "Microsoft.PowerShell.Core\\FileSystem",
+                        "ReadCount":  9
+                    },
+                    {
+                        "value":  "  }",
+                        "PSPath":  "C:\\dev\\birinci-web-site\\docs\\reviews\\quality-check-20261129-235402\\surface.log",
+                        "PSParentPath":  "C:\\dev\\birinci-web-site\\docs\\reviews\\quality-check-20261129-235402",
+                        "PSChildName":  "surface.log",
+                        "PSDrive":  "C",
+                        "PSProvider":  "Microsoft.PowerShell.Core\\FileSystem",
+                        "ReadCount":  10
+                    },
+                    {
+                        "value":  "}",
+                        "PSPath":  "C:\\dev\\birinci-web-site\\docs\\reviews\\quality-check-20261129-235402\\surface.log",
+                        "PSParentPath":  "C:\\dev\\birinci-web-site\\docs\\reviews\\quality-check-20261129-235402",
+                        "PSChildName":  "surface.log",
+                        "PSDrive":  "C",
+                        "PSProvider":  "Microsoft.PowerShell.Core\\FileSystem",
+                        "ReadCount":  11
+                    },
+                    {
+                        "value":  "Wrote C:\\dev\\birinci-web-site\\docs\\reviews\\quality-check-20261119-full",
+                        "PSPath":  "C:\\dev\\birinci-web-site\\docs\\reviews\\quality-check-20261129-235402\\surface.log",
+                        "PSParentPath":  "C:\\dev\\birinci-web-site\\docs\\reviews\\quality-check-20261129-235402",
+                        "PSChildName":  "surface.log",
+                        "PSDrive":  "C",
+                        "PSProvider":  "Microsoft.PowerShell.Core\\FileSystem",
+                        "ReadCount":  12
+                    },
+                    0
+                ],
+    "credentials":  [
+                        "credentials exit=0 seconds=5",
+                        {
+                            "value":  "Credential scan: PASS",
+                            "PSPath":  "C:\\dev\\birinci-web-site\\docs\\reviews\\quality-check-20261129-235402\\credentials.log",
+                            "PSParentPath":  "C:\\dev\\birinci-web-site\\docs\\reviews\\quality-check-20261129-235402",
+                            "PSChildName":  "credentials.log",
+                            "PSDrive":  "C",
+                            "PSProvider":  "Microsoft.PowerShell.Core\\FileSystem",
+                            "ReadCount":  1
+                        },
+                        0
+                    ]
+}

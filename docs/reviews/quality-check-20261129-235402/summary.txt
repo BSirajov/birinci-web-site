@@ -1,0 +1,5 @@
+﻿Thorough QA 2026-11-29 Asia/Baku — main@96a21ac1
+PASS overall. Structural FAIL=1 (story-compare.js stamp 20261109panels1530 on en/ru/ky/de compare.html).
+credentials/audio_flags/story_sync/german/consistency/surface/pytest/publish-tree OK.
+Live: build-info 20261129-1010, hasAudio true=251.
+See REPORT.md
