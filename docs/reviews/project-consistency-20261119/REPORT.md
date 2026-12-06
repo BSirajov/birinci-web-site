@@ -1,6 +1,6 @@
 # Project consistency audit
 
-Pages/lang: {'az': 24, 'en': 25, 'ru': 24, 'ky': 24, 'de': 25}
+Pages/lang: {'az': 25, 'en': 26, 'ru': 25, 'ky': 25, 'de': 26}
 Stories/lang: {'az': 251, 'en': 246, 'ru': 246, 'ky': 246, 'de': 246}
 Categories/lang: {'az': 12, 'en': 12, 'ru': 12, 'ky': 12, 'de': 12}
 Findings: {'info': 23}
@@ -37,5 +37,5 @@ _None._
 - **[stories]** `de` `pandemic-and-quarantine` — AZ-only catalog stem (policy); not in DE
 - **[stories]** `de` `reflections` — AZ-only catalog stem (policy); not in DE
 - **[stories]** `de` `time-has-passed` — AZ-only catalog stem (policy); not in DE
-- **[assets]** `*` `site.js` — Consistent site.js version: 20261119langswitch1
+- **[assets]** `*` `site.js` — Consistent site.js version: 20261128footercredit
 

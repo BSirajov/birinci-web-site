@@ -10,11 +10,11 @@
       "assets": 1
     },
     "pages_per_lang": {
-      "az": 24,
-      "en": 25,
-      "ru": 24,
-      "ky": 24,
-      "de": 25
+      "az": 25,
+      "en": 26,
+      "ru": 25,
+      "ky": 25,
+      "de": 26
     },
     "stories_per_lang": {
       "az": 251,
@@ -191,11 +191,12 @@
       "area": "assets",
       "lang": "*",
       "path": "site.js",
-      "detail": "Consistent site.js version: 20261119langswitch1"
+      "detail": "Consistent site.js version: 20261128footercredit"
     }
   ],
   "inventory": {
     "az": [
+      "about/editorial-board.html",
       "about/mission-vision-values.html",
       "categories/aile-ve-terbiye.html",
       "categories/dostluq-ve-insan-munasibetleri.html",
@@ -222,6 +223,7 @@
       "user-manual.html"
     ],
     "en": [
+      "about/editorial-board.html",
       "about/mission-vision-values.html",
       "categories/aile-ve-terbiye.html",
       "categories/dostluq-ve-insan-munasibetleri.html",
@@ -249,6 +251,7 @@
       "user-manual.html"
     ],
     "ru": [
+      "about/editorial-board.html",
       "about/mission-vision-values.html",
       "categories/aile-ve-terbiye.html",
       "categories/dostluq-ve-insan-munasibetleri.html",
@@ -275,6 +278,7 @@
       "user-manual.html"
     ],
     "ky": [
+      "about/editorial-board.html",
       "about/mission-vision-values.html",
       "categories/aile-ve-terbiye.html",
       "categories/dostluq-ve-insan-munasibetleri.html",
@@ -301,6 +305,7 @@
       "user-manual.html"
     ],
     "de": [
+      "about/editorial-board.html",
       "about/mission-vision-values.html",
       "authors/bakhtiyar.html",
       "authors/etibar.html",
