@@ -388,7 +388,7 @@ ErrorDocument 404 /404.html
     Header set Pragma "no-cache"
     Header set Expires "0"
   </FilesMatch>
-  <FilesMatch "\\.(css|js|mjs|png|jpe?g|gif|webp|svg|ico|avif|woff2?)$">
+  <FilesMatch "\\.(css|js|mjs|png|jpe?g|gif|webp|svg|ico|avif|woff2?|mp3)$">
     Header set Cache-Control "public, max-age=3600"
     Header set Cache-Control "public, max-age=31536000, immutable" "expr=%{QUERY_STRING} =~ m#(^|&)v=[A-Za-z0-9_-]+(&|$)#"
   </FilesMatch>

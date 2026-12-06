@@ -12,7 +12,9 @@
       "implemented": true,
       "stories_ready": true,
       "nav_prefixes": [],
-      "tts_dialogue_voice": "az-AZ-BanuNeural"
+      "tts_dialogue_voice": "az-AZ-BanuNeural",
+      "show_audio_controls": true,
+      "show_discovery_listen": true
     },
     {
       "code": "en",
@@ -27,7 +29,9 @@
         "en"
       ],
       "tts_dialogue_voice": "en-US-JennyNeural",
-      "tts_voice_note": "Primary narrator on every English story: en-US-GuyNeural (male). Female dialogue: en-US-JennyNeural. One en-US locale for the whole collection — do not mix accents."
+      "tts_voice_note": "Primary narrator on every English story: en-US-GuyNeural (male). Female dialogue: en-US-JennyNeural. One en-US locale for the whole collection — do not mix accents.",
+      "show_audio_controls": false,
+      "show_discovery_listen": false
     },
     {
       "code": "ru",
@@ -41,7 +45,9 @@
       "nav_prefixes": [
         "ru"
       ],
-      "tts_dialogue_voice": "ru-RU-SvetlanaNeural"
+      "tts_dialogue_voice": "ru-RU-SvetlanaNeural",
+      "show_audio_controls": false,
+      "show_discovery_listen": false
     },
     {
       "code": "ky",
@@ -57,7 +63,9 @@
         "kir"
       ],
       "tts_dialogue_voice": "kk-KZ-AigulNeural",
-      "tts_voice_note": "No Kyrgyz neural voice in Edge/Azure; Kazakh (closest Cyrillic Turkic) used for KY narration when browser TTS is used as a Listen fallback."
+      "tts_voice_note": "No Kyrgyz neural voice in Edge/Azure; Kazakh (closest Cyrillic Turkic) used for KY narration when browser TTS is used as a Listen fallback.",
+      "show_audio_controls": false,
+      "show_discovery_listen": false
     },
     {
       "code": "de",
@@ -73,7 +81,9 @@
       ],
       "available_sections": [
         "wisdom"
-      ]
+      ],
+      "show_audio_controls": false,
+      "show_discovery_listen": false
     }
   ]
 }

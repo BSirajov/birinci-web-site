@@ -112,7 +112,7 @@ SITE_ASSET_VERSION = "20261206jamila"
 # All active story illustration text panels synchronized with their Word sources.
 ILLUSTRATION_ASSET_VERSION = "20261109panels1530"
 # Shared site.css / site.js (phone illustration-control chrome).
-SITE_CHROME_ASSET_VERSION = "20261206chrome"
+SITE_CHROME_ASSET_VERSION = "20261206mobileperf"
 INVENTIONS_BRIDGE_ASSET_VERSION = "20260924bg"
 # Discoveries catalog JS (view=list URL cache-bust). Independent of site chrome.
 KT_INVENTIONS_JS_VERSION = "20261004qa1"
@@ -1909,9 +1909,9 @@ def strip_listen_chrome(html: str) -> str:
 
 
 def strip_data_audio(html: str, lang: str = "") -> str:
-    # AZ/EN/RU story MP3s live under {lang}/wisdom-stories/audio/.
-    # KY has no story listen / MP3s — strip any leftover data-audio.
-    if lang in ("az", "en", "ru"):
+    # Production Listen MP3s are AZ-only. Drop data-audio elsewhere so pages
+    # do not advertise missing recordings.
+    if lang == "az":
         return html
     return _DATA_AUDIO_RE.sub("", html)
 
@@ -3926,8 +3926,9 @@ def write_lang_i18n_from_locale(lang: str) -> None:
         for dead in DEAD_INVENTION_VIDEO_KEYS:
             inventions.pop(dead, None)
     tts_voice = ""
-    show_audio = lang != "ky"
-    show_discovery_listen = lang != "ky"
+    # Story Listen MP3s ship for AZ only; other languages keep browser TTS off the page chrome.
+    show_audio = lang == "az"
+    show_discovery_listen = lang == "az"
     try:
         langs = json.loads((ROOT / "languages.json").read_text(encoding="utf-8"))
         for row in langs.get("languages") or []:
@@ -4797,9 +4798,16 @@ def patch_emitted_html(
     # Rebuild these pages through build_website.py --german-wisdom instead.
     if lang == "de" and 'data-wisdom-generator="german-docx"' in html:
         # Safe chrome only: do not rewrite DE-owned nav/legal URLs.
+        # Still refresh shared asset stamps / audio gating so phones get the
+        # current site.css/site.js and AZ-only Listen controls stay consistent.
         html = ensure_footer_creator_credit(html, lang)
-        # Keep breadcrumb Home on the site-root chooser (../index.html).
-        return ensure_breadcrumb_home_href(html)
+        html = ensure_breadcrumb_home_href(html)
+        html = strip_data_audio(html, lang)
+        html = ensure_story_listen_markup(html, lang)
+        html = strip_tools_bar_listen_page(html)
+        html = strip_google_fonts(html)
+        html = pin_asset_versions(html)
+        return html
     rel_path = rel_path or infer_html_rel_path(html, lang, inventions=inventions)
     html = hide_empty_top_nav(html)
     html = ensure_discoveries_nav_link(html, lang)

@@ -14,9 +14,8 @@ window.__BIRINCI_STORY_ICONS__ = {"text": "<svg class=\"tools-bar__glyph\" viewB
   )
     .toLowerCase()
     .split(/[-_]/)[0];
-  // Flip to true when story audio files exist. One change re-enables Listen/Stop
-  // buttons for Wisdom Stories and Discoveries (all locales). CSS key:
-  // html.audio-buttons-enabled (see assets/site.css).
+  // Master switch: story Listen chrome exists. Per-language visibility comes from
+  // i18n `show_audio_controls` (AZ only today). CSS key: html.audio-buttons-enabled.
   const AUDIO_CONTROLS_ENABLED = true;
   // Dev in-page story edit. Keep the implementation below, but hide the UI
   // unless this flag (or an explicit window.__BIRINCI_EDIT_MODE__) is on.
@@ -29,18 +28,30 @@ window.__BIRINCI_STORY_ICONS__ = {"text": "<svg class=\"tools-bar__glyph\" viewB
     window.__BIRINCI_EDIT_MODE__ === "1";
   window.__BIRINCI_AUDIO_CONTROLS_ENABLED__ = AUDIO_CONTROLS_ENABLED;
   window.__BIRINCI_DEV_STORY_EDIT_ENABLED__ = DEV_STORY_EDIT_ENABLED;
-  let SHOW_AUDIO_CONTROLS = AUDIO_CONTROLS_ENABLED;
-  let SHOW_DISCOVERY_LISTEN = AUDIO_CONTROLS_ENABLED;
+  const resolveShowAudioControls = () => {
+    if (!AUDIO_CONTROLS_ENABLED) return false;
+    const live = window.__BIRINCI_I18N__ || I18N || {};
+    if (typeof live.show_audio_controls === "boolean") return live.show_audio_controls;
+    return PAGE_LANG === "az";
+  };
+  const resolveShowDiscoveryListen = () => {
+    if (!AUDIO_CONTROLS_ENABLED) return false;
+    const live = window.__BIRINCI_I18N__ || I18N || {};
+    if (typeof live.show_discovery_listen === "boolean") return live.show_discovery_listen;
+    return PAGE_LANG === "az";
+  };
+  let SHOW_AUDIO_CONTROLS = resolveShowAudioControls();
+  let SHOW_DISCOVERY_LISTEN = resolveShowDiscoveryListen();
   const applyAudioFlags = () => {
-    SHOW_AUDIO_CONTROLS = AUDIO_CONTROLS_ENABLED;
-    SHOW_DISCOVERY_LISTEN = AUDIO_CONTROLS_ENABLED;
+    SHOW_AUDIO_CONTROLS = resolveShowAudioControls();
+    SHOW_DISCOVERY_LISTEN = resolveShowDiscoveryListen();
     document.documentElement.classList.toggle(
       "audio-buttons-enabled",
-      AUDIO_CONTROLS_ENABLED
+      SHOW_AUDIO_CONTROLS
     );
   };
   const audioControlDisabledAttrs = () =>
-    AUDIO_CONTROLS_ENABLED ? "" : ' disabled aria-disabled="true" tabindex="-1"';
+    SHOW_AUDIO_CONTROLS ? "" : ' disabled aria-disabled="true" tabindex="-1"';
   const setAudioButtonEnabled = (el, enabled) => {
     if (!el || !el.setAttribute) return;
     if (enabled) {
@@ -111,7 +122,7 @@ window.__BIRINCI_STORY_ICONS__ = {"text": "<svg class=\"tools-bar__glyph\" viewB
   window.__birinciIsPhoneDevice = isPhoneDevice;
   applyAudioFlags();
   document.documentElement.classList.remove("discovery-audio-hidden");
-  if (AUDIO_CONTROLS_ENABLED && !window.BirinciTtsProxy) {
+  if (SHOW_AUDIO_CONTROLS && !window.BirinciTtsProxy) {
     const siteScript = document.querySelector('script[src*="site.js"]');
     if (siteScript && siteScript.src) {
       const proxy = document.createElement("script");
@@ -126,21 +137,23 @@ window.__BIRINCI_STORY_ICONS__ = {"text": "<svg class=\"tools-bar__glyph\" viewB
     (document.documentElement.getAttribute("data-kt-page-id") || "") ===
       "discoveries-and-inventions";
 
-  // Wisdom illustrations default to hidden. One-time migration overrides older
-  // sessions that stored "show" ("0") before this product default.
+  // Wisdom illustrations default to hidden so category pages do not fetch
+  // multi‑MB artwork up front (especially costly on phones).
   const IMAGES_COLLAPSED_KEY = "birinci-images-collapsed";
-  const IMAGES_VISIBLE_DEFAULT_V3 = "birinci-images-visible-default-v3";
+  const IMAGES_VISIBLE_DEFAULT_V4 = "birinci-images-collapsed-default-v4";
   const readImagesCollapsedPref = () => {
     try {
-      if (localStorage.getItem(IMAGES_VISIBLE_DEFAULT_V3) !== "1") {
-        localStorage.setItem(IMAGES_VISIBLE_DEFAULT_V3, "1");
-        localStorage.setItem(IMAGES_COLLAPSED_KEY, "0");
-        return false;
+      if (localStorage.getItem(IMAGES_VISIBLE_DEFAULT_V4) !== "1") {
+        localStorage.setItem(IMAGES_VISIBLE_DEFAULT_V4, "1");
+        localStorage.setItem(IMAGES_COLLAPSED_KEY, "1");
+        return true;
       }
       const stored = localStorage.getItem(IMAGES_COLLAPSED_KEY);
       if (stored != null) return stored === "1";
     } catch (_) {}
-    return false;
+    // Phones: keep illustrations off until the reader opts in.
+    if (isPhoneDevice()) return true;
+    return true;
   };
 
   const AUDIO_CHROME_GROUP_SEL =
@@ -151,8 +164,8 @@ window.__BIRINCI_STORY_ICONS__ = {"text": "<svg class=\"tools-bar__glyph\" viewB
   const hideAudioChrome = (root = document) => {
     // Hide (or show) Listen/Stop chrome from one flag. Markup stays in the DOM.
     const scope = root || document;
-    const show = AUDIO_CONTROLS_ENABLED;
     applyAudioFlags();
+    const show = SHOW_AUDIO_CONTROLS;
     scope.querySelectorAll(AUDIO_CHROME_GROUP_SEL).forEach((el) => {
       // Never hide image/text control groups (audio lives in its own group).
       if (el.querySelector("[data-images-mode], [data-texts-mode]")) return;
@@ -1706,7 +1719,7 @@ window.__BIRINCI_STORY_ICONS__ = {"text": "<svg class=\"tools-bar__glyph\" viewB
       btn.title = listen;
       btn.setAttribute("aria-label", listen);
       btn.innerHTML = STORY_ICONS.listen;
-      setAudioButtonEnabled(btn, AUDIO_CONTROLS_ENABLED);
+      setAudioButtonEnabled(btn, SHOW_AUDIO_CONTROLS);
       card.appendChild(btn);
     });
     normalizeStoryAudioChrome(document);
@@ -1766,20 +1779,61 @@ window.__BIRINCI_STORY_ICONS__ = {"text": "<svg class=\"tools-bar__glyph\" viewB
     return !!(img && (img.getAttribute("src") || "").trim());
   };
 
-  const loadStoryIllustration = (story) => {
+  const loadStoryIllustration = (story, opts = {}) => {
     const img = storyIllustrationImg(story);
     if (!img) return false;
     const url = storyIllustrationUrl(img);
     const current = (img.getAttribute("src") || "").trim();
-    if (current && (!url || current === url)) return true;
-    if (!url) return !!current;
-    const preview = img.getAttribute("data-preview");
-    if (preview && location.protocol !== "file:") {
-      img.setAttribute("srcset", `${preview} 960w, ${url} ${img.getAttribute("width") || 1530}w`);
-      img.setAttribute("sizes", "(max-width: 768px) calc(100vw - 32px), 760px");
+    const wantFull = !!opts.fullResolution;
+    if (current && !wantFull && (current.includes("story-previews/") || current === url)) {
+      return true;
     }
-    img.setAttribute("src", url);
-    return true;
+    if (!url && !current) return false;
+    const preview = (img.getAttribute("data-preview") || "").trim();
+    const width = img.getAttribute("width") || "1530";
+    img.setAttribute("decoding", "async");
+    img.setAttribute("loading", "lazy");
+    if (preview && location.protocol !== "file:") {
+      // Prefer the ~150–200KB preview as `src`. Full artwork (~1.5–2MB) is only
+      // offered in srcset on larger screens, or when a lightbox asks for it.
+      if (wantFull || !isPhoneDevice()) {
+        img.setAttribute("srcset", `${preview} 960w, ${url} ${width}w`);
+        img.setAttribute("sizes", "(max-width: 768px) calc(100vw - 32px), min(760px, 92vw)");
+      } else {
+        img.removeAttribute("srcset");
+        img.removeAttribute("sizes");
+      }
+      img.setAttribute("src", wantFull ? url : preview);
+      return true;
+    }
+    if (url) img.setAttribute("src", url);
+    return !!url || !!current;
+  };
+
+  let illustrationObserver = null;
+  const queueStoryIllustration = (story) => {
+    if (!story) return;
+    const img = storyIllustrationImg(story);
+    if (!img) return;
+    if ((img.getAttribute("src") || "").trim()) return;
+    if (!("IntersectionObserver" in window)) {
+      loadStoryIllustration(story);
+      return;
+    }
+    if (!illustrationObserver) {
+      illustrationObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            const article = entry.target.closest("article.story");
+            if (article) loadStoryIllustration(article);
+            illustrationObserver.unobserve(entry.target);
+          });
+        },
+        { rootMargin: "200px 0px", threshold: 0.01 }
+      );
+    }
+    illustrationObserver.observe(img.closest(".story__figure") || img);
   };
 
   const isStoryTextVisible = (story) =>
@@ -3596,7 +3650,7 @@ window.__BIRINCI_STORY_ICONS__ = {"text": "<svg class=\"tools-bar__glyph\" viewB
 
   const syncAudioChromeForLang = () => {
     applyAudioFlags();
-    if (AUDIO_CONTROLS_ENABLED) {
+    if (SHOW_AUDIO_CONTROLS) {
       document
         .querySelectorAll(
           ".story__action-group[hidden], .tools-bar__field[hidden], .text-lightbox__tts[hidden]"
@@ -7429,7 +7483,7 @@ window.__BIRINCI_STORY_ICONS__ = {"text": "<svg class=\"tools-bar__glyph\" viewB
 
 
     const storyArticleHtml = (story, numInfo) => {
-      const audioAttr = AUDIO_CONTROLS_ENABLED && story.hasAudio
+      const audioAttr = SHOW_AUDIO_CONTROLS && story.hasAudio
         ? ` data-audio="wisdom-stories/audio/${escapeHtml(story.stem)}.mp3?v=${escapeHtml(audioVersion)}"`
         : "";
       const audioLabel = escapeHtml(tUi("story_audio_label", "Səsləndir"));
@@ -8850,7 +8904,7 @@ window.__BIRINCI_STORY_ICONS__ = {"text": "<svg class=\"tools-bar__glyph\" viewB
             <button type="button" class="audio-player__btn audio-player__btn--close" data-audio-close aria-label="Pleyeri bağla">&times;</button>
           </div>
         </div>
-        <audio data-audio-el preload="auto" playsinline webkit-playsinline></audio>
+        <audio data-audio-el preload="none" playsinline webkit-playsinline></audio>
       `.trim();
       document.body.appendChild(playerShell);
 
@@ -9783,7 +9837,7 @@ window.__BIRINCI_STORY_ICONS__ = {"text": "<svg class=\"tools-bar__glyph\" viewB
       if (closeBtn) closeBtn.setAttribute("aria-label", tUi("close", "Bağla"));
       const ttsWrap = overlay.querySelector(".text-lightbox__tts");
       if (ttsWrap) {
-        if (AUDIO_CONTROLS_ENABLED) {
+        if (SHOW_AUDIO_CONTROLS) {
           ttsWrap.hidden = false;
           ttsWrap.removeAttribute("hidden");
           ttsWrap.removeAttribute("aria-hidden");
@@ -9798,7 +9852,7 @@ window.__BIRINCI_STORY_ICONS__ = {"text": "<svg class=\"tools-bar__glyph\" viewB
         if (label) label.textContent = audio;
         if (views) views.setAttribute("aria-label", audio);
         ttsWrap.querySelectorAll("[data-story-tts], [data-lightbox-tts]").forEach((el) => {
-          setAudioButtonEnabled(el, AUDIO_CONTROLS_ENABLED);
+          setAudioButtonEnabled(el, SHOW_AUDIO_CONTROLS);
         });
       }
       ttsBtns.forEach((el) => {
@@ -9819,11 +9873,11 @@ window.__BIRINCI_STORY_ICONS__ = {"text": "<svg class=\"tools-bar__glyph\" viewB
       titleEl.textContent = titleNode ? titleNode.textContent.trim() : tUi("stories_nav", "Hekayə");
       bodyEl.innerHTML = "";
       if (isStoryFigureVisible(story)) {
-        loadStoryIllustration(story);
+        loadStoryIllustration(story, { fullResolution: true });
         const srcImg = storyIllustrationImg(story);
         const src =
-          (srcImg && (srcImg.getAttribute("src") || "").trim()) ||
-          storyIllustrationUrl(srcImg);
+          storyIllustrationUrl(srcImg) ||
+          (srcImg && (srcImg.getAttribute("src") || "").trim());
         if (src) {
           const figure = document.createElement("figure");
           const img = document.createElement("img");
@@ -10040,7 +10094,7 @@ window.__BIRINCI_STORY_ICONS__ = {"text": "<svg class=\"tools-bar__glyph\" viewB
         }
       }
       if (visible) {
-        if (opts.load) loadStoryIllustration(story);
+        if (opts.load) queueStoryIllustration(story);
         else if (!isStoryIllustrationReady(story)) visible = false;
       }
       story.classList.toggle("story--figure-hidden", !visible);
@@ -12789,7 +12843,29 @@ window.__BIRINCI_STORY_ICONS__ = {"text": "<svg class=\"tools-bar__glyph\" viewB
   }
 
   try {
-    initAzLexicon();
+    // popup-data.js is ~5MB uncompressed. Keep it off the critical path: wait
+    // for window load + a short idle delay. Only a real click/keydown (after
+    // load) may pull it in sooner — avoid pointerdown, which automation and
+    // a11y probes often synthesize during first paint.
+    let lexiconScheduled = false;
+    const scheduleLexicon = () => {
+      if (lexiconScheduled) return;
+      lexiconScheduled = true;
+      window.removeEventListener("click", scheduleLexicon, true);
+      window.removeEventListener("keydown", scheduleLexicon, true);
+      try {
+        initAzLexicon();
+      } catch (err) {
+        console.error("initAzLexicon failed", err);
+      }
+    };
+    const afterLoad = () => {
+      window.setTimeout(scheduleLexicon, 3500);
+      window.addEventListener("click", scheduleLexicon, true);
+      window.addEventListener("keydown", scheduleLexicon, true);
+    };
+    if (document.readyState === "complete") afterLoad();
+    else window.addEventListener("load", afterLoad, { once: true });
   } catch (err) {
     console.error("initAzLexicon failed", err);
   }
