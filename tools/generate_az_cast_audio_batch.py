@@ -7,10 +7,11 @@ Title pause: TITLE_PAUSE_SECONDS (1.8s) after spoken title.
 Dual/multi voice only when dialogue (—) is present.
 
 Voices:
-  Tural  — narration + main male
-  Arif   — secondary male
-  Amalya — main female
-  Sarah  — secondary female
+  Tural   — narration + main male
+  Arif    — secondary male
+  Amalya  — main / younger female
+  Jamila  — elderly / secondary female (replaces English Sarah for AZ)
+  Mahluga — PVC clone id kept for later; not fine-tuned yet (do not use in production)
 """
 from __future__ import annotations
 
@@ -46,7 +47,10 @@ CHUNK = 2200
 VOICE_TURAL = "cRLl2R4P8bz5mqReHveQ"
 VOICE_ARIF = "ZQJv3hwvRAIC7fvWZ1Qr"
 VOICE_AMALYA = "DZaip8UahF0Qri1FxU8M"
-VOICE_SARAH = "EXAVITQu4vr4xnSDxMaL"
+VOICE_JAMILA = "YF0YbuRbdIqByDxQbGd8"  # elderly / secondary AZ female (production)
+VOICE_MAHLUGA = "ZNqrD1jGN4j28Xe6hbdW"  # PVC not fine-tuned yet — do not use for TTS
+# Production elderly/secondary female slot (Jamila). Older scripts imported VOICE_SARAH.
+VOICE_SARAH = VOICE_JAMILA
 
 W_NS = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
 
@@ -162,6 +166,38 @@ def split_inline_dialogue(para: str) -> list[tuple[str, str]]:
     return parts or [("narr", para)]
 
 
+ELDERLY_FEMALE_CUES = tuple(
+    fold_az(x)
+    for x in (
+        "nənə",
+        "nənəsi",
+        "nənəyə",
+        "yaşlı qadın",
+        "yaşlı ana",
+        "yaşlı anası",
+        "qarı",
+        "qarının",
+        "ihtiyar qadın",
+        "qoca qadın",
+    )
+)
+YOUNG_FEMALE_CUES = tuple(
+    fold_az(x)
+    for x in (
+        " qız ",
+        "qız ",
+        "qızı",
+        "qızın",
+        "qıza",
+        "gəlin",
+        "gəlini",
+        "uşaq",
+        "bala",
+        "qızcığaz",
+    )
+)
+
+
 def gender_from_context(ctx: str) -> str | None:
     f = fold_az(ctx)
     # Prefer the cue closest to the end of context (nearest to dialogue)
@@ -177,6 +213,24 @@ def gender_from_context(ctx: str) -> str | None:
     return best[1] if best else None
 
 
+def prefer_elderly_female(narr_ctx: str) -> bool:
+    """True when the nearest female role cue in recent narration is elderly."""
+    tail = f" {fold_az(narr_ctx or "")[-160:]} "
+    best_i = -1
+    elderly = False
+    for cue in ELDERLY_FEMALE_CUES:
+        i = tail.rfind(cue)
+        if i > best_i:
+            best_i = i
+            elderly = True
+    for cue in YOUNG_FEMALE_CUES:
+        i = tail.rfind(cue)
+        if i > best_i:
+            best_i = i
+            elderly = False
+    return elderly if best_i >= 0 else False
+
+
 def has_dialogue(text: str) -> bool:
     return any(p.strip().startswith("—") or "—" in p for p in text.split("\n"))
 
@@ -186,7 +240,8 @@ def cast_story(text: str) -> tuple[str, list[tuple[str, str]], str]:
     if not has_dialogue(text):
         return "single", [(VOICE_TURAL, text)], "Tural (narration only — no dialogue)"
 
-    female_voices = [VOICE_AMALYA, VOICE_SARAH]
+    # Amalya = younger/main female; Jamila = elderly / secondary female
+    female_voices = [VOICE_AMALYA, VOICE_JAMILA]
     male_voices = [VOICE_TURAL, VOICE_ARIF]
     female_i = 0
     male_i = 0
@@ -211,8 +266,12 @@ def cast_story(text: str) -> tuple[str, list[tuple[str, str]], str]:
         # Also group by gender turn order if similar speaker unknown
         if key not in assigned:
             if g == "F":
-                voice = female_voices[min(female_i, len(female_voices) - 1)]
-                female_i += 1
+                # Prefer Jamila when the nearest narration cue is elderly (nənə…).
+                if prefer_elderly_female(narr_ctx):
+                    voice = VOICE_JAMILA
+                else:
+                    voice = female_voices[min(female_i, len(female_voices) - 1)]
+                    female_i += 1
             else:
                 voice = male_voices[min(male_i, len(male_voices) - 1)]
                 male_i += 1
@@ -247,7 +306,7 @@ def cast_story(text: str) -> tuple[str, list[tuple[str, str]], str]:
     voices_used = {v for v, _ in segs}
     if len(voices_used) == 1:
         mode = "single"
-    elif VOICE_AMALYA in voices_used or VOICE_SARAH in voices_used:
+    elif VOICE_AMALYA in voices_used or VOICE_JAMILA in voices_used:
         mode = "multi" if len(voices_used) > 2 else "dual"
     else:
         mode = "dual" if len(voices_used) > 1 else "single"
@@ -256,7 +315,7 @@ def cast_story(text: str) -> tuple[str, list[tuple[str, str]], str]:
         VOICE_TURAL: "Tural",
         VOICE_ARIF: "Arif",
         VOICE_AMALYA: "Amalya",
-        VOICE_SARAH: "Sarah",
+        VOICE_JAMILA: "Jamila",
     }
     note = " + ".join(sorted({labels[v] for v, _ in segs}))
     return mode, segs, note

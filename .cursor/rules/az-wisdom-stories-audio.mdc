@@ -25,8 +25,9 @@ Use **more than one voice only when the story has dialogue/conversation between 
 Voice roles when dialogue exists:
 
 - Narration → **Tural**
-- One female character → **Amalya**
-- Two female characters → **Amalya** (main) + **Sarah – Mature, Reassuring, Confident** (secondary)
+- One female character → **Amalya** (younger); use **Jamila** (`YF0YbuRbdIqByDxQbGd8`) when she is an elderly woman (nənə / yaşlı qadın)
+- Two female characters → **Amalya** (main/younger) + **Jamila** (elderly / secondary). Do **not** use English Sarah for AZ.
+- **Mahluga** (`ZNqrD1jGN4j28Xe6hbdW`) is a PVC clone that is not fine-tuned yet — do not use it for production TTS until it is ready.
 - One male character → **Tural**
 - Two male characters → **Tural** (main) + **Arif** (secondary)
 

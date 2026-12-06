@@ -108,11 +108,11 @@ def install_resilient_path_writes() -> None:
 DISABLE_DISCOVERY_VIDEOS = True
 
 # Keep in sync with tools/build_website.py SITE_ASSET_VERSION
-SITE_ASSET_VERSION = "20261103titles"
+SITE_ASSET_VERSION = "20261206jamila"
 # All active story illustration text panels synchronized with their Word sources.
 ILLUSTRATION_ASSET_VERSION = "20261109panels1530"
 # Shared site.css / site.js (phone illustration-control chrome).
-SITE_CHROME_ASSET_VERSION = "20261128footercredit"
+SITE_CHROME_ASSET_VERSION = "20261206chrome"
 INVENTIONS_BRIDGE_ASSET_VERSION = "20260924bg"
 # Discoveries catalog JS (view=list URL cache-bust). Independent of site chrome.
 KT_INVENTIONS_JS_VERSION = "20261004qa1"
@@ -3985,6 +3985,14 @@ def ensure_shared_site_js_tags(markup: str, lang: str, rel_path: str = "") -> st
         i18n_src = f"../assets/i18n.js?v={SITE_ASSET_VERSION}"
         tts_src = f"../../assets/tts-proxy.js?v={SITE_ASSET_VERSION}"
         site_src = f"../../assets/site.js?v={SITE_ASSET_VERSION}"
+    # Idempotent: drop every existing i18n tag first so repeated restores
+    # cannot leave 2–4 copies on category footers.
+    markup = re.sub(
+        r"[ \t]*<script src=\"[^\"]*assets/i18n\.js[^\"]*\"[^>]*></script>\s*",
+        "",
+        markup,
+        flags=re.I,
+    )
     tts_tag = "" if OMIT_AUDIO_FROM_PUBLISH else f'  <script src="{tts_src}"></script>\n'
     block = (
         f'  <script src="{i18n_src}"></script>\n'
