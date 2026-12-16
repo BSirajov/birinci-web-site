@@ -1,0 +1,35 @@
+{
+  "languages": {
+    "az": {
+      "sources": 251,
+      "stories": 251,
+      "article_copies": 251,
+      "title_presentation_exceptions": []
+    },
+    "en": {
+      "sources": 246,
+      "stories": 246,
+      "article_copies": 246,
+      "title_presentation_exceptions": []
+    },
+    "ru": {
+      "sources": 246,
+      "stories": 246,
+      "article_copies": 246,
+      "title_presentation_exceptions": []
+    },
+    "ky": {
+      "sources": 246,
+      "stories": 246,
+      "article_copies": 246,
+      "title_presentation_exceptions": []
+    },
+    "de": {
+      "sources": 246,
+      "stories": 246,
+      "article_copies": 260,
+      "title_presentation_exceptions": []
+    }
+  },
+  "errors": []
+}
