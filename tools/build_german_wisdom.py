@@ -45,6 +45,12 @@ ETIBAR_DE_SENTENCE_TITLES = {
     "nails-lesson": "Ein Wort im Zorn",
     "small-changes-great-value": "Kleine Neuerungen, große Werte …",
 }
+# Body-paragraph indices (0-based, after the title) that must keep soft line breaks.
+DE_VERSE_BREAKS = {
+    "prayer-for-everyone": [0],
+    "i-wish-for-a-friend": [0],
+    "language": [0],
+}
 
 
 ILLUSTRATION_STAMP = "20261019illust"
@@ -102,12 +108,25 @@ def normalize_de_paragraphs(paragraphs: list[str], preserve_breaks=False) -> lis
 
 def inventory() -> tuple[dict, dict]:
     sources = {}
+    from story_source_policy import is_german_editorial_review
+
+    # Some DE DOCX filenames differ from the stable cross-language stem/id
+    # (e.g. appearances-can-be-deceptive.docx → light-of-the-world).
+    manifest = json.loads((ROOT / "tools/story-build-manifest.json").read_text(encoding="utf-8"))
+    source_ids = {
+        (ROOT / story["source"]).resolve(): story["stem"]
+        for lang in manifest.values()
+        for category in lang["categories"]
+        for story in category["stories"]
+        if story.get("source")
+    }
+
     for path in sorted((ROOT / "de/wisdom-stories").rglob("*.docx")):
-        if is_story_collection(path):
+        if is_story_collection(path) or is_german_editorial_review(path):
             continue
         if any(part.lower() in {"backup", "_backups", "_reviews"} for part in path.parts):
             continue
-        stem = canonical_stem(path.stem)
+        stem = source_ids.get(path.resolve(), canonical_stem(path.stem))
         if stem in UNPUBLISHED_STEMS:
             continue
         if stem in sources:
@@ -118,12 +137,15 @@ def inventory() -> tuple[dict, dict]:
         title = sentence_case_de(paragraphs[0])
         if stem in ETIBAR_DE_SENTENCE_TITLES:
             title = ETIBAR_DE_SENTENCE_TITLES[stem]
-        body = normalize_de_paragraphs(paragraphs[1:])
+        body = normalize_de_paragraphs(
+            paragraphs[1:], preserve_breaks=DE_VERSE_BREAKS.get(stem, False)
+        )
         if not body:
             raise ValueError(f"Empty body after normalize: {path}")
+        # Illustrations keep the stable stem name even when the DOCX file does not.
         sources[stem] = dict(
             path=path.relative_to(ROOT).as_posix(),
-            imageStem=path.stem,
+            imageStem=stem,
             title=title,
             paragraphs=body,
             authorKey="bakhtiyar" if "Bakhtiyar Sirajov" in path.parts else
@@ -289,10 +311,13 @@ class Builder:
                 lines = [ln.strip() for ln in str(paragraph or "").splitlines() if ln.strip()]
                 if not lines:
                     lines = [str(paragraph or "").strip()] if str(paragraph or "").strip() else []
-                for line in lines:
+                for i, line in enumerate(lines):
                     span = etree.SubElement(p, "span")
                     span.set("class", "story__source-line")
                     span.text = line
+                    # Space between spans so copy/read-aloud keeps "redigiert. Alle…".
+                    if i < len(lines) - 1:
+                        span.tail = " "
             else:
                 p.text = paragraph
         figure = article.xpath('.//figure')[0]
@@ -488,10 +513,9 @@ class Builder:
         # Catalog and search use the same shared runtime formats as other locales.
         assetdir = ROOT / "de/assets"
         assetdir.mkdir(parents=True, exist_ok=True)
+        # Keep Moral: markers in stories-data.js so the catalog matches DOCX
+        # sources (site chrome/CSS may still strip them for on-page display).
         published = json.loads(json.dumps(self.catalog))
-        for category in published["categories"]:
-            for story in category["stories"]:
-                story["paragraphs"] = [strip_moral_label(p) for p in story["paragraphs"]]
         (assetdir / "stories-data.js").write_text("window.__BIRINCI_STORIES__ = " + json.dumps(published, ensure_ascii=False, separators=(",", ":")) + ";\n", encoding="utf-8")
         search = [dict(title=s["title"], stem=s["stem"], category=c["title"], slug=c["slug"],
                        href=s["href"], hay=" ".join([s["title"], c["title"], *[strip_moral_label(p) for p in s["paragraphs"]]]).lower()) for s, c in self.all]

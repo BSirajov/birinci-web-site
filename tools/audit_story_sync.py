@@ -1,6 +1,6 @@
 """Verify all five languages' active DOCX sources, catalogs, HTML and search."""
 from story_note_markup import strip_moral_label
-from story_source_policy import is_story_collection
+from story_source_policy import is_german_editorial_review, is_story_collection
 from unpublished_stories import UNPUBLISHED_STEMS
 from pathlib import Path
 from copy import deepcopy
@@ -63,7 +63,7 @@ def audit(root=ROOT):
         importlib.reload(rebuild);rebuild.MORAL_RE=re.compile('^'+PATTERNS[lang]+r'\s*:',re.I)
         _,catalog,_=_load_json_assignment(root/lang/'assets/stories-data.js','window.__BIRINCI_STORIES__')
         entries=[s for c in catalog['categories'] for s in c['stories']];stories={s['stem']:s for s in entries}
-        retained_docs=[p for p in (root/lang/'wisdom-stories').rglob('*.docx') if active(p)]
+        retained_docs=[p for p in (root/lang/'wisdom-stories').rglob('*.docx') if active(p) and not is_german_editorial_review(p)]
         docs=[p for p in retained_docs if p.stem not in UNPUBLISHED_STEMS]
         # Source filenames may change while public story identifiers stay stable.
         source_ids={(root/s['source']).resolve():s['stem'] for c in manifest[lang]['categories'] for s in c['stories']}

@@ -53,7 +53,7 @@
       phpUnavailable: "Dieser Vorschauserver kann keine E-Mails versenden. Auf der veröffentlichten Website wird deine Rückmeldung an info@birinci.cloud gesendet. Deine Eingaben bleiben erhalten.",
       networkError: "Die Verbindung ist fehlgeschlagen. Deine Eingaben bleiben erhalten. Bitte versuche es erneut.",
       rateLimit: "Es wurden zu viele Nachrichten gesendet. Bitte warte eine Weile und versuche es erneut.",
-      tooFast: "Bitte fülle das Formular einen Moment aus und sende es dann erneut.",
+      tooFast: "Bitte nimm dir einen Moment Zeit zum Ausfüllen des Formulars und sende es dann erneut.",
       abuse: "Bitte formuliere das ohne Beleidigungen, Beschimpfungen oder eine Liste von Links.",
       challenge: "Bitte bestätige, dass du kein Roboter bist, und sende das Formular erneut.",
       tooLong: "Der Text in einem Feld ist zu lang. Bitte kürze ihn und versuche es erneut.", fileReady: "Bereit zum Senden"

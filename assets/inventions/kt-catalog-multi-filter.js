@@ -23,6 +23,7 @@
     if (raw.indexOf("en") === 0) return "en";
     if (raw.indexOf("ru") === 0) return "ru";
     if (raw.indexOf("ky") === 0) return "ky";
+    if (raw.indexOf("de") === 0) return "de";
     return "az";
   }
 
@@ -51,6 +52,14 @@
           return n + " тандалды";
         },
         clear: "Фильтрди тазалоо",
+      },
+      de: {
+        selectAll: "Alle auswählen",
+        search: "Optionen durchsuchen …",
+        selected: function (n) {
+          return n + " ausgewählt";
+        },
+        clear: "Filter zurücksetzen",
       },
       az: {
         selectAll: "Hamısını seç",

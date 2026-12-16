@@ -466,6 +466,12 @@
         expandAria: "Бардык категорияларды жайып көрсөтүү",
         collapseAria: "Бардык категорияларды жыйноо",
       },
+      de: {
+        expand: "Alle Kategorien ausklappen",
+        collapse: "Alle Kategorien einklappen",
+        expandAria: "Alle Kategorien ausklappen",
+        collapseAria: "Alle Kategorien einklappen",
+      },
     };
     var pack = fallbacks[lang] || fallbacks.en;
     return {

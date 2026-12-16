@@ -26,10 +26,10 @@ EDITORIAL_BOARD_UI: dict[str, dict[str, str]] = {
         "nav_item": "Redaktionsteam",
         "page_title": "Redaktionsteam",
         "page_description": "Verantwortliche Redakteure für jede Sprachausgabe von Birİnci.",
-        "lead": "Für jede Sprachausgabe ist eine verantwortliche Redakteurin bzw. ein verantwortlicher Redakteur benannt.",
+        "lead": "Für vier Sprachfassungen ist bereits eine verantwortliche Redaktion angegeben.",
         "panel_title": "Kurzüberblick",
         "panel_body": (
-            "Die Liste nennt fünf Sprachausgaben; für jede ist eine verantwortliche Redaktion angegeben. "
+            "Für vier Sprachfassungen ist bereits eine verantwortliche Redaktion angegeben. "
             "Für Englisch steht noch kein Name (…)."
         ),
         "code_column": "Code",

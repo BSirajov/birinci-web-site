@@ -18,6 +18,7 @@ from urllib.parse import unquote, urlsplit
 import xml.etree.ElementTree as ET
 from zipfile import ZipFile
 from story_note_markup import strip_moral_label
+from story_source_policy import is_german_editorial_review
 from unpublished_stories import UNPUBLISHED_STEMS
 from publish_policy import SEPARATELY_PUBLISHED_URLS
 
@@ -352,7 +353,7 @@ class Audit:
             (
                 p
                 for p in ws.rglob("*.docx")
-                if not p.name.startswith("~$") and not skip_wisdom_part(p)
+                if not p.name.startswith("~$") and not skip_wisdom_part(p) and not is_german_editorial_review(p)
             ),
             "DOCX",
         )
