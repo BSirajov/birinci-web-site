@@ -41,6 +41,7 @@ AUTHORING_JUNK_IGNORE_PATTERNS = (
     "Backup",
     "_reviews",
     "*Comparison_Report*",
+    "Birinci_German_Story_Corrections.html",
     "*_Stories_25.08*",
     "*.zip",
     "desktop.ini",

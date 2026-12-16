@@ -108,17 +108,17 @@ def install_resilient_path_writes() -> None:
 DISABLE_DISCOVERY_VIDEOS = True
 
 # Keep in sync with tools/build_website.py SITE_ASSET_VERSION
-SITE_ASSET_VERSION = "20261206jamila"
+SITE_ASSET_VERSION = "20261216gruberqc"
 # All active story illustration text panels synchronized with their Word sources.
 ILLUSTRATION_ASSET_VERSION = "20261109panels1530"
 # Shared site.css / site.js (phone illustration-control chrome).
-SITE_CHROME_ASSET_VERSION = "20261206mobileperf"
+SITE_CHROME_ASSET_VERSION = "20261216gruberqc"
 INVENTIONS_BRIDGE_ASSET_VERSION = "20260924bg"
 # Discoveries catalog JS (view=list URL cache-bust). Independent of site chrome.
 KT_INVENTIONS_JS_VERSION = "20261004qa1"
 STORY_COMPARE_CSS_VERSION = "20261030qafixes"
 STORY_COMPARE_JS_VERSION = "20261119poemstanzas1"
-FEEDBACK_FORM_JS_VERSION = "20261031guard"
+FEEDBACK_FORM_JS_VERSION = "20261216toofast"
 COMPARE_WINDOW_JS_VERSION = "20261005de"
 DISCOVERY_COMPARE_ASSET_VERSION = "20261006noaud"
 ILLUSTRATION_STAMPS = frozenset(
@@ -5882,6 +5882,13 @@ def apply_all_html() -> int:
         disc = base / "discoveries" / "discoveries-and-inventions.html"
         if disc.is_file():
             paths.append(disc)
+        for compare_rel in (
+            ("stories", "compare.html"),
+            ("discoveries", "compare.html"),
+        ):
+            compare = base.joinpath(*compare_rel)
+            if compare.is_file():
+                paths.append(compare)
         prominent = base / "prominent-figures" / "index.html"
         if prominent.is_file():
             paths.append(prominent)
@@ -5894,6 +5901,7 @@ def apply_all_html() -> int:
                 if not section_dir.is_dir():
                     continue
                 for path in sorted(section_dir.glob("*.html")):
+                    # compare.html is already included above for every locale.
                     if section == "stories" and path.name == "compare.html":
                         continue
                     paths.append(path)

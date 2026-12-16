@@ -29,3 +29,13 @@ def visible_story_paragraphs(paragraphs):
 def is_story_collection(path):
     stem = re.sub(r"[ _-]+", "-", path.stem.casefold())
     return "combined" in stem or stem.endswith("-stories-collection")
+
+
+def is_german_editorial_review(path):
+    """Franz Gruber review packs under de/wisdom-stories/Franz Gruber/ are not stories."""
+    parts = Path(path).parts
+    try:
+        idx = parts.index("Franz Gruber")
+    except ValueError:
+        return False
+    return idx >= 2 and parts[idx - 2 : idx] == ("de", "wisdom-stories")

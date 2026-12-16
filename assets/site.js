@@ -7470,9 +7470,11 @@ window.__BIRINCI_STORY_ICONS__ = {"text": "<svg class=\"tools-bar__glyph\" viewB
               .map((line) => String(line || "").trim())
               .filter(Boolean);
             const parts = lines.length ? lines : [String(text || "")];
+            // Keep a real space between source-line spans so copy/read-aloud
+            // does not glue "…redigiert.Alle Illustrationen…".
             html = parts
               .map((line) => `<span class="story__source-line">${escapeHtml(line)}</span>`)
-              .join("");
+              .join(" ");
           } else {
             html = escapeHtml(i === moralI ? String(text).replace(/^\s*(?:[İiIı]brət|ibret|nəticə|moral|lesson|(?:die\s+)?lehre|мораль|урок|үлгү|сабак)\s*:\s*/i, "") : text).replace(/\n/g, "<br />");
           }

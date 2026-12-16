@@ -21,7 +21,7 @@ from normalize_runtime_html import normalize as normalize_html
 
 from chrome_restore import pin_asset_versions
 from story_note_markup import MORAL, strip_moral_label
-from story_source_policy import is_generic_story_notice, is_story_collection
+from story_source_policy import is_generic_story_notice, is_german_editorial_review, is_story_collection
 from unpublished_stories import UNPUBLISHED_STEMS
 from story_routes import routes_script
 
@@ -171,7 +171,7 @@ def patch_story_links(text, stories):
         if titles:
             for title in titles:
                 title.text = story['title']
-            blurb = story['paragraphs'][0]
+            blurb = story.get('previewText') or story['paragraphs'][0]
             for desc in node.xpath('.//*[contains(concat(" ", normalize-space(@class), " "), " card-desc ")]'):
                 desc.text = blurb
             node.set('data-title', story['title'])
@@ -194,7 +194,7 @@ def plan_build(root, langs):
         registered = {s['source'] for c in catalog['categories'] for s in c['stories']}
         active = {
             p.relative_to(root).as_posix() for p in (root / lang / 'wisdom-stories').rglob('*.docx')
-            if not is_story_collection(p) and not p.name.startswith('~$')
+            if not is_story_collection(p) and not is_german_editorial_review(p) and not p.name.startswith('~$')
             and p.stem not in UNPUBLISHED_STEMS
             and not any(v.lower() in {'backup', '_backups', '_reviews', 'archive'} for v in p.parts)
         }

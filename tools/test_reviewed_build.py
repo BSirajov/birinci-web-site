@@ -20,6 +20,12 @@ def test_story_links_follow_ids_and_leave_unrelated_prose_unchanged():
     assert '<div class="card-desc">New preview</div>' in result
     assert '<button>Listen</button>' in result
     assert patch_story_links(result, stories) == result
+
+    stories['father']['previewText'] = 'A different excerpt'
+    excerpt = patch_story_links(result, stories)
+    assert 'data-blurb="A different excerpt"' in excerpt
+    assert '<div class="card-desc">A different excerpt</div>' in excerpt
+    assert stories['father']['paragraphs'] == ['New preview']
 from stories_catalog import load_stories_catalog
 
 

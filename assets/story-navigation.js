@@ -141,7 +141,7 @@
   const notices = {
     az: ['Bu hekayənin seçilmiş dilə tərcüməsi hələ yoxdur. Müvafiq bölmə açılıb. Mövcud dillər:', 'Axtarışınız saxlanılıb. Hazırda oxuduğunuz hekayə axtarışa uyğun gəlməsə də göstərilir.'],
     en: ['This story is not yet available in the selected language. The closest section is shown. Available languages:', 'Your search has been kept. The story you are reading stays visible even if it does not match.'],
-    de: ['Diese Geschichte ist in der gewählten Sprache noch nicht verfügbar. Die passende Rubrik wurde geöffnet. Verfügbare Sprachen:', 'Ihre Suche bleibt erhalten. Die gerade gelesene Geschichte bleibt sichtbar, auch wenn sie nicht zur Suche passt.'],
+    de: ['Diese Geschichte ist in der gewählten Sprache noch nicht verfügbar. Die passende Rubrik wurde geöffnet. Verfügbare Sprachen:', 'Deine Suche bleibt erhalten. Die gerade gelesene Geschichte bleibt sichtbar, auch wenn sie nicht zur Suche passt.'],
     ru: ['Перевода этого рассказа на выбранный язык пока нет. Открыт соответствующий раздел. Доступные языки:', 'Ваш поисковый запрос сохранён. Рассказ, который вы читаете, остаётся видимым, даже если он не соответствует запросу.'],
     ky: ['Бул аңгеме тандалган тилге азырынча которула элек. Тиешелүү бөлүм ачылды. Аңгеме бар тилдер:', 'Издөө сурамыңыз сакталды. Окуп жаткан аңгемеңиз сурамга туура келбесе да көрсөтүлөт.'],
   };

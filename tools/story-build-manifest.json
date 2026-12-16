@@ -6643,7 +6643,8 @@
             "image": "wisdom-stories/illustrations/pleasure-of-allah.webp",
             "hasImage": true,
             "href": "categories/iman-ve-meneviyyat.html#pleasure-of-allah",
-            "source": "de/wisdom-stories/pleasure-of-allah.docx"
+            "source": "de/wisdom-stories/pleasure-of-allah.docx",
+            "previewText": "„Ich habe die Wege erkundet, die zu Allahs Wohlgefallen führen, und erkannt: Der kürzeste ist, Menschen eine Freude zu bereiten.“"
           },
           {
             "stem": "gifts-of-allah",
@@ -6992,7 +6993,7 @@
             "stem": "hour-with-dad",
             "path": "de/wisdom-stories/hour-with-dad.docx",
             "imageStem": "hour-with-dad",
-            "title": "Der Wert Ihrer Familie",
+            "title": "Der Wert deiner Familie",
             "authorKey": "",
             "image": "wisdom-stories/illustrations/hour-with-dad.webp",
             "hasImage": true,
@@ -7335,7 +7336,8 @@
             "image": "wisdom-stories/illustrations/what-women-endure.webp",
             "hasImage": true,
             "href": "categories/sevgi-ve-evlilik.html#what-women-endure",
-            "source": "de/wisdom-stories/what-women-endure.docx"
+            "source": "de/wisdom-stories/what-women-endure.docx",
+            "previewText": "Selbst in Märchen gab man ihnen die Rolle der Hexe oder der bösen Stiefmutter."
           },
           {
             "stem": "red-dress",
@@ -7706,7 +7708,7 @@
             "stem": "doorbell",
             "path": "de/wisdom-stories/doorbell.docx",
             "imageStem": "doorbell",
-            "title": "Der Klang der Türklingel...",
+            "title": "Der Klang der Türklingel …",
             "authorKey": "",
             "image": "wisdom-stories/illustrations/doorbell.webp",
             "hasImage": true,
@@ -7890,7 +7892,7 @@
             "stem": "avoid-these-questions",
             "path": "de/wisdom-stories/avoid-these-questions.docx",
             "imageStem": "avoid-these-questions",
-            "title": "Vermeidet diese Fragen",
+            "title": "Vermeide diese Fragen",
             "authorKey": "",
             "image": "wisdom-stories/illustrations/avoid-these-questions.webp",
             "hasImage": true,
@@ -8099,7 +8101,7 @@
             "stem": "words-to-avoid",
             "path": "de/wisdom-stories/words-to-avoid.docx",
             "imageStem": "words-to-avoid",
-            "title": "Ausdrücke, die ihr vermeiden solltet",
+            "title": "Ausdrücke, die du vermeiden solltest",
             "authorKey": "",
             "image": "wisdom-stories/illustrations/words-to-avoid.webp",
             "hasImage": true,
@@ -8481,7 +8483,7 @@
             "stem": "cost-of-indifference",
             "path": "de/wisdom-stories/Bakhtiyar Sirajov/cost-of-indifference.docx",
             "imageStem": "cost-of-indifference",
-            "title": "Wenn ich es nicht in diesen Tagen erledige, geht die Welt auch nicht unter",
+            "title": "Wenn ich es nicht in den nächsten Tagen erledige, geht die Welt auch nicht unter",
             "authorKey": "bakhtiyar",
             "image": "wisdom-stories/illustrations/cost-of-indifference.webp",
             "hasImage": true,
@@ -8962,7 +8964,7 @@
             "stem": "everyone-has-work-to-do",
             "path": "de/wisdom-stories/Bakhtiyar Sirajov/everyone-has-work-to-do.docx",
             "imageStem": "everyone-has-work-to-do",
-            "title": "Jeder hat seine Arbeit zu tun",
+            "title": "",
             "authorKey": "bakhtiyar",
             "image": "wisdom-stories/Bakhtiyar Sirajov/illustrations/everyone-has-work-to-do.webp",
             "hasImage": true,
