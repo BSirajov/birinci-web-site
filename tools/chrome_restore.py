@@ -108,11 +108,11 @@ def install_resilient_path_writes() -> None:
 DISABLE_DISCOVERY_VIDEOS = True
 
 # Keep in sync with tools/build_website.py SITE_ASSET_VERSION
-SITE_ASSET_VERSION = "20261216gruberqc"
+SITE_ASSET_VERSION = "20261216denav"
 # All active story illustration text panels synchronized with their Word sources.
 ILLUSTRATION_ASSET_VERSION = "20261109panels1530"
 # Shared site.css / site.js (phone illustration-control chrome).
-SITE_CHROME_ASSET_VERSION = "20261216gruberqc"
+SITE_CHROME_ASSET_VERSION = "20261216denav"
 INVENTIONS_BRIDGE_ASSET_VERSION = "20260924bg"
 # Discoveries catalog JS (view=list URL cache-bust). Independent of site chrome.
 KT_INVENTIONS_JS_VERSION = "20261004qa1"
@@ -3215,7 +3215,8 @@ def ensure_stories_hero_html(html: str, lang: str) -> str:
     """Keep stories home hero as root-style .intro with wisdom.webp."""
     if "page-root-home" in html:
         return html
-    if 'class="page-home"' not in html or 'id="kateqoriyalar"' not in html:
+    # Body may be class="page-home" or class="has-page-toolbar page-home".
+    if not re.search(r'<body\b[^>]*\bpage-home\b', html) or 'id="kateqoriyalar"' not in html:
         return html
     hero = build_stories_hero_html(lang)
     if _INTRO_RE.search(html):
@@ -4797,9 +4798,13 @@ def patch_emitted_html(
     # restoration would replace them with nonexistent German legal/about URLs.
     # Rebuild these pages through build_website.py --german-wisdom instead.
     if lang == "de" and 'data-wisdom-generator="german-docx"' in html:
-        # Safe chrome only: do not rewrite DE-owned nav/legal URLs.
-        # Still refresh shared asset stamps / audio gating so phones get the
-        # current site.css/site.js and AZ-only Listen controls stay consistent.
+        # Safe chrome only: refresh labels/stamps without replacing DE story bodies.
+        # About/legal/help pages now exist under de/, so localized nav copy is safe.
+        rel_path = rel_path or infer_html_rel_path(html, lang, inventions=inventions)
+        html = ensure_about_nav(html, lang, rel_path=rel_path)
+        html = ensure_sitemap_nav_link(html, lang)
+        html = ensure_help_nav_link(html, lang, rel_path)
+        html = ensure_stories_hero_html(html, lang)
         html = ensure_footer_creator_credit(html, lang)
         html = ensure_breadcrumb_home_href(html)
         html = strip_data_audio(html, lang)
