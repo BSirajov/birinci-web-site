@@ -3341,6 +3341,8 @@ window.__BIRINCI_STORY_ICONS__ = {"text": "<svg class=\"tools-bar__glyph\" viewB
       copyLink("[data-nav-stories-all]", "[data-nav-stories-all]");
       copyLink('a[href*="discoveries-and-inventions"]', 'a[href*="discoveries-and-inventions"]');
       copyLink("[data-nav-sitemap]", "[data-nav-sitemap]");
+      copyLink("[data-nav-feedback]", "[data-nav-feedback]");
+      copyLink("[data-nav-help]", "[data-nav-help]");
       const fromAbout = fromNav.querySelector(".nav-dropdown--about");
       const toAbout = toNav.querySelector(".nav-dropdown--about");
       if (fromAbout && toAbout) {

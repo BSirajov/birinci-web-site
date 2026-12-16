@@ -226,10 +226,20 @@ class Builder:
             "Privacy notice, Terms of use, Cookie policy and Legal notice (Imprint)": "Datenschutzhinweise, Nutzungsbedingungen, Cookie-Richtlinie und Impressum",
             "This page sets forth our purpose, our vision for the future, and our core principles. Our hearth aims to…": "Unser Auftrag, unsere Zukunftsvision und unsere Grundwerte.",
             "Send a comment or correction. There is no ticket system on the public site.": "Sende uns eine Anmerkung oder Korrektur. Die öffentliche Website hat kein Ticketsystem.",
+            # Current EN legal/about leads (keep older phrasings too for stale templates).
+            "How Birİnci uses information on this public website.": "Wie Birİnci Informationen auf dieser öffentlich zugänglichen Website verwendet.",
             "How Birİnci handles information on the public website.": "Wie Birİnci mit Informationen auf der öffentlichen Website umgeht.",
+            "The rules for reading and using Birİnci’s public pages.": "Die Regeln für das Lesen und Nutzen der öffentlich zugänglichen Seiten von Birİnci.",
             "The conditions for reading and reusing Birİnci’s public pages.": "Bedingungen für die Nutzung und Weiterverwendung der öffentlichen Seiten von Birİnci.",
-            "What this site stores in your browser — and what it does not.": "Welche Informationen diese Website in deinem Browser speichert.",
-            "Austrian and EU imprint information (MedienG / ECG). Only verified details are filled in.": "Impressumsangaben nach österreichischem und EU-Recht (MedienG / ECG). Alle Angaben sind geprüft."})
+            "What this site stores in your browser — and what it does not.": "Was diese Website in deinem Browser speichert – und was nicht.",
+            "Imprint information required under Austrian and EU law (MedienG / ECG). Only details we can verify are filled in.": "Impressumsangaben nach österreichischem und EU-Recht (MedienG / ECG). Es werden nur Angaben gemacht, die wir überprüfen können.",
+            "Austrian and EU imprint information (MedienG / ECG). Only verified details are filled in.": "Impressumsangaben nach österreichischem und EU-Recht (MedienG / ECG). Alle Angaben sind geprüft.",
+            "Editorial Board": "Redaktionsteam",
+            "Responsible editors for each language edition of Birİnci.": "Verantwortliche Redakteure für jede Sprachausgabe von Birİnci.",
+            "The stories were sourced from the internet and edited with the help of AI.\nAll illustrations are AI-generated.": "Die Geschichten stammen aus Internetquellen und wurden mithilfe von KI redigiert. Alle Illustrationen wurden mit KI erstellt.",
+            "The stories were sourced from the internet and edited with the help of AI.": "Die Geschichten stammen aus Internetquellen und wurden mithilfe von KI redigiert.",
+            "All illustrations are AI-generated.": "Alle Illustrationen wurden mit KI erstellt.",
+        })
         self.catalog = dict(site_title=self.locale["site_title"], lang="de", categories=[])
         self.all = []
         self.counterparts = {}
