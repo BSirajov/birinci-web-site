@@ -1,0 +1,59 @@
+---
+description: Where DE wisdom-story MP3s must be saved and how they are cast
+alwaysApply: true
+---
+
+# German wisdom-stories audio
+
+Save all generated audio for German stories here:
+
+`C:\dev\birinci-web-site\de\wisdom-stories\audio`
+
+(or `{repo}/de/wisdom-stories/audio` on any machine).
+
+## Naming
+
+- File name **must match the story stem**: `{stem}.mp3`
+- Example: story `being-human` → `de/wisdom-stories/audio/being-human.mp3`
+- Do **not** use voice-prefixed names as the site file
+- Do **not** write production player files under `audio/elevenlabs/` or `audio/pilot/` unless the user asks for a scratch/pilot path
+
+## Casting (ElevenLabs)
+
+Use **more than one voice only when the story has dialogue/conversation between characters** (German `„…“` quotes). Narration-only stories stay single-voice.
+
+Voice roles when dialogue exists (AZ ↔ DE):
+
+| Role | AZ | DE | Voice ID |
+|------|----|----|----------|
+| Narration / main male | Tural | **Otto** | `FTNCalFNG5bRnkkaP5Ug` |
+| Secondary male | Arif | **Martin Jung** | `0hXkJOH6Cggw6YuRvaXL` |
+| Younger / main female | Amalya | **Lana Weiss** | `rAmra0SCIYOxYmRNDSm3` |
+| Elderly / secondary female | Jamila | **Lisa** | `p2Wol3C7j3rHbfOrbL18` |
+
+Rules:
+
+- Narration → **Otto**
+- One female character → **Lana Weiss** (younger); use **Lisa** when she is an elderly woman (ältere Frau / Großmutter / alte Frau)
+- Two female characters → **Lana Weiss** (main/younger) + **Lisa** (elderly / secondary)
+- One male character → **Otto**
+- Two male characters → **Otto** (main) + **Martin Jung** (secondary)
+- If there is no character dialogue, record the whole story with **Otto** only
+
+Model: `eleven_v4` with `language_code=de`.
+
+Pilot QC (18 Dec 2026): `being-human` (Otto), `three-questions` (Otto + Martin Jung), `fish-shop` (Otto + Lisa) — approved.
+
+## Title pause
+
+After the spoken title, insert **1.8 seconds** of silence before the story body.
+
+- Same default as AZ unless the user changes it
+- Implement as real silence in the MP3
+- Constant: `TITLE_PAUSE_SECONDS = 1.8` (reuse from `tools/generate_az_elevenlabs_audio.py`)
+
+## Site wiring
+
+The player loads `wisdom-stories/audio/{stem}.mp3` (see `assets/site.js`). Keep that contract.
+
+`show_audio_controls` for DE is **true** in `languages.json` (enabled after the full DE MP3 corpus). Keep `data-audio` wired via `python tools/generate_story_audio.py --lang de --link-only`.

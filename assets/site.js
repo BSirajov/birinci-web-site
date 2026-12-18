@@ -15,7 +15,7 @@ window.__BIRINCI_STORY_ICONS__ = {"text": "<svg class=\"tools-bar__glyph\" viewB
     .toLowerCase()
     .split(/[-_]/)[0];
   // Master switch: story Listen chrome exists. Per-language visibility comes from
-  // i18n `show_audio_controls` (AZ only today). CSS key: html.audio-buttons-enabled.
+  // i18n `show_audio_controls` (AZ + DE today). CSS key: html.audio-buttons-enabled.
   const AUDIO_CONTROLS_ENABLED = true;
   // Dev in-page story edit. Keep the implementation below, but hide the UI
   // unless this flag (or an explicit window.__BIRINCI_EDIT_MODE__) is on.

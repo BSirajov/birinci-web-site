@@ -68,7 +68,7 @@ def audit(root=ROOT):
         # Source filenames may change while public story identifiers stay stable.
         source_ids={(root/s['source']).resolve():s['stem'] for c in manifest[lang]['categories'] for s in c['stories']}
         sources={source_ids.get(p.resolve(),p.stem):p for p in docs}
-        expected_count=(260 if lang=='az' else 255)-(len(retained_docs)-len(docs))
+        expected_count=(261 if lang=='az' else 256)-(len(retained_docs)-len(docs))
         def check(ok,detail):
             if not ok:errors.append({'language':lang,'detail':detail})
         check(len(docs)==len(sources)==len(entries)==len(stories)==expected_count,'Inventory count or duplicate mismatch')

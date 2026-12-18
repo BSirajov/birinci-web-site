@@ -688,7 +688,7 @@
         "title": "Əxlaq və xarakter",
         "slug": "exlaq-ve-xarakter",
         "blurb": "Dürüstlük, səxavət və şəxsi kamillik.",
-        "count": 42,
+        "count": 43,
         "stories": [
           {
             "stem": "being-human",
@@ -941,6 +941,12 @@
             "title": "Ən yaxşı üç şey",
             "hasImage": true,
             "source": "az/wisdom-stories/three-best-things.docx"
+          },
+          {
+            "stem": "courage-to-act",
+            "title": "Əlini daşın altına qoymaq",
+            "hasImage": true,
+            "source": "az/wisdom-stories/courage-to-act.docx"
           }
         ]
       },
@@ -2325,7 +2331,7 @@
         "title": "Morals and character",
         "slug": "exlaq-ve-xarakter",
         "blurb": "Honesty, generosity, and personal integrity.",
-        "count": 42,
+        "count": 43,
         "stories": [
           {
             "stem": "generous-man",
@@ -2600,6 +2606,12 @@
             "title": "Do not climb down a well on his rope",
             "hasImage": true,
             "source": "en/wisdom-stories/alis-unreliable-rope.docx"
+          },
+          {
+            "stem": "courage-to-act",
+            "title": "The Courage to Act",
+            "hasImage": true,
+            "source": "en/wisdom-stories/courage-to-act.docx"
           }
         ]
       },
@@ -4014,7 +4026,7 @@
         "title": "Нравственность и характер",
         "slug": "exlaq-ve-xarakter",
         "blurb": "Честность, щедрость и личная цельность.",
-        "count": 42,
+        "count": 43,
         "stories": [
           {
             "stem": "question-the-question",
@@ -4269,6 +4281,12 @@
             "title": "Я занялся уборкой",
             "hasImage": true,
             "source": "ru/wisdom-stories/inner-housekeeping.docx"
+          },
+          {
+            "stem": "courage-to-act",
+            "title": "Смелость действовать",
+            "hasImage": true,
+            "source": "ru/wisdom-stories/courage-to-act.docx"
           }
         ]
       },
@@ -5658,7 +5676,7 @@
         "title": "Адеп жана мүнөз",
         "slug": "exlaq-ve-xarakter",
         "blurb": "Ак ниеттүүлүк, жоомарттык жана жеке бүтүндүк.",
-        "count": 42,
+        "count": 43,
         "stories": [
           {
             "stem": "try-again",
@@ -5913,6 +5931,12 @@
             "title": "Өзүңө ишен",
             "hasImage": true,
             "source": "ky/wisdom-stories/believe-in-yourself.docx"
+          },
+          {
+            "stem": "courage-to-act",
+            "title": "Колуңду таштын астына коюу",
+            "hasImage": true,
+            "source": "ky/wisdom-stories/courage-to-act.docx"
           }
         ]
       },
@@ -7809,7 +7833,7 @@
         "slug": "exlaq-ve-xarakter",
         "title": "Moral und Charakter",
         "blurb": "Ehrlichkeit, Großzügigkeit und persönliche Integrität.",
-        "count": 42,
+        "count": 43,
         "stories": [
           {
             "stem": "being-human",
@@ -8272,6 +8296,17 @@
             "hasImage": true,
             "href": "categories/exlaq-ve-xarakter.html#three-best-things",
             "source": "de/wisdom-stories/three-best-things.docx"
+          },
+          {
+            "stem": "courage-to-act",
+            "path": "de/wisdom-stories/courage-to-act.docx",
+            "imageStem": "courage-to-act",
+            "title": "Mut zum Handeln",
+            "authorKey": "",
+            "image": "wisdom-stories/illustrations/courage-to-act.webp",
+            "hasImage": true,
+            "href": "categories/exlaq-ve-xarakter.html#courage-to-act",
+            "source": "de/wisdom-stories/courage-to-act.docx"
           }
         ]
       },
