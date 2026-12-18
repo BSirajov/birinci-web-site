@@ -2209,6 +2209,18 @@ window.__BIRINCI_STORY_ICONS__ = {"text": "<svg class=\"tools-bar__glyph\" viewB
       }
     };
 
+    const langFromHref = (href) => {
+      if (!href) return "";
+      try {
+        const match = new URL(href, window.location.href).pathname.match(
+          /\/(az|en|ru|ky|de)(?:\/|$)/i
+        );
+        return match ? match[1].toLowerCase() : "";
+      } catch (_) {
+        return "";
+      }
+    };
+
     const alternateRestForLang = (code) => {
       const alt = document.querySelector(`link[rel="alternate"][hreflang="${code}"]`);
       if (!alt) return null;
@@ -2245,16 +2257,22 @@ window.__BIRINCI_STORY_ICONS__ = {"text": "<svg class=\"tools-bar__glyph\" viewB
         const markedMissing =
           authoredRest === "index.html" &&
           (altRest === null || altRest === "" || altRest === "index.html");
-        if (equivalentKnown && authoredRest === langPage && authored) {
+        if (equivalentKnown && authoredRest === langPage && authored && langFromHref(authored) === code) {
           path = authored;
         } else if (!equivalentKnown && markedMissing) {
           const depth = langPage.split("/").filter(Boolean).length;
           path =
-            authored && /(?:^|\/)index\.html$/.test(authored)
+            authored &&
+            /(?:^|\/)index\.html$/.test(authored) &&
+            langFromHref(authored) === code
               ? authored
               : `${"../".repeat(Math.max(1, depth))}${code}/index.html`;
         }
-      } else if (authoredRest === "index.html" && authored) {
+      } else if (
+        authoredRest === "index.html" &&
+        authored &&
+        langFromHref(authored) === code
+      ) {
         path = authored;
       }
 
@@ -3455,7 +3473,17 @@ window.__BIRINCI_STORY_ICONS__ = {"text": "<svg class=\"tools-bar__glyph\" viewB
     document.querySelectorAll("[data-tools-search]").forEach((el) => {
       el.placeholder = tUi("search", "Axtar…");
       el.setAttribute("aria-label", tUi("search_aria", "Axtar"));
+      const hidden = el.closest("label") && el.closest("label").querySelector(".visually-hidden");
+      if (hidden) hidden.textContent = tUi("search", "Axtar…");
     });
+    const toolbar = document.querySelector("[data-page-toolbar]");
+    const fromToolbar = doc.querySelector("[data-page-toolbar]");
+    if (toolbar && fromToolbar && fromToolbar.getAttribute("aria-label")) {
+      toolbar.setAttribute("aria-label", fromToolbar.getAttribute("aria-label"));
+    }
+    const homeCatsTitle = document.getElementById("home-categories-title");
+    const fromHomeCatsTitle = doc.getElementById("home-categories-title");
+    if (homeCatsTitle && fromHomeCatsTitle) homeCatsTitle.textContent = fromHomeCatsTitle.textContent;
     const toolsCount = document.querySelector("[data-tools-count]");
     const fromCount = doc.querySelector("[data-tools-count]");
     if (toolsCount && fromCount) toolsCount.textContent = fromCount.textContent;
@@ -3496,6 +3524,49 @@ window.__BIRINCI_STORY_ICONS__ = {"text": "<svg class=\"tools-bar__glyph\" viewB
     if (typeof window.__birinciRenderFooterBuild === "function") {
       window.__birinciRenderFooterBuild();
     }
+  };
+
+  const homeCategoryCardSlug = (card) =>
+    (card &&
+      (card.getAttribute("data-slug") ||
+        card.getAttribute("data-cat") ||
+        storyCategorySlugFromHref(card.getAttribute("href")))) ||
+    "";
+
+  const applyFetchedHomeCategoryCards = (doc) => {
+    if (!doc || !document.body || !document.body.classList.contains("page-home")) return;
+    const fromGrid = doc.querySelector('[data-view="cards"] [data-tools-list], [data-view="cards"] .cat-grid');
+    const toGrid = document.querySelector('[data-view="cards"] [data-tools-list], [data-view="cards"] .cat-grid');
+    if (fromGrid && toGrid && fromGrid.querySelector("a.cat-card")) {
+      toGrid.innerHTML = fromGrid.innerHTML;
+      return;
+    }
+    const fromCards = new Map();
+    doc.querySelectorAll('[data-view="cards"] a.cat-card, a.cat-card.page-card').forEach((card) => {
+      const slug = homeCategoryCardSlug(card);
+      if (slug) fromCards.set(slug, card);
+    });
+    document.querySelectorAll('[data-view="cards"] a.cat-card, a.cat-card.page-card').forEach((card) => {
+      const src = fromCards.get(homeCategoryCardSlug(card));
+      if (!src) return;
+      ["data-title", "data-blurb", "data-count"].forEach((attr) => {
+        const value = src.getAttribute(attr);
+        if (value != null) card.setAttribute(attr, value);
+      });
+      card.removeAttribute("data-catalog-count-label");
+      const title = card.querySelector(".card-title");
+      const fromTitle = src.querySelector(".card-title");
+      if (title && fromTitle) title.textContent = fromTitle.textContent;
+      const desc = card.querySelector(".card-desc, .card-blurb");
+      const fromDesc = src.querySelector(".card-desc, .card-blurb");
+      if (desc && fromDesc) desc.textContent = fromDesc.textContent;
+      const meta = card.querySelector(".cat-card__meta");
+      const fromMeta = src.querySelector(".cat-card__meta");
+      if (meta && fromMeta) {
+        meta.textContent = fromMeta.textContent;
+        meta.removeAttribute("data-catalog-count-label");
+      }
+    });
   };
 
   const applyFetchedStories = (doc) => {
@@ -3542,6 +3613,7 @@ window.__BIRINCI_STORY_ICONS__ = {"text": "<svg class=\"tools-bar__glyph\" viewB
       "[data-tools-cards] [data-stem], [data-tools-nav] [data-stem], .home-card[data-stem], [data-view='cards'] [data-stem]",
       (el) => el.getAttribute("data-stem")
     );
+    applyFetchedHomeCategoryCards(doc);
     document.querySelectorAll("[data-tools-nav] li[data-stem] a, .story-nav li[data-stem] a").forEach((a) => {
       const li = a.closest("[data-stem]");
       if (li && li.getAttribute("data-title")) a.textContent = li.getAttribute("data-title");
@@ -3683,6 +3755,56 @@ window.__BIRINCI_STORY_ICONS__ = {"text": "<svg class=\"tools-bar__glyph\" viewB
     return new DOMParser().parseFromString(html, "text/html");
   };
 
+  // Production CSP has no 'unsafe-eval', so assignment scripts must be parsed
+  // without new Function. stories-data.js is `window.__BIRINCI_STORIES__ = {...};`.
+  const parseAssignedWindowJson = (source, globalName) => {
+    const text = String(source || "").trim();
+    const marker = "window." + String(globalName || "");
+    const start = text.indexOf(marker);
+    if (start < 0) return null;
+    const eq = text.indexOf("=", start + marker.length);
+    if (eq < 0) return null;
+    let json = text.slice(eq + 1).trim();
+    if (json.endsWith(";")) json = json.slice(0, -1).trim();
+    try {
+      return JSON.parse(json);
+    } catch (_) {
+      return null;
+    }
+  };
+
+  const loadAssignedLangScript = async (lang, file, globalName) => {
+    const url = langAssetUrl(lang, file);
+    try {
+      const res = await fetch(url, { credentials: "same-origin" });
+      if (res.ok) {
+        const parsed = parseAssignedWindowJson(await res.text(), globalName);
+        if (parsed) return parsed;
+      }
+    } catch (_) {}
+    return await new Promise((resolve, reject) => {
+      const prev = window[globalName];
+      window[globalName] = undefined;
+      const script = document.createElement("script");
+      script.src = url;
+      script.onload = () => {
+        script.remove();
+        const value = window[globalName];
+        if (value) resolve(value);
+        else {
+          window[globalName] = prev;
+          reject(new Error("empty-" + globalName));
+        }
+      };
+      script.onerror = () => {
+        script.remove();
+        window[globalName] = prev;
+        reject(new Error("load-" + globalName));
+      };
+      document.head.appendChild(script);
+    });
+  };
+
   const loadI18nForLang = async (lang) => {
     await new Promise((resolve, reject) => {
       const script = document.createElement("script");
@@ -3761,15 +3883,25 @@ window.__BIRINCI_STORY_ICONS__ = {"text": "<svg class=\"tools-bar__glyph\" viewB
     if (typeof window.__birinciRefreshStoryLangSwitchers === "function") {
       window.__birinciRefreshStoryLangSwitchers();
     }
+    const applyCatalogCategoryCard = (card, cat) => {
+      const title = card.querySelector(".card-title, h2, h3");
+      const blurb = card.querySelector(".card-desc, .card-blurb, .home-card__blurb, p");
+      if (title && cat.title) title.textContent = cat.title;
+      if (blurb && cat.blurb) blurb.textContent = cat.blurb;
+      if (cat.title) card.setAttribute("data-title", cat.title);
+      if (cat.blurb) card.setAttribute("data-blurb", cat.blurb);
+    };
     (catalog.categories || []).forEach((cat) => {
       if (!cat.slug) return;
       document.querySelectorAll('[data-cat="' + cat.slug + '"], [data-slug="' + cat.slug + '"]').forEach((card) => {
-        const title = card.querySelector(".card-title, h2, h3");
-        const blurb = card.querySelector(".card-blurb, .home-card__blurb, p");
-        if (title && cat.title) title.textContent = cat.title;
-        if (blurb && cat.blurb) blurb.textContent = cat.blurb;
-        if (cat.title) card.setAttribute("data-title", cat.title);
+        applyCatalogCategoryCard(card, cat);
       });
+    });
+    document.querySelectorAll('[data-view="cards"] a.cat-card').forEach((card) => {
+      const slug = homeCategoryCardSlug(card);
+      if (!slug) return;
+      const cat = (catalog.categories || []).find((row) => row && row.slug === slug);
+      if (cat) applyCatalogCategoryCard(card, cat);
     });
   };
 
@@ -4113,11 +4245,9 @@ window.__BIRINCI_STORY_ICONS__ = {"text": "<svg class=\"tools-bar__glyph\" viewB
           document.body.classList.contains("page-category"))
       ) {
         try {
-          const storiesRes = await fetch(langAssetUrl(next, "stories-data.js"), {
-            credentials: "same-origin",
-          });
-          if (storiesRes.ok) {
-            new Function(await storiesRes.text())();
+          const catalog = await loadAssignedLangScript(next, "stories-data.js", "__BIRINCI_STORIES__");
+          if (catalog) {
+            window.__BIRINCI_STORIES__ = catalog;
             window.__birinciQuietStoryRefresh = true;
             try {
               applyStoriesFromCatalog(window.__BIRINCI_STORIES__);
