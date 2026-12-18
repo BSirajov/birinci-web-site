@@ -273,7 +273,7 @@ def main(argv=None):
         from generate_story_audio import link_story_audio
 
         for lang in langs:
-            if lang not in ("az", "en", "ru"):
+            if lang not in ("az", "de", "en", "ru"):
                 continue
             marked, pages = link_story_audio(lang)
             print(f"{lang}: linked hasAudio={marked} category_pages={pages}")

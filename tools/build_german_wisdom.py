@@ -286,6 +286,7 @@ class Builder:
         article.set("id", story["stem"])
         article.set("data-stem", story["stem"])
         article.set("data-title", story["title"])
+        # data-audio is attached after build via generate_story_audio.link_story_audio("de")
         article.attrib.pop("data-audio", None)
         title = article.xpath('.//*[contains(@class,"story__title")]')[0]
         replace_text(title, "")
@@ -568,6 +569,13 @@ class Builder:
         (review / "generation.json").write_text(json.dumps(dict(pages=self.outputs, story_count=len(self.all),
             mapping={s["stem"]: dict(source=s["path"], illustration="de/" + s["image"]) for s, c in self.all}), ensure_ascii=False, indent=2), encoding="utf-8")
         self.drop_unpublished_poetry_pages()
+        try:
+            from generate_story_audio import link_story_audio
+
+            marked, pages = link_story_audio("de")
+            print(f"Linked DE story audio: hasAudio={marked} category_pages={pages}")
+        except Exception as exc:
+            print(f"DE story audio link skipped: {exc}")
         print(
             f"Generated {len(self.outputs)} German pages; "
             f"{len(self.all)} published stories from {len(self.sources)} source/image pairs."

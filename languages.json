@@ -82,7 +82,7 @@
       "available_sections": [
         "wisdom"
       ],
-      "show_audio_controls": false,
+      "show_audio_controls": true,
       "show_discovery_listen": false
     }
   ]

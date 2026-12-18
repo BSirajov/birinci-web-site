@@ -16,7 +16,7 @@ from generate_story_audio import existing_audio_stems  # noqa: E402
 from i18n_config import story_audio_dir  # noqa: E402
 from stories_catalog import stories_data_path  # noqa: E402
 
-CHECK_LANGS = ("az", "en", "ru")
+CHECK_LANGS = ("az", "de", "en", "ru")
 
 
 def _load_flags(lang: str) -> tuple[set[str], set[str]]:

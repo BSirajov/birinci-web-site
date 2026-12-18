@@ -1909,9 +1909,8 @@ def strip_listen_chrome(html: str) -> str:
 
 
 def strip_data_audio(html: str, lang: str = "") -> str:
-    # Production Listen MP3s are AZ-only. Drop data-audio elsewhere so pages
-    # do not advertise missing recordings.
-    if lang == "az":
+    # Keep data-audio only for languages with Listen enabled in languages.json.
+    if _show_audio_controls_for(lang):
         return html
     return _DATA_AUDIO_RE.sub("", html)
 
@@ -3927,7 +3926,7 @@ def write_lang_i18n_from_locale(lang: str) -> None:
         for dead in DEAD_INVENTION_VIDEO_KEYS:
             inventions.pop(dead, None)
     tts_voice = ""
-    # Story Listen MP3s ship for AZ only; other languages keep browser TTS off the page chrome.
+    # Story Listen MP3s: languages.json show_audio_controls (AZ + DE today).
     show_audio = lang == "az"
     show_discovery_listen = lang == "az"
     try:

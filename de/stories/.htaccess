@@ -33,6 +33,7 @@ RewriteRule ^compassion\.html$ /de/categories/dostluq-ve-insan-munasibetleri.htm
 RewriteRule ^compliment\.html$ /de/categories/dostluq-ve-insan-munasibetleri.html#compliment [R=301,L,NE]
 RewriteRule ^confidence\-is\-half\-the\-battle\.html$ /de/categories/iman-ve-meneviyyat.html#confidence-is-half-the-battle [R=301,L,NE]
 RewriteRule ^cost\-of\-indifference\.html$ /de/categories/hikmet-ve-heyat-dersleri.html#cost-of-indifference [R=301,L,NE]
+RewriteRule ^courage\-to\-act\.html$ /de/categories/exlaq-ve-xarakter.html#courage-to-act [R=301,L,NE]
 RewriteRule ^credit\-ledger\.html$ /de/categories/emek-ruzi-ve-servet.html#credit-ledger [R=301,L,NE]
 RewriteRule ^dervishs\-appearance\.html$ /de/categories/iman-ve-meneviyyat.html#dervishs-appearance [R=301,L,NE]
 RewriteRule ^dervishs\-long\-spoons\.html$ /de/categories/iman-ve-meneviyyat.html#dervishs-long-spoons [R=301,L,NE]
