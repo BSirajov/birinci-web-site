@@ -56,6 +56,12 @@ for (const lang of ['az', 'de', 'en', 'ky', 'ru']) {
     assert.ok(html.includes('<img '), lang + '/' + story.stem);
     assert.ok(html.includes('width="1530" height="1200"'), lang + '/' + story.stem);
     assert.ok(!html.includes('sc-ky-slice'), 'Full frames must remain intact: ' + lang + '/' + story.stem);
+        assert.ok(html.includes('data-sc-tts="listen"') && html.includes('sc-col__audio'), lang + '/' + story.stem);
+        if (lang === 'az' || lang === 'de') {
+          assert.ok(!html.includes('data-audio-missing'), lang + '/' + story.stem);
+        } else {
+          assert.ok(html.includes('data-audio-missing="1"') && html.includes(' disabled'), lang + '/' + story.stem);
+        }
     assert.ok(!/width="(?:undefined|NaN)"|height="(?:undefined|NaN)"/.test(html));
     count++;
   }

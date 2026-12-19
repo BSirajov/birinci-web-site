@@ -592,21 +592,96 @@
       }
     };
 
+    const parentAudioHost = () => {
+      try {
+        if (window.parent && window.parent !== window) return window.parent;
+      } catch (_) {}
+      return null;
+    };
+
+    const requestParentAudioSync = () => {
+      const host = parentAudioHost();
+      if (!host || typeof host.__birinciSyncAudioButtonLock !== "function") return false;
+      try {
+        host.__birinciSyncAudioButtonLock();
+        return true;
+      } catch (_) {
+        return false;
+      }
+    };
+
     const onColumnAudio = (event) => {
       const btn = event.target.closest("[data-sc-tts]");
       if (!btn || !els.grid || !els.grid.contains(btn)) return;
-      if (window.__BIRINCI_AUDIO_CONTROLS_ENABLED__ !== true) return;
+      if (btn.disabled || btn.getAttribute("aria-disabled") === "true" || btn.getAttribute("data-audio-missing") === "1") return;
       const mode = btn.getAttribute("data-sc-tts");
       const code = btn.getAttribute("data-lang");
       if (!code) return;
+      const host = parentAudioHost();
+      if (host && typeof host.__birinciHandleCompareAudio === "function") {
+        const story = state.byLang[code];
+        try {
+          host.__birinciHandleCompareAudio({
+            lang: code,
+            stem: (story && story.stem) || state.stem || btn.getAttribute("data-story-stem") || "",
+            title: (story && story.title) || "",
+            text: columnSpeakText(code),
+            mode: mode,
+          });
+        } catch (_) {}
+        if (typeof btn.blur === "function") btn.blur();
+        return;
+      }
       if (mode === "stop" || (mode === "listen" && audioPlayingLang === code)) {
         stopColumnAudio();
+        if (typeof btn.blur === "function") btn.blur();
         return;
       }
       if (mode === "listen") {
         stopColumnAudio();
         startColumnMp3(code);
       }
+      if (typeof btn.blur === "function") btn.blur();
+    };
+
+    global.__birinciApplyCompareAudioState = (session) => {
+      if (!els.grid) return;
+      const info = session || {};
+      const locked = !!info.locked;
+      const activeStem = String(info.activeStem || "");
+      const activeLang = String(info.activeLang || "");
+      const currentStem = String(state.stem || "");
+      const ui = String(info.ui || "idle");
+      els.grid.querySelectorAll(".sc-col").forEach((col) => {
+        const lang = col.getAttribute("data-lang") || "";
+        const active =
+          !!activeStem &&
+          activeStem === currentStem &&
+          !!activeLang &&
+          activeLang === lang &&
+          ui !== "idle";
+        col.querySelectorAll("[data-sc-tts]").forEach((btn) => {
+          const mode = btn.getAttribute("data-sc-tts");
+          const listenOn = active && (ui === "playing" || ui === "paused");
+          const pressed = listenOn ? mode === "listen" : mode === "stop";
+          btn.setAttribute("aria-pressed", pressed ? "true" : "false");
+          btn.setAttribute("data-tts-state", active ? ui : "idle");
+          if (btn.getAttribute("data-audio-missing") === "1") {
+            btn.setAttribute("disabled", "");
+            btn.setAttribute("aria-disabled", "true");
+            return;
+          }
+          if (locked && !active) {
+            btn.setAttribute("data-audio-lock", "1");
+            btn.setAttribute("disabled", "");
+            btn.setAttribute("aria-disabled", "true");
+          } else if (btn.getAttribute("data-audio-lock") === "1") {
+            btn.removeAttribute("data-audio-lock");
+            btn.removeAttribute("disabled");
+            btn.removeAttribute("aria-disabled");
+          }
+        });
+      });
     };
 
     // Story columns (.sc-col--align) use CSS subgrid for moral/source alignment.
@@ -715,6 +790,7 @@
         )
         .join("");
       syncColumnAudioButtons();
+      requestParentAudioSync();
       bindColumnImageLoads();
       scheduleEqualizeColumnHeights();
     };

@@ -4498,6 +4498,12 @@ body.dev-story-edit .story .card-header .card-title {
   background: rgba(255, 255, 255, 0.24);
   outline: none;
 }
+body.story-compare-open .audio-player {
+  z-index: 20010;
+}
+body.story-compare-open.audio-player-open .story-compare-overlay {
+  padding-bottom: calc(var(--audio-player-h, 6.5rem) + max(0.65rem, env(safe-area-inset-bottom)));
+}
 .story-compare-overlay__frame {
   flex: 1 1 auto;
   width: 100%;

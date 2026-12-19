@@ -112,14 +112,14 @@ SITE_ASSET_VERSION = "20261216denav"
 # All active story illustration text panels synchronized with their Word sources.
 ILLUSTRATION_ASSET_VERSION = "20261109panels1530"
 # Shared site.css / site.js (phone illustration-control chrome).
-SITE_CHROME_ASSET_VERSION = "20261219audio"
+SITE_CHROME_ASSET_VERSION = "20261219audiofocus"
 INVENTIONS_BRIDGE_ASSET_VERSION = "20260924bg"
 # Discoveries catalog JS (view=list URL cache-bust). Independent of site chrome.
 KT_INVENTIONS_JS_VERSION = "20261004qa1"
-STORY_COMPARE_CSS_VERSION = "20261030qafixes"
-STORY_COMPARE_JS_VERSION = "20261119poemstanzas1"
+STORY_COMPARE_CSS_VERSION = "20261219audiotitle3"
+STORY_COMPARE_JS_VERSION = "20261219audiogate"
 FEEDBACK_FORM_JS_VERSION = "20261216toofast"
-COMPARE_WINDOW_JS_VERSION = "20261005de"
+COMPARE_WINDOW_JS_VERSION = "20261219audiofocus"
 DISCOVERY_COMPARE_ASSET_VERSION = "20261006noaud"
 ILLUSTRATION_STAMPS = frozenset(
     {
