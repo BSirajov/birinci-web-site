@@ -129,7 +129,7 @@ def configure_lang(lang: str, *, require_voice: bool = True) -> None:
     DEFAULT_DIALOGUE_VOICE = TTS_DIALOGUE_VOICES.get(lang) or ""
     PROSODY_VERSION = _PROSODY_VERSIONS.get(lang, "v5-az-ssml")
     # Locale-agnostic cache-bust so EN/AZ/RU/KY share one query-string scheme.
-    AUDIO_CACHE_TAG = "audio3"
+    AUDIO_CACHE_TAG = "audio4"
 
 
 MAX_CONCURRENCY = 2
@@ -144,7 +144,7 @@ _PROSODY_VERSIONS = {
     "ru": "v4-az-regen",
     "ky": "v4-az-regen",
 }
-AUDIO_CACHE_TAG = "audio3"
+AUDIO_CACHE_TAG = "audio4"
 ASSIGNMENTS_JSON = None
 
 _AZURE_KEY_NAMES = ("AZURE_SPEECH_KEY", "SPEECH_KEY")

@@ -7240,7 +7240,7 @@ window.__BIRINCI_STORY_ICONS__ = {"text": "<svg class=\"tools-bar__glyph\" viewB
     const assetVersion = listPanel.getAttribute("data-asset-version") || "";
     const audioVersion =
       listPanel.getAttribute("data-audio-version") ||
-      (assetVersion ? `${assetVersion}-audio3` : "audio3");
+      (assetVersion ? `${assetVersion}-audio4` : "audio4");
     const viewStorageKey = "birinci-home-view";
     const homeBatchSize = 32;
     let homeLimit = homeBatchSize;
