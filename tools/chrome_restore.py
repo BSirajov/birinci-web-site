@@ -112,7 +112,7 @@ SITE_ASSET_VERSION = "20261216denav"
 # All active story illustration text panels synchronized with their Word sources.
 ILLUSTRATION_ASSET_VERSION = "20261109panels1530"
 # Shared site.css / site.js (phone illustration-control chrome).
-SITE_CHROME_ASSET_VERSION = "20261216denav"
+SITE_CHROME_ASSET_VERSION = "20261219audio"
 INVENTIONS_BRIDGE_ASSET_VERSION = "20260924bg"
 # Discoveries catalog JS (view=list URL cache-bust). Independent of site chrome.
 KT_INVENTIONS_JS_VERSION = "20261004qa1"
@@ -2105,7 +2105,7 @@ def _story_listen_labels(lang: str) -> dict[str, str]:
     loc = _load_locale(lang)
     ui = loc.get("ui") if isinstance(loc.get("ui"), dict) else {}
     return {
-        "audio": str(ui.get("story_audio_label") or "Səs"),
+        "audio": str(ui.get("story_audio_label") or "Audio"),
         "listen": str(ui.get("listen") or "Mətni dinlə"),
         "stop": str(ui.get("stop") or "Dayandır"),
         "listen_page": str(ui.get("listen_page") or "Səhifəni dinlə"),
@@ -2130,15 +2130,14 @@ def ensure_story_listen_markup(markup: str, lang: str) -> str:
 
     Buttons are always visible (including KY). Interactivity is gated by
     AUDIO_CONTROLS_ENABLED in assets/site.js (disabled until voices are ready).
-    Audio groups use Listen/Stop icon buttons only — no inert text label.
+    Story audio groups show a text label above the Listen/Stop buttons.
     """
     labels = _story_listen_labels(lang)
     audio = html.escape(labels["audio"])
     listen = html.escape(labels["listen"])
     stop = html.escape(labels["stop"])
     disabled = "" if AUDIO_CONTROLS_ENABLED else ' disabled aria-disabled="true"'
-    # Remove empty "Səs" shells; drop inert text labels from audio groups that
-    # already have Listen/Stop (icon buttons are the control).
+    # Remove leftover empty audio shells that have a label but no buttons.
     markup = _EMPTY_AUDIO_LABEL_GROUP_RE.sub("", markup)
 
     def _normalize_audio_group(match: re.Match[str]) -> str:
@@ -2152,18 +2151,44 @@ def ensure_story_listen_markup(markup: str, lang: str) -> str:
             count=1,
             flags=re.I,
         )
-        block = re.sub(
-            r"\s*<span class=\"tools-bar__label\">[^<]*</span>\s*",
-            "\n            ",
-            block,
-            count=1,
-            flags=re.I,
-        )
+        if "data-story-tts" in block:
+            if re.search(r'<span class="tools-bar__label">', block, flags=re.I):
+                block = re.sub(
+                    r'(<span class="tools-bar__label">)[^<]*(</span>)',
+                    rf"\1{audio}\2",
+                    block,
+                    count=1,
+                    flags=re.I,
+                )
+            else:
+                block = re.sub(
+                    r'(<div class="story__action-group story__action-group--audio">)\s*',
+                    rf'\1\n            <span class="tools-bar__label">{audio}</span>\n            ',
+                    block,
+                    count=1,
+                    flags=re.I,
+                )
+            block = re.sub(
+                r'(<div class="tools-bar__views"[^>]*\saria-label=")[^"]*(")',
+                rf"\1{audio}\2",
+                block,
+                count=1,
+                flags=re.I,
+            )
+        else:
+            block = re.sub(
+                r"\s*<span class=\"tools-bar__label\">[^<]*</span>\s*",
+                "\n            ",
+                block,
+                count=1,
+                flags=re.I,
+            )
         return block
 
     markup = _STORY_ACTION_GROUP_BLOCK_RE.sub(_normalize_audio_group, markup)
     group = (
         f'          <div class="story__action-group story__action-group--audio">\n'
+        f'            <span class="tools-bar__label">{audio}</span>\n'
         f'            <div class="tools-bar__views" role="group" aria-label="{audio}">\n'
         f'              <button type="button" class="story-tts tools-bar__view-btn tools-bar__view-btn--icon" '
         f'data-story-tts data-tts-mode="listen" aria-pressed="false" title="{listen}" aria-label="{listen}"{disabled}>'
