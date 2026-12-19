@@ -158,11 +158,11 @@ def merge_same_voice(segs: list[tuple[str, str]]) -> list[tuple[str, str]]:
 
 def split_inline_dialogue(para: str) -> list[tuple[str, str]]:
     parts: list[tuple[str, str]] = []
-    for tok in re.split(r"(—\s*[^—]+)", para):
+    for tok in re.split(r"([—–]\s*[^—–]+)", para):
         t = tok.strip()
         if not t:
             continue
-        parts.append(("dlg" if t.startswith("—") else "narr", t))
+        parts.append(("dlg" if t.startswith(("—", "–")) else "narr", t))
     return parts or [("narr", para)]
 
 
@@ -232,7 +232,10 @@ def prefer_elderly_female(narr_ctx: str) -> bool:
 
 
 def has_dialogue(text: str) -> bool:
-    return any(p.strip().startswith("—") or "—" in p for p in text.split("\n"))
+    return any(
+        p.strip().startswith(("—", "–")) or "—" in p or "–" in p
+        for p in text.split("\n")
+    )
 
 
 def cast_story(text: str) -> tuple[str, list[tuple[str, str]], str]:
@@ -261,7 +264,7 @@ def cast_story(text: str) -> tuple[str, list[tuple[str, str]], str]:
             g = "M"
         key_prefix = g
         # Stabilize by first ~40 folded chars of spoken text
-        spoken = fold_az(re.sub(r"^—\s*", "", bit))[:40]
+        spoken = fold_az(re.sub(r"^[—–]\s*", "", bit))[:40]
         key = f"{key_prefix}:{spoken}"
         # Also group by gender turn order if similar speaker unknown
         if key not in assigned:
@@ -282,7 +285,7 @@ def cast_story(text: str) -> tuple[str, list[tuple[str, str]], str]:
         para = para.strip()
         if not para:
             continue
-        if "—" not in para:
+        if "—" not in para and "–" not in para:
             segs.append((VOICE_TURAL, para))
             recent_narr = (recent_narr + " " + para)[-400:]
             continue

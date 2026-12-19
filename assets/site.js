@@ -14,8 +14,8 @@ window.__BIRINCI_STORY_ICONS__ = {"text": "<svg class=\"tools-bar__glyph\" viewB
   )
     .toLowerCase()
     .split(/[-_]/)[0];
-  // Master switch: story Listen chrome exists. Per-language visibility comes from
-  // i18n `show_audio_controls` (AZ + DE today). CSS key: html.audio-buttons-enabled.
+  // Master switch: story Audio chrome is shown for every story language.
+  // Playback stays available only when that story has an MP3 (AZ + DE today).
   const AUDIO_CONTROLS_ENABLED = true;
   // Dev in-page story edit. Keep the implementation below, but hide the UI
   // unless this flag (or an explicit window.__BIRINCI_EDIT_MODE__) is on.
@@ -28,11 +28,45 @@ window.__BIRINCI_STORY_ICONS__ = {"text": "<svg class=\"tools-bar__glyph\" viewB
     window.__BIRINCI_EDIT_MODE__ === "1";
   window.__BIRINCI_AUDIO_CONTROLS_ENABLED__ = AUDIO_CONTROLS_ENABLED;
   window.__BIRINCI_DEV_STORY_EDIT_ENABLED__ = DEV_STORY_EDIT_ENABLED;
-  const resolveShowAudioControls = () => {
-    if (!AUDIO_CONTROLS_ENABLED) return false;
-    const live = window.__BIRINCI_I18N__ || I18N || {};
-    if (typeof live.show_audio_controls === "boolean") return live.show_audio_controls;
-    return PAGE_LANG === "az";
+  const resolveShowAudioControls = () => AUDIO_CONTROLS_ENABLED;
+  const storyStemHasMp3 = (stem) => {
+    const id = String(stem || "").trim();
+    if (!id) return false;
+    const story =
+      document.querySelector('article.story[data-stem="' + id.replace(/"/g, "") + '"]') ||
+      document.getElementById(id);
+    return !!(story && story.getAttribute("data-audio"));
+  };
+  const storyButtonHasMp3 = (btn) => {
+    if (!btn || !btn.getAttribute) return false;
+    if (btn.hasAttribute("data-discovery-tts") || btn.hasAttribute("data-article-tts")) return false;
+    if (btn.hasAttribute("data-tools-play-visible")) {
+      return !!document.querySelector("article.story[data-audio]");
+    }
+    const story = btn.closest && btn.closest("article.story");
+    if (story && story.getAttribute("data-audio")) return true;
+    const stem =
+      (btn.getAttribute("data-story-stem") || "").trim() ||
+      ((story && (story.getAttribute("data-stem") || story.id)) || "").trim();
+    return storyStemHasMp3(stem);
+  };
+  const setStoryAudioControl = (el, available) => {
+    if (!el || !el.setAttribute) return;
+    el.hidden = false;
+    el.removeAttribute("hidden");
+    el.removeAttribute("aria-hidden");
+    if (available) {
+      el.removeAttribute("data-audio-missing");
+      if (el.getAttribute("data-audio-lock") === "1") return;
+      el.removeAttribute("disabled");
+      el.removeAttribute("aria-disabled");
+      el.removeAttribute("tabindex");
+      return;
+    }
+    el.setAttribute("data-audio-missing", "1");
+    el.setAttribute("disabled", "");
+    el.setAttribute("aria-disabled", "true");
+    el.setAttribute("tabindex", "-1");
   };
   const resolveShowDiscoveryListen = () => {
     if (!AUDIO_CONTROLS_ENABLED) return false;
@@ -169,7 +203,11 @@ window.__BIRINCI_STORY_ICONS__ = {"text": "<svg class=\"tools-bar__glyph\" viewB
     scope.querySelectorAll(AUDIO_CHROME_GROUP_SEL).forEach((el) => {
       // Never hide image/text control groups (audio lives in its own group).
       if (el.querySelector("[data-images-mode], [data-texts-mode]")) return;
-      if (show) {
+      const discoveryOnly =
+        el.querySelector("[data-discovery-tts], [data-article-tts]") &&
+        !el.querySelector("[data-story-tts]:not([data-discovery-tts]):not([data-article-tts])");
+      const visible = discoveryOnly ? SHOW_DISCOVERY_LISTEN : show;
+      if (visible) {
         el.hidden = false;
         el.removeAttribute("hidden");
         el.removeAttribute("aria-hidden");
@@ -180,7 +218,15 @@ window.__BIRINCI_STORY_ICONS__ = {"text": "<svg class=\"tools-bar__glyph\" viewB
       }
     });
     scope.querySelectorAll(AUDIO_CHROME_BTN_SEL).forEach((el) => {
-      setAudioButtonEnabled(el, show);
+      if (el.hasAttribute("data-discovery-tts") || el.hasAttribute("data-article-tts")) {
+        setAudioButtonEnabled(el, SHOW_DISCOVERY_LISTEN);
+        return;
+      }
+      if (!show) {
+        setAudioButtonEnabled(el, false);
+        return;
+      }
+      setStoryAudioControl(el, storyButtonHasMp3(el));
     });
   };
   const liveI18n = () => window.__BIRINCI_I18N__ || I18N;
@@ -1733,7 +1779,7 @@ window.__BIRINCI_STORY_ICONS__ = {"text": "<svg class=\"tools-bar__glyph\" viewB
       btn.title = listen;
       btn.setAttribute("aria-label", listen);
       btn.innerHTML = STORY_ICONS.listen;
-      setAudioButtonEnabled(btn, SHOW_AUDIO_CONTROLS);
+      setStoryAudioControl(btn, storyStemHasMp3(stem));
       card.appendChild(btn);
     });
     normalizeStoryAudioChrome(document);
@@ -2874,7 +2920,12 @@ window.__BIRINCI_STORY_ICONS__ = {"text": "<svg class=\"tools-bar__glyph\" viewB
           } catch (_) {}
           pushGlobeLang();
         };
-        frame.addEventListener("load", pushCompareSeed);
+        frame.addEventListener("load", () => {
+          pushCompareSeed();
+          if (typeof window.__birinciSyncAudioButtonLock === "function") {
+            window.__birinciSyncAudioButtonLock();
+          }
+        });
         window.setTimeout(pushCompareSeed, 0);
         window.setTimeout(pushCompareSeed, 250);
       }
@@ -8272,6 +8323,7 @@ window.__BIRINCI_STORY_ICONS__ = {"text": "<svg class=\"tools-bar__glyph\" viewB
 
     let activeBtn = null;
     let activeStem = "";
+    let activeAudioLang = "";
     let utterance = null;
     let audioPlayer = null;
     let suppressError = false;
@@ -8372,7 +8424,8 @@ window.__BIRINCI_STORY_ICONS__ = {"text": "<svg class=\"tools-bar__glyph\" viewB
     const syncTtsPairUi = (btn, state) => {
       const stem = stemFor(btn) || activeStem;
       const roots = new Set();
-      buttonsForStem(stem, btn).forEach((el) => {
+      const pageOwnsAudio = !activeAudioLang || activeAudioLang === PAGE_LANG;
+      if (pageOwnsAudio) buttonsForStem(stem, btn).forEach((el) => {
         const root = el.closest(".tools-bar__views") || el.parentElement;
         if (root) roots.add(root);
       });
@@ -8506,10 +8559,94 @@ window.__BIRINCI_STORY_ICONS__ = {"text": "<svg class=\"tools-bar__glyph\" viewB
       }
     };
 
+    const AUDIO_LOCK_SEL =
+      "[data-story-tts], [data-discovery-tts], [data-article-tts], [data-tools-play-visible], [data-lightbox-tts], .cat-card__listen";
+
+    const compareFrameWindow = () => {
+      const frame = document.querySelector("#story-compare-overlay iframe.story-compare-overlay__frame");
+      try {
+        return frame && frame.contentWindow ? frame.contentWindow : null;
+      } catch (_) {
+        return null;
+      }
+    };
+
+    let speechSession = false;
+
+    const audioSessionLocked = () => {
+      if (!playerShell || playerShell.hidden) return false;
+      if (speechSession) return true;
+      if (audioPlayer && audioPlayer.ended && !queueActive) return false;
+      return true;
+    };
+
+    const audioSessionUi = () => {
+      if (!playerShell || playerShell.hidden || !activeStem) return "idle";
+      if (speechSession) {
+        if (window.speechSynthesis && window.speechSynthesis.paused) return "paused";
+        return "playing";
+      }
+      if (audioPlayer && audioPlayer.ended && !queueActive) return "idle";
+      if (isActivelyPlaying()) return "playing";
+      if (isPausedPlayback()) return "paused";
+      return "idle";
+    };
+
+    const buttonIsActiveAudioControl = (btn) => {
+      if (!btn || !activeStem) return false;
+      if (btn.hasAttribute("data-tools-play-visible")) return !!queueActive;
+      const stem = stemFor(btn);
+      if (!stem || stem !== activeStem) return false;
+      const lang = (btn.getAttribute("data-lang") || PAGE_LANG || "").toLowerCase();
+      return !activeAudioLang || lang === activeAudioLang;
+    };
+
+    const setAudioLock = (btn, locked) => {
+      if (!btn) return;
+      if (locked) {
+        btn.setAttribute("data-audio-lock", "1");
+        btn.setAttribute("disabled", "");
+        btn.setAttribute("aria-disabled", "true");
+        return;
+      }
+      if (btn.getAttribute("data-audio-lock") !== "1") return;
+      btn.removeAttribute("data-audio-lock");
+      btn.removeAttribute("disabled");
+      btn.removeAttribute("aria-disabled");
+    };
+
+    const syncAudioButtonLock = () => {
+      const locked = audioSessionLocked();
+      document.querySelectorAll(AUDIO_LOCK_SEL).forEach((btn) => {
+        if (btn.hidden || btn.getAttribute("aria-hidden") === "true") return;
+        if (btn.getAttribute("data-audio-missing") === "1") {
+          btn.setAttribute("disabled", "");
+          btn.setAttribute("aria-disabled", "true");
+          return;
+        }
+        const keep = !locked || buttonIsActiveAudioControl(btn);
+        setAudioLock(btn, !keep);
+      });
+      const frameWin = compareFrameWindow();
+      if (frameWin && typeof frameWin.__birinciApplyCompareAudioState === "function") {
+        try {
+          frameWin.__birinciApplyCompareAudioState({
+            locked,
+            activeStem,
+            activeLang: activeAudioLang || PAGE_LANG,
+            ui: audioSessionUi(),
+          });
+        } catch (_) {}
+      }
+    };
+
+    window.__birinciSyncAudioButtonLock = syncAudioButtonLock;
+
     const notifyAudioPlayer = (detail) => {
       try {
         document.dispatchEvent(new CustomEvent("birinci:audio-player-change", { detail }));
       } catch (_) {}
+      syncAudioButtonLock();
     };
 
     const hidePlayerShell = () => {
@@ -8528,6 +8665,7 @@ window.__BIRINCI_STORY_ICONS__ = {"text": "<svg class=\"tools-bar__glyph\" viewB
       document.body.classList.add("audio-player-open");
       syncAudioPlayerInset();
       window.requestAnimationFrame(syncAudioPlayerInset);
+      syncAudioButtonLock();
     };
 
     const clearActive = () => {
@@ -8594,16 +8732,31 @@ window.__BIRINCI_STORY_ICONS__ = {"text": "<svg class=\"tools-bar__glyph\" viewB
       );
     };
 
+    const releaseAudioControlFocus = () => {
+      const el = document.activeElement;
+      if (!el || typeof el.blur !== "function" || el === document.body) return;
+      const storyControl =
+        el.closest &&
+        el.closest(
+          "[data-story-tts], [data-discovery-tts], [data-article-tts], [data-tools-play-visible], [data-lightbox-tts], .cat-card__listen"
+        );
+      const playerControl = playerShell && playerShell.contains(el);
+      if (storyControl || playerControl) el.blur();
+    };
+
     const closePlayer = () => {
       const btn = activeBtn;
       const stem = activeStem;
+      releaseAudioControlFocus();
       clearQueue({ keepTrack: false });
       hidePlayerShell();
+      speechSession = false;
       stopCurrentMedia();
       const probe = btn || idleProbeForStem(stem);
       if (probe) syncTtsPairUi(probe, "idle");
       activeBtn = null;
       activeStem = "";
+      activeAudioLang = "";
       utterance = null;
       updatePlayButton(false);
       updateProgressUi();
@@ -9191,6 +9344,7 @@ window.__BIRINCI_STORY_ICONS__ = {"text": "<svg class=\"tools-bar__glyph\" viewB
         if (activeBtn) markPlaying(activeBtn, true);
         else updatePlayButton(true);
         syncPlayVisibleButton();
+        syncAudioButtonLock();
       });
       audioPlayer.addEventListener("pause", () => {
         if (playerShell && playerShell.hidden) {
@@ -9201,21 +9355,26 @@ window.__BIRINCI_STORY_ICONS__ = {"text": "<svg class=\"tools-bar__glyph\" viewB
         if (audioPlayer && !audioPlayer.ended && activeBtn) syncPausedUi(activeBtn);
         updatePlayButton(false);
         syncPlayVisibleButton();
+        syncAudioButtonLock();
       });
       audioPlayer.addEventListener("ended", () => {
         updatePlayButton(false);
         updateProgressUi();
         if (queueActive) {
           if (typeof window.__birinciQueueAdvance === "function") window.__birinciQueueAdvance();
+          syncAudioButtonLock();
           return;
         }
         notifyAudioPlayer({ open: !playerShell.hidden, playing: false, ended: true, stem: activeStem });
+        releaseAudioControlFocus();
         if (playerShell && playerShell.hidden) {
           syncPlayVisibleButton();
+          syncAudioButtonLock();
           return;
         }
         if (activeBtn) syncPausedUi(activeBtn);
         syncPlayVisibleButton();
+        syncAudioButtonLock();
       });
       audioPlayer.addEventListener("error", () => {
         if (suppressError) return;
@@ -9298,6 +9457,7 @@ window.__BIRINCI_STORY_ICONS__ = {"text": "<svg class=\"tools-bar__glyph\" viewB
 
       activeBtn = btn;
       activeStem = stem || stemFor(btn);
+      if (!activeAudioLang) activeAudioLang = PAGE_LANG;
       startGuardUntil = Date.now() + 450;
       showNote(btn, "");
       if (playerEls.title) {
@@ -9633,13 +9793,17 @@ window.__BIRINCI_STORY_ICONS__ = {"text": "<svg class=\"tools-bar__glyph\" viewB
         if (!AUDIO_CONTROLS_ENABLED || !SHOW_AUDIO_CONTROLS) return;
         event.preventDefault();
         event.stopPropagation();
+        if (playVisibleBtn.disabled || !storyButtonHasMp3(playVisibleBtn)) return;
+        if (audioSessionLocked() && !buttonIsActiveAudioControl(playVisibleBtn)) return;
         const mode = playVisibleBtn.getAttribute("data-tts-mode") || "listen";
         if (mode === "stop") {
           stopSpeech();
           syncPlayVisibleButton();
+          releaseAudioControlFocus();
           return;
         }
         playVisible();
+        releaseAudioControlFocus();
         return;
       }
       const btn = event.target.closest("[data-story-tts], [data-discovery-tts]");
@@ -9650,6 +9814,9 @@ window.__BIRINCI_STORY_ICONS__ = {"text": "<svg class=\"tools-bar__glyph\" viewB
       if (Date.now() < ignoreClicksUntil) return;
       if (!SHOW_DISCOVERY_LISTEN && btn.hasAttribute("data-discovery-tts")) return;
       if (!SHOW_AUDIO_CONTROLS && !btn.hasAttribute("data-discovery-tts")) return;
+      if (!btn.hasAttribute("data-discovery-tts") && (btn.disabled || !storyButtonHasMp3(btn))) return;
+      if (audioSessionLocked() && !buttonIsActiveAudioControl(btn)) return;
+      activeAudioLang = PAGE_LANG;
 
       if (btn.hasAttribute("data-discovery-tts") && !stemFor(btn) && !btn.closest("article.inventions-entry")) {
         const current = currentDiscoveryEntry();
@@ -9687,14 +9854,17 @@ window.__BIRINCI_STORY_ICONS__ = {"text": "<svg class=\"tools-bar__glyph\" viewB
         if (idx >= 0) {
           if (same && isPausedPlayback()) {
             resumeCurrent();
+            releaseAudioControlFocus();
             return;
           }
           if (same && isActivelyPlaying()) return;
           if (same && !isActivelyPlaying()) {
             resumeCurrent();
+            releaseAudioControlFocus();
             return;
           }
           playQueueIndex(idx, { scroll: true });
+          releaseAudioControlFocus();
           return;
         }
         clearQueue({ keepTrack: false });
@@ -9703,15 +9873,18 @@ window.__BIRINCI_STORY_ICONS__ = {"text": "<svg class=\"tools-bar__glyph\" viewB
       if (audioSrc) {
         ensurePlayer();
         playAudioStory(btn, audioSrc, story);
+        releaseAudioControlFocus();
         return;
       }
 
       if (same && isPausedPlayback()) {
         resumeCurrent();
+        releaseAudioControlFocus();
         return;
       }
       if (same && isActivelyPlaying()) return;
       speakStory(btn);
+      releaseAudioControlFocus();
     });
 
     document.addEventListener(
@@ -9737,6 +9910,57 @@ window.__BIRINCI_STORY_ICONS__ = {"text": "<svg class=\"tools-bar__glyph\" viewB
       },
       true
     );
+
+    window.__birinciHandleCompareAudio = (payload) => {
+      const info = payload || {};
+      const lang = String(info.lang || "").toLowerCase();
+      const stem = String(info.stem || "").trim();
+      const mode = String(info.mode || "listen");
+      if (!stem || !lang) return;
+      const same =
+        activeStem === stem &&
+        (activeAudioLang || PAGE_LANG) === lang &&
+        playerShell &&
+        !playerShell.hidden;
+      if (audioSessionLocked() && !same) return;
+      if (mode === "stop") {
+        if (same) closePlayer();
+        return;
+      }
+      if (same && isPausedPlayback()) {
+        resumeCurrent();
+        syncAudioButtonLock();
+        return;
+      }
+      if (same && isActivelyPlaying()) return;
+      if (lang !== "az" && lang !== "de") return;
+      const versionNode = document.querySelector("[data-audio-version]");
+      const sampleAudio = document.querySelector("article.story[data-audio]");
+      const sampleMatch =
+        sampleAudio && String(sampleAudio.getAttribute("data-audio") || "").match(/[?&]v=([^&]+)/);
+      const audioVersion =
+        (versionNode && versionNode.getAttribute("data-audio-version")) ||
+        (sampleMatch && sampleMatch[1]) ||
+        "audio4";
+      const src = new URL(
+        "/" + lang + "/wisdom-stories/audio/" + encodeURIComponent(stem) + ".mp3?v=" + encodeURIComponent(audioVersion),
+        window.location.origin
+      ).href;
+      activeAudioLang = lang;
+      openPlayer({
+        btn: null,
+        src,
+        title: String(info.title || "").trim() || stem,
+        stem,
+      });
+      syncAudioButtonLock();
+    };
+
+    window.addEventListener("message", (event) => {
+      if (event.origin !== window.location.origin) return;
+      const data = event.data || {};
+      if (data.type === "birinci:compare-audio") window.__birinciHandleCompareAudio(data);
+    });
 
     window.addEventListener("beforeunload", stopSpeech);
   };
@@ -10001,7 +10225,7 @@ window.__BIRINCI_STORY_ICONS__ = {"text": "<svg class=\"tools-bar__glyph\" viewB
         if (label) label.textContent = audio;
         if (views) views.setAttribute("aria-label", audio);
         ttsWrap.querySelectorAll("[data-story-tts], [data-lightbox-tts]").forEach((el) => {
-          setAudioButtonEnabled(el, SHOW_AUDIO_CONTROLS);
+          setStoryAudioControl(el, SHOW_AUDIO_CONTROLS && storyButtonHasMp3(el));
         });
       }
       ttsBtns.forEach((el) => {
@@ -11672,6 +11896,9 @@ window.__BIRINCI_STORY_ICONS__ = {"text": "<svg class=\"tools-bar__glyph\" viewB
   }
   try {
     hideAudioChrome();
+    if (typeof window.__birinciSyncAudioButtonLock === "function") {
+      window.__birinciSyncAudioButtonLock();
+    }
   } catch (err) {
     console.error("hideAudioChrome failed", err);
   }

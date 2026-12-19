@@ -218,13 +218,77 @@
     ).href;
   };
 
+  const RECORDED_AUDIO_LANGS = { az: 1, de: 1 };
+  const AUDIO_UI = {
+    az: { label: "Audio", listen: "Mətni dinlə", stop: "Dayandır" },
+    de: { label: "Audio", listen: "Anhören", stop: "Stoppen" },
+    en: { label: "Audio", listen: "Listen", stop: "Stop" },
+    ru: { label: "Audio", listen: "Слушать", stop: "Стоп" },
+    ky: { label: "Audio", listen: "Текстти угуу", stop: "Токтотуу" },
+  };
+
+  const columnHasAudio = (code, story) => {
+    if (!AUDIO_UI[code]) return false;
+    return !!(story && story.stem);
+  };
+
+  const columnAudioHtml = (code, story, ctx) => {
+    const ui = AUDIO_UI[code];
+    const icons = (ctx && ctx.VIEW_ICONS) || {};
+    const stem = (story && story.stem) || (ctx && ctx.state && ctx.state.stem) || "";
+    if (!columnHasAudio(code, story) || !ui) {
+      return "";
+    }
+    const label = escapeHtml(ui.label);
+    const listen = escapeHtml(ui.listen);
+    const stop = escapeHtml(ui.stop);
+    const stemAttr = escapeHtml(stem);
+    const missing = !RECORDED_AUDIO_LANGS[code];
+    const disabledAttrs = missing ? ' disabled aria-disabled="true" data-audio-missing="1" tabindex="-1"' : "";
+    return (
+      '<div class="sc-col__audio story__action-group story__action-group--audio" data-sc-audio-slot>' +
+      '<span class="tools-bar__label">' +
+      label +
+      "</span>" +
+      '<div class="tools-bar__views" role="group" aria-label="' +
+      label +
+      '">' +
+      '<button type="button" class="story-tts tools-bar__view-btn tools-bar__view-btn--icon" data-sc-tts="listen" data-lang="' +
+      escapeHtml(code) +
+      '" data-story-stem="' +
+      stemAttr +
+      '" aria-pressed="false" title="' +
+      listen +
+      '" aria-label="' +
+      listen +
+      '"' +
+      disabledAttrs +
+      ">" +
+      (icons.listen || "") +
+      "</button>" +
+      '<button type="button" class="story-tts tools-bar__view-btn tools-bar__view-btn--icon" data-sc-tts="stop" data-lang="' +
+      escapeHtml(code) +
+      '" data-story-stem="' +
+      stemAttr +
+      '" aria-pressed="true" title="' +
+      stop +
+      '" aria-label="' +
+      stop +
+      '"' +
+      disabledAttrs +
+      ">" +
+      (icons.stop || "") +
+      "</button>" +
+      "</div></div>"
+    );
+  };
+
   const audioUrl = (code, ctx) => {
-    if (window.__BIRINCI_AUDIO_CONTROLS_ENABLED__ !== true) return "";
     const story = ctx.state.byLang[code];
     const stem = (story && story.stem) || ctx.state.stem;
-    if (!stem) return "";
+    if (!RECORDED_AUDIO_LANGS[code] || !stem) return "";
     return new URL(
-      "../../" + code + "/wisdom-stories/audio/" + stem + ".mp3" + ctx.assetQuery(),
+      "../../" + code + "/wisdom-stories/audio/" + stem + ".mp3?v=audio4",
       window.location.href
     ).href;
   };
@@ -476,6 +540,7 @@
         "</p>"
       : "";
     const title = (story && story.title) || "";
+    const audioHtml = columnAudioHtml(code, story, ctx);
     const showImage = !!(story && story.stem && story.hasImage !== false);
     const alt = (code === "de" ? "Illustration zu „{title}“" : tUi("illustration_alt", "{title} illustration")).replace(
       "{title}",
@@ -517,6 +582,7 @@
       '<h2 class="sc-col__title">' +
       escapeHtml(title || "—") +
       "</h2>" +
+      audioHtml +
       "</div>" +
       '<div class="sc-col__prose">' +
       bodyHtml +
