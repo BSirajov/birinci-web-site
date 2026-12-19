@@ -1,0 +1,292 @@
+{
+  "stories": 256,
+  "missing_mp3": [],
+  "tiny_mp3": [],
+  "bad_duration": [],
+  "slow_pace": [],
+  "fast_pace": [],
+  "cast_issues": [
+    {
+      "stem": "father-and-son",
+      "mode": "dual",
+      "note": "Lana Weiss + Otto",
+      "issues": [
+        {
+          "type": "female_attr_male_voice",
+          "voice": "Otto",
+          "quote": "„Wenn du wusstest, wo er ist, warum hast du es mir verschwiegen? Seit wann weißt du es?“",
+          "ctx": "n erstarrte. Seine Mutter antwortete nicht. Sie umarmte ihn noch einmal und ging. Zu Hause fragte sie ihren Mann sofort:"
+        },
+        {
+          "type": "female_attr_male_voice",
+          "voice": "Otto",
+          "quote": "„Seit dem Tag, an dem er gegangen ist. Manchmal bin ich mittags an der Werkstatt vorbeigeg",
+          "ctx": "twortete nicht. Sie umarmte ihn noch einmal und ging. Zu Hause fragte sie ihren Mann sofort: Dem Vater kamen die Tränen."
+        },
+        {
+          "type": "female_attr_male_voice",
+          "voice": "Otto",
+          "quote": "„Warum bist du dann nicht zu ihm gegangen und hast mit ihm gesprochen?“",
+          "ctx": "twortete nicht. Sie umarmte ihn noch einmal und ging. Zu Hause fragte sie ihren Mann sofort: Dem Vater kamen die Tränen."
+        },
+        {
+          "type": "female_attr_male_voice",
+          "voice": "Otto",
+          "quote": "„Mein Stolz ließ es nicht zu. Ich dachte, er müsse den ersten Schritt machen … Dabei habe ",
+          "ctx": "umarmte ihn noch einmal und ging. Zu Hause fragte sie ihren Mann sofort: Dem Vater kamen die Tränen. Er senkte den Kopf."
+        }
+      ]
+    },
+    {
+      "stem": "fish-shop",
+      "mode": "multi",
+      "note": "Lisa + Martin Jung + Otto",
+      "issues": [
+        {
+          "type": "female_cue_male_voice",
+          "voice": "Otto",
+          "quote": "„Dann bitte vier Kilo. Zwei für meine Familie und zwei für die Dame.“",
+          "ctx": "a trat eine ältere Frau in einem abgetragenen Mantel zögernd zu ihm. Ohne zu zögern, wandte er sich an den Fischhändler."
+        },
+        {
+          "type": "female_cue_male_voice",
+          "voice": "Otto",
+          "quote": "„Haben Sie Brot zu Hause?“",
+          "ctx": "inem abgetragenen Mantel zögernd zu ihm. Ohne zu zögern, wandte er sich an den Fischhändler. Anschließend fragte er sie:"
+        }
+      ]
+    },
+    {
+      "stem": "five-more-minutes",
+      "mode": "dual",
+      "note": "Lana Weiss + Otto",
+      "issues": [
+        {
+          "type": "male_attr_female_voice",
+          "voice": "Lana Weiss",
+          "quote": "„Es geht um mehr als Geduld“",
+          "ctx": "uten, und sein Vater lächelte und nickte. , sagte die Frau anerkennend. Ein trauriges Lächeln huschte über sein Gesicht."
+        }
+      ]
+    },
+    {
+      "stem": "flower-of-honesty",
+      "mode": "multi",
+      "note": "Lana Weiss + Martin Jung + Otto",
+      "issues": [
+        {
+          "type": "female_attr_male_voice",
+          "voice": "Otto",
+          "quote": "„Kommt in sechs Monaten mit der Blume zurück, die daraus gewachsen ist. Diejenige, die mir",
+          "ctx": "en Tag füllte sich der Palastsaal mit jungen Frauen in prächtigen Kleidern. Der Prinz gab jeder einen Samen. , sagte er."
+        },
+        {
+          "type": "female_attr_male_voice",
+          "voice": "Otto",
+          "quote": "„Ich habe meine Wahl getroffen.“",
+          "ctx": "r ihr stehen blieb, fragte er: , antwortete sie. Der Prinz hörte aufmerksam zu. Dann wandte er sich an die Versammelten:"
+        },
+        {
+          "type": "female_attr_male_voice",
+          "voice": "Otto",
+          "quote": "„Aber sie hat doch gar keine Blume!“",
+          "ctx": "r sich an die Versammelten: Er zeigte auf die junge Frau mit dem leeren Topf. Ein erstauntes Raunen ging durch den Saal."
+        },
+        {
+          "type": "female_attr_male_voice",
+          "voice": "Otto",
+          "quote": "„Keiner der Samen, die ich euch gegeben habe, konnte keimen“",
+          "ctx": "r sich an die Versammelten: Er zeigte auf die junge Frau mit dem leeren Topf. Ein erstauntes Raunen ging durch den Saal."
+        },
+        {
+          "type": "female_attr_male_voice",
+          "voice": "Otto",
+          "quote": "„Diese junge Frau hatte den Mut, mir das Ergebnis unverfälscht zu zeigen. Sie hat mir die ",
+          "ctx": "lten: Er zeigte auf die junge Frau mit dem leeren Topf. Ein erstauntes Raunen ging durch den Saal. , erklärte der Prinz."
+        }
+      ]
+    },
+    {
+      "stem": "hayats-life-story",
+      "mode": "multi",
+      "note": "Lana Weiss + Lisa + Otto",
+      "issues": [
+        {
+          "type": "male_attr_female_voice",
+          "voice": "Lisa",
+          "quote": "„Hayat, mein wunderschönes Mädchen, ich …“",
+          "ctx": "te ich als Erste in meiner Klasse lesen. Schließlich wartete Mutters Brief auf mich. Meine Hälfte begann mit den Worten:"
+        },
+        {
+          "type": "young_cue_elderly_voice",
+          "voice": "Lisa",
+          "quote": "„Schlag Hayat nicht! Sie spielt mit uns und erzählt uns Geschichten!“",
+          "ctx": "ochen: Welcher erwachsene Mann nennt ein fünfzehnjähriges Mädchen seine Frau? Die Kinder klammerten sich an seine Beine."
+        },
+        {
+          "type": "female_attr_male_voice",
+          "voice": "Otto",
+          "quote": "„Dann nennen wir sie Masal. Das bedeutet Märchen“",
+          "ctx": "wurde Lehrerin und heiratete. Als ihre Tochter geboren wurde, wollte sie sie Hayat nennen. Ich bat sie, es nicht zu tun."
+        },
+        {
+          "type": "male_attr_female_voice",
+          "voice": "Lisa",
+          "quote": "„Wenn ein Tier Angst hat, erzähle ich ihm eine Geschichte“",
+          "ctx": "sie Hayat nennen. Ich bat sie, es nicht zu tun. , sagte sie. So bekam meine Enkelin ihren Namen. Zehra wurde Tierärztin."
+        },
+        {
+          "type": "young_cue_elderly_voice",
+          "voice": "Lisa",
+          "quote": "„Wenn ein Tier Angst hat, erzähle ich ihm eine Geschichte“",
+          "ctx": "sie Hayat nennen. Ich bat sie, es nicht zu tun. , sagte sie. So bekam meine Enkelin ihren Namen. Zehra wurde Tierärztin."
+        },
+        {
+          "type": "young_cue_elderly_voice",
+          "voice": "Lisa",
+          "quote": "„Meine Stimme beruhigt es.“",
+          "ctx": "bat sie, es nicht zu tun. , sagte sie. So bekam meine Enkelin ihren Namen. Zehra wurde Tierärztin. , sagte sie lächelnd."
+        }
+      ]
+    },
+    {
+      "stem": "pair-of-boots",
+      "mode": "dual",
+      "note": "Lana Weiss + Otto",
+      "issues": [
+        {
+          "type": "female_attr_male_voice",
+          "voice": "Otto",
+          "quote": "„Du hast doch eine schöne Lösung gefunden! Warum weinst du denn?“",
+          "ctx": "nen nicht zurückhalten. Als die Lehrerin ihrem Mann am Abend davon erzählte, kamen ihr die Tränen. Verwundert fragte er:"
+        },
+        {
+          "type": "male_attr_female_voice",
+          "voice": "Lana Weiss",
+          "quote": "„Später habe ich auch die übrigen Zettel geöffnet. Keines der anderen Kinder hatte seinen ",
+          "ctx": "halten. Als die Lehrerin ihrem Mann am Abend davon erzählte, kamen ihr die Tränen. Verwundert fragte er: Sie antwortete:"
+        }
+      ]
+    },
+    {
+      "stem": "price-of-a-miracle",
+      "mode": "dual",
+      "note": "Lana Weiss + Otto",
+      "issues": [
+        {
+          "type": "female_attr_male_voice",
+          "voice": "Otto",
+          "quote": "„Einen Dollar und elf Cent … Was für ein schöner Zufall! Genau so viel kostet das Wunder, ",
+          "ctx": "hekers. Er hatte zugehört und beugte sich nun zu Lisa hinunter. , antwortete sie. , sagte Lisa leise. Der Mann lächelte."
+        },
+        {
+          "type": "female_attr_male_voice",
+          "voice": "Otto",
+          "quote": "„Bring mich zu euch nach Hause. Ich möchte deinen Bruder sehen und mit deinen Eltern sprec",
+          "ctx": "ortete sie. , sagte Lisa leise. Der Mann lächelte. Er nahm ihr Geld entgegen, fasste sie behutsam an der Hand und sagte:"
+        }
+      ]
+    },
+    {
+      "stem": "raising-a-child",
+      "mode": "multi",
+      "note": "Lana Weiss + Martin Jung + Otto",
+      "issues": [
+        {
+          "type": "female_attr_male_voice",
+          "voice": "Martin Jung",
+          "quote": "„Einige Veränderungen im Verhalten Ihres Sohnes machen mir Sorgen. Er nimmt anderen Kinder",
+          "ctx": ". Dafür nahm er heimlich Sachen seiner Mitschüler, vertuschte seine Handlungen und log. Die Lehrerin rief die Mutter an."
+        },
+        {
+          "type": "female_attr_male_voice",
+          "voice": "Otto",
+          "quote": "„Ich kenne einen gütigen, weisen Mann. Sprechen Sie mit ihm. Vielleicht kann er Ihnen eine",
+          "ctx": "rer. Doch er war bereits weitergezogen. Als ein lebenserfahrener Nachbar die Ratlosigkeit der Eltern bemerkte, sagte er:"
+        },
+        {
+          "type": "male_attr_female_voice",
+          "voice": "Lana Weiss",
+          "quote": "„Lassen Sie mich Ihren Sohn im Laufe einer Woche einige Male treffen. Ich möchte ihn kenne",
+          "ctx": "bemerkte, sagte er: Die Mutter ging mit ihrem Sohn zu ihm und berichtete, was geschehen war. Der weise Mann schlug vor:"
+        },
+        {
+          "type": "male_attr_female_voice",
+          "voice": "Lana Weiss",
+          "quote": "„Ihr Sohn hat Angst, Fehler einzugestehen. Er glaubt, dass auf die Wahrheit unweigerlich e",
+          "ctx": "en war. Der weise Mann schlug vor: Nach dem zweiten Treffen bat er die Mutter zu einem Gespräch. Er wirkte sehr besorgt."
+        }
+      ]
+    },
+    {
+      "stem": "sacrificial-meat",
+      "mode": "dual",
+      "note": "Lisa + Otto",
+      "issues": [
+        {
+          "type": "female_cue_male_voice",
+          "voice": "Otto",
+          "quote": "„Die Nachbarn haben uns kein Fleisch gegeben.“",
+          "ctx": "uns ein schönes Fest zu wünschen. Sie hörte sofort, dass mich etwas bedrückte. , fragte sie besorgt. , sagte ich leise."
+        },
+        {
+          "type": "female_attr_male_voice",
+          "voice": "Otto",
+          "quote": "„Die Nachbarn haben uns kein Fleisch gegeben.“",
+          "ctx": "uns ein schönes Fest zu wünschen. Sie hörte sofort, dass mich etwas bedrückte. , fragte sie besorgt. , sagte ich leise."
+        }
+      ]
+    },
+    {
+      "stem": "sharing-the-burden",
+      "mode": "dual",
+      "note": "Lisa + Otto",
+      "issues": [
+        {
+          "type": "male_attr_female_voice",
+          "voice": "Lisa",
+          "quote": "„Wenn der Weg leichtfällt, liegt es am Weggefährten.“",
+          "ctx": "e fertige Decke sah, war sie sehr zufrieden.“ Wenn ich an diese Erinnerung meiner Mutter denke, verstehe ich den Spruch:"
+        }
+      ]
+    },
+    {
+      "stem": "spinach",
+      "mode": "single",
+      "note": "Otto (narration only — no dialogue)",
+      "issues": [
+        {
+          "type": "female_attr_male_voice",
+          "voice": "Otto",
+          "quote": "„Wenn ich groß bin, arbeite und eine Familie habe, kaufe ich niemals Spinat. In meinem Hau",
+          "ctx": "dem Tisch. Irgendwann hatte ich den Spinat so satt, dass ich ihn nicht mehr sehen konnte. Eines Tages sagte ich zu ihr:"
+        }
+      ]
+    },
+    {
+      "stem": "who-was-keeping-watch",
+      "mode": "dual",
+      "note": "Lana Weiss + Otto",
+      "issues": [
+        {
+          "type": "male_attr_female_voice",
+          "voice": "Lana Weiss",
+          "quote": "„Majestät, wir dachten, Ihr würdet wachen. Deshalb haben wir zu Hause so ruhig geschlafen.",
+          "ctx": "rzweifelt ging sie zum König, um sich zu beklagen. Nachdem er ihr zugehört hatte, fragte er empört: Die Frau antwortete:"
+        }
+      ]
+    }
+  ],
+  "ok_files": 256,
+  "modes": {
+    "single": 196,
+    "dual": 51,
+    "multi": 9
+  },
+  "voices_used": {
+    "Otto": 675,
+    "Martin Jung": 102,
+    "Lana Weiss": 57,
+    "Lisa": 25
+  }
+}

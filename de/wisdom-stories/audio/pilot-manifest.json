@@ -1,0 +1,40 @@
+[
+  {
+    "path": "de/wisdom-stories/audio/being-human.mp3",
+    "bytes": 1477110,
+    "voices": [
+      "Otto"
+    ],
+    "segments": 2,
+    "title_pause_s": 1.8,
+    "model": "eleven_v4",
+    "stem": "being-human",
+    "note": "Otto only — narration"
+  },
+  {
+    "path": "de/wisdom-stories/audio/three-questions.mp3",
+    "bytes": 1740000,
+    "voices": [
+      "Martin Jung",
+      "Otto"
+    ],
+    "segments": 17,
+    "title_pause_s": 1.8,
+    "model": "eleven_v4",
+    "stem": "three-questions",
+    "note": "Otto + Martin Jung — Diener = Martin"
+  },
+  {
+    "path": "de/wisdom-stories/audio/fish-shop.mp3",
+    "bytes": 2212707,
+    "voices": [
+      "Lisa",
+      "Otto"
+    ],
+    "segments": 20,
+    "title_pause_s": 1.8,
+    "model": "eleven_v4",
+    "stem": "fish-shop",
+    "note": "Otto + Lisa — ältere Frau = Lisa"
+  }
+]

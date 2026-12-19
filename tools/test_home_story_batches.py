@@ -89,7 +89,7 @@ def test_home_view_click_supersedes_inline_fallback():
     script = r"""
 const assert = require("node:assert/strict");
 let handler, calls=0, prevented=0, stopped=0;
-const button = {};
+const button = { getAttribute: (name) => name === "data-home-view" ? "list" : null };
 const bar = {contains: b => b === button};
 const onViewButton = () => calls++;
 const window = {addEventListener: (type, callback, capture) => {

@@ -1,0 +1,3386 @@
+{
+  "adversity-and-blessing": {
+    "bytes": 221978,
+    "chars": 172,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "adversity-and-blessing",
+    "title": "Leid und Segen",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "aging": {
+    "bytes": 229501,
+    "chars": 182,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "aging",
+    "title": "Mit den Jahren",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "albrecht-durer": {
+    "bytes": 2350644,
+    "chars": 2113,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "albrecht-durer",
+    "title": "Albrecht Dürer",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "alis-unreliable-rope": {
+    "bytes": 851425,
+    "chars": 755,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "alis-unreliable-rope",
+    "title": "An seinem Seil steigt man besser in keinen Brunnen",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "another-day": {
+    "bytes": 1272309,
+    "chars": 1127,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "another-day",
+    "title": "Wieder einen Tag gelebt …",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "ant-carrying-water": {
+    "bytes": 997293,
+    "chars": 913,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "ant-carrying-water",
+    "title": "Die Ameise mit dem Wassertropfen",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "appearances-can-be-deceptive": {
+    "bytes": 569716,
+    "chars": 502,
+    "mode": "dual",
+    "model": "eleven_v4",
+    "note": "Martin Jung + Otto",
+    "stem": "appearances-can-be-deceptive",
+    "title": "Der Schein kann trügen",
+    "title_pause": 1.8,
+    "voices": [
+      "Martin Jung",
+      "Otto"
+    ]
+  },
+  "audience-of-one": {
+    "bytes": 1015264,
+    "chars": 915,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "audience-of-one",
+    "title": "Der Redner und der Pferdepfleger",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "avoid-these-questions": {
+    "bytes": 922060,
+    "chars": 888,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "avoid-these-questions",
+    "title": "Vermeide diese Fragen",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "baklava": {
+    "bytes": 1702388,
+    "chars": 1602,
+    "mode": "multi",
+    "model": "eleven_v4",
+    "note": "Lana Weiss + Martin Jung + Otto",
+    "stem": "baklava",
+    "title": "Baklava",
+    "title_pause": 1.8,
+    "voices": [
+      "Lana Weiss",
+      "Martin Jung",
+      "Otto"
+    ]
+  },
+  "before-it-is-too-late": {
+    "bytes": 1034491,
+    "chars": 950,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "before-it-is-too-late",
+    "title": "Was bedeutet es, zu spät zu kommen?",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "before-you-marry": {
+    "bytes": 1933939,
+    "chars": 1861,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "before-you-marry",
+    "title": "Ratschläge für eine glückliche Ehe",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "begin-with-self-examination": {
+    "bytes": 592708,
+    "chars": 532,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "begin-with-self-examination",
+    "title": "Schau zuerst auf dich selbst",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "being-lonely": {
+    "bytes": 313929,
+    "chars": 226,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "being-lonely",
+    "title": "Einsam sein",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "believe-in-yourself": {
+    "bytes": 338171,
+    "chars": 259,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "believe-in-yourself",
+    "title": "Glaube an dich selbst",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "belling-the-cat": {
+    "bytes": 1003560,
+    "chars": 950,
+    "mode": "dual",
+    "model": "eleven_v4",
+    "note": "Martin Jung + Otto",
+    "stem": "belling-the-cat",
+    "title": "Wer hängt der Katze das Glöckchen um?",
+    "title_pause": 1.8,
+    "voices": [
+      "Martin Jung",
+      "Otto"
+    ]
+  },
+  "beyond-complaining": {
+    "bytes": 722275,
+    "chars": 650,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "beyond-complaining",
+    "title": "Vom Klagen zur Lösung",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "beyond-first-impressions": {
+    "bytes": 204006,
+    "chars": 162,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "beyond-first-impressions",
+    "title": "Jemandem begegnen und ihn kennenlernen",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "beyond-the-cotton-field": {
+    "bytes": 2875600,
+    "chars": 2694,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "beyond-the-cotton-field",
+    "title": "Der Weg zum Baumwollfeld",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "bookstore": {
+    "bytes": 1746275,
+    "chars": 1668,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "bookstore",
+    "title": "In der Buchhandlung",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "busy-but-unproductive": {
+    "bytes": 434302,
+    "chars": 365,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "busy-but-unproductive",
+    "title": "Hauptsache beschäftigt",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "butter-price-war": {
+    "bytes": 924143,
+    "chars": 819,
+    "mode": "multi",
+    "model": "eleven_v4",
+    "note": "Lisa + Martin Jung + Otto",
+    "stem": "butter-price-war",
+    "title": "Der Preiskampf",
+    "title_pause": 1.8,
+    "voices": [
+      "Lisa",
+      "Martin Jung",
+      "Otto"
+    ]
+  },
+  "call-the-shepherd": {
+    "bytes": 1251828,
+    "chars": 1195,
+    "mode": "dual",
+    "model": "eleven_v4",
+    "note": "Martin Jung + Otto",
+    "stem": "call-the-shepherd",
+    "title": "Man muss den Hirten rufen",
+    "title_pause": 1.8,
+    "voices": [
+      "Martin Jung",
+      "Otto"
+    ]
+  },
+  "can-a-broken-heart-love-again": {
+    "bytes": 436809,
+    "chars": 375,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "can-a-broken-heart-love-again",
+    "title": "Kann ein gebrochenes Herz wieder lieben?",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "candles-conversation": {
+    "bytes": 1444091,
+    "chars": 1400,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "candles-conversation",
+    "title": "Das Gespräch der Kerzen",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "changing-fortunes": {
+    "bytes": 217798,
+    "chars": 164,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "changing-fortunes",
+    "title": "Wendungen des Schicksals",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "choose-justice": {
+    "bytes": 402119,
+    "chars": 331,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "choose-justice",
+    "title": "Warum Unrecht, wenn es Gerechtigkeit gibt?",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "choose-your-confidant": {
+    "bytes": 207768,
+    "chars": 179,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "choose-your-confidant",
+    "title": "Nicht jedem sollte man seinen Kummer anvertrauen",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "choosing-friends": {
+    "bytes": 680062,
+    "chars": 644,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "choosing-friends",
+    "title": "Mit wem du keine Freundschaft schließen solltest",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "church-bell": {
+    "bytes": 847663,
+    "chars": 737,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "church-bell",
+    "title": "Die Kirchenglocke",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "communication": {
+    "bytes": 277985,
+    "chars": 241,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "communication",
+    "title": "Miteinander reden",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "compassion": {
+    "bytes": 2674562,
+    "chars": 2606,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "compassion",
+    "title": "Mitgefühl",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "compliment": {
+    "bytes": 3010597,
+    "chars": 2767,
+    "mode": "dual",
+    "model": "eleven_v4",
+    "note": "Lana Weiss + Otto",
+    "stem": "compliment",
+    "title": "Das Kompliment",
+    "title_pause": 1.8,
+    "voices": [
+      "Lana Weiss",
+      "Otto"
+    ]
+  },
+  "confidence-is-half-the-battle": {
+    "bytes": 1541475,
+    "chars": 1453,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "confidence-is-half-the-battle",
+    "title": "Erfolg beginnt mit Vertrauen",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "cost-of-indifference": {
+    "bytes": 2213553,
+    "chars": 2147,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "cost-of-indifference",
+    "title": "Wenn ich es nicht in den nächsten Tagen erledige, geht die Welt auch nicht unter",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "courage-to-act": {
+    "bytes": 2754810,
+    "chars": 2586,
+    "mode": "dual",
+    "model": "eleven_v4",
+    "note": "Martin Jung + Otto",
+    "stem": "courage-to-act",
+    "title": "Deutsch",
+    "title_pause": 1.8,
+    "voices": [
+      "Martin Jung",
+      "Otto"
+    ]
+  },
+  "credit-ledger": {
+    "bytes": 2570480,
+    "chars": 2451,
+    "mode": "multi",
+    "model": "eleven_v4",
+    "note": "Lana Weiss + Martin Jung + Otto",
+    "stem": "credit-ledger",
+    "title": "Das Schuldenbuch",
+    "title_pause": 1.8,
+    "voices": [
+      "Lana Weiss",
+      "Martin Jung",
+      "Otto"
+    ]
+  },
+  "dervishs-appearance": {
+    "bytes": 313929,
+    "chars": 277,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "dervishs-appearance",
+    "title": "Die Kleidung des Derwischs",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "dervishs-long-spoons": {
+    "bytes": 1531027,
+    "chars": 1438,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "dervishs-long-spoons",
+    "title": "Die Löffel des Derwischs",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "dervishs-robe": {
+    "bytes": 1424864,
+    "chars": 1372,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "dervishs-robe",
+    "title": "Das Gewand des Derwischs",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "devil-out-of-work": {
+    "bytes": 435555,
+    "chars": 355,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "devil-out-of-work",
+    "title": "Der arbeitslose Teufel",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "diderot-effect": {
+    "bytes": 1757561,
+    "chars": 1646,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "diderot-effect",
+    "title": "Der Diderot-Effekt",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "different-door": {
+    "bytes": 1307000,
+    "chars": 1268,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "different-door",
+    "title": "Die Tür, die sich nicht öffnet, ist vielleicht nicht deine",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "different-path": {
+    "bytes": 1606677,
+    "chars": 1494,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "different-path",
+    "title": "Ein anderer Weg",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "discussion-and-conflict": {
+    "bytes": 2096524,
+    "chars": 1954,
+    "mode": "dual",
+    "model": "eleven_v4",
+    "note": "Martin Jung + Otto",
+    "stem": "discussion-and-conflict",
+    "title": "Diskussion und Konflikt",
+    "title_pause": 1.8,
+    "voices": [
+      "Martin Jung",
+      "Otto"
+    ]
+  },
+  "do-not-deepen-anothers-pain": {
+    "bytes": 664597,
+    "chars": 639,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "do-not-deepen-anothers-pain",
+    "title": "Rühre nicht an die Wunde eines anderen",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "do-you-remember-me": {
+    "bytes": 2548756,
+    "chars": 2640,
+    "mode": "dual",
+    "model": "eleven_v4",
+    "note": "Martin Jung + Otto",
+    "stem": "do-you-remember-me",
+    "title": "Guten Tag, Herr Lehrer! Erinnern Sie sich an mich?",
+    "title_pause": 1.8,
+    "voices": [
+      "Martin Jung",
+      "Otto"
+    ]
+  },
+  "doctors-office": {
+    "bytes": 1413162,
+    "chars": 1415,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "doctors-office",
+    "title": "Beim Arzt",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "donkeys-law": {
+    "bytes": 1721615,
+    "chars": 1555,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "donkeys-law",
+    "title": "Das Gesetz des Esels",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "door-to-the-heart": {
+    "bytes": 881936,
+    "chars": 780,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "door-to-the-heart",
+    "title": "Das Licht des Universums",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "doorbell": {
+    "bytes": 1464571,
+    "chars": 1435,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "doorbell",
+    "title": "Der Klang der Türklingel …",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "draining-the-coffers": {
+    "bytes": 1364678,
+    "chars": 1303,
+    "mode": "dual",
+    "model": "eleven_v4",
+    "note": "Martin Jung + Otto",
+    "stem": "draining-the-coffers",
+    "title": "Die Schatzkammer leeren",
+    "title_pause": 1.8,
+    "voices": [
+      "Martin Jung",
+      "Otto"
+    ]
+  },
+  "dreaming": {
+    "bytes": 109129,
+    "chars": 68,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "dreaming",
+    "title": "Träumen",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "drinking-the-sherbet-of-martyrdom": {
+    "bytes": 512042,
+    "chars": 459,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "drinking-the-sherbet-of-martyrdom",
+    "title": "Der Trank des Märtyrertodes",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "dry-well": {
+    "bytes": 969289,
+    "chars": 923,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "dry-well",
+    "title": "Der ausgetrocknete Brunnen",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "early-marriage": {
+    "bytes": 1528518,
+    "chars": 1544,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "early-marriage",
+    "title": "Frühe Heirat",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "education-or-character": {
+    "bytes": 1322464,
+    "chars": 1225,
+    "mode": "dual",
+    "model": "eleven_v4",
+    "note": "Martin Jung + Otto",
+    "stem": "education-or-character",
+    "title": "Bildung oder Charakter?",
+    "title_pause": 1.8,
+    "voices": [
+      "Martin Jung",
+      "Otto"
+    ]
+  },
+  "elephant-and-the-rope": {
+    "bytes": 942122,
+    "chars": 856,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "elephant-and-the-rope",
+    "title": "Der Elefant und das Seil",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "empty-boat": {
+    "bytes": 1057478,
+    "chars": 994,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "empty-boat",
+    "title": "Auch dieses Boot ist leer",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "eraser-in-marriage": {
+    "bytes": 1697374,
+    "chars": 1614,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "eraser-in-marriage",
+    "title": "Ein Radiergummi in der Ehe",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "every-day-has-meaning": {
+    "bytes": 307242,
+    "chars": 254,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "every-day-has-meaning",
+    "title": "Jeder Tag hat seine Lektion",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "everyone-has-work-to-do": {
+    "bytes": 1151935,
+    "chars": 1077,
+    "mode": "dual",
+    "model": "eleven_v4",
+    "note": "Martin Jung + Otto",
+    "stem": "everyone-has-work-to-do",
+    "title": "Jeder hat seine Arbeit zu tun",
+    "title_pause": 1.8,
+    "voices": [
+      "Martin Jung",
+      "Otto"
+    ]
+  },
+  "everyone-is-equal-here": {
+    "bytes": 1979076,
+    "chars": 1919,
+    "mode": "dual",
+    "model": "eleven_v4",
+    "note": "Martin Jung + Otto",
+    "stem": "everyone-is-equal-here",
+    "title": "Bei uns zählt jeder gleich",
+    "title_pause": 1.8,
+    "voices": [
+      "Martin Jung",
+      "Otto"
+    ]
+  },
+  "facing-a-problem": {
+    "bytes": 320198,
+    "chars": 266,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "facing-a-problem",
+    "title": "Der Umgang mit einem Problem",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "fallen-teeth": {
+    "bytes": 807957,
+    "chars": 720,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "fallen-teeth",
+    "title": "Ausgefallene Zähne",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "fasting": {
+    "bytes": 980573,
+    "chars": 871,
+    "mode": "dual",
+    "model": "eleven_v4",
+    "note": "Martin Jung + Otto",
+    "stem": "fasting",
+    "title": "Fasten",
+    "title_pause": 1.8,
+    "voices": [
+      "Martin Jung",
+      "Otto"
+    ]
+  },
+  "father-and-son": {
+    "bytes": 3325740,
+    "chars": 3144,
+    "mode": "dual",
+    "model": "eleven_v4",
+    "note": "Lana Weiss + Otto",
+    "stem": "father-and-son",
+    "title": "Vater und Sohn",
+    "title_pause": 1.8,
+    "voices": [
+      "Lana Weiss",
+      "Otto"
+    ]
+  },
+  "fathers-advice": {
+    "bytes": 2715522,
+    "chars": 2574,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "fathers-advice",
+    "title": "Aus den Ratschlägen eines weisen Vaters an seinen Sohn",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "fathers-footsteps": {
+    "bytes": 288016,
+    "chars": 233,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "fathers-footsteps",
+    "title": "In den Fußstapfen des Vaters",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "festive-gift": {
+    "bytes": 382893,
+    "chars": 325,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "festive-gift",
+    "title": "Ein Geschenk zum Fest",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "fish-shop": {
+    "bytes": 2200593,
+    "chars": 2136,
+    "mode": "multi",
+    "model": "eleven_v4",
+    "note": "Lisa + Martin Jung + Otto",
+    "stem": "fish-shop",
+    "title": "Im Fischladen",
+    "title_pause": 1.8,
+    "voices": [
+      "Lisa",
+      "Martin Jung",
+      "Otto"
+    ]
+  },
+  "five-more-minutes": {
+    "bytes": 1368438,
+    "chars": 1279,
+    "mode": "dual",
+    "model": "eleven_v4",
+    "note": "Lana Weiss + Otto",
+    "stem": "five-more-minutes",
+    "title": "Gebt auf eure Liebsten acht",
+    "title_pause": 1.8,
+    "voices": [
+      "Lana Weiss",
+      "Otto"
+    ]
+  },
+  "flower": {
+    "bytes": 207350,
+    "chars": 160,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "flower",
+    "title": "Die Blume",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "flower-of-honesty": {
+    "bytes": 2593889,
+    "chars": 2450,
+    "mode": "dual",
+    "model": "eleven_v4",
+    "note": "Lana Weiss + Otto",
+    "stem": "flower-of-honesty",
+    "title": "Die Blume der Ehrlichkeit",
+    "title_pause": 1.8,
+    "voices": [
+      "Lana Weiss",
+      "Otto"
+    ]
+  },
+  "fly-in-a-china-shop": {
+    "bytes": 604411,
+    "chars": 527,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "fly-in-a-china-shop",
+    "title": "Die Fliege im Porzellanladen",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "forgiveness": {
+    "bytes": 646625,
+    "chars": 574,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "forgiveness",
+    "title": "Vergeben",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "fortieth-day-rite": {
+    "bytes": 1025296,
+    "chars": 894,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "fortieth-day-rite",
+    "title": "Der Brauch zum vierzigsten Tag",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "free-time": {
+    "bytes": 158867,
+    "chars": 120,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "free-time",
+    "title": "Freie Zeit",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "friend-of-allah": {
+    "bytes": 726037,
+    "chars": 643,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "friend-of-allah",
+    "title": "Ein Freund Allahs",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "friendship-and-love": {
+    "bytes": 564704,
+    "chars": 515,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "friendship-and-love",
+    "title": "Freundschaft und Liebe",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "friendship-of-horses": {
+    "bytes": 1176597,
+    "chars": 1088,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "friendship-of-horses",
+    "title": "Die Freundschaft der Pferde",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "garden-and-the-gardener": {
+    "bytes": 884858,
+    "chars": 809,
+    "mode": "dual",
+    "model": "eleven_v4",
+    "note": "Martin Jung + Otto",
+    "stem": "garden-and-the-gardener",
+    "title": "Der Garten und der Gärtner",
+    "title_pause": 1.8,
+    "voices": [
+      "Martin Jung",
+      "Otto"
+    ]
+  },
+  "generous-man": {
+    "bytes": 451020,
+    "chars": 382,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "generous-man",
+    "title": "Ein großzügiger Mann",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "gifts-of-allah": {
+    "bytes": 747771,
+    "chars": 703,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "gifts-of-allah",
+    "title": "Die Gaben Allahs",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "give-to-me-last": {
+    "bytes": 421345,
+    "chars": 337,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "give-to-me-last",
+    "title": "O Allah, gib zuerst den Bergen und den Steinen",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "giving-without-money": {
+    "bytes": 706811,
+    "chars": 666,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "giving-without-money",
+    "title": "Geben kann man auch ohne Geld",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "glass-of-milk": {
+    "bytes": 1985763,
+    "chars": 1852,
+    "mode": "dual",
+    "model": "eleven_v4",
+    "note": "Lana Weiss + Otto",
+    "stem": "glass-of-milk",
+    "title": "Ein Glas Milch",
+    "title_pause": 1.8,
+    "voices": [
+      "Lana Weiss",
+      "Otto"
+    ]
+  },
+  "go-but-come-again": {
+    "bytes": 535447,
+    "chars": 484,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "go-but-come-again",
+    "title": "Geht, aber kommt wieder",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "gossip": {
+    "bytes": 1785982,
+    "chars": 1673,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "gossip",
+    "title": "Klatsch und Tratsch",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "gratitude-at-the-sink": {
+    "bytes": 463559,
+    "chars": 423,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "gratitude-at-the-sink",
+    "title": "Betet beim Abwaschen",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "grocers-sticky-fingers": {
+    "bytes": 964274,
+    "chars": 934,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "grocers-sticky-fingers",
+    "title": "Wer Honig anfasst, leckt sich die Finger",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "hajj-pilgrimage": {
+    "bytes": 819242,
+    "chars": 716,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "hajj-pilgrimage",
+    "title": "Der Kampf in uns selbst",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "handful-of-roasted-chickpeas": {
+    "bytes": 817146,
+    "chars": 762,
+    "mode": "dual",
+    "model": "eleven_v4",
+    "note": "Martin Jung + Otto",
+    "stem": "handful-of-roasted-chickpeas",
+    "title": "Eine Handvoll Kichererbsen",
+    "title_pause": 1.8,
+    "voices": [
+      "Martin Jung",
+      "Otto"
+    ]
+  },
+  "hands-at-work-hope-in-god": {
+    "bytes": 2046788,
+    "chars": 1959,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "hands-at-work-hope-in-god",
+    "title": "Die Hände bei der Arbeit, die Hoffnung bei Allah",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "hayats-life-story": {
+    "bytes": 8744565,
+    "chars": 8182,
+    "mode": "multi",
+    "model": "eleven_v4",
+    "note": "Lana Weiss + Lisa + Otto",
+    "stem": "hayats-life-story",
+    "title": "Hayats halber Brief",
+    "title_pause": 1.8,
+    "voices": [
+      "Lana Weiss",
+      "Lisa",
+      "Otto"
+    ]
+  },
+  "henry-fords-choice": {
+    "bytes": 1500930,
+    "chars": 1440,
+    "mode": "dual",
+    "model": "eleven_v4",
+    "note": "Martin Jung + Otto",
+    "stem": "henry-fords-choice",
+    "title": "Henry Fords Entscheidung",
+    "title_pause": 1.8,
+    "voices": [
+      "Martin Jung",
+      "Otto"
+    ]
+  },
+  "hold-my-hand": {
+    "bytes": 571392,
+    "chars": 520,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "hold-my-hand",
+    "title": "Halt du meine Hand",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "honestly-earned-morsel": {
+    "bytes": 323960,
+    "chars": 288,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "honestly-earned-morsel",
+    "title": "Ein ehrlich verdienter Bissen",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "honey-or-dry-bread": {
+    "bytes": 155105,
+    "chars": 108,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "honey-or-dry-bread",
+    "title": "Honig oder trockenes Brot",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "hot-bread": {
+    "bytes": 3637540,
+    "chars": 3466,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "hot-bread",
+    "title": "Warmes Brot",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "hour-with-dad": {
+    "bytes": 1908861,
+    "chars": 1941,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "hour-with-dad",
+    "title": "Der Wert deiner Familie",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "how-we-express-sorrow": {
+    "bytes": 454781,
+    "chars": 416,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "how-we-express-sorrow",
+    "title": "Die Sprache des Kummers",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "how-we-treat-people": {
+    "bytes": 179347,
+    "chars": 139,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "how-we-treat-people",
+    "title": "Der Umgang mit Menschen",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "human-being-emerged": {
+    "bytes": 395432,
+    "chars": 302,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "human-being-emerged",
+    "title": "Das Ergebnis war ein Mensch",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "humanity": {
+    "bytes": 4735095,
+    "chars": 4596,
+    "mode": "multi",
+    "model": "eleven_v4",
+    "note": "Lana Weiss + Martin Jung + Otto",
+    "stem": "humanity",
+    "title": "Die Prüfung der Menschlichkeit",
+    "title_pause": 1.8,
+    "voices": [
+      "Lana Weiss",
+      "Martin Jung",
+      "Otto"
+    ]
+  },
+  "humanity-etibar-siracsoy": {
+    "bytes": 1123098,
+    "chars": 1041,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "humanity-etibar-siracsoy",
+    "title": "Menschlichkeit",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "i-kiss-your-eyes": {
+    "bytes": 340678,
+    "chars": 293,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "i-kiss-your-eyes",
+    "title": "Ich küsse deine Augen",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "i-love-you": {
+    "bytes": 904924,
+    "chars": 814,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "i-love-you",
+    "title": "Ich liebe dich",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "i-wish-for-a-friend": {
+    "bytes": 285508,
+    "chars": 236,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "i-wish-for-a-friend",
+    "title": "Ich wünsche mir einen Freund",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "if-fate-allows": {
+    "bytes": 861874,
+    "chars": 828,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "if-fate-allows",
+    "title": "Wenn das Schicksal es will, sehen wir uns wieder",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "ill-gotten-money": {
+    "bytes": 2748958,
+    "chars": 2609,
+    "mode": "dual",
+    "model": "eleven_v4",
+    "note": "Lana Weiss + Otto",
+    "stem": "ill-gotten-money",
+    "title": "Unrechtmäßig erworbenes Geld",
+    "title_pause": 1.8,
+    "voices": [
+      "Lana Weiss",
+      "Otto"
+    ]
+  },
+  "im-tired-mom": {
+    "bytes": 964271,
+    "chars": 834,
+    "mode": "dual",
+    "model": "eleven_v4",
+    "note": "Lana Weiss + Otto",
+    "stem": "im-tired-mom",
+    "title": "Ich bin müde, Mutter",
+    "title_pause": 1.8,
+    "voices": [
+      "Lana Weiss",
+      "Otto"
+    ]
+  },
+  "in-your-hands": {
+    "bytes": 1157371,
+    "chars": 1106,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "in-your-hands",
+    "title": "Die Entscheidung liegt in unseren Händen",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "inner-housekeeping": {
+    "bytes": 3753733,
+    "chars": 3620,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "inner-housekeeping",
+    "title": "Ich habe aufgeräumt",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "investing-in-people": {
+    "bytes": 343187,
+    "chars": 313,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "investing-in-people",
+    "title": "Der Chefbuchhalter und der Geschäftsführer",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "istanbul-woman-remembers": {
+    "bytes": 2262037,
+    "chars": 2097,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "istanbul-woman-remembers",
+    "title": "Die sichtbare und die unsichtbare Wahrheit",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "its-pointless": {
+    "bytes": 228248,
+    "chars": 195,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "its-pointless",
+    "title": "Es ist vergeblich",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "judges-answer": {
+    "bytes": 2073538,
+    "chars": 1985,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "judges-answer",
+    "title": "Das gerechte Urteil des Richters",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "justice-and-compassion": {
+    "bytes": 664597,
+    "chars": 620,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "justice-and-compassion",
+    "title": "Zwischen Gerechtigkeit und Mitgefühl",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "keep-your-hearts-close": {
+    "bytes": 1174089,
+    "chars": 1088,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "keep-your-hearts-close",
+    "title": "Lasst eure Herzen nicht auseinanderdriften",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "keep-your-self-respect": {
+    "bytes": 563451,
+    "chars": 512,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "keep-your-self-respect",
+    "title": "Bewahre deine Würde",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "keeping-your-cool": {
+    "bytes": 304734,
+    "chars": 269,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "keeping-your-cool",
+    "title": "Einen kühlen Kopf bewahren",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "kings-generosity": {
+    "bytes": 655819,
+    "chars": 608,
+    "mode": "dual",
+    "model": "eleven_v4",
+    "note": "Martin Jung + Otto",
+    "stem": "kings-generosity",
+    "title": "Ein König gäbe mehr",
+    "title_pause": 1.8,
+    "voices": [
+      "Martin Jung",
+      "Otto"
+    ]
+  },
+  "know-your-friend": {
+    "bytes": 254997,
+    "chars": 227,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "know-your-friend",
+    "title": "Erkenne deinen Freund",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "knowing-what-you-know": {
+    "bytes": 426361,
+    "chars": 334,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "knowing-what-you-know",
+    "title": "Wer weiß und wer nicht weiß",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "lambs-skins": {
+    "bytes": 2562132,
+    "chars": 2507,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "lambs-skins",
+    "title": "Die Häute der Lämmer",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "land-and-homeland": {
+    "bytes": 171823,
+    "chars": 120,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "land-and-homeland",
+    "title": "Heimat und Erde",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "language": {
+    "bytes": 144656,
+    "chars": 97,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "language",
+    "title": "Sprache",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "learning-from-loss": {
+    "bytes": 307242,
+    "chars": 289,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "learning-from-loss",
+    "title": "Auch aus Verlusten lässt sich lernen",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "learning-to-say-yet": {
+    "bytes": 1118919,
+    "chars": 1035,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "learning-to-say-yet",
+    "title": "Ändere deine Gedanken und versuche es erneut",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "letting-go": {
+    "bytes": 800434,
+    "chars": 758,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "letting-go",
+    "title": "Abstand nehmen können",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "letting-go-of-painful-thoughts": {
+    "bytes": 914118,
+    "chars": 838,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "letting-go-of-painful-thoughts",
+    "title": "Wie kann ich mich von meinen Gedanken lösen?",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "life-after-sixty": {
+    "bytes": 3268482,
+    "chars": 3175,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "life-after-sixty",
+    "title": "An alle, die sechzig geworden sind",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "life-flows-silently": {
+    "bytes": 2114915,
+    "chars": 1954,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "life-flows-silently",
+    "title": "Zeit – das Leben, das lautlos dahinfließt",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "life-is-short": {
+    "bytes": 166808,
+    "chars": 127,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "life-is-short",
+    "title": "Das Leben ist kurz",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "lifes-finest-blessing": {
+    "bytes": 273805,
+    "chars": 219,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "lifes-finest-blessing",
+    "title": "Das schönste Geschenk des Schicksals",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "lifes-lessons": {
+    "bytes": 292195,
+    "chars": 211,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "lifes-lessons",
+    "title": "Was wir im Leben lernen",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "lions-tracks": {
+    "bytes": 518730,
+    "chars": 441,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "lions-tracks",
+    "title": "Die Spur des Löwen",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "lions-untold-story": {
+    "bytes": 137133,
+    "chars": 96,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "lions-untold-story",
+    "title": "Lob des Jägers",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "liver": {
+    "bytes": 1263533,
+    "chars": 1186,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "liver",
+    "title": "Die Leber",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "living-in-the-past": {
+    "bytes": 334409,
+    "chars": 305,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "living-in-the-past",
+    "title": "In der Vergangenheit leben",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "living-well": {
+    "bytes": 187288,
+    "chars": 132,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "living-well",
+    "title": "Einfache Gewohnheiten für ein gutes Leben",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "living-with-loss": {
+    "bytes": 219053,
+    "chars": 174,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "living-with-loss",
+    "title": "Wer zurückbleibt, ist in Wahrheit der Verstorbene",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "loving-from-afar": {
+    "bytes": 678808,
+    "chars": 624,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "loving-from-afar",
+    "title": "Aus der Ferne lieben",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "make-time-for-people": {
+    "bytes": 2407068,
+    "chars": 2403,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "make-time-for-people",
+    "title": "Verbringe deine Zeit mit Menschen",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "market-of-good-neighbors": {
+    "bytes": 1485048,
+    "chars": 1447,
+    "mode": "dual",
+    "model": "eleven_v4",
+    "note": "Martin Jung + Otto",
+    "stem": "market-of-good-neighbors",
+    "title": "Mit diesem Volk lässt sich die Welt erobern",
+    "title_pause": 1.8,
+    "voices": [
+      "Martin Jung",
+      "Otto"
+    ]
+  },
+  "mature-person": {
+    "bytes": 394595,
+    "chars": 370,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "mature-person",
+    "title": "Ein reifer Mensch",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "mercedes": {
+    "bytes": 1935611,
+    "chars": 1295,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "mercedes",
+    "title": "Mercedes",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "mihrimah-and-sinan": {
+    "bytes": 2240304,
+    "chars": 2097,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "mihrimah-and-sinan",
+    "title": "Mihrimah Sultan und der Architekt Sinan",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "mockery-is-unacceptable": {
+    "bytes": 244548,
+    "chars": 196,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "mockery-is-unacceptable",
+    "title": "Spott ist nicht akzeptabel",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "moderation-and-honesty": {
+    "bytes": 797926,
+    "chars": 707,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "moderation-and-honesty",
+    "title": "Maßvoll essen, aufrichtig leben",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "more-than-money": {
+    "bytes": 556764,
+    "chars": 508,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "more-than-money",
+    "title": "Habt ihr genug Geld für eure Ausgaben?",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "most-beautiful-gift": {
+    "bytes": 408806,
+    "chars": 278,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "most-beautiful-gift",
+    "title": "Das schönste Geschenk",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "mother-and-son": {
+    "bytes": 3056574,
+    "chars": 2874,
+    "mode": "dual",
+    "model": "eleven_v4",
+    "note": "Lisa + Otto",
+    "stem": "mother-and-son",
+    "title": "Mutter und Sohn",
+    "title_pause": 1.8,
+    "voices": [
+      "Lisa",
+      "Otto"
+    ]
+  },
+  "mother-of-pearl-flower": {
+    "bytes": 3122194,
+    "chars": 3060,
+    "mode": "dual",
+    "model": "eleven_v4",
+    "note": "Lana Weiss + Otto",
+    "stem": "mother-of-pearl-flower",
+    "title": "Einjähriges Silberblatt (Lunaria annua)",
+    "title_pause": 1.8,
+    "voices": [
+      "Lana Weiss",
+      "Otto"
+    ]
+  },
+  "mothers-lasting-lesson": {
+    "bytes": 2182624,
+    "chars": 2108,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "mothers-lasting-lesson",
+    "title": "Der Rat seiner Mutter, den Fakir Baykurt nie vergaß",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "mothers-love": {
+    "bytes": 2250335,
+    "chars": 2184,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "mothers-love",
+    "title": "Mutterliebe",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "my-alif-has-been-dotted": {
+    "bytes": 1014011,
+    "chars": 904,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "my-alif-has-been-dotted",
+    "title": "Mein Alif hat einen Punkt bekommen",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "nails-lesson": {
+    "bytes": 2060580,
+    "chars": 1851,
+    "mode": "dual",
+    "model": "eleven_v4",
+    "note": "Martin Jung + Otto",
+    "stem": "nails-lesson",
+    "title": "Ein Wort im Zorn",
+    "title_pause": 1.8,
+    "voices": [
+      "Martin Jung",
+      "Otto"
+    ]
+  },
+  "nest-builder": {
+    "bytes": 388326,
+    "chars": 333,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "nest-builder",
+    "title": "Die Nestbauerin",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "never-lost": {
+    "bytes": 444332,
+    "chars": 377,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "never-lost",
+    "title": "Nichts davon geht verloren",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "newtons-second-law": {
+    "bytes": 318526,
+    "chars": 291,
+    "mode": "dual",
+    "model": "eleven_v4",
+    "note": "Martin Jung + Otto",
+    "stem": "newtons-second-law",
+    "title": "Newtons zweites Gesetz",
+    "title_pause": 1.8,
+    "voices": [
+      "Martin Jung",
+      "Otto"
+    ]
+  },
+  "not-my-concern": {
+    "bytes": 2570905,
+    "chars": 2434,
+    "mode": "dual",
+    "model": "eleven_v4",
+    "note": "Lana Weiss + Otto",
+    "stem": "not-my-concern",
+    "title": "Was geht mich das an?",
+    "title_pause": 1.8,
+    "voices": [
+      "Lana Weiss",
+      "Otto"
+    ]
+  },
+  "now-i-understand": {
+    "bytes": 1330406,
+    "chars": 1247,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "now-i-understand",
+    "title": "Jetzt verstehe ich",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "obstacles-and-opportunities": {
+    "bytes": 334409,
+    "chars": 280,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "obstacles-and-opportunities",
+    "title": "Schwierigkeiten in Chancen verwandeln",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "only-my-mother-truly-weeps": {
+    "bytes": 155105,
+    "chars": 104,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "only-my-mother-truly-weeps",
+    "title": "Nur meine Mutter weint von Herzen",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "other-peoples-thoughts": {
+    "bytes": 838468,
+    "chars": 787,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "other-peoples-thoughts",
+    "title": "Die Gedanken der anderen",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "pair-of-boots": {
+    "bytes": 1292371,
+    "chars": 1189,
+    "mode": "dual",
+    "model": "eleven_v4",
+    "note": "Lana Weiss + Otto",
+    "stem": "pair-of-boots",
+    "title": "Ein Paar Stiefel",
+    "title_pause": 1.8,
+    "voices": [
+      "Lana Weiss",
+      "Otto"
+    ]
+  },
+  "pay-rent-for-the-water": {
+    "bytes": 567212,
+    "chars": 524,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "pay-rent-for-the-water",
+    "title": "Zahl Miete für das Wasser",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "permission-or-forgiveness": {
+    "bytes": 1714093,
+    "chars": 1642,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "permission-or-forgiveness",
+    "title": "Um Erlaubnis oder um Verzeihung bitten?",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "place-in-loving-hearts": {
+    "bytes": 184362,
+    "chars": 142,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "place-in-loving-hearts",
+    "title": "Die schönsten Orte der Welt",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "plastic-cup": {
+    "bytes": 2010843,
+    "chars": 1899,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "plastic-cup",
+    "title": "Ein ehemaliger Minister beim Seminar",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "pleasure-of-allah": {
+    "bytes": 351128,
+    "chars": 291,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "pleasure-of-allah",
+    "title": "Was Allah gefällt",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "plucking-the-goose": {
+    "bytes": 2556280,
+    "chars": 2388,
+    "mode": "dual",
+    "model": "eleven_v4",
+    "note": "Martin Jung + Otto",
+    "stem": "plucking-the-goose",
+    "title": "Eine Gans zum Rupfen",
+    "title_pause": 1.8,
+    "voices": [
+      "Martin Jung",
+      "Otto"
+    ]
+  },
+  "power-of-justice": {
+    "bytes": 166390,
+    "chars": 125,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "power-of-justice",
+    "title": "Die Kraft der Gerechtigkeit",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "prayer-finds-you": {
+    "bytes": 496996,
+    "chars": 441,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "prayer-finds-you",
+    "title": "Möge ein Gebet seinen Weg zu dir finden",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "prayer-for-everyone": {
+    "bytes": 665851,
+    "chars": 582,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "prayer-for-everyone",
+    "title": "Steh ihnen bei, mein Allah",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "prayer-for-relief": {
+    "bytes": 559689,
+    "chars": 421,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "prayer-for-relief",
+    "title": "O Allah, lindere unsere Not",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "price-of-a-miracle": {
+    "bytes": 3246325,
+    "chars": 3061,
+    "mode": "dual",
+    "model": "eleven_v4",
+    "note": "Lana Weiss + Otto",
+    "stem": "price-of-a-miracle",
+    "title": "Der Preis eines Wunders",
+    "title_pause": 1.8,
+    "voices": [
+      "Lana Weiss",
+      "Otto"
+    ]
+  },
+  "price-of-belonging": {
+    "bytes": 978067,
+    "chars": 973,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "price-of-belonging",
+    "title": "Die Mehrheit hat nicht immer recht",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "puppies-for-sale": {
+    "bytes": 2007076,
+    "chars": 1988,
+    "mode": "dual",
+    "model": "eleven_v4",
+    "note": "Martin Jung + Otto",
+    "stem": "puppies-for-sale",
+    "title": "Welpen zu verkaufen",
+    "title_pause": 1.8,
+    "voices": [
+      "Martin Jung",
+      "Otto"
+    ]
+  },
+  "purple-jacket": {
+    "bytes": 1768843,
+    "chars": 1697,
+    "mode": "dual",
+    "model": "eleven_v4",
+    "note": "Lana Weiss + Otto",
+    "stem": "purple-jacket",
+    "title": "Die violette Jacke",
+    "title_pause": 1.8,
+    "voices": [
+      "Lana Weiss",
+      "Otto"
+    ]
+  },
+  "qualities-of-water": {
+    "bytes": 718096,
+    "chars": 649,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "qualities-of-water",
+    "title": "Die Eigenschaften des Wassers",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "question-the-question": {
+    "bytes": 3090007,
+    "chars": 3041,
+    "mode": "dual",
+    "model": "eleven_v4",
+    "note": "Martin Jung + Otto",
+    "stem": "question-the-question",
+    "title": "Hinterfrage die Frage",
+    "title_pause": 1.8,
+    "voices": [
+      "Martin Jung",
+      "Otto"
+    ]
+  },
+  "raising-a-child": {
+    "bytes": 3904613,
+    "chars": 3784,
+    "mode": "dual",
+    "model": "eleven_v4",
+    "note": "Lana Weiss + Otto",
+    "stem": "raising-a-child",
+    "title": "Kindererziehung",
+    "title_pause": 1.8,
+    "voices": [
+      "Lana Weiss",
+      "Otto"
+    ]
+  },
+  "ramadan-prayer": {
+    "bytes": 362412,
+    "chars": 296,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "ramadan-prayer",
+    "title": "Ein Gebet zum Ramadan",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "red-dress": {
+    "bytes": 3275581,
+    "chars": 3157,
+    "mode": "dual",
+    "model": "eleven_v4",
+    "note": "Lana Weiss + Otto",
+    "stem": "red-dress",
+    "title": "Das rote Kleid",
+    "title_pause": 1.8,
+    "voices": [
+      "Lana Weiss",
+      "Otto"
+    ]
+  },
+  "relationships": {
+    "bytes": 939614,
+    "chars": 850,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "relationships",
+    "title": "Beziehungen",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "remarkable-lesson": {
+    "bytes": 1935187,
+    "chars": 1743,
+    "mode": "dual",
+    "model": "eleven_v4",
+    "note": "Martin Jung + Otto",
+    "stem": "remarkable-lesson",
+    "title": "Eine eindrucksvolle Lektion",
+    "title_pause": 1.8,
+    "voices": [
+      "Martin Jung",
+      "Otto"
+    ]
+  },
+  "request-for-help": {
+    "bytes": 323960,
+    "chars": 325,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "request-for-help",
+    "title": "Menschen, die sich an euch wenden, wenn sie Hilfe brauchen",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "respecting-boundaries": {
+    "bytes": 162628,
+    "chars": 121,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "respecting-boundaries",
+    "title": "Sich in das Leben anderer einmischen",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "rotten-seed": {
+    "bytes": 1198749,
+    "chars": 1092,
+    "mode": "dual",
+    "model": "eleven_v4",
+    "note": "Lisa + Otto",
+    "stem": "rotten-seed",
+    "title": "Der verfaulte Samen",
+    "title_pause": 1.8,
+    "voices": [
+      "Lisa",
+      "Otto"
+    ]
+  },
+  "sacrificial-meat": {
+    "bytes": 4333441,
+    "chars": 4142,
+    "mode": "dual",
+    "model": "eleven_v4",
+    "note": "Lisa + Otto",
+    "stem": "sacrificial-meat",
+    "title": "Das Opferfleisch",
+    "title_pause": 1.8,
+    "voices": [
+      "Lisa",
+      "Otto"
+    ]
+  },
+  "scarf-seller": {
+    "bytes": 3688531,
+    "chars": 3630,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "scarf-seller",
+    "title": "Der Tuchverkäufer",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "searching": {
+    "bytes": 270044,
+    "chars": 218,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "searching",
+    "title": "Suchen",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "seeing-without-understanding": {
+    "bytes": 262520,
+    "chars": 222,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "seeing-without-understanding",
+    "title": "Augen, die nicht sehen",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "share-what-you-know": {
+    "bytes": 400865,
+    "chars": 323,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "share-what-you-know",
+    "title": "Teile, was du weißt",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "shared-goal": {
+    "bytes": 546733,
+    "chars": 472,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "shared-goal",
+    "title": "Seid euch über euer Ziel im Klaren",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "sharing-justice": {
+    "bytes": 481531,
+    "chars": 390,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "sharing-justice",
+    "title": "Gerechtigkeit teilen",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "sharing-the-burden": {
+    "bytes": 1269382,
+    "chars": 1206,
+    "mode": "dual",
+    "model": "eleven_v4",
+    "note": "Lana Weiss + Otto",
+    "stem": "sharing-the-burden",
+    "title": "Wenn der Weg leichtfällt, liegt es am Weggefährten",
+    "title_pause": 1.8,
+    "voices": [
+      "Lana Weiss",
+      "Otto"
+    ]
+  },
+  "sharpen-the-axe": {
+    "bytes": 595634,
+    "chars": 523,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "sharpen-the-axe",
+    "title": "Ein effizienterer Weg",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "shepherds-word": {
+    "bytes": 1515980,
+    "chars": 1422,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "shepherds-word",
+    "title": "Das Wort des Hirten",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "silence": {
+    "bytes": 197319,
+    "chars": 157,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "silence",
+    "title": "Schweigen",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "silent-corridor": {
+    "bytes": 1893397,
+    "chars": 1867,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "silent-corridor",
+    "title": "Der schweigende Flur",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "sinans-waterless-house": {
+    "bytes": 2608107,
+    "chars": 2460,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "sinans-waterless-house",
+    "title": "Sinans Haus ohne Wasser",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "small-changes-great-value": {
+    "bytes": 1640114,
+    "chars": 1493,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "small-changes-great-value",
+    "title": "Kleine Neuerungen, große Werte …",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "spinach": {
+    "bytes": 2611449,
+    "chars": 2443,
+    "mode": "dual",
+    "model": "eleven_v4",
+    "note": "Lana Weiss + Otto",
+    "stem": "spinach",
+    "title": "Spinat",
+    "title_pause": 1.8,
+    "voices": [
+      "Lana Weiss",
+      "Otto"
+    ]
+  },
+  "stay-calm-arif": {
+    "bytes": 1215882,
+    "chars": 1103,
+    "mode": "multi",
+    "model": "eleven_v4",
+    "note": "Lana Weiss + Martin Jung + Otto",
+    "stem": "stay-calm-arif",
+    "title": "Großvater und Enkel beim Einkaufen",
+    "title_pause": 1.8,
+    "voices": [
+      "Lana Weiss",
+      "Martin Jung",
+      "Otto"
+    ]
+  },
+  "staying-on-the-right-path": {
+    "bytes": 1688597,
+    "chars": 1620,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "staying-on-the-right-path",
+    "title": "Auf dem rechten Weg bleiben",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "stolen-camel": {
+    "bytes": 1026550,
+    "chars": 960,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "stolen-camel",
+    "title": "Die Geschichte des Beduinen, dessen Kamel gestohlen wurde",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "strength-and-sorrow": {
+    "bytes": 191050,
+    "chars": 137,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "strength-and-sorrow",
+    "title": "Kraft und Leid",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "strengths-and-vulnerabilities": {
+    "bytes": 361158,
+    "chars": 323,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "strengths-and-vulnerabilities",
+    "title": "Unsere Stärken können uns zum Verhängnis werden",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "stronger-together": {
+    "bytes": 148418,
+    "chars": 100,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "stronger-together",
+    "title": "Satt werden oder untergehen",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "strongest-shield": {
+    "bytes": 151343,
+    "chars": 110,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "strongest-shield",
+    "title": "Der stärkste Schutzschild",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "sunlit-day": {
+    "bytes": 438899,
+    "chars": 371,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "sunlit-day",
+    "title": "Ich würde ihn gegen nichts eintauschen",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "telling-lies": {
+    "bytes": 656656,
+    "chars": 578,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "telling-lies",
+    "title": "Selbstvertrauen und Wahrheit",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "think-before-speaking": {
+    "bytes": 414658,
+    "chars": 376,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "think-before-speaking",
+    "title": "Denk nach, bevor du sprichst",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "those-who-give-love-receive-love": {
+    "bytes": 2797857,
+    "chars": 2695,
+    "mode": "dual",
+    "model": "eleven_v4",
+    "note": "Martin Jung + Otto",
+    "stem": "those-who-give-love-receive-love",
+    "title": "Wer Liebe schenkt, erfährt Liebe",
+    "title_pause": 1.8,
+    "voices": [
+      "Martin Jung",
+      "Otto"
+    ]
+  },
+  "thought-word-and-deed": {
+    "bytes": 500339,
+    "chars": 423,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "thought-word-and-deed",
+    "title": "Denkt Gutes, sprecht freundlich, handelt gut",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "thoughtfulness": {
+    "bytes": 1308254,
+    "chars": 1233,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "thoughtfulness",
+    "title": "Zuwendung",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "three-best-things": {
+    "bytes": 733561,
+    "chars": 650,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "three-best-things",
+    "title": "Die drei besten Dinge",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "three-essentials-for-a-city": {
+    "bytes": 277985,
+    "chars": 208,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "three-essentials-for-a-city",
+    "title": "Drei Dinge, die eine Stadt braucht",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "three-questions": {
+    "bytes": 1744182,
+    "chars": 1583,
+    "mode": "dual",
+    "model": "eleven_v4",
+    "note": "Martin Jung + Otto",
+    "stem": "three-questions",
+    "title": "Drei Fragen",
+    "title_pause": 1.8,
+    "voices": [
+      "Martin Jung",
+      "Otto"
+    ]
+  },
+  "three-scenes": {
+    "bytes": 2291709,
+    "chars": 2157,
+    "mode": "dual",
+    "model": "eleven_v4",
+    "note": "Martin Jung + Otto",
+    "stem": "three-scenes",
+    "title": "Drei Szenen",
+    "title_pause": 1.8,
+    "voices": [
+      "Martin Jung",
+      "Otto"
+    ]
+  },
+  "three-statues": {
+    "bytes": 2299234,
+    "chars": 2158,
+    "mode": "dual",
+    "model": "eleven_v4",
+    "note": "Martin Jung + Otto",
+    "stem": "three-statues",
+    "title": "Drei Statuen",
+    "title_pause": 1.8,
+    "voices": [
+      "Martin Jung",
+      "Otto"
+    ]
+  },
+  "tortoises-miscalculation": {
+    "bytes": 867306,
+    "chars": 819,
+    "mode": "dual",
+    "model": "eleven_v4",
+    "note": "Lana Weiss + Otto",
+    "stem": "tortoises-miscalculation",
+    "title": "Die Schildkröte verrechnet sich",
+    "title_pause": 1.8,
+    "voices": [
+      "Lana Weiss",
+      "Otto"
+    ]
+  },
+  "true-love": {
+    "bytes": 1790579,
+    "chars": 1666,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "true-love",
+    "title": "Wahre Liebe",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "try-again": {
+    "bytes": 732724,
+    "chars": 672,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "try-again",
+    "title": "Wenn es nicht geklappt hat, fang neu an",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "two-bowls-of-water": {
+    "bytes": 1207526,
+    "chars": 1123,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "two-bowls-of-water",
+    "title": "Zwei Schalen Wasser",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "two-donkeys": {
+    "bytes": 633668,
+    "chars": 543,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "two-donkeys",
+    "title": "Zwei Esel",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "unwelcome-gifts": {
+    "bytes": 1369274,
+    "chars": 1283,
+    "mode": "dual",
+    "model": "eleven_v4",
+    "note": "Martin Jung + Otto",
+    "stem": "unwelcome-gifts",
+    "title": "Wie man Beleidigungen abwehrt",
+    "title_pause": 1.8,
+    "voices": [
+      "Martin Jung",
+      "Otto"
+    ]
+  },
+  "vizier-and-the-scholar": {
+    "bytes": 3495433,
+    "chars": 3336,
+    "mode": "dual",
+    "model": "eleven_v4",
+    "note": "Martin Jung + Otto",
+    "stem": "vizier-and-the-scholar",
+    "title": "Der Wesir und der Gelehrte",
+    "title_pause": 1.8,
+    "voices": [
+      "Martin Jung",
+      "Otto"
+    ]
+  },
+  "waiting-for-the-teeth": {
+    "bytes": 1400623,
+    "chars": 1338,
+    "mode": "dual",
+    "model": "eleven_v4",
+    "note": "Lana Weiss + Otto",
+    "stem": "waiting-for-the-teeth",
+    "title": "Ich warte auf die Zähne",
+    "title_pause": 1.8,
+    "voices": [
+      "Lana Weiss",
+      "Otto"
+    ]
+  },
+  "we-are-rich": {
+    "bytes": 1106380,
+    "chars": 987,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "we-are-rich",
+    "title": "Wir sind reich",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "weeds": {
+    "bytes": 934599,
+    "chars": 900,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "weeds",
+    "title": "Unkraut",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "weight-of-the-butter": {
+    "bytes": 628233,
+    "chars": 591,
+    "mode": "dual",
+    "model": "eleven_v4",
+    "note": "Martin Jung + Otto",
+    "stem": "weight-of-the-butter",
+    "title": "Das Gewicht der Butter",
+    "title_pause": 1.8,
+    "voices": [
+      "Martin Jung",
+      "Otto"
+    ]
+  },
+  "welcome-home-my-dear": {
+    "bytes": 2514063,
+    "chars": 2365,
+    "mode": "dual",
+    "model": "eleven_v4",
+    "note": "Lana Weiss + Otto",
+    "stem": "welcome-home-my-dear",
+    "title": "Willkommen daheim, mein Lieber",
+    "title_pause": 1.8,
+    "voices": [
+      "Lana Weiss",
+      "Otto"
+    ]
+  },
+  "welcoming-smile": {
+    "bytes": 186034,
+    "chars": 143,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "welcoming-smile",
+    "title": "Möge euch das Lächeln stets begleiten",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "well-chosen-words": {
+    "bytes": 196065,
+    "chars": 168,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "well-chosen-words",
+    "title": "Die richtigen Worte zur richtigen Zeit",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "what-changed-after-sixty": {
+    "bytes": 2723044,
+    "chars": 2705,
+    "mode": "dual",
+    "model": "eleven_v4",
+    "note": "Martin Jung + Otto",
+    "stem": "what-changed-after-sixty",
+    "title": "Was sich nach dem sechzigsten Geburtstag verändert hat",
+    "title_pause": 1.8,
+    "voices": [
+      "Martin Jung",
+      "Otto"
+    ]
+  },
+  "what-is-a-word": {
+    "bytes": 132117,
+    "chars": 80,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "what-is-a-word",
+    "title": "Was ist ein Wort?",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "what-is-loyalty": {
+    "bytes": 526670,
+    "chars": 436,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "what-is-loyalty",
+    "title": "Was ist Treue?",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "what-matters-in-life": {
+    "bytes": 1633422,
+    "chars": 1487,
+    "mode": "dual",
+    "model": "eleven_v4",
+    "note": "Martin Jung + Otto",
+    "stem": "what-matters-in-life",
+    "title": "Was ist wichtig im Leben?",
+    "title_pause": 1.8,
+    "voices": [
+      "Martin Jung",
+      "Otto"
+    ]
+  },
+  "what-women-endure": {
+    "bytes": 1807715,
+    "chars": 1668,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "what-women-endure",
+    "title": "Was Frauen in dieser Welt ertragen mussten …",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "where-does-this-road-go": {
+    "bytes": 420091,
+    "chars": 354,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "where-does-this-road-go",
+    "title": "Wohin geht dieser Weg?",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "who-was-keeping-watch": {
+    "bytes": 501592,
+    "chars": 449,
+    "mode": "dual",
+    "model": "eleven_v4",
+    "note": "Lisa + Otto",
+    "stem": "who-was-keeping-watch",
+    "title": "Die Frau, deren Haus ausgeraubt wurde",
+    "title_pause": 1.8,
+    "voices": [
+      "Lisa",
+      "Otto"
+    ]
+  },
+  "why-shout": {
+    "bytes": 1247230,
+    "chars": 1217,
+    "mode": "dual",
+    "model": "eleven_v4",
+    "note": "Martin Jung + Otto",
+    "stem": "why-shout",
+    "title": "Warum schreien Menschen, wenn sie streiten?",
+    "title_pause": 1.8,
+    "voices": [
+      "Martin Jung",
+      "Otto"
+    ]
+  },
+  "why-wait": {
+    "bytes": 1349214,
+    "chars": 1373,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "why-wait",
+    "title": "Warum wartet ihr auf den letzten Tag der Welt?",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "windmill-turning-without-wind": {
+    "bytes": 150090,
+    "chars": 116,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "windmill-turning-without-wind",
+    "title": "Eine Windmühle, die sich bei Windstille dreht",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "without-a-plan": {
+    "bytes": 1001472,
+    "chars": 929,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "without-a-plan",
+    "title": "Eine Organisation ohne Arbeitsplan",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "woman-and-the-mirror": {
+    "bytes": 820495,
+    "chars": 768,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "woman-and-the-mirror",
+    "title": "Die Frau und der Spiegel",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "words-and-silence": {
+    "bytes": 980574,
+    "chars": 871,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "words-and-silence",
+    "title": "Worte und Schweigen",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "words-to-avoid": {
+    "bytes": 1653907,
+    "chars": 1679,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "words-to-avoid",
+    "title": "Ausdrücke, die du vermeiden solltest",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "yellow-and-red-flowers": {
+    "bytes": 359904,
+    "chars": 288,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "yellow-and-red-flowers",
+    "title": "Gelbe und rote Blumen",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  },
+  "your-friends": {
+    "bytes": 1095512,
+    "chars": 1047,
+    "mode": "single",
+    "model": "eleven_v4",
+    "note": "Otto (narration only — no dialogue)",
+    "stem": "your-friends",
+    "title": "Deine Freunde",
+    "title_pause": 1.8,
+    "voices": [
+      "Otto"
+    ]
+  }
+}
