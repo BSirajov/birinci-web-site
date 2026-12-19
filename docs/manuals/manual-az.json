@@ -2,32 +2,32 @@
   "lang": "az",
   "title": "Birİnci saytının istifadə qaydası",
   "subtitle": "Azərbaycan dilində istifadəçi təlimatı",
-  "date": "10 noyabr 2026",
+  "date": "20 dekabr 2026",
   "contents": "Mündəricat",
   "figure": "Şəkil",
-  "intro": "Bu təlimatda Birİnci saytında hekayələrin axtarılması və oxunması, illüstrasiyalara baxılması, müxtəlif dillərdəki mətnlərin müqayisəsi və rəy göndərilməsi izah olunur. Təlimata kompüter və telefondan istifadə qaydaları, ekran şəkilləri və qısa yaddaş vərəqi daxildir. Hekayələri oxumaq üçün qeydiyyatdan keçmək tələb olunmur. iPad və Android planşetlərində oflayn versiyanın quraşdırılması, dil paketlərinin yüklənməsi və Windows ilə macOS sistemlərində USB daşıyıcısından istifadə qaydaları da burada açıqlanır.",
-  "scope": "Təlimat saytın istifadəçilərə açıq olan hekayə səhifələrini əhatə edir. Hazırda hekayələrin səsləndirilməsi və istifadəçi hesabının yaradılması nəzərdə tutulmayıb. Kəşf və ixtiralar bölməsi saytın yayımlanan versiyasına daxil deyil.",
+  "intro": "Bu təlimatda Birİnci saytında hekayələrin axtarılması və oxunması, illüstrasiyalara baxılması, səs yazılarının dinlənilməsi, kitab görünüşü, müxtəlif dillərdəki mətnlərin müqayisəsi və rəy göndərilməsi izah olunur. Təlimata kompüter və telefondan istifadə qaydaları, ekran şəkilləri və qısa yaddaş vərəqi daxildir. Hekayələri oxumaq üçün qeydiyyatdan keçmək tələb olunmur. iPad və Android planşetlərində oflayn versiyanın quraşdırılması, dil paketlərinin yüklənməsi və Windows ilə macOS sistemlərində USB daşıyıcısından istifadə qaydaları da burada açıqlanır.",
+  "scope": "Təlimat saytın istifadəçilərə açıq olan hekayə səhifələrini, hazır səs yazılarını, kitab görünüşünü və çoxdilli görünüşü əhatə edir. İstifadəçi hesabının yaradılması nəzərdə tutulmayıb. Kəşf və ixtiralar bölməsi saytın yayımlanan versiyasına daxil deyil.",
   "sections": [
     {
       "title": "Saytda bölmələrə keçid və dilin seçilməsi",
       "shot": "home",
-      "caption": "Əsas menyu, Kömək düyməsi, dil seçicisi və kateqoriya vərəqləri olan ana səhifə.",
+      "caption": "Əsas menyu, Kömək düyməsi, dil seçicisi, hekayə alətləri və Kitab düyməsi olan ana səhifə.",
       "paras": [
         "Sayta https://birinci.cloud ünvanından daxil olun. Birİnci loqosuna basdıqda saytın giriş səhifəsi açılır. Əsas menyuda «İbrətamiz hekayələr», «Haqqımızda», «Rəy və təklif», «Saytın xəritəsi» və «Kömək» keçidləri yerləşir. «Haqqımızda» menyusundan saytın məramı və hüquqi məlumatlarla tanış ola bilərsiniz. «Kömək» düyməsi seçdiyiniz dildə istifadəçi təlimatını açır.",
         "Saytın yuxarı sağ hissəsindəki dil düyməsinə basaraq istədiyiniz dili seçin: AZ — Azərbaycan, DE — Deutsch, EN — English, KY — Кыргызча, RU — Русский. Dil kodları latın əlifbası sırası ilə düzülüb. Açıq olan səhifənin və ya hekayənin seçdiyiniz dildə qarşılığı varsa, həmin məzmuna keçəcəksiniz.",
-        "Əsas menyunun altındakı keçidlər vasitəsilə ana səhifəyə və əvvəlki bölməyə qayıda bilərsiniz. Sağ aşağı küncdəki oxlar səhifənin əvvəlinə və sonuna keçmək üçündür. Səhifənin aşağı hissəsində əlaqə, rəy, hüquqi məlumat və sayt xəritəsi keçidləri yerləşir. QR-kodu skan edərək saytı başqa cihazda aça bilərsiniz.",
+        "Naviqasiya zolağının altında hekayə alətləri paneli yerləşir. Orada səhifə axtarışı, müəllif filtri, görünüş düymələri və sağ kənarda Kitab düyməsi var. Naviqasiya keçidləri ana səhifəyə və əvvəlki bölməyə qayıtmaq üçündür. Sağ aşağı küncdəki oxlar səhifənin əvvəlinə və sonuna keçir. Səhifənin aşağı hissəsində əlaqə, rəy, hüquqi məlumat və sayt xəritəsi keçidləri yerləşir. QR-kodu skan edərək saytı başqa cihazda aça bilərsiniz.",
         "Keçidlər və düymələr arasında hərəkət etmək üçün Tab düyməsindən istifadə edin. «Məzmuna keç» keçidi seçildikdə Enter düyməsini basaraq əsas məzmuna keçin. Seçilmiş düyməni Enter və ya boşluq düyməsi ilə aktivləşdirə bilərsiniz."
       ]
     },
     {
       "title": "Hekayələrin seçilməsi və filtrlənməsi",
       "shot": "category",
-      "caption": "Kateqoriya səhifəsində axtarış, müəllif filtri və görünüş düymələri.",
+      "caption": "Kateqoriya səhifəsində axtarış, müəllif filtri, şəkil düymələri və Kitab düyməsi.",
       "paras": [
-        "«Təsnifatlı» görünüşdə hekayələr mövzular üzrə vərəqlərdə təqdim olunur. Hər vərəqdə kateqoriyanın adı, qısa təsviri və hekayələrin sayı göstərilir. Kateqoriyanı açmaq üçün müvafiq mövzunu seçin. «Ardıcıl» görünüşdə isə hekayələr oxumaq üçün vahid siyahıda göstərilir.",
-        "Soldakı «Hekayələr» panelində başlığa basaraq həmin hekayəyə keçin. Hekayənin qısa təqdimat vərəqini seçdikdə də müvafiq mətn siyahıda açılır. Başlıqların yanındakı rəqəmlər həmin səhifədəki hekayələrin sayını göstərir və məzmun yeniləndikcə dəyişə bilər.",
-        "«Müəllif» siyahısından istədiyiniz müəllifi seçin. Müəllif seçimini ləğv etmək üçün «Bütün müəlliflər» seçin. Kateqoriya seçimi olan səhifələrdə mövzunu da dəyişə bilərsiniz. Axtarış sahəsinin yanındakı × düyməsi («Filtri təmizlə») yalnız axtarış mətnini silir; müəllif və kateqoriya seçimlərini dəyişmir.",
-        "Siyahının alətlər panelindəki düymələr səhifədəki hekayələrin mətn və şəkillərini göstərmək və ya gizlətmək üçündür. Hekayənin daxilindəki düymələr isə yalnız həmin hekayəyə təsir edir. Hekayələri təsadüfi ardıcıllıqla göstərmək və ya hamısını birdən açmaq üçün ayrıca düymə yoxdur."
+        "«Təsnifatlı» görünüşdə hekayələr mövzular üzrə vərəqlərdə təqdim olunur. Hər vərəqdə kateqoriyanın adı, qısa təsviri və hekayələrin sayı göstərilir. Kateqoriyanı açmaq üçün müvafiq mövzunu seçin. «Ardıcıl» görünüşdə hekayələr oxumaq üçün vahid siyahıda göstərilir. Ana səhifənin siyahısında «Hamısını aç» və «Hamısını yığ» düymələri kateqoriya qruplarını açır və ya yığır.",
+        "«Hekayələr» panelində başlığa basaraq həmin hekayəyə keçin. Başlıqların yanındakı rəqəmlər həmin səhifədəki hekayələrin sayını göstərir və məzmun yeniləndikcə dəyişə bilər. Dar ekranda panel yığılıbsa, əvvəlcə onu açın.",
+        "«Müəllif» siyahısından istədiyiniz müəllifi seçin. Müəllif seçimini ləğv etmək üçün «Bütün müəlliflər» seçin. Kateqoriya seçimi olan səhifələrdə mövzunu da dəyişə bilərsiniz. Axtarış sahəsinin yanındakı × düyməsi («Filtri sil») yalnız axtarış mətnini silir; müəllif və kateqoriya seçimlərini dəyişmir.",
+        "Siyahının alətlər panelindəki «Şəkli göstər» və «Şəkli gizlət» düymələri səhifədəki bütün hekayələrə təsir edir. Hekayənin daxilindəki eyni düymələr isə yalnız həmin hekayəyə təsir edir. Hekayənin mətni həmişə görünür. Kitab düyməsi tam ekranlı kitab görünüşünü açır."
       ]
     },
     {
@@ -38,17 +38,17 @@
         "Səhifənin alətlər panelindəki «Axtar…» sahəsi cari səhifənin vərəqlərini və ya hekayələrini filtrləyir. Axtardığınız sözü yazın və uyğun nəticəni seçin. Nəticə yoxdursa, sözü qısaldın və aktiv müəllif və kateqoriya filtrlərini yoxlayın. Axtarış mətnini silməklə siyahını bərpa edin.",
         "Bütün dillərdə axtarmaq üçün saytın yuxarı hissəsindəki lupa və ya «Axtar…» düyməsinə basın. Windows/Linux-da Ctrl+K və ya Mac-da Command+K qısayolu da bütün sayt üzrə axtarış pəncərəsini açır. Sorğunu yazdıqdan sonra nəticələrdə hekayənin adını, dilini və kateqoriyasını yoxlayın.",
         "Axtarış nəticəsini seçdikdə hekayənin yerləşdiyi səhifə açılır. Nəticə başqa dildədirsə, həmin dildəki səhifəyə keçəcəksiniz. Axtarış pəncərəsini bağlamaq üçün × işarəsinə, Esc düyməsinə və ya pəncərədən kənardakı tünd sahəyə basın.",
-        "Sayt xəritəsindəki axtarış sahəsi yalnız həmin səhifədəki bölmə və hekayə keçidlərini filtrləyir. Bütün saytda axtarış aparmaq üçün yuxarıdakı ümumi axtarışdan istifadə edin."
+        "Sayt xəritəsindəki axtarış sahəsi yalnız həmin səhifədəki bölmə və hekayə keçidlərini filtrləyir. Kitab görünüşünün ayrıca axtarışı var; o, kitab bölməsində izah olunur. Hər iki axtarış bütün sayt üzrə ümumi axtarışdan fərqlənir."
       ]
     },
     {
       "title": "Hekayələrin mətni və illüstrasiyaları",
       "shot": "story",
-      "caption": "Hekayə mətni, açıq krem rəngli ibrət paneli və şəkillərin göstərilməsi və gizlədilməsi düymələri.",
+      "caption": "Hekayə mətni, ibrət paneli, səs düymələri və şəkil düymələri.",
       "paras": [
-        "Hekayələrin əksəriyyətində başlıq, əsas mətn, ayrıca vurğulanmış ibrət hissəsi və illüstrasiya var. Şeirlər kimi bəzi bədii mətnlərdə ayrıca ibrət hissəsi olmur. İbrət açıq krem rəngli paneldə vurğulanır. Hekayə səhifələrində illüstrasiyalar ilk açılışda görünür; onları görmək üçün əvvəlcə «Şəkli göstər» düyməsinə basmaq lazım deyil.",
-        "İllüstrasiyanı gizlətmək üçün «Şəkli gizlət», yenidən göstərmək üçün «Şəkli göstər» düyməsini seçin. Mətnin göstərilməsi və gizlədilməsi üçün ayrıca düymələr var. Mətnlə şəkli eyni vaxtda gizlətmək mümkün deyil: onlardan ən azı biri görünməlidir. Telefonda mətn düymələri göstərilməsə də, mətn yenə də görünür və onu oxumaq mümkündür.",
-        "Müəllif və mənbə haqqında məlumat verildiyi hallarda göstərilir. Hər hekayənin ayrıca mənbə qeydi olmaya bilər.",
+        "Hekayələrin əksəriyyətində başlıq, əsas mətn, ayrıca vurğulanmış ibrət hissəsi və illüstrasiya var. Şeirlər kimi bəzi bədii mətnlərdə ayrıca ibrət hissəsi olmur. İbrət açıq krem rəngli paneldə vurğulanır. İlk açılışda hekayə illüstrasiyaları gizli olur. Onları göstərmək üçün «Şəkli göstər» düyməsini seçin. Bundan sonra hekayə səhifələri başlıq və ibrət panelləri də daxil olmaqla tam illüstrasiyanı göstərir.",
+        "İllüstrasiyanı gizlətmək üçün «Şəkli gizlət», yenidən göstərmək üçün «Şəkli göstər» düyməsini seçin. Hekayənin mətni görünməyə davam edir. Müəllif və mənbə haqqında məlumat verildiyi hallarda göstərilir. Hər hekayənin ayrıca mənbə qeydi olmaya bilər.",
+        "Hər hekayədə səs yazısı və dinləmə düyməsi göstərilir: Azərbaycan dilində «Audio», ingilis və alman dillərində «AUDIO», qırğız və rus dillərində «АУДИО». Hazır yazı varsa, dinləmə düyməsi onu səsləndirir. Səsləndirmə qaydası növbəti bölmələrdən birində izah olunur.",
         "Hekayəyə keçdikdən sonra brauzerdəki ünvanı kopyalayaraq paylaşa bilərsiniz. Ünvanın sonundakı # işarəsi və hekayə identifikatoru saxlanmalıdır; məsələn, #friendship-of-horses.",
         "Eyni hekayənin müxtəlif dillərdəki illüstrasiyaları onun məzmununu fərqli səhnələrlə çatdıra bilər. Başlıq və ibrət panellərinin tərtibatı isə vahiddir."
       ]
@@ -58,21 +58,45 @@
       "shot": "reading",
       "caption": "Başlığa basdıqda açılan geniş oxu pəncərəsi.",
       "paras": [
-        "Hekayənin başlığına basaraq geniş oxu pəncərəsini açın. Burada mətn, ibrət hissəsi, həmçinin varsa, müəllif və mənbə haqqında məlumat göstərilir. Uzun mətni oxumaq üçün pəncərənin daxilində aşağıya doğru sürüşdürün. İllüstrasiya mətndən əvvəl yerləşirsə, mətni görmək üçün aşağı keçin. Başlığın yanındakı kürə nişanı isə hekayəni müxtəlif dillərdə müqayisə etmək üçündür.",
-        "İllüstrasiyanın üzərinə basdıqda şəkil ayrıca pəncərədə böyüdülür. Şəkil gizlidirsə, əvvəlcə göstərmə düyməsi ilə onu açın. Böyüdülmüş şəkildə başlığı və ibrət hissəsini oxumaq daha rahatdır.",
+        "Hekayənin başlığına basaraq geniş oxu pəncərəsini açın. Burada mətn, ibrət hissəsi, həmçinin varsa, müəllif və mənbə haqqında məlumat göstərilir. Uzun mətni oxumaq üçün pəncərənin daxilində aşağıya doğru sürüşdürün. İllüstrasiya mətndən əvvəl yerləşirsə, mətni görmək üçün aşağı keçin. Başlığın yanındakı kürə nişanı («Bu hekayəni çoxdilli görünüşdə aç») hekayəni çoxdilli görünüşdə açır.",
+        "İllüstrasiyanın üzərinə basdıqda şəkil ayrıca pəncərədə böyüdülür. Şəkil gizlidirsə, əvvəlcə «Şəkli göstər» düyməsi ilə onu açın. Böyüdülmüş şəkildə başlığı və ibrət hissəsini oxumaq daha rahatdır.",
         "Oxu və şəkil pəncərələrini × və ya Esc ilə bağlayın. Şəkil pəncərəsində kənardakı tünd fona basmaq da onu bağlayır. Sonra hekayələrin əsas siyahısına qayıdaraq oxumağa davam edə bilərsiniz.",
-        "Dinlə düyməsi ilə hekayəni səsləndirin. Hazır MP3 olduqda mini pleyer açılır; əks halda brauzerin nitq sintezi istifadə olunur."
+        "Hekayəni dinləmək üçün növbəti bölmədə izah olunan dinləmə düyməsindən istifadə edin. Geniş oxu pəncərəsində də hekayənin səs düymələri var."
+      ]
+    },
+    {
+      "id": "audio",
+      "shot": "audio",
+      "title": "Hekayənin dinlənilməsi",
+      "caption": "Hazır səs yazısı səslənərkən açılan mini pleyer.",
+      "paras": [
+        "Hazır səs yazıları Azərbaycan və alman dillərindəki hekayələr üçün mövcuddur. Bu səhifələrdə dinləmə düyməsi aktivdir. İngilis, qırğız və rus səhifələrində də səs yazısı və dinləmə düyməsi göstərilir; həmin hekayənin yazısı olmayanda düymə bağlı qalır. Bağlı düymə səsləndirməyə başlamır.",
+        "Yazını başlatmaq üçün dinləmə düyməsini seçin. Səhifənin aşağısında mini pleyer açılır. Orada hekayənin adı, irəliləmə, oynatma və fasilə, 15 saniyəlik keçidlər, sürət, səs səviyyəsi və bağlama düyməsi var. Eyni hekayənin düyməsini yenidən seçdikdə yazı dayanır, bir daha seçdikdə isə həmin yerdən davam edir. Başqa hekayənin dinləmə düyməsini seçdikdə cari yazı dayanır və yeni hekayə başlayır. Oxunan hekayə vurğulanır.",
+        "Yazı səslənərkən hekayə səhifələrindəki digər dinləmə düymələri açıq qalır. Başqa hekayəni seçdikdə səsləndirmə həmin hekayəyə keçir. Bitirdikdən sonra mini pleyeri × ilə bağlayın. Çoxdilli görünüşdə hər dil panelinin həmin dilin yazısı üçün öz dinləmə düyməsi var.",
+        "Kitab görünüşü eyni yazılardan istifadə edir və hekayə oxunduqca səhifələri özü çevirir. Kitabın bu düymələri kitab bölməsində izah olunur."
+      ]
+    },
+    {
+      "id": "book",
+      "shot": "book",
+      "title": "Kitab görünüşündə oxuma",
+      "caption": "Mündəricat siyahısı, dil düymələri və səhifə düymələri olan kitab görünüşü.",
+      "paras": [
+        "Hekayə alətləri panelinin sağındakı Kitab düyməsini seçin. Kitab tam ekranda açılır. Geniş ekranda iki səhifə yan-yana, kiçik ekranda isə bir səhifə göstərilir. Hekayələr cari dildə əlifba sırası ilə düzülür. «Ana səhifə» hekayələrin ana səhifəsinə qaytarır.",
+        "Birinci, əvvəlki, növbəti və ya son səhifəyə keçmək üçün «, ‹, › və » düymələrindən istifadə edin. Düymənin üzərinə gəldikdə və ya onu seçdikdə adı görünür. Hər səhifənin aşağısında səhifə nömrəsi yazılır. Kitabın altındakı göstərici cari səhifəni və ya səhifə aralığını və səhifələrin ümumi sayını göstərir. «Mündəricat» hekayə başlıqlarını səhifə nömrələri və ya səhifə aralıqları ilə açır; başlığı seçdikdə həmin hekayəyə keçirsiniz.",
+        "Hekayəni tapmaq üçün kitabın axtarış sahəsinə yazın. Uyğun sözlər hekayə mətnində vurğulanır. Nəticəni seçdikdə həmin səhifə açılır. AZ, DE, EN, KY və RU dil düymələri kitabı həmin dilə keçirir və əlifba sırasını saxlayır.",
+        "Kitabdakı hər hekayənin öz dinləmə düyməsi var. Açıq hekayənin səs yazısı yoxdursa, kitab «Bu hekayənin səs yazısı yoxdur.» yazısını göstərir və dinləmə düyməsi aktiv olmur. Yazı səslənərkən mini pleyerdə «Cari hekayəyə keç» görünür və oxu növbəti hekayəyə keçdikcə kitab səhifəni çevirir. Kitab görünüşündə başqa hekayənin dinləmə düyməsini istənilən vaxt seçə bilərsiniz; səsləndirmə həmin hekayəyə keçir. Kitabdakı illüstrasiyalar yalnız rəsmi göstərir. İbrət mətni qalın və maili şriftlə yazılır."
       ]
     },
     {
       "title": "Hekayələrin müxtəlif dillərdə müqayisəsi",
       "shot": "comparison",
-      "caption": "Eyni hekayənin beş dildə müqayisəsi və yuxarıdakı idarəetmə paneli.",
+      "caption": "Eyni hekayənin bir neçə dildə göstərilməsi və hər dil panelində dinləmə düyməsi.",
       "paras": [
-        "Hekayə başlığının yanındakı kürəyə — «Çoxdilli görünüş» düyməsinə basın. Eyni hekayənin mövcud tərcümələri yan-yana açılır. AZ, DE, EN, KY və RU düymələri ilə sütunları göstərin və ya gizlədin. Rahat oxumaq üçün yalnız müqayisə etdiyiniz dilləri açıq saxlaya bilərsiniz.",
-        "«Mətn» və «Şəkil» qruplarının göstərmə və gizlətmə düymələri müstəqildir. Ən azı biri açıq qalmalıdır. Müqayisə ilk dəfə açıldıqda mətn görünür, şəkillər gizli olur; şəkilləri burada ayrıca aktivləşdirin. Sonrakı açılışlarda dil və şəkil seçimi brauzerdə saxlanmış seçimə uyğun bərpa olunur.",
+        "Hekayə başlığının yanındakı kürəyə — «Bu hekayəni çoxdilli görünüşdə aç» düyməsinə basın. Eyni hekayənin mövcud tərcümələri yan-yana açılır. AZ, DE, EN, KY və RU düymələri ilə sütunları göstərin və ya gizlədin. Ən azı bir dil açıq qalmalıdır. Dil düymələri saytın digər yerlərindəki sıra ilə düzülür.",
+        "Hər sütunda hekayənin mətni görünür. İllüstrasiyaların ayrıca «Şəkli göstər» və «Şəkli gizlət» düymələri var. Çoxdilli görünüş ilk dəfə açıldıqda illüstrasiyalar gizli olur. Onları göstərmək üçün «Şəkli göstər» düyməsini seçin. Görünüş rəsmi sütuna uyğun ölçüdə göstərir. Hər sütun ayrıca sürüşdürülür, buna görə uzun mətn və ya illüstrasiya kəsilmir. İbrət panelləri, mənbə sətirləri və illüstrasiyalar sütunlar üzrə eyni səviyyədə düzülür.",
         "< və > düymələri əvvəlki və növbəti, << və >> düymələri isə birinci və son hekayəni açır. Nömrə sahəsində açıq olan hekayənin sıra nömrəsi və hekayələrin ümumi sayı göstərilir. Başqa hekayəyə keçmək üçün onun sıra nömrəsini yazıb Enter düyməsini basın. Bu nömrə hekayənin siyahıdakı yerini göstərir və onun daimi kodu deyil.",
-        "Uzun mətnləri oxumaq üçün sütunları aşağıya doğru sürüşdürün. Hər hekayənin bütün dillərdə tərcüməsi olmaya bilər. Müqayisəni yuxarı sağ küncdəki × və ya Esc ilə bağlayıb əsas səhifəyə qayıdın."
+        "Hər dil panelinin öz səs yazısı və dinləmə düyməsi var. Düymə yalnız həmin dilin bu hekayə üçün yazısı olduqda aktivdir. Hər hekayənin bütün dillərdə tərcüməsi olmaya bilər. Gəldiyiniz səhifəyə qayıtmaq üçün brauzerin Geri düyməsindən istifadə edin."
       ]
     },
     {
@@ -80,10 +104,10 @@
       "shot": "languages",
       "caption": "Dil seçimi və brauzerdə saxlanan oxu seçimləri.",
       "paras": [
-        "Sayt bəzi seçimləri həmin brauzerdə yadda saxlayır: seçilmiş dil, ana səhifənin və kateqoriya səhifələrinin görünüş rejimi, şəkillərin görünməsi və bu seçim mövcud olduqda mətnin görünməsi. Ana səhifə və kateqoriya üçün görünüş seçimi ayrı saxlanıla bilər.",
-        "Müqayisə pəncərəsində seçdiyiniz dillər və şəkillərin göstərilib-göstərilməməsi yadda saxlanılır. Mətni gizlətmək seçimi isə daimi yadda saxlanmır. Axtarış sözləri və bütün filtr seçimləri növbəti dəfə səhifəni açdıqda bərpa olunmaya bilər.",
+        "Sayt bəzi seçimləri həmin brauzerdə yadda saxlayır: seçilmiş dil, ana səhifənin və kateqoriya səhifələrinin görünüş rejimi və şəkillərin görünməsi. Ana səhifə və kateqoriya üçün görünüş seçimi ayrı saxlanıla bilər. Hekayənin mətni görünməyə davam edir.",
+        "Çoxdilli görünüş seçdiyiniz dilləri və şəkillərin göstərilib-göstərilməməsini yadda saxlayır. Axtarış sözləri və bütün filtr seçimləri növbəti dəfə səhifəni açdıqda bərpa olunmaya bilər.",
         "Bu seçimlər hesaba bağlı deyil və cihazlar arasında avtomatik sinxronlaşdırılmır. Başqa brauzerdə, başqa cihazda və ya məxfi pəncərədə bu seçimlər fərqli ola bilər. Brauzerin sayt məlumatlarını təmizlədikdə saxlanmış seçimlər də silinə bilər.",
-        "Şəkillər görünmürsə, əvvəlcə göstərmə düyməsini yoxlayın. Sayta ilk dəfə daxil olduqda şəkillər açıq olur, lakin əvvəlki gizlətmə seçiminiz yadda saxlanmış ola bilər. Səhifə gözlədiyiniz kimi görünmürsə, mətn və şəkil düymələrini, həmçinin aktiv filtrləri yoxlayıb səhifəni yeniləyin."
+        "Şəkillər görünmürsə, əvvəlcə «Şəkli göstər» düyməsini yoxlayın. İlk açılışda illüstrasiyalar gizli olur. Brauzer sonrakı göstərmə və ya gizlətmə seçiminizi də yadda saxlaya bilər. Səhifə gözlədiyiniz kimi görünmürsə, düymələri və aktiv filtrləri yoxlayıb səhifəni yeniləyin."
       ]
     },
     {
@@ -92,8 +116,8 @@
       "caption": "Dar ekranda açılmış əsas menyu.",
       "paras": [
         "Dar ekranda əsas menyunu açmaq üçün üzərində üç üfüqi xətt olan «Menyunu aç» düyməsinə basın. Sonra istədiyiniz bölməni seçin. Menyunu «Menyunu bağla» düyməsi ilə bağlaya bilərsiniz. Dil seçimi və axtarış saytın yuxarı hissəsində qalır; axtarış düyməsi yalnız lupa nişanı ilə göstərilə bilər.",
-        "«Hekayələr» paneli yığılıbsa, «Hekayələr menyusunu aç» düyməsini seçin. Başlığa toxunaraq hekayəyə keçin. Telefonda mətn göstərmə və gizlətmə düymələri görünməyə bilər; şəkil düymələri ilə illüstrasiyanı idarə edə bilərsiniz.",
-        "Kiçik ekranda müqayisəni rahat oxumaq üçün daha az dil seçin və uzun mətnləri aşağıya doğru sürüşdürün. Geniş oxu pəncərəsində də mətni daha rahat oxuya bilərsiniz. Klaviaturada Tab düyməsi ilə keçidlər arasında hərəkət edin, Enter ilə seçilmiş keçidi açın, Esc ilə pəncərəni bağlayın."
+        "«Hekayələr» paneli yığılıbsa, «Hekayələr menyusunu aç» düyməsini seçin. Başlığa toxunaraq hekayəyə keçin. Telefonda hekayənin mətni görünür. Şəkil düymələri ilə illüstrasiyanı idarə edə bilərsiniz. Kitab düyməsi bir səhifəlik kitab görünüşünü açır.",
+        "Kiçik ekranda müqayisəni rahat oxumaq üçün daha az dil seçin və uzun mətnləri aşağıya doğru sürüşdürün. Geniş oxu pəncərəsində də mətni daha rahat oxuya bilərsiniz. Klaviaturada Tab düyməsi ilə keçidlər arasında hərəkət edin, Enter ilə seçilmiş keçidi açın, Esc ilə pəncərəni bağlayın. Kitab görünüşündə ox düymələri səhifəni çevirir."
       ]
     },
     {
@@ -123,7 +147,7 @@
       "shot": "sitemap",
       "caption": "Sayt xəritəsində bölmələr, hekayə keçidləri və axtarış.",
       "paras": [
-        "«Saytın xəritəsi» səhifəsi əsas bölmələrə, kateqoriyalara və ayrı-ayrı hekayələrə keçid verir. Yuxarıdakı bölmə keçidləri ilə istədiyiniz hissəyə keçin. «Bu səhifədə axtar» sahəsi xəritənin məzmununu filtrləyir; nəticə yoxdursa, sorğunu dəyişin və ya silin.",
+        "«Saytın xəritəsi» səhifəsi əsas bölmələrə, kateqoriyalara və ayrı-ayrı hekayələrə keçid verir. Orada «Kitab» görünüşünə və «Hekayələri müqayisə et» səhifəsinə də keçid var. Yuxarıdakı bölmə keçidləri ilə istədiyiniz hissəyə keçin. «Bu səhifədə axtar» sahəsi xəritənin məzmununu filtrləyir; nəticə yoxdursa, sorğunu dəyişin və ya silin.",
         "Aşağıdakı dillər bölməsində düymələr bir sırada AZ, DE, EN, KY, RU ardıcıllığı ilə yerləşir. İstədiyiniz dili seçərək digər dil versiyasına keçin.",
         "«Məramımız, Baxış və Dəyərlərimiz» səhifəsi saytın məqsədini və əsas prinsiplərini izah edir. Hər dəyərin adına basdıqda onun izahı açılır. Bu səhifəni «Haqqımızda» menyusundan və ya xəritədən açmaq olar.",
         "Hüquqi səhifələr: «Məxfilik bildirişi» məlumatların istifadəsini, «İstifadə şərtləri» saytın istifadə qaydalarını, «Kuki siyasəti» brauzerdə saxlanan məlumatları, «Hüquqi rekvizitlər» isə saytın hüquqi məlumatlarını izah edir. Mətnin tam və aktual versiyasını müvafiq səhifədə oxuyun."
@@ -134,10 +158,10 @@
       "shot": "footer",
       "caption": "Səhifənin aşağı hissəsində əlaqə, rəy, hüquqi məlumat və sayt xəritəsi keçidləri.",
       "paras": [
-        "Hekayənin seçilməsi: mövzu vərəqi → kateqoriya → «Hekayələr» siyahısı. Hekayənin axtarılması: səhifədəki axtarış sahəsi və ya saytın yuxarı hissəsindəki ümumi axtarış. Axtarış mətninin silinməsi: axtarış sahəsinin yanındakı ×. Müəllif seçiminin ləğvi: «Bütün müəlliflər».",
-        "Mətnin oxunması: hekayənin başlığı → geniş oxu pəncərəsi. Şəklin böyüdülməsi: illüstrasiyanın üzərinə basılması. Dillərin müqayisəsi: kürə nişanı → dillərin seçilməsi → lazım olduqda şəkillərin açılması. Pəncərənin bağlanması: × və ya Esc.",
+        "Hekayənin seçilməsi: mövzu vərəqi → kateqoriya → «Hekayələr» siyahısı. Hekayənin axtarılması: səhifədəki axtarış sahəsi və ya saytın yuxarı hissəsindəki ümumi axtarış. Axtarış mətninin silinməsi: axtarış sahəsinin yanındakı ×. Müəllif seçiminin ləğvi: «Bütün müəlliflər». Kitabın açılması: hekayə alətləri panelindəki Kitab düyməsi.",
+        "Mətnin oxunması: hekayənin başlığı → geniş oxu pəncərəsi. Şəklin böyüdülməsi: illüstrasiyanın üzərinə basılması. Dinləmə: səs yazısının altındakı dinləmə düyməsi. Dillərin müqayisəsi: kürə nişanı → dillərin seçilməsi → lazım olduqda şəkillərin açılması. Müqayisədən qayıtmaq: brauzerin Geri düyməsi. Pəncərənin bağlanması: × və ya Esc.",
         "Dilin dəyişdirilməsi: yuxarıdakı dil düyməsi → AZ / DE / EN / KY / RU. Hekayənin paylaşılması: # işarəsindən sonrakı hissə də daxil olmaqla tam ünvanın kopyalanması. Rəyin göndərilməsi: «Rəy və təklif» → tələb olunan sahələrin doldurulması → məxfilik bildirişinin oxunduğunun təsdiqi → göndərmə.",
-        "Məzmun görünmürsə, axtarış və filtrləri, şəkil və mətn seçimlərini yoxlayın. Səhifəni yeniləyin; xəta qalarsa, səhifə ünvanını və ekran şəklini rəy formasına əlavə edin. Əlaqə: info@birinci.cloud."
+        "Məzmun görünmürsə, axtarış və filtrləri, şəkil seçimlərini yoxlayın. Səhifəni yeniləyin; xəta qalarsa, səhifə ünvanını və ekran şəklini rəy formasına əlavə edin. Əlaqə: info@birinci.cloud."
       ]
     },
     {
@@ -215,12 +239,12 @@
       "title": "Kömək bölməsindən istifadə",
       "caption": "Kömək düyməsi, təlimatda axtarış, mövzu filtri və Mündəricat paneli olan Kömək səhifəsi.",
       "paras": [
-        "Seçdiyiniz dildə istifadəçi təlimatını açmaq üçün əsas menyunun sonundakı «Kömək» düyməsinə basın. Burada hekayələrin oxunması, illüstrasiyalara baxılması, müxtəlif dillərdəki mətnlərin müqayisəsi, rəy göndərilməsi və oflayn versiyadan istifadə qaydaları izah olunur. Telefon və ya dar ekranlı planşetdə əvvəlcə üç üfüqi xətlə göstərilən menyu düyməsinə basın, sonra «Kömək» seçin.",
+        "Seçdiyiniz dildə istifadəçi təlimatını açmaq üçün əsas menyunun sonundakı «Kömək» düyməsinə basın. Burada hekayələrin oxunması, illüstrasiyalara baxılması, səs yazılarının dinlənilməsi, kitab görünüşü, müxtəlif dillərdəki mətnlərin müqayisəsi, rəy göndərilməsi və oflayn versiyadan istifadə qaydaları izah olunur. Telefon və ya dar ekranlı planşetdə əvvəlcə üç üfüqi xətlə göstərilən menyu düyməsinə basın, sonra «Kömək» seçin.",
         "Lazım olan izahı tapmaq üçün axtarış sahəsinə söz və ya ifadə yazın. Açılan siyahıdan kateqoriya seçdikdə yalnız həmin kateqoriyaya aid bölmələr göstərilir. Siyahıdakı kateqoriyalar «Mündəricat» panelindəki qruplarla eynidir. Axtarış və kateqoriya filtrindən birlikdə istifadə edə bilərsiniz. Bütün bölmələri yenidən göstərmək üçün axtarış sahəsini təmizləyin və «Bütün mövzular» seçin.",
         "«Mündəricat» panelində mövzular kateqoriyalar üzrə qruplaşdırılıb. Qrupu açmaq və ya yığmaq üçün kateqoriyanın başlığına, istədiyiniz bölməyə keçmək üçün isə həmin bölmənin başlığına basın. Oxuduğunuz bölmənin başlığı paneldə vurğulanır və aid olduğu qrup açılır. Geniş ekranda səhifəni sürüşdürdükdə də panel axtarış sahəsinin altında görünməyə davam edir. Dar ekranda paneli lazım olduqda açın. İzahın mətnini gizlətmək və ya göstərmək üçün əsas məzmun sahəsindəki bölmə başlığına basın.",
         "Ekran şəklini böyütmək üçün üzərinə basın. Açılan pəncərəni × işarəsi və ya Esc düyməsi ilə bağlayın. «Bölməyə keçid» seçimi həmin izaha birbaşa keçid verir. Səhifədəki oxlarla əvvələ və sona keçə bilərsiniz. Təlimatı başqa dildə açmaq üçün dil düyməsindən, hekayələrə qayıtmaq üçün isə əsas menyudan istifadə edin."
       ]
     }
   ],
-  "screenshot_dir": "screenshots-20261110"
+  "screenshot_dir": "screenshots-20261220"
 }

@@ -109,6 +109,8 @@ DISABLE_DISCOVERY_VIDEOS = True
 
 # Keep in sync with tools/build_website.py SITE_ASSET_VERSION
 SITE_ASSET_VERSION = "20261216denav"
+# Help guide script and stylesheet. Bumped when the guide's language switch must reload.
+USER_MANUAL_ASSET_VERSION = "20261220help"
 # All active story illustration text panels synchronized with their Word sources.
 ILLUSTRATION_ASSET_VERSION = "20261109panels1530"
 # Shared site.css / site.js (phone illustration-control chrome).
@@ -1782,6 +1784,8 @@ def pin_asset_versions(html: str) -> str:
             return match.group(1) + COMPARE_WINDOW_JS_VERSION
         if window.endswith("discovery-compare.js"):
             return match.group(1) + DISCOVERY_COMPARE_ASSET_VERSION
+        if window.endswith("user-manual.js") or window.endswith("user-manual.css"):
+            return match.group(1) + USER_MANUAL_ASSET_VERSION
         # Story illustrations have their own cache version, independent of page chrome.
         lookback = html[max(0, match.start() - 220) : match.start()]
         if "/illustrations/" in lookback.lower() and lookback.rstrip().endswith((".webp", ".png")):

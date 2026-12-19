@@ -3,7 +3,7 @@ from pathlib import Path
 from xml.etree import ElementTree
 
 from lxml import html
-from chrome_restore import SITE_ASSET_VERSION, pin_asset_versions
+from chrome_restore import USER_MANUAL_ASSET_VERSION, pin_asset_versions
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -14,7 +14,7 @@ def test_manual_asset_versions_survive_normal_build():
         doc = html.fromstring(markup)
         refs = doc.xpath('//link[contains(@href,"user-manual.css")]/@href | //script[contains(@src,"user-manual.js")]/@src')
         assert len(refs) == 2
-        assert all(ref.endswith('?v=' + SITE_ASSET_VERSION) for ref in refs)
+        assert all(ref.endswith('?v=' + USER_MANUAL_ASSET_VERSION) for ref in refs)
         assert pin_asset_versions(markup) == markup
 
 
