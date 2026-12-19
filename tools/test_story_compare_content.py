@@ -54,9 +54,13 @@ for (const lang of ['az', 'de', 'en', 'ky', 'ru']) {
     });
     assert.ok(html.includes('sc-col__prose'), lang + '/' + story.stem);
     assert.ok(html.includes('<img '), lang + '/' + story.stem);
-    assert.ok(html.includes('width="1530" height="1200"'), lang + '/' + story.stem);
-    assert.ok(!html.includes('sc-ky-slice'), 'Full frames must remain intact: ' + lang + '/' + story.stem);
+    assert.ok(html.includes('sc-col__figure--crop'), lang + '/' + story.stem);
+    assert.ok(html.includes('sc-col__panel-scroll'), lang + '/' + story.stem);
+    assert.ok(!html.includes('sc-ky-slice'), lang + '/' + story.stem);
+    assert.ok(!html.includes('story-previews/'), 'Compare crop must use the book illustration: ' + lang + '/' + story.stem);
         assert.ok(html.includes('data-sc-tts="listen"') && html.includes('sc-col__audio'), lang + '/' + story.stem);
+        const audioLabel = lang === 'ru' || lang === 'ky' ? 'АУДИО' : lang === 'az' ? 'Audio' : 'AUDIO';
+        assert.ok(html.includes('>' + audioLabel + '<'), lang + '/' + story.stem + ' audio label');
         if (lang === 'az' || lang === 'de') {
           assert.ok(!html.includes('data-audio-missing'), lang + '/' + story.stem);
         } else {

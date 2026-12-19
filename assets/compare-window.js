@@ -161,6 +161,7 @@
     const LANG_META = Object.fromEntries(LANG_ORDER.map((code) => [code, global.__birinciCompareWindow.LANG_META[code]]));
     const scriptName = String(options.scriptName || "compare-window.js");
     const showContentViews = options.showContentViews !== false;
+    const showTextToggle = showContentViews && options.showTextToggle !== false;
     const pagerLabelKey = options.pagerLabelKey || "stories_nav";
     const pagerLabelFallback = options.pagerLabelFallback || "Stories";
 
@@ -374,11 +375,12 @@
       key === "text" ? state.showText : state.showIllustrations;
 
     const setContentOn = (key, on) => {
-      if (key === "text") state.showText = !!on;
+      if (key === "text") state.showText = showTextToggle ? !!on : true;
       else state.showIllustrations = !!on;
     };
 
     const applyContentVisibility = () => {
+      if (!showTextToggle) state.showText = true;
       try {
         document.body.setAttribute("data-sc-show-text", state.showText ? "true" : "false");
         document.body.setAttribute(
@@ -429,7 +431,9 @@
 
     const buildViewToggles = () => {
       if (!showContentViews || !els.views) return;
-      els.views.innerHTML = CONTENT_VIEWS.map(buildViewModeButtons).join("");
+      els.views.innerHTML = CONTENT_VIEWS.filter((view) => view.key !== "text" || showTextToggle)
+        .map(buildViewModeButtons)
+        .join("");
     };
 
     const visibleLangs = () => LANG_ORDER.filter((code) => state.visible.has(code));
@@ -632,8 +636,16 @@
         if (typeof btn.blur === "function") btn.blur();
         return;
       }
-      if (mode === "stop" || (mode === "listen" && audioPlayingLang === code)) {
+      if (mode === "stop") {
         stopColumnAudio();
+        if (typeof btn.blur === "function") btn.blur();
+        return;
+      }
+      if (mode === "listen" && audioPlayingLang === code) {
+        if (audioEl && !audioEl.paused) audioEl.pause();
+        else if (audioEl && audioEl.paused && audioEl.src) audioEl.play();
+        else if (window.speechSynthesis && window.speechSynthesis.paused) window.speechSynthesis.resume();
+        else if (window.speechSynthesis && window.speechSynthesis.speaking) window.speechSynthesis.pause();
         if (typeof btn.blur === "function") btn.blur();
         return;
       }
@@ -671,11 +683,7 @@
             btn.setAttribute("aria-disabled", "true");
             return;
           }
-          if (locked && !active) {
-            btn.setAttribute("data-audio-lock", "1");
-            btn.setAttribute("disabled", "");
-            btn.setAttribute("aria-disabled", "true");
-          } else if (btn.getAttribute("data-audio-lock") === "1") {
+          if (btn.getAttribute("data-audio-lock") === "1") {
             btn.removeAttribute("data-audio-lock");
             btn.removeAttribute("disabled");
             btn.removeAttribute("aria-disabled");
@@ -793,6 +801,7 @@
       requestParentAudioSync();
       bindColumnImageLoads();
       scheduleEqualizeColumnHeights();
+      if (typeof options.afterRender === "function") options.afterRender(ctx());
     };
 
     const formatPagerValue = (current, total) =>
@@ -1265,13 +1274,19 @@
       applyToolbarGlobe(fromLang);
       window.addEventListener("pagehide", persistVisibleLangs);
       window.addEventListener("beforeunload", persistVisibleLangs);
-      window.addEventListener("resize", scheduleEqualizeColumnHeights);
+      window.addEventListener("resize", () => {
+        scheduleEqualizeColumnHeights();
+        if (typeof options.afterRender === "function") options.afterRender(ctx());
+      });
       if (document.fonts && typeof document.fonts.ready !== "undefined") {
         document.fonts.ready.then(scheduleEqualizeColumnHeights).catch(() => {});
       }
       if (typeof ResizeObserver === "function" && els.scroll) {
         try {
-          const ro = new ResizeObserver(() => scheduleEqualizeColumnHeights());
+          const ro = new ResizeObserver(() => {
+            scheduleEqualizeColumnHeights();
+            if (typeof options.afterRender === "function") options.afterRender(ctx());
+          });
           ro.observe(els.scroll);
           if (els.grid) ro.observe(els.grid);
         } catch (_) {}

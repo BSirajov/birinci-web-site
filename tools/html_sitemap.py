@@ -125,6 +125,7 @@ def _sitemap_copy(lang: str) -> dict:
         "tools_section": "Tools",
         "tools_lead": "",
         "stories_compare_title": "Compare stories",
+        "stories_book_title": ui.get("view_book") or "Book",
         "discoveries_compare_title": "Compare discoveries",
         "stories_list_label": ui.get("view_list") or "List",
         "stories_cards_label": ui.get("view_cards") or "Cards",
@@ -515,6 +516,15 @@ def build_sitemap_inner_html(lang: str) -> str:
         )
 
     tool_items: list[dict] = []
+    stories_book = "stories/book.html"
+    if _page_exists(lang, stories_book):
+        href = _local_href(lang, stories_book)
+        tool_items.append(
+            {
+                "href": href,
+                "title": _fallback_label(lang, href, copy.get("stories_book_title") or "Book"),
+            }
+        )
     stories_compare = "stories/compare.html"
     if _page_exists(lang, stories_compare) or lang == "de":
         href = _local_href(lang, stories_compare)

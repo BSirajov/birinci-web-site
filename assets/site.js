@@ -57,7 +57,7 @@ window.__BIRINCI_STORY_ICONS__ = {"text": "<svg class=\"tools-bar__glyph\" viewB
     el.removeAttribute("aria-hidden");
     if (available) {
       el.removeAttribute("data-audio-missing");
-      if (el.getAttribute("data-audio-lock") === "1") return;
+      el.removeAttribute("data-audio-lock");
       el.removeAttribute("disabled");
       el.removeAttribute("aria-disabled");
       el.removeAttribute("tabindex");
@@ -1240,7 +1240,10 @@ window.__BIRINCI_STORY_ICONS__ = {"text": "<svg class=\"tools-bar__glyph\" viewB
     ensureStoryToolsSearchRow(bar);
     const existing = bar.querySelector(":scope > .tools-bar__control-row");
     const controls = Array.from(bar.children).filter(isStoryToolsControlChild);
-    if (!controls.length) return;
+    if (!controls.length) {
+      placeStoryBookControl(bar);
+      return;
+    }
     const row =
       existing ||
       (() => {
@@ -1255,6 +1258,46 @@ window.__BIRINCI_STORY_ICONS__ = {"text": "<svg class=\"tools-bar__glyph\" viewB
     controls.forEach((el) => {
       if (el.parentElement !== row) row.appendChild(el);
     });
+    placeStoryBookControl(bar);
+  };
+
+  const BOOK_OPEN_LABELS = {
+    az: "Kitab",
+    en: "Book",
+    de: "Buch",
+    ru: "Книга",
+    ky: "Китеп",
+  };
+  const BOOK_OPEN_ICON =
+    '<svg class="tools-bar__glyph" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg>';
+
+  const placeStoryBookControl = (bar) => {
+    if (!bar || (bar.getAttribute("data-tools") !== "home" && bar.getAttribute("data-tools") !== "category")) {
+      return;
+    }
+    if (/\/stories\/book\.html$/i.test(window.location.pathname || "")) return;
+    bar.querySelectorAll('[data-home-view="book"]').forEach((el) => el.remove());
+    const lang = (document.documentElement.lang || "en").slice(0, 2).toLowerCase();
+    const label = BOOK_OPEN_LABELS[lang] || BOOK_OPEN_LABELS.en;
+    const href = bar.getAttribute("data-tools") === "category" ? "../stories/book.html" : "stories/book.html";
+    let sep = bar.querySelector(":scope > .tools-bar__book-sep");
+    let link = bar.querySelector(":scope > [data-book-open]");
+    if (!sep) {
+      sep = document.createElement("span");
+      sep.className = "tools-bar__book-sep";
+      sep.setAttribute("aria-hidden", "true");
+    }
+    if (!link) {
+      link = document.createElement("a");
+      link.className = "tools-bar__book";
+      link.setAttribute("data-book-open", "");
+      link.innerHTML = BOOK_OPEN_ICON;
+    }
+    link.setAttribute("href", href);
+    link.setAttribute("aria-label", label);
+    link.removeAttribute("title");
+    bar.appendChild(sep);
+    bar.appendChild(link);
   };
 
   window.__birinciEnsureStoryToolsSearchRow = ensureStoryToolsSearchRow;
@@ -1964,8 +2007,8 @@ window.__BIRINCI_STORY_ICONS__ = {"text": "<svg class=\"tools-bar__glyph\" viewB
     if (isDiscoveriesCatalogPage()) {
       showImages = true;
       showTexts = true;
-    } else if (onPhone) {
-      // Phones keep story text on screen. Illustrations follow the same preference as other screens.
+    } else if (onPhone || storyPagesKeepTextVisible()) {
+      // Main story pages and phones keep story text on screen. Illustrations follow the saved preference.
       showTexts = true;
     }
     if (!showImages && !showTexts) showTexts = true;
@@ -2054,9 +2097,15 @@ window.__BIRINCI_STORY_ICONS__ = {"text": "<svg class=\"tools-bar__glyph\" viewB
     }
   };
 
+  /** Home, category, and author story pages keep the story text on screen. */
+  const storyPagesKeepTextVisible = () =>
+    !!document.body &&
+    (document.body.classList.contains("page-home") ||
+      document.body.classList.contains("page-category"));
+
   /** Never start with both media channels off. */
   const resolveInitialMediaCollapsed = () => {
-    if (isPhoneDevice()) {
+    if (isPhoneDevice() || storyPagesKeepTextVisible()) {
       return { imagesCollapsed: readImagesCollapsedPref(), textsCollapsed: false };
     }
     let imagesCollapsed = readImagesCollapsedPref();
@@ -5518,6 +5567,7 @@ window.__BIRINCI_STORY_ICONS__ = {"text": "<svg class=\"tools-bar__glyph\" viewB
           else listPanel.setAttribute("hidden", "");
         }
         bar.querySelectorAll("[data-home-view]").forEach((btn) => {
+          if (btn.getAttribute("data-home-view") === "book") return;
           btn.setAttribute("aria-pressed", btn.getAttribute("data-home-view") === next ? "true" : "false");
         });
         document.body.classList.toggle("category-view-cards", next === "cards");
@@ -6003,6 +6053,7 @@ window.__BIRINCI_STORY_ICONS__ = {"text": "<svg class=\"tools-bar__glyph\" viewB
 
     if (cardGrid) {
       cardGrid.addEventListener("click", (event) => {
+        if (event.target.closest(".cat-card__listen, [data-story-tts]")) return;
         const card = event.target.closest("[data-stem]");
         if (!card || !cardGrid.contains(card)) return;
         event.preventDefault();
@@ -8072,6 +8123,7 @@ window.__BIRINCI_STORY_ICONS__ = {"text": "<svg class=\"tools-bar__glyph\" viewB
       setHidden(cardsPanel, view !== "cards");
       setHidden(listPanel, view !== "list");
       viewBtns.forEach((btn) => {
+        if (btn.getAttribute("data-home-view") === "book") return;
         btn.setAttribute("aria-pressed", btn.getAttribute("data-home-view") === view ? "true" : "false");
       });
       document.body.classList.toggle("inventions-view-cards", view === "cards");
@@ -8162,6 +8214,8 @@ window.__BIRINCI_STORY_ICONS__ = {"text": "<svg class=\"tools-bar__glyph\" viewB
     window.addEventListener("click", (event) => {
       const btn = event.target.closest("[data-home-view]");
       if (!btn || !bar.contains(btn)) return;
+      const next = btn.getAttribute("data-home-view");
+      if (next !== "list" && next !== "cards") return;
       event.preventDefault();
       event.stopPropagation();
       onViewButton(event);
@@ -8616,7 +8670,6 @@ window.__BIRINCI_STORY_ICONS__ = {"text": "<svg class=\"tools-bar__glyph\" viewB
     };
 
     const syncAudioButtonLock = () => {
-      const locked = audioSessionLocked();
       document.querySelectorAll(AUDIO_LOCK_SEL).forEach((btn) => {
         if (btn.hidden || btn.getAttribute("aria-hidden") === "true") return;
         if (btn.getAttribute("data-audio-missing") === "1") {
@@ -8624,14 +8677,13 @@ window.__BIRINCI_STORY_ICONS__ = {"text": "<svg class=\"tools-bar__glyph\" viewB
           btn.setAttribute("aria-disabled", "true");
           return;
         }
-        const keep = !locked || buttonIsActiveAudioControl(btn);
-        setAudioLock(btn, !keep);
+        setAudioLock(btn, false);
       });
       const frameWin = compareFrameWindow();
       if (frameWin && typeof frameWin.__birinciApplyCompareAudioState === "function") {
         try {
           frameWin.__birinciApplyCompareAudioState({
-            locked,
+            locked: false,
             activeStem,
             activeLang: activeAudioLang || PAGE_LANG,
             ui: audioSessionUi(),
@@ -8847,12 +8899,28 @@ window.__BIRINCI_STORY_ICONS__ = {"text": "<svg class=\"tools-bar__glyph\" viewB
       return false;
     };
 
+    const resetIdleStoryButtons = (keepStem) => {
+      document.querySelectorAll("[data-story-tts], [data-discovery-tts], [data-article-tts], [data-lightbox-tts]").forEach((btn) => {
+        const stem = stemFor(btn);
+        if (keepStem && stem === keepStem) return;
+        if (btn.getAttribute("data-tts-state") !== "playing" && btn.getAttribute("data-tts-state") !== "paused") return;
+        const mode = btn.getAttribute("data-tts-mode") || "listen";
+        btn.setAttribute("aria-pressed", mode === "stop" ? "true" : "false");
+        btn.setAttribute("data-tts-state", "idle");
+      });
+    };
+
     const highlightPlaying = (story, { scroll = false } = {}) => {
-      document.querySelectorAll("article.story.story--playing, .inventions-entry.story--playing").forEach((el) => {
+      document.querySelectorAll("article.story.story--playing, .inventions-entry.story--playing, a.cat-card.story--playing").forEach((el) => {
         el.classList.remove("story--playing");
       });
       if (!story) return;
       story.classList.add("story--playing");
+      const stem = (story.dataset && (story.dataset.stem || story.id)) || story.id || "";
+      if (stem) {
+        const card = document.querySelector(`a.cat-card[data-stem="${escapeStem(stem)}"]`);
+        if (card) card.classList.add("story--playing");
+      }
       if (scroll) {
         try {
           story.scrollIntoView({ block: "start", behavior: "smooth" });
@@ -9455,11 +9523,14 @@ window.__BIRINCI_STORY_ICONS__ = {"text": "<svg class=\"tools-bar__glyph\" viewB
       const absolute = resolveAudioUrl(src);
       const sameTrack = activeSourceKey === absolute && !!audioPlayer && !!audioPlayer.src;
 
+      const previousStem = activeStem;
       activeBtn = btn;
       activeStem = stem || stemFor(btn);
+      if (previousStem && previousStem !== activeStem) resetIdleStoryButtons(activeStem);
       if (!activeAudioLang) activeAudioLang = PAGE_LANG;
       startGuardUntil = Date.now() + 450;
       showNote(btn, "");
+      highlightPlaying(storyElForStem(activeStem));
       if (playerEls.title) {
         const rawTitle = title || "Hekayə";
         playerEls.title.textContent =
@@ -9509,6 +9580,10 @@ window.__BIRINCI_STORY_ICONS__ = {"text": "<svg class=\"tools-bar__glyph\" viewB
     };
 
     const speakStory = (btn, { fromQueue = false } = {}) => {
+      const previousStem = activeStem;
+      const nextStem = stemFor(btn);
+      if (previousStem && nextStem && previousStem !== nextStem) resetIdleStoryButtons(nextStem);
+      highlightPlaying(resolveStory(btn) || storyElForStem(nextStem));
       if (!hasSpeechSynthesis()) {
         showNote(btn, unsupportedMessage);
         if (fromQueue && queueActive && typeof window.__birinciQueueAdvance === "function") {
@@ -9794,10 +9869,15 @@ window.__BIRINCI_STORY_ICONS__ = {"text": "<svg class=\"tools-bar__glyph\" viewB
         event.preventDefault();
         event.stopPropagation();
         if (playVisibleBtn.disabled || !storyButtonHasMp3(playVisibleBtn)) return;
-        if (audioSessionLocked() && !buttonIsActiveAudioControl(playVisibleBtn)) return;
         const mode = playVisibleBtn.getAttribute("data-tts-mode") || "listen";
         if (mode === "stop") {
           stopSpeech();
+          syncPlayVisibleButton();
+          releaseAudioControlFocus();
+          return;
+        }
+        if (queueActive && isActivelyPlaying()) {
+          pauseCurrent();
           syncPlayVisibleButton();
           releaseAudioControlFocus();
           return;
@@ -9815,7 +9895,6 @@ window.__BIRINCI_STORY_ICONS__ = {"text": "<svg class=\"tools-bar__glyph\" viewB
       if (!SHOW_DISCOVERY_LISTEN && btn.hasAttribute("data-discovery-tts")) return;
       if (!SHOW_AUDIO_CONTROLS && !btn.hasAttribute("data-discovery-tts")) return;
       if (!btn.hasAttribute("data-discovery-tts") && (btn.disabled || !storyButtonHasMp3(btn))) return;
-      if (audioSessionLocked() && !buttonIsActiveAudioControl(btn)) return;
       activeAudioLang = PAGE_LANG;
 
       if (btn.hasAttribute("data-discovery-tts") && !stemFor(btn) && !btn.closest("article.inventions-entry")) {
@@ -9849,6 +9928,19 @@ window.__BIRINCI_STORY_ICONS__ = {"text": "<svg class=\"tools-bar__glyph\" viewB
         return;
       }
 
+      if (same && playerShell && !playerShell.hidden && isActivelyPlaying()) {
+        pauseCurrent();
+        syncPlayVisibleButton();
+        releaseAudioControlFocus();
+        return;
+      }
+      if (same && playerShell && !playerShell.hidden && isPausedPlayback()) {
+        resumeCurrent();
+        syncPlayVisibleButton();
+        releaseAudioControlFocus();
+        return;
+      }
+
       if (queueActive) {
         const idx = queueStems.indexOf(stem);
         if (idx >= 0) {
@@ -9857,7 +9949,11 @@ window.__BIRINCI_STORY_ICONS__ = {"text": "<svg class=\"tools-bar__glyph\" viewB
             releaseAudioControlFocus();
             return;
           }
-          if (same && isActivelyPlaying()) return;
+          if (same && isActivelyPlaying()) {
+            pauseCurrent();
+            releaseAudioControlFocus();
+            return;
+          }
           if (same && !isActivelyPlaying()) {
             resumeCurrent();
             releaseAudioControlFocus();
@@ -9882,7 +9978,11 @@ window.__BIRINCI_STORY_ICONS__ = {"text": "<svg class=\"tools-bar__glyph\" viewB
         releaseAudioControlFocus();
         return;
       }
-      if (same && isActivelyPlaying()) return;
+      if (same && isActivelyPlaying()) {
+        pauseCurrent();
+        releaseAudioControlFocus();
+        return;
+      }
       speakStory(btn);
       releaseAudioControlFocus();
     });
@@ -9922,7 +10022,6 @@ window.__BIRINCI_STORY_ICONS__ = {"text": "<svg class=\"tools-bar__glyph\" viewB
         (activeAudioLang || PAGE_LANG) === lang &&
         playerShell &&
         !playerShell.hidden;
-      if (audioSessionLocked() && !same) return;
       if (mode === "stop") {
         if (same) closePlayer();
         return;
@@ -9932,7 +10031,11 @@ window.__BIRINCI_STORY_ICONS__ = {"text": "<svg class=\"tools-bar__glyph\" viewB
         syncAudioButtonLock();
         return;
       }
-      if (same && isActivelyPlaying()) return;
+      if (same && isActivelyPlaying()) {
+        pauseCurrent();
+        syncAudioButtonLock();
+        return;
+      }
       if (lang !== "az" && lang !== "de") return;
       const versionNode = document.querySelector("[data-audio-version]");
       const sampleAudio = document.querySelector("article.story[data-audio]");
@@ -10507,6 +10610,7 @@ window.__BIRINCI_STORY_ICONS__ = {"text": "<svg class=\"tools-bar__glyph\" viewB
     if (isDiscoveriesCatalogPage()) return;
     const setTextState = (story, visible, opts = {}) => {
       if (!story) return false;
+      if (!visible && storyPagesKeepTextVisible()) visible = true;
       if (!visible) {
         if (!storyHasImageControls(story)) {
           syncStoryMediaGuards(story);
@@ -10547,7 +10651,7 @@ window.__BIRINCI_STORY_ICONS__ = {"text": "<svg class=\"tools-bar__glyph\" viewB
       setTextState(story, btn.getAttribute("data-texts-mode") === "show");
     });
 
-    if (isPhoneDevice()) {
+    if (isPhoneDevice() || storyPagesKeepTextVisible()) {
       document.body.classList.remove("texts-collapsed");
       setAllTexts(true);
       syncAllStoryMediaGuards();
