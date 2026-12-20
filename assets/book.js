@@ -250,9 +250,11 @@
   const audio = document.getElementById("book-player");
 
   const ui = () => UI[state.lang] || UI.az;
+  const NARROW_BOOK_QUERY = "(max-width: 1400px)";
+  const narrowBook = () => window.matchMedia(NARROW_BOOK_QUERY).matches;
   const syncSpreadClass = () => {
     const stage = document.getElementById("book-stage");
-    const spread = !!(stage && stage.clientWidth >= 740);
+    const spread = !narrowBook() && !!(stage && stage.clientWidth >= 740);
     document.body.classList.toggle("book-spread", spread);
     return spread;
   };
@@ -1497,7 +1499,7 @@
     if (nav) document.body.style.setProperty("--book-nav-h", `${Math.ceil(nav.getBoundingClientRect().height)}px`);
   };
 
-  const contentsDrawerMode = () => window.matchMedia("(max-width: 899px)").matches;
+  const contentsDrawerMode = () => narrowBook();
   const contentsDrawerOpen = () => document.body.classList.contains("book-contents-open");
 
   const setContentsDrawer = (open) => {
@@ -1525,6 +1527,7 @@
       const label = els.contentsToggle.querySelector(".book-bar__contents-label");
       if (label) label.textContent = copy.contents;
       els.contentsToggle.setAttribute("aria-label", copy.contents);
+      els.contentsToggle.setAttribute("title", copy.contents);
       els.contentsToggle.setAttribute("aria-expanded", contentsDrawerOpen() ? "true" : "false");
     }
     if (els.contentsClose) els.contentsClose.setAttribute("aria-label", copy.closeContents);
@@ -1535,10 +1538,13 @@
       els.contents.inert = true;
     }
     if (!els.contentsList) return;
+    const playing = audioActive() ? playingIndex() : -1;
     els.contentsList.querySelectorAll("[data-index]").forEach((button) => {
-      const current = Number(button.dataset.index) === state.focus;
+      const index = Number(button.dataset.index);
+      const current = index === state.focus;
       if (current) button.setAttribute("aria-current", "true");
       else button.removeAttribute("aria-current");
+      button.classList.toggle("is-playing", index === playing);
     });
   };
 
@@ -1550,7 +1556,8 @@
       els.contentsList.innerHTML = state.stories
         .map((story, index) => {
           const current = index === state.focus ? ' aria-current="true"' : "";
-          return `<li><button type="button" data-index="${index}"${current}><span class="book-contents__title">${escapeHtml(story.title)}</span><span class="book-contents__pages">${escapeHtml(storyPageLabel(index))}</span></button></li>`;
+          const playing = audioActive() && story.stem === state.playingStem ? " is-playing" : "";
+          return `<li><button type="button" class="${playing.trim()}" data-index="${index}"${current}><span class="book-contents__title">${escapeHtml(story.title)}</span><span class="book-contents__pages">${escapeHtml(storyPageLabel(index))}</span></button></li>`;
         })
         .join("");
     }
