@@ -176,6 +176,9 @@
     playingStem: "",
     playerOpen: false,
     layoutKey: "",
+    cues: {},
+    analyzedCues: {},
+    spokenCue: -1,
   };
 
   const audio = document.getElementById("book-player");
@@ -346,17 +349,36 @@
   const imageSrc = (story) =>
     `../wisdom-stories/illustrations/${encodeURIComponent(story.stem)}.webp`;
 
-  const headHtml = (story) => `
+  const splitWords = (text) => String(text || "").trim().split(/\s+/).filter(Boolean);
+
+  const isCreditParagraph = (text, last) => {
+    const raw = String(text || "").trim();
+    if (!raw) return true;
+    if (/(internet\s+sources|internet\s+mənb|mənbə\s*:|source\s*:|kaynak\s*:|источник\s*:)/i.test(raw)) return true;
+    if (!last || /[.!?…:]$/.test(raw)) return false;
+    const count = splitWords(raw).length;
+    return count >= 1 && count <= 4;
+  };
+
+  const cueWordsHtml = (text, cueStart) => {
+    const words = splitWords(text);
+    if (cueStart < 0 || !words.length) return escapeHtml(text);
+    return words
+      .map((word, index) => `<span class="cue-word" data-cue="${cueStart + index}">${escapeHtml(word)}</span>`)
+      .join(" ");
+  };
+
+  const headHtml = (story, titleCueStart = -1) => `
       <div class="leaf__head">
         <div class="leaf__heading">
           <p class="leaf__kicker">${escapeHtml(story.category || "")}</p>
-          <h2 class="leaf__title">${escapeHtml(story.title)}</h2>
+          <h2 class="leaf__title">${cueWordsHtml(story.title, titleCueStart)}</h2>
         </div>
         ${audioGroupHtml(story)}
       </div>`;
 
   const paragraphHtml = (paragraph) =>
-    `<p${paragraph.moral ? ' class="is-moral"' : ""}>${escapeHtml(paragraph.text)}</p>`;
+    `<p${paragraph.moral ? ' class="is-moral"' : ""}>${cueWordsHtml(paragraph.text, Number.isInteger(paragraph.cueStart) ? paragraph.cueStart : -1)}</p>`;
 
   const figureHtml = (story, image, measureOnly = false) => {
     if (!story || !image) return "";
@@ -385,7 +407,7 @@
     const text = (page.paragraphs || []).map(paragraphHtml).join("");
     return `
       <div class="leaf__body">
-        ${headHtml(story)}
+        ${headHtml(story, Number.isInteger(page.titleCueStart) ? page.titleCueStart : -1)}
         ${figureHtml(story, page.image)}
         <div class="leaf__text">${text}</div>
       </div>
@@ -464,7 +486,7 @@
   };
 
   const splitParagraph = (paragraph, story, page, side) => {
-    const words = String(paragraph.text || "").trim().split(/\s+/).filter(Boolean);
+    const words = splitWords(paragraph.text);
     if (words.length <= 1) return { head: paragraph, tail: null };
     let low = 1;
     let high = words.length - 1;
@@ -552,6 +574,32 @@
       }
     });
     state.pages = pages.length ? pages : [{ storyIndex: 0, stem: "", image: null, paragraphs: [] }];
+    assignSpeechCues();
+  };
+
+  const assignSpeechCues = () => {
+    state.stories.forEach((story, storyIndex) => {
+      const paragraphs = Array.isArray(story.paragraphs) ? story.paragraphs : [];
+      const lastText = String(paragraphs[paragraphs.length - 1] || "").trim();
+      let cue = splitWords(story.title).length;
+      let firstPage = true;
+      state.pages.forEach((page) => {
+        if (page.storyIndex !== storyIndex) return;
+        page.titleCueStart = firstPage ? 0 : -1;
+        page.bodyCueStart = cue;
+        (page.paragraphs || []).forEach((paragraph) => {
+          const last = String(paragraph.text || "").trim() === lastText;
+          if (isCreditParagraph(paragraph.text, last)) {
+            paragraph.cueStart = -1;
+            return;
+          }
+          paragraph.cueStart = cue;
+          cue += splitWords(paragraph.text).length;
+        });
+        page.bodyCueEnd = cue;
+        firstPage = false;
+      });
+    });
   };
 
   const pageAnchor = (page) => {
@@ -739,7 +787,7 @@
 
   const loadCropMap = async () => {
     try {
-      const response = await fetch("../assets/book-crops.json?v=20261219bookfast6");
+      const response = await fetch("../assets/book-crops.json?v=20261220booksync2");
       if (!response.ok) return {};
       const data = await response.json();
       return data && typeof data === "object" ? data : {};
@@ -781,6 +829,346 @@
           })
       )
     );
+  };
+
+  const spokenWordList = (story) => {
+    const words = splitWords(story && story.title);
+    const paragraphs = Array.isArray(story && story.paragraphs) ? story.paragraphs : [];
+    paragraphs.forEach((text, index) => {
+      if (!isCreditParagraph(text, index === paragraphs.length - 1)) words.push(...splitWords(text));
+    });
+    return words;
+  };
+
+  const estimatedCueStarts = (story) => {
+    const words = spokenWordList(story);
+    const duration = Number.isFinite(audio.duration) ? audio.duration : 0;
+    if (!words.length || duration <= 0) return [];
+    const titleCount = splitWords(story.title).length;
+    const weights = words.map((word) => Math.max(1, word.replace(/[^\p{L}\p{N}]+/gu, "").length));
+    const titleWeight = weights.slice(0, titleCount).reduce((sum, weight) => sum + weight, 0) || 1;
+    const bodyWeight = weights.slice(titleCount).reduce((sum, weight) => sum + weight, 0) || 1;
+    const pause = duration > 4 ? 1.8 : Math.min(1.8, Math.max(0, duration * 0.2));
+    const titleBudget = Math.min(duration * 0.18, Math.max(1.2, duration * (titleWeight / (titleWeight + bodyWeight))));
+    const bodyBudget = Math.max(0.4, duration - titleBudget - pause);
+    const starts = [];
+    let cursor = 0;
+    weights.forEach((weight, index) => {
+      if (index < titleCount) {
+        starts.push(titleBudget * (cursor / titleWeight));
+        cursor += weight;
+        return;
+      }
+      if (index === titleCount) cursor = 0;
+      starts.push(titleBudget + pause + bodyBudget * (cursor / bodyWeight));
+      cursor += weight;
+    });
+    return starts;
+  };
+
+  const evenCueStarts = (starts) => {
+    const out = (starts || []).map((value) => Number(value) || 0);
+    let index = 0;
+    while (index < out.length) {
+      let end = index + 1;
+      while (end < out.length && out[end] <= out[index] + 0.001) end += 1;
+      if (end - index > 1) {
+        const next = end < out.length ? out[end] : out[index] + 0.32 * (end - index);
+        const span = Math.max(0.05, next - out[index]);
+        for (let cursor = index; cursor < end; cursor += 1) {
+          out[cursor] = out[index] + span * ((cursor - index) / (end - index));
+        }
+      }
+      index = end;
+    }
+    return out;
+  };
+
+  const cueTrackReliable = (starts) => {
+    if (!Array.isArray(starts) || starts.length < 2) return false;
+    let flat = 0;
+    let run = 1;
+    let longest = 1;
+    for (let index = 1; index < starts.length; index += 1) {
+      if (Number(starts[index]) <= Number(starts[index - 1]) + 0.001) {
+        flat += 1;
+        run += 1;
+        if (run > longest) longest = run;
+      } else {
+        run = 1;
+      }
+    }
+    return longest <= 4 && flat <= Math.max(6, Math.round(starts.length * 0.1));
+  };
+
+  const savedCueStarts = (story) => {
+    if (!story) return null;
+    const saved = state.cues[story.stem];
+    const expected = spokenWordList(story).length;
+    if (Array.isArray(saved) && saved.length === expected && cueTrackReliable(saved)) return evenCueStarts(saved);
+    return null;
+  };
+
+  const cueStartsFor = (story) => {
+    if (!story) return [];
+    const saved = savedCueStarts(story);
+    if (saved) return saved;
+    const analyzed = state.analyzedCues[story.stem];
+    const expected = spokenWordList(story).length;
+    if (Array.isArray(analyzed) && analyzed.length === expected) return analyzed;
+    return estimatedCueStarts(story);
+  };
+
+  const cueIndexAt = (starts, time) => {
+    if (!starts.length) return -1;
+    const lead = 0.08 * (audio.playbackRate || 1);
+    let found = 0;
+    for (let i = 0; i < starts.length; i++) {
+      if (starts[i] <= time + lead) found = i;
+      else break;
+    }
+    return found;
+  };
+
+  const pageIndexForCue = (storyIndex, cue) => {
+    let last = -1;
+    for (let i = 0; i < state.pages.length; i++) {
+      const page = state.pages[i];
+      if (page.storyIndex !== storyIndex) continue;
+      last = i;
+      const titleHit = page.titleCueStart === 0 && cue < splitWords(state.stories[storyIndex].title).length;
+      const bodyHit = cue >= page.bodyCueStart && cue < page.bodyCueEnd;
+      if (titleHit || bodyHit) return i;
+    }
+    return last;
+  };
+
+  const paintSpokenWord = () => {
+    document.querySelectorAll(".cue-word.is-spoken").forEach((node) => node.classList.remove("is-spoken"));
+    if (!audioActive() || state.spokenCue < 0 || !state.playingStem) return;
+    const scope = `.leaf[data-stem="${CSS.escape(state.playingStem)}"], .flip__face[data-stem="${CSS.escape(state.playingStem)}"]`;
+    document.querySelectorAll(scope).forEach((root) => {
+      root.querySelectorAll(`.cue-word[data-cue="${state.spokenCue}"]`).forEach((node) => node.classList.add("is-spoken"));
+    });
+  };
+
+  let followTicket = 0;
+  const followSpokenPage = () => {
+    if (!audioActive() || state.turning || state.spokenCue < 0) return;
+    const storyIndex = playingIndex();
+    if (storyIndex < 0) return;
+    const pageIndex = pageIndexForCue(storyIndex, state.spokenCue);
+    if (pageIndex < 0) return;
+    const visibleEnd = state.index + pageStep();
+    if (pageIndex >= state.index && pageIndex < visibleEnd) return;
+    const ticket = ++followTicket;
+    turnTo(pageIndex, pageIndex > state.index ? "next" : "prev").then(() => {
+      if (ticket === followTicket) paintSpokenWord();
+    });
+  };
+
+  const syncSpeechHighlight = (follow = false) => {
+    if (!audioActive()) {
+      state.spokenCue = -1;
+      paintSpokenWord();
+      return;
+    }
+    const story = state.stories[playingIndex()];
+    const starts = cueStartsFor(story);
+    state.spokenCue = cueIndexAt(starts, audio.currentTime || 0);
+    paintSpokenWord();
+    if (follow && !audio.paused) followSpokenPage();
+  };
+
+  const loadSpeechCues = async () => {
+    if (!AUDIO_LANGS[state.lang]) return;
+    try {
+      const response = await fetch(`../assets/book-audio-cues.json?v=${Date.now()}`, { cache: "no-store" });
+      if (!response.ok) return;
+      const data = await response.json();
+      if (data && typeof data === "object") state.cues = data;
+    } catch (_) {}
+  };
+
+  let cueContext = null;
+  const cueAudioContext = async () => {
+    const Ctor = window.AudioContext || window.webkitAudioContext;
+    if (!Ctor) return null;
+    if (!cueContext) cueContext = new Ctor();
+    if (cueContext.state === "suspended") {
+      try {
+        await cueContext.resume();
+      } catch (_) {}
+    }
+    return cueContext;
+  };
+
+  const wordWeight = (word) => Math.max(1, String(word || "").replace(/[^\p{L}\p{N}]+/gu, "").length);
+
+  const placeWords = (words, start, end) => {
+    if (!words.length) return [];
+    const weights = words.map(wordWeight);
+    const total = weights.reduce((sum, weight) => sum + weight, 0) || 1;
+    const span = Math.max(0.2, end - start);
+    const starts = [];
+    let cursor = 0;
+    weights.forEach((weight) => {
+      starts.push(start + span * (cursor / total));
+      cursor += weight;
+    });
+    return starts;
+  };
+
+  const speechSpansFromBuffer = (buffer) => {
+    const sampleRate = buffer.sampleRate || 44100;
+    const frames = buffer.length;
+    const channel = new Float32Array(frames);
+    for (let channelIndex = 0; channelIndex < buffer.numberOfChannels; channelIndex += 1) {
+      const data = buffer.getChannelData(channelIndex);
+      for (let index = 0; index < frames; index += 1) channel[index] += data[index] / buffer.numberOfChannels;
+    }
+    const hop = Math.max(1, Math.round(sampleRate * 0.02));
+    const energies = [];
+    for (let index = 0; index < frames; index += hop) {
+      const end = Math.min(frames, index + hop);
+      let sum = 0;
+      for (let cursor = index; cursor < end; cursor += 1) sum += channel[cursor] * channel[cursor];
+      energies.push(Math.sqrt(sum / Math.max(1, end - index)));
+    }
+    const ranked = energies.slice().sort((a, b) => a - b);
+    const noise = ranked[Math.floor(ranked.length * 0.2)] || 0;
+    const peak = ranked[Math.floor(ranked.length * 0.95)] || 1;
+    const threshold = Math.max(noise * 3.5, peak * 0.08, 250 / 32768);
+    const mask = energies.map((energy) => energy >= threshold);
+    const gap = Math.max(1, Math.round(0.12 / 0.02));
+    for (let index = 0; index < mask.length; ) {
+      if (mask[index]) {
+        index += 1;
+        continue;
+      }
+      let end = index;
+      while (end < mask.length && !mask[end]) end += 1;
+      if (index > 0 && end < mask.length && end - index <= gap) {
+        for (let cursor = index; cursor < end; cursor += 1) mask[cursor] = true;
+      }
+      index = end;
+    }
+    const minRun = Math.max(1, Math.round(0.06 / 0.02));
+    for (let index = 0; index < mask.length; ) {
+      if (!mask[index]) {
+        index += 1;
+        continue;
+      }
+      let end = index;
+      while (end < mask.length && mask[end]) end += 1;
+      if (end - index < minRun) {
+        for (let cursor = index; cursor < end; cursor += 1) mask[cursor] = false;
+      }
+      index = end;
+    }
+    const spans = [];
+    for (let index = 0; index < mask.length; ) {
+      if (!mask[index]) {
+        index += 1;
+        continue;
+      }
+      let end = index;
+      while (end < mask.length && mask[end]) end += 1;
+      spans.push([index * 0.02, end * 0.02]);
+      index = end;
+    }
+    return { spans, duration: frames / sampleRate };
+  };
+
+  const boundaryCueStarts = (story, buffer) => {
+    const words = spokenWordList(story);
+    const titleCount = splitWords(story.title).length;
+    const { spans, duration } = speechSpansFromBuffer(buffer);
+    if (!words.length) return [];
+    if (!spans.length) return placeWords(words, 0, Math.max(0.4, duration));
+    const window = Math.min(duration, Math.max(8, titleCount * 0.85));
+    let splitAt = -1;
+    let bestGap = 0.55;
+    for (let index = 1; index < spans.length; index += 1) {
+      const gap = spans[index][0] - spans[index - 1][1];
+      if (spans[index - 1][1] <= window && gap > bestGap) {
+        bestGap = gap;
+        splitAt = index;
+      }
+    }
+    const titleStart = spans[0][0];
+    const speechEnd = spans[spans.length - 1][1];
+    const titleEnd = splitAt < 0 ? titleStart : spans[splitAt - 1][1];
+    const bodyStart = splitAt < 0 ? titleStart : spans[splitAt][0];
+    return placeWords(words.slice(0, titleCount), titleStart, Math.max(titleStart + 0.2, titleEnd)).concat(
+      placeWords(words.slice(titleCount), bodyStart, Math.max(bodyStart + 0.2, speechEnd))
+    );
+  };
+
+  const analyzeStoryCues = async (story) => {
+    if (!story || savedCueStarts(story) || state.analyzedCues[story.stem]) return;
+    try {
+      const context = await cueAudioContext();
+      if (!context) return;
+      const response = await fetch(`../wisdom-stories/audio/${encodeURIComponent(story.stem)}.mp3`);
+      if (!response.ok) return;
+      const bytes = await response.arrayBuffer();
+      const buffer = await context.decodeAudioData(bytes.slice(0));
+      if (savedCueStarts(story)) return;
+      const starts = boundaryCueStarts(story, buffer);
+      if (starts.length === spokenWordList(story).length) state.analyzedCues[story.stem] = starts;
+    } catch (_) {}
+  };
+
+  let speechFrame = 0;
+  let cuePoll = 0;
+  const stopSpeechClock = () => {
+    if (speechFrame) cancelAnimationFrame(speechFrame);
+    speechFrame = 0;
+  };
+  const startSpeechClock = () => {
+    stopSpeechClock();
+    const tick = () => {
+      speechFrame = 0;
+      if (!audioActive() || audio.paused || audio.ended) return;
+      syncSpeechHighlight(true);
+      speechFrame = requestAnimationFrame(tick);
+    };
+    speechFrame = requestAnimationFrame(tick);
+  };
+  const stopCuePoll = () => {
+    if (cuePoll) clearInterval(cuePoll);
+    cuePoll = 0;
+  };
+  const refreshPlayingCues = async () => {
+    const stem = state.playingStem;
+    if (!stem) return;
+    await loadSpeechCues();
+    if (state.playingStem !== stem) return;
+    const story = state.stories[playingIndex()];
+    if (!story) return;
+    if (!savedCueStarts(story)) await analyzeStoryCues(story);
+    if (state.playingStem === stem) syncSpeechHighlight(!audio.paused);
+  };
+  const watchPlayingCues = () => {
+    stopCuePoll();
+    cuePoll = setInterval(() => {
+      const story = state.stories[playingIndex()];
+      if (!audioActive() || !story) {
+        stopCuePoll();
+        return;
+      }
+      if (savedCueStarts(story)) {
+        stopCuePoll();
+        return;
+      }
+      loadSpeechCues().then(() => {
+        if (state.playingStem === story.stem && savedCueStarts(story)) {
+          stopCuePoll();
+          syncSpeechHighlight(!audio.paused);
+        }
+      });
+    }, 8000);
   };
 
   const syncPlayer = () => {
@@ -928,6 +1316,9 @@
     const view = visiblePages();
     renderLeaf(els.left, view.left, view.start + 1);
     renderLeaf(els.right, view.right, view.start + 2);
+    if (els.left) els.left.dataset.storyIndex = view.left ? String(view.left.storyIndex) : "";
+    if (els.right) els.right.dataset.storyIndex = view.right ? String(view.right.storyIndex) : "";
+    paintSpokenWord();
     const visible = [view.left, view.right].filter(Boolean);
     if (!visible.some((page) => page.storyIndex === state.focus) && visible[0]) {
       state.focus = visible[0].storyIndex;
@@ -993,8 +1384,13 @@
       backPage,
       goingNext ? upcomingStart + 1 : spreadMode() ? upcomingStart + 2 : upcomingStart + 1
     );
+    els.flipFront.dataset.storyIndex = frontPage ? String(frontPage.storyIndex) : "";
+    els.flipBack.dataset.storyIndex = backPage ? String(backPage.storyIndex) : "";
+    els.flipFront.dataset.stem = frontPage ? frontPage.stem : "";
+    els.flipBack.dataset.stem = backPage ? backPage.stem : "";
     paintSearchHits(els.flipFront);
     paintSearchHits(els.flipBack);
+    paintSpokenWord();
     if (goingNext && spreadMode()) {
       renderLeaf(els.right, pageAt(upcomingStart + 1), upcomingStart + 2);
     } else if (!goingNext && spreadMode()) {
@@ -1049,6 +1445,9 @@
     state.queue = false;
     state.playingStem = "";
     state.playerOpen = false;
+    state.spokenCue = -1;
+    stopSpeechClock();
+    stopCuePoll();
     audio.pause();
     audio.removeAttribute("src");
     audio.load();
@@ -1084,6 +1483,8 @@
     if (token !== playToken) return;
     audio.src = `../wisdom-stories/audio/${encodeURIComponent(story.stem)}.mp3`;
     audio.playbackRate = Number(els.speed.querySelector('[aria-pressed="true"]')?.dataset.speed || 1);
+    refreshPlayingCues();
+    watchPlayingCues();
     try {
       await audio.play();
     } catch (_) {
@@ -1092,6 +1493,7 @@
     }
     if (token !== playToken) return;
     syncChrome();
+    startSpeechClock();
   };
 
   const nextAudioIndex = (fromIndex) => {
@@ -1314,11 +1716,31 @@
       if (index >= 0) focusStory(index);
     });
     audio.volume = Number(els.volume.value);
-    audio.addEventListener("timeupdate", syncPlayer);
+    audio.addEventListener("timeupdate", () => {
+      syncPlayer();
+      syncSpeechHighlight(true);
+    });
+    audio.addEventListener("seeked", () => {
+      syncPlayer();
+      syncSpeechHighlight(true);
+    });
     audio.addEventListener("loadedmetadata", syncPlayer);
-    audio.addEventListener("play", syncChrome);
-    audio.addEventListener("pause", syncChrome);
-    audio.addEventListener("ended", playNextInQueue);
+    audio.addEventListener("play", () => {
+      syncChrome();
+      syncSpeechHighlight(true);
+      startSpeechClock();
+    });
+    audio.addEventListener("pause", () => {
+      syncChrome();
+      stopSpeechClock();
+      syncSpeechHighlight(false);
+    });
+    audio.addEventListener("ended", () => {
+      stopSpeechClock();
+      state.spokenCue = -1;
+      paintSpokenWord();
+      playNextInQueue();
+    });
     window.addEventListener("resize", () => {
       syncPlayer();
       if (contentsOpen()) placeContents();
@@ -1352,6 +1774,7 @@
     state.index = 0;
     await ensureBookFonts();
     await loadImageSizes();
+    await loadSpeechCues();
     paginate();
     state.layoutKey = layoutSignature();
     state.index = spreadStart(storyFirstPage(state.focus));
