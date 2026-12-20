@@ -1,5 +1,5 @@
 @import url("fonts.css");
-@import url("story-notes.css?v=20261020src2");
+@import url("story-notes.css?v=20261220source1");
 
 /* Focused multilingual story comparison window */
 :root {
@@ -915,6 +915,7 @@ body.sc-page .sc-scroll:has(> .sc-grid > .sc-col--align) {
   max-width: 100%;
   aspect-ratio: auto;
   overflow: hidden;
+  border-radius: 10px;
   background: transparent;
 }
 
