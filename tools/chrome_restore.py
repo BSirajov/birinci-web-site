@@ -112,15 +112,15 @@ SITE_ASSET_VERSION = "20261216denav"
 # Help guide script and stylesheet. Bumped when the guide's language switch must reload.
 USER_MANUAL_ASSET_VERSION = "20261220help"
 # Full-screen story book stylesheet and script.
-BOOK_ASSET_VERSION = "20261220booksync2"
+BOOK_ASSET_VERSION = "20261220swipe1"
 # All active story illustration text panels synchronized with their Word sources.
 ILLUSTRATION_ASSET_VERSION = "20261109panels1530"
 # Shared site.css / site.js (phone illustration-control chrome).
-SITE_CHROME_ASSET_VERSION = "20261220hero"
+SITE_CHROME_ASSET_VERSION = "20261220radius1"
 INVENTIONS_BRIDGE_ASSET_VERSION = "20260924bg"
 # Discoveries catalog JS (view=list URL cache-bust). Independent of site chrome.
 KT_INVENTIONS_JS_VERSION = "20261004qa1"
-STORY_COMPARE_CSS_VERSION = "20261220font"
+STORY_COMPARE_CSS_VERSION = "20261220radius1"
 STORY_COMPARE_JS_VERSION = "20261219source"
 # EN/DE/RU/KY i18n.js carries the updated Audio button labels.
 I18N_JS_VERSION = "20261219audiolabel"
@@ -2124,7 +2124,8 @@ _BOOK_VIEW_LINK_RE = re.compile(
 )
 _BOOK_OPEN_RE = re.compile(
     r'\s*<span class="tools-bar__book-sep"[^>]*>\s*</span>\s*'
-    r'<a\b[^>]*\bdata-book-open\b[^>]*>[\s\S]*?</a>',
+    r'<a\b[^>]*\bdata-book-open\b[^>]*>[\s\S]*?</a>'
+    r'(?:\s*<a\b[^>]*\bdata-toolbar-multilingual\b[^>]*>[\s\S]*?</a>)?',
     re.I,
 )
 
@@ -2163,7 +2164,7 @@ def _insert_before_story_toolbar_close(markup: str, block: str) -> str:
 
 
 def ensure_book_view_link(markup: str, lang: str, rel_path: str = "") -> str:
-    """Place the book link at the far right of story toolbars."""
+    """Place the book link and multilingual button at the far right of story toolbars."""
     path = (rel_path or "").replace("\\", "/")
     is_home = path.endswith("/index.html") or path == "index.html"
     is_category = "/categories/" in path and path.endswith(".html")
@@ -2175,10 +2176,33 @@ def ensure_book_view_link(markup: str, lang: str, rel_path: str = "") -> str:
     ui = loc.get("ui") if isinstance(loc.get("ui"), dict) else {}
     label = html.escape(str(ui.get("view_book") or "Book"))
     href = _story_toolbar_book_href(path)
+    ml_label = html.escape(str(ui.get("multilingual_view") or "Multilingual View"))
+    compare_href = (
+        "../stories/compare.html?from=" + lang
+        if "/categories/" in path
+        else "stories/compare.html?from=" + lang
+    )
+    asset_prefix = "../../assets/" if "/categories/" in path else "../assets/"
+    globe_code = lang.upper() if lang in {"az", "en", "de", "ru", "ky"} else "EN"
+    globe_webp = f"{asset_prefix}language-globe-turk-plus-{globe_code}.webp"
+    globe_png = (
+        globe_webp
+        if lang == "de"
+        else f"{asset_prefix}language-globe-turk-plus-{globe_code}.png"
+    )
     block = (
         f'\n  <span class="tools-bar__book-sep" aria-hidden="true"></span>\n'
         f'  <a class="tools-bar__book" data-book-open href="{href}" '
         f'aria-label="{label}">{_BOOK_ICON}</a>\n'
+        f'  <a class="tools-bar__multilingual" data-toolbar-multilingual '
+        f'data-story-multilingual href="{compare_href}" '
+        f'aria-label="{ml_label}" title="{ml_label}">'
+        f'<picture class="story-multilingual-btn__picture">'
+        f'<source type="image/webp" srcset="{globe_webp}" />'
+        f'<img class="story-multilingual-btn__icon" src="{globe_png}" alt="" '
+        f'width="28" height="28" decoding="async" draggable="false" '
+        f'data-globe-lang="{lang}" />'
+        f"</picture></a>\n"
     )
     cleaned = _BOOK_VIEW_LINK_RE.sub("", markup)
     cleaned = _BOOK_OPEN_RE.sub("", cleaned)

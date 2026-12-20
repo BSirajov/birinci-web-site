@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -10,46 +11,111 @@ LANGS = {
         "title": "Kitab · Birİnci",
         "heading": "Kitab",
         "description": "İbrətamiz hekayələri kitab səhifələri kimi oxuyun.",
-        "back": "Ana səhifə",
         "search": "Axtar",
+        "searchPlaceholder": "Axtar…",
         "contents": "Mündəricat",
         "closeContents": "Mündəricatı bağla",
+        "author": "Müəllif",
+        "allAuthors": "Bütün müəlliflər",
+        "bakhtiyar": "Bəxtiyar Siracov",
+        "etibar": "Etibar Siracsoy",
+        "category": "Kateqoriya",
+        "clearFilter": "Filtri sil",
+        "images": "Şəkillər",
+        "showImage": "Şəkli göstər",
+        "hideImage": "Şəkli gizlət",
+        "multilingual": "Çoxdilli görünüş",
+        "crumbHome": "Ana səhifə",
+        "crumbStories": "İbrətamiz hekayələr",
+        "crumbLabel": "Səhifə yolu",
     },
     "en": {
         "title": "Book · Birİnci",
         "heading": "Book",
         "description": "Read the edifying stories as book pages.",
-        "back": "Home",
         "search": "Search",
+        "searchPlaceholder": "Search…",
         "contents": "Contents",
         "closeContents": "Close contents",
+        "author": "Author",
+        "allAuthors": "All authors",
+        "bakhtiyar": "Bakhtiyar Sirajov",
+        "etibar": "Etibar Siracsoy",
+        "category": "Category",
+        "clearFilter": "Clear filter",
+        "images": "Images",
+        "showImage": "Show image",
+        "hideImage": "Hide image",
+        "multilingual": "Multilingual View",
+        "crumbHome": "Home",
+        "crumbStories": "Wisdom stories",
+        "crumbLabel": "Breadcrumb",
     },
     "de": {
         "title": "Buch · Birİnci",
         "heading": "Buch",
         "description": "Die lehrreichen Geschichten als Buchseiten lesen.",
-        "back": "Startseite",
         "search": "Suche",
+        "searchPlaceholder": "Suche…",
         "contents": "Inhalt",
         "closeContents": "Inhalt schließen",
+        "author": "Autor",
+        "allAuthors": "Alle Autoren",
+        "bakhtiyar": "Bakhtiyar Sirajov",
+        "etibar": "Etibar Siracsoy",
+        "category": "Kategorie",
+        "clearFilter": "Filter zurücksetzen",
+        "images": "Bilder",
+        "showImage": "Bild anzeigen",
+        "hideImage": "Bild ausblenden",
+        "multilingual": "Mehrsprachige Ansicht",
+        "crumbHome": "Startseite",
+        "crumbStories": "Weisheitsgeschichten",
+        "crumbLabel": "Brotkrumennavigation",
     },
     "ru": {
         "title": "Книга · Birİnci",
         "heading": "Книга",
         "description": "Читайте поучительные рассказы как страницы книги.",
-        "back": "Главная",
         "search": "Поиск",
+        "searchPlaceholder": "Поиск…",
         "contents": "Содержание",
         "closeContents": "Закрыть содержание",
+        "author": "Автор",
+        "allAuthors": "Все авторы",
+        "bakhtiyar": "Бахтияр Сираджов",
+        "etibar": "Этибар Сираджсой",
+        "category": "Категория",
+        "clearFilter": "Сбросить фильтр",
+        "images": "Изображения",
+        "showImage": "Показать изображение",
+        "hideImage": "Скрыть изображение",
+        "multilingual": "Многоязычный вид",
+        "crumbHome": "Главная",
+        "crumbStories": "Нравоучительные рассказы",
+        "crumbLabel": "Breadcrumb",
     },
     "ky": {
         "title": "Китеп · Birİnci",
         "heading": "Китеп",
         "description": "Таалим-тарбиялык аңгемелерди китеп барактарындай окуңуз.",
-        "back": "Башкы бет",
         "search": "Издөө",
+        "searchPlaceholder": "Издөө…",
         "contents": "Мазмуну",
         "closeContents": "Мазмунду жабуу",
+        "author": "Автор",
+        "allAuthors": "Бардык авторлор",
+        "bakhtiyar": "Бахтияр Сиражов",
+        "etibar": "Этибар Сиражсой",
+        "category": "Категория",
+        "clearFilter": "Фильтрди тазалоо",
+        "images": "Сүрөттөр",
+        "showImage": "Сүрөттү көрсөтүү",
+        "hideImage": "Сүрөттү жашыруу",
+        "multilingual": "Көп тилдүү көрүнүш",
+        "crumbHome": "Башкы бет",
+        "crumbStories": "Үлгүлүү аңгемелер",
+        "crumbLabel": "Breadcrumb",
     },
 }
 LANG_LINKS = ("az", "de", "en", "ky", "ru")
@@ -60,22 +126,45 @@ LANG_TITLES = {
     "ky": "Кыргызча",
     "de": "Deutsch",
 }
-VERSION = "20261220booksync2"
+VERSION = "20261220swipe1"
+BOOK_JS_VERSION = "20261220swipe1"
 FONT_VERSION = "20261220hero"
+SITE_CSS_VERSION = "20261220radius1"
+SITE_JS_VERSION = "20261220radius1"
+
+
+def site_chrome(lang: str) -> tuple[str, str]:
+    source = (ROOT / lang / "categories" / "aile-ve-terbiye.html").read_text(encoding="utf-8")
+    start = source.find('<a class="skip-link"')
+    if start < 0:
+        start = source.find('<header class="site-header">')
+    end = source.find('<nav class="breadcrumbs"')
+    if start < 0 or end < 0 or end <= start:
+        raise SystemExit(f"Could not copy site chrome from {lang} category page")
+    chrome = source[start:end].strip()
+    chrome = chrome.replace('href="#main"', 'href="#book-stage"', 1)
+    chrome = chrome.replace("/categories/aile-ve-terbiye.html", "/stories/book.html")
+    chrome = chrome.replace(
+        '<a class="brand" href="../../index.html">',
+        '<a class="brand" href="../index.html">',
+        1,
+    )
+    for code in LANG_LINKS:
+        chrome = chrome.replace(
+            f'href="../../{code}/stories/book.html"',
+            f'href="../../{code}/stories/book.html" data-book-lang="{code}"',
+        )
+    i18n = re.search(r'src="\.\./assets/i18n\.js\?v=([^"]+)"', source)
+    i18n_version = i18n.group(1) if i18n else "20261219audiolabel"
+    return chrome, i18n_version
 
 
 def page_html(lang: str) -> str:
     copy = LANGS[lang]
-    links = "\n".join(
-        (
-            f'      <a href="../../{code}/stories/book.html" hreflang="{code}" '
-            f'data-book-lang="{code}" title="{LANG_TITLES[code]}">'
-            f'<img class="book-bar__lang-flag" src="../../flags/{code}.svg" alt="" '
-            f'width="20" height="14" decoding="async" />'
-            f"<span>{code.upper()}</span></a>"
-        )
-        for code in LANG_LINKS
-    )
+    globe = lang.upper()
+    globe_png = ROOT / "assets" / f"language-globe-turk-plus-{globe}.png"
+    globe_img = globe_png.name if globe_png.exists() else f"language-globe-turk-plus-{globe}.webp"
+    chrome, i18n_version = site_chrome(lang)
     alternates = "\n".join(
         f'  <link rel="alternate" hreflang="{code}" href="https://birinci.cloud/{code}/stories/book.html" />'
         for code in LANG_LINKS
@@ -95,23 +184,67 @@ def page_html(lang: str) -> str:
 {alternates}
   <link rel="icon" href="../../assets/favicon-32.png" type="image/png" sizes="32x32" />
   <link rel="stylesheet" href="../../assets/fonts.css?v={FONT_VERSION}" />
+  <link rel="stylesheet" href="../../assets/site.css?v={SITE_CSS_VERSION}" />
   <link rel="stylesheet" href="../../assets/book.css?v={VERSION}" />
 </head>
-<body class="book-page" data-lang="{lang}">
-  <header class="book-bar">
-    <h1 class="visually-hidden">{copy["heading"]}</h1>
-    <a class="book-bar__back" href="../index.html">{copy["back"]}</a>
-    <button type="button" class="book-bar__contents" id="book-contents-toggle" aria-expanded="false" aria-controls="book-contents">{copy["contents"]}</button>
-    <label class="book-bar__search">
-      <span class="visually-hidden" id="book-search-label">{copy["search"]}</span>
-      <input id="book-search" type="search" autocomplete="off" spellcheck="false" />
-    </label>
-    <nav class="book-bar__langs" aria-label="Language">
-{links}
+<body class="book-page" data-lang="{lang}" data-wisdom-static-breadcrumbs="true">
+  <div class="book-chrome">
+    {chrome}
+    <nav class="breadcrumbs" aria-label="{copy["crumbLabel"]}">
+      <div class="breadcrumbs__inner">
+        <ol class="breadcrumbs__list">
+          <li class="breadcrumbs__item"><a href="../../index.html">{copy["crumbHome"]}</a></li>
+          <li class="breadcrumbs__item"><a href="../index.html#kateqoriyalar">{copy["crumbStories"]}</a></li>
+          <li class="breadcrumbs__item" aria-current="page"><span>{copy["heading"]}</span></li>
+        </ol>
+      </div>
     </nav>
-    <div class="book-bar__results" id="book-results" hidden></div>
-    <p class="book-bar__status" id="book-status" aria-live="polite"></p>
-  </header>
+    <div class="book-bar">
+      <div class="book-bar__tools">
+        <h1 class="visually-hidden">{copy["heading"]}</h1>
+        <button type="button" class="book-bar__contents" id="book-contents-toggle" aria-expanded="false" aria-controls="book-contents">
+          <span class="book-bar__contents-icon" aria-hidden="true"></span>
+          <span class="book-bar__contents-label">{copy["contents"]}</span>
+        </button>
+        <label class="book-bar__search">
+          <span class="visually-hidden" id="book-search-label">{copy["search"]}</span>
+          <input id="book-search" type="search" autocomplete="off" spellcheck="false" placeholder="{copy["searchPlaceholder"]}" />
+        </label>
+        <div class="book-bar__filter">
+          <span class="visually-hidden" id="book-author-label">{copy["author"]}</span>
+          <div class="book-bar__sel">
+            <select id="book-author" aria-labelledby="book-author-label" aria-label="{copy["author"]}">
+              <option value="">{copy["allAuthors"]}</option>
+              <option value="bakhtiyar">{copy["bakhtiyar"]}</option>
+              <option value="etibar">{copy["etibar"]}</option>
+            </select>
+            <button type="button" class="book-bar__clear" data-clear="author" title="{copy["clearFilter"]}" aria-label="{copy["clearFilter"]}">×</button>
+          </div>
+        </div>
+        <div class="book-bar__filter">
+          <span class="visually-hidden" id="book-category-label">{copy["category"]}</span>
+          <div class="book-bar__sel">
+            <select id="book-category" aria-labelledby="book-category-label" aria-label="{copy["category"]}">
+              <option value="">{copy["category"]}</option>
+            </select>
+            <button type="button" class="book-bar__clear" data-clear="category" title="{copy["clearFilter"]}" aria-label="{copy["clearFilter"]}">×</button>
+          </div>
+        </div>
+        <div class="book-bar__images" role="group" aria-label="{copy["images"]}">
+          <button type="button" class="book-bar__icon-btn" data-images-mode="show" aria-pressed="true" title="{copy["showImage"]}" aria-label="{copy["showImage"]}"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button>
+          <button type="button" class="book-bar__icon-btn" data-images-mode="hide" aria-pressed="false" title="{copy["hideImage"]}" aria-label="{copy["hideImage"]}"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18"/><path d="M10.6 10.6a3 3 0 0 0 4.2 4.2"/><path d="M9.9 5.1A11 11 0 0 1 12 5c6.5 0 10 7 10 7a19 19 0 0 1-3.2 4.1"/><path d="M6.1 6.1C3.6 7.8 2 12 2 12s3.5 7 10 7c1.6 0 3.1-.3 4.4-.9"/></svg></button>
+        </div>
+        <button type="button" class="book-bar__multilingual" id="book-multilingual" aria-label="{copy["multilingual"]}" title="{copy["multilingual"]}">
+          <picture>
+            <source type="image/webp" srcset="../../assets/language-globe-turk-plus-{globe}.webp" />
+            <img src="../../assets/{globe_img}" alt="" width="28" height="28" decoding="async" draggable="false" />
+          </picture>
+        </button>
+        <div class="book-bar__results" id="book-results" hidden></div>
+        <p class="book-bar__status" id="book-status" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
 
   <main class="book-stage" id="book-stage">
     <div class="book" id="book">
@@ -128,7 +261,8 @@ def page_html(lang: str) -> str:
     </div>
   </main>
 
-  <aside class="book-contents" id="book-contents" hidden>
+  <button type="button" class="book-contents-backdrop" id="book-contents-backdrop" hidden aria-label="{copy["closeContents"]}"></button>
+  <aside class="book-contents" id="book-contents" aria-labelledby="book-contents-title">
     <div class="book-contents__head">
       <h2 id="book-contents-title">{copy["contents"]}</h2>
       <button type="button" class="book-contents__close" id="book-contents-close" aria-label="{copy["closeContents"]}">&times;</button>
@@ -179,7 +313,9 @@ def page_html(lang: str) -> str:
   </div>
 
   <div class="leaf leaf--measure" id="book-measure" aria-hidden="true"></div>
-  <script src="../../assets/book.js?v={VERSION}"></script>
+  <script src="../assets/i18n.js?v={i18n_version}"></script>
+  <script src="../../assets/site.js?v={SITE_JS_VERSION}" defer></script>
+  <script src="../../assets/book.js?v={BOOK_JS_VERSION}"></script>
 </body>
 </html>
 """

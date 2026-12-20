@@ -1298,6 +1298,152 @@ window.__BIRINCI_STORY_ICONS__ = {"text": "<svg class=\"tools-bar__glyph\" viewB
     link.removeAttribute("title");
     bar.appendChild(sep);
     bar.appendChild(link);
+    placeStoryMultilingualControl(bar);
+  };
+
+  const MULTILINGUAL_VIEW_LABELS = {
+    az: "Çoxdilli görünüş",
+    en: "Multilingual View",
+    de: "Mehrsprachige Ansicht",
+    ru: "Многоязычный вид",
+    ky: "Көп тилдүү көрүнүш",
+  };
+
+  const storiesCatalogScriptUrl = () => {
+    const path = String(location.pathname || "").replace(/\\/g, "/");
+    if (/\/(categories|authors|discoveries|about|prominent-figures|stories)\//i.test(path)) {
+      return "../assets/stories-data.js";
+    }
+    return "assets/stories-data.js";
+  };
+
+  const firstCatalogStoryStem = (pack) => {
+    const catalog = pack || window.__BIRINCI_STORIES__;
+    if (!catalog) return "";
+    const groups = []
+      .concat(catalog.categories || [])
+      .concat([{ stories: catalog.uncategorized || [] }, { stories: catalog.stories || [] }]);
+    for (let i = 0; i < groups.length; i++) {
+      const stories = (groups[i] && groups[i].stories) || [];
+      for (let j = 0; j < stories.length; j++) {
+        const stem = stories[j] && String(stories[j].stem || "").trim();
+        if (stem) return stem;
+      }
+    }
+    return "";
+  };
+
+  const storyStemFromElement = (el) => {
+    if (!el) return "";
+    return String(el.getAttribute("data-stem") || el.id || "")
+      .trim()
+      .replace(/^#/, "");
+  };
+
+  const toolbarCompareStem = () => {
+    const hash = String(location.hash || "")
+      .replace(/^#/, "")
+      .trim();
+    if (hash) {
+      const hashed =
+        document.getElementById(hash) ||
+        document.querySelector('article.story[data-stem="' + hash.replace(/"/g, "") + '"]') ||
+        document.querySelector('[data-stem="' + hash.replace(/"/g, "") + '"]');
+      const hashedStem = storyStemFromElement(hashed) || (/^[a-z0-9][a-z0-9-]*$/i.test(hash) ? hash : "");
+      if (hashedStem) return hashedStem;
+    }
+    const stories = Array.from(
+      document.querySelectorAll("article.story[data-stem], article.story[id], .story[data-stem]")
+    );
+    const visible = stories.find((el) => {
+      if (el.hidden || el.getAttribute("aria-hidden") === "true") return false;
+      const style = window.getComputedStyle(el);
+      if (style.display === "none" || style.visibility === "hidden") return false;
+      const rect = el.getBoundingClientRect();
+      return rect.width > 0 && rect.height > 0 && rect.bottom > 80 && rect.top < (window.innerHeight || 0);
+    });
+    const fromVisible = storyStemFromElement(visible);
+    if (fromVisible) return fromVisible;
+    const fromFirst = storyStemFromElement(stories[0]);
+    if (fromFirst) return fromFirst;
+    const sidebar = document.querySelector(".story-nav [data-stem], nav.story-nav li[data-stem]");
+    const fromNav = storyStemFromElement(sidebar);
+    if (fromNav) return fromNav;
+    return firstCatalogStoryStem();
+  };
+
+  const syncToolbarMultilingualBtn = (btn) => {
+    if (!btn) return "";
+    const stem = toolbarCompareStem();
+    if (stem) {
+      btn.setAttribute("data-stem", stem);
+      btn.setAttribute("href", hrefForStoryCompare(stem));
+    }
+    const label = tUi(
+      "multilingual_view",
+      MULTILINGUAL_VIEW_LABELS[(document.documentElement.lang || "en").slice(0, 2).toLowerCase()] ||
+        MULTILINGUAL_VIEW_LABELS.en
+    );
+    btn.setAttribute("aria-label", label);
+    btn.setAttribute("title", label);
+    btn.setAttribute("data-globe-lang", languageGlobeUrls(currentPageLang()).code);
+    if (!btn.querySelector("img.story-multilingual-btn__icon")) {
+      btn.innerHTML = storyMultilingualIconHtml();
+    }
+    return stem;
+  };
+
+  const bindToolbarMultilingualBtn = (btn) => {
+    if (!btn || btn.getAttribute("data-toolbar-compare-bound") === "1") return;
+    const refresh = () => {
+      syncToolbarMultilingualBtn(btn);
+    };
+    btn.addEventListener("pointerdown", refresh);
+    btn.addEventListener("focus", refresh);
+    btn.addEventListener(
+      "click",
+      (event) => {
+        event.preventDefault();
+        event.stopPropagation();
+        if (typeof event.stopImmediatePropagation === "function") {
+          event.stopImmediatePropagation();
+        }
+        const openWithStem = (stem) => {
+          if (!stem) return;
+          btn.setAttribute("data-stem", stem);
+          const href = hrefForStoryCompare(stem);
+          btn.setAttribute("href", href);
+          openStoryCompareWindow(href, stem, "story");
+        };
+        const stem = syncToolbarMultilingualBtn(btn);
+        if (stem) {
+          openWithStem(stem);
+          return;
+        }
+        loadStoriesCatalog(storiesCatalogScriptUrl()).then(() => {
+          openWithStem(toolbarCompareStem());
+        });
+      },
+      true
+    );
+    btn.setAttribute("data-toolbar-compare-bound", "1");
+  };
+
+  const placeStoryMultilingualControl = (bar) => {
+    if (!bar) return;
+    let btn = bar.querySelector(":scope > [data-toolbar-multilingual]");
+    if (!btn) {
+      btn = document.createElement("a");
+      btn.className = "tools-bar__multilingual";
+      btn.setAttribute("data-toolbar-multilingual", "");
+      btn.setAttribute("data-story-multilingual", "");
+    }
+    btn.classList.add("tools-bar__multilingual");
+    btn.removeAttribute("target");
+    btn.removeAttribute("rel");
+    syncToolbarMultilingualBtn(btn);
+    bindToolbarMultilingualBtn(btn);
+    bar.appendChild(btn);
   };
 
   window.__birinciEnsureStoryToolsSearchRow = ensureStoryToolsSearchRow;
@@ -1889,6 +2035,7 @@ window.__BIRINCI_STORY_ICONS__ = {"text": "<svg class=\"tools-bar__glyph\" viewB
     const current = (img.getAttribute("src") || "").trim();
     const wantFull = !!opts.fullResolution;
     if (current && !wantFull && (current.includes("story-previews/") || current === url)) {
+      cropStoryFigure(story);
       return true;
     }
     if (!url && !current) return false;
@@ -1907,9 +2054,11 @@ window.__BIRINCI_STORY_ICONS__ = {"text": "<svg class=\"tools-bar__glyph\" viewB
         img.removeAttribute("sizes");
       }
       img.setAttribute("src", wantFull ? url : preview);
+      cropStoryFigure(story);
       return true;
     }
     if (url) img.setAttribute("src", url);
+    cropStoryFigure(story);
     return !!url || !!current;
   };
 
@@ -1937,6 +2086,291 @@ window.__BIRINCI_STORY_ICONS__ = {"text": "<svg class=\"tools-bar__glyph\" viewB
       );
     }
     illustrationObserver.observe(img.closest(".story__figure") || img);
+  };
+
+  const STORY_CROP_VERSION = "20261220scale1";
+  let storyCropMap = null;
+  let storyCropLoad = null;
+  const storyRuntimeCrops = {};
+  let storyCropResizeBound = false;
+
+  const storyCropMapUrl = () =>
+    langAssetUrl(PAGE_LANG, "book-crops.json").split("?")[0] + "?v=" + STORY_CROP_VERSION;
+
+  const loadStoryCropMap = () => {
+    if (storyCropMap) return Promise.resolve(storyCropMap);
+    if (storyCropLoad) return storyCropLoad;
+    storyCropLoad = fetch(storyCropMapUrl(), { credentials: "same-origin" })
+      .then((response) => (response.ok ? response.json() : {}))
+      .then((data) => {
+        storyCropMap = data && typeof data === "object" ? data : {};
+        return storyCropMap;
+      })
+      .catch(() => {
+        storyCropMap = {};
+        return storyCropMap;
+      });
+    return storyCropLoad;
+  };
+
+  const storyStemOf = (story) =>
+    String((story && (story.getAttribute("data-stem") || story.id)) || "").trim();
+
+  const bookIllustrationUrl = (stem) => {
+    const assets = langAssetUrl(PAGE_LANG, "book-crops.json").split("?")[0];
+    return new URL(
+      "../wisdom-stories/illustrations/" + encodeURIComponent(stem) + ".webp",
+      assets
+    ).href;
+  };
+
+  const sizeFromStoryCrop = (naturalW, naturalH, crop) => {
+    const visibleW = Math.max(0.2, 1 - crop.left - crop.right);
+    const visibleH = Math.max(0.2, 1 - crop.top - crop.bottom);
+    return {
+      w: Math.max(1, Math.round(naturalW * visibleW)),
+      h: Math.max(1, Math.round(naturalH * visibleH)),
+      naturalW,
+      naturalH,
+      cropLeft: crop.left,
+      cropRight: crop.right,
+      cropTop: crop.top,
+      cropBottom: crop.bottom,
+    };
+  };
+
+  const detectStoryPanelCrop = (img) => {
+    const none = { left: 0, right: 0, top: 0, bottom: 0 };
+    if (!img || !img.naturalWidth || !img.naturalHeight) return none;
+    const sampleW = Math.min(768, img.naturalWidth);
+    const sampleH = Math.max(1, Math.round((img.naturalHeight * sampleW) / img.naturalWidth));
+    const canvas = document.createElement("canvas");
+    canvas.width = sampleW;
+    canvas.height = sampleH;
+    const ctx = canvas.getContext("2d", { willReadFrequently: true });
+    if (!ctx) return none;
+    try {
+      ctx.drawImage(img, 0, 0, sampleW, sampleH);
+      const pixels = ctx.getImageData(0, 0, sampleW, sampleH).data;
+      const lumAt = (x, y) => {
+        const i = (y * sampleW + x) * 4;
+        return 0.2126 * pixels[i] + 0.7152 * pixels[i + 1] + 0.0722 * pixels[i + 2];
+      };
+      const x0 = Math.floor(sampleW * 0.05);
+      const x1 = Math.ceil(sampleW * 0.95);
+      const rows = [];
+      for (let y = 0; y < sampleH; y++) {
+        let sum = 0;
+        let sum2 = 0;
+        let satSum = 0;
+        let count = 0;
+        for (let x = x0; x < x1; x++) {
+          const i = (y * sampleW + x) * 4;
+          const lum = lumAt(x, y);
+          const sat = Math.max(pixels[i], pixels[i + 1], pixels[i + 2]) - Math.min(pixels[i], pixels[i + 1], pixels[i + 2]);
+          sum += lum;
+          sum2 += lum * lum;
+          satSum += sat;
+          count += 1;
+        }
+        const mean = sum / count;
+        rows.push({
+          lum: mean,
+          std: Math.sqrt(Math.max(0, sum2 / count - mean * mean)),
+          sat: satSum / count,
+        });
+      }
+      const gold = rows.map((row) => row.sat >= 48 && row.std <= 16);
+      const topHits = [];
+      const bottomHits = [];
+      for (let y = 4; y < Math.floor(sampleH * 0.28); y++) if (gold[y]) topHits.push(y);
+      for (let y = Math.floor(sampleH * 0.7); y < sampleH - 3; y++) if (gold[y]) bottomHits.push(y);
+      if (!topHits.length || !bottomHits.length) return none;
+      const goldTop = Math.max.apply(null, topHits);
+      const goldBottom = Math.min.apply(null, bottomHits);
+      if (goldBottom - goldTop < sampleH * 0.4) return none;
+      const bandTop = Math.max(0, goldTop - 2);
+      const bandBottom = Math.min(sampleH, goldBottom + 3);
+      let artTop = -1;
+      let artBottom = -1;
+      let artRows = 0;
+      for (let y = bandTop; y < bandBottom; y++) {
+        if (rows[y].std < 18) continue;
+        if (artTop < 0) artTop = y;
+        artBottom = y;
+        artRows += 1;
+      }
+      const verticalOnly = {
+        left: 0,
+        right: 0,
+        top: goldTop / sampleH,
+        bottom: (sampleH - goldBottom) / sampleH,
+      };
+      if (artTop < 0 || artRows < (bandBottom - bandTop) * 0.35) return verticalOnly;
+      const colVar = (x) => {
+        let sum = 0;
+        let sum2 = 0;
+        let count = 0;
+        for (let y = artTop; y <= artBottom; y++) {
+          const lum = lumAt(x, y);
+          sum += lum;
+          sum2 += lum * lum;
+          count += 1;
+        }
+        const mean = sum / count;
+        return Math.sqrt(Math.max(0, sum2 / count - mean * mean));
+      };
+      let artLeft = -1;
+      let artRight = -1;
+      let artCols = 0;
+      for (let x = 0; x < sampleW; x++) {
+        if (colVar(x) < 18) continue;
+        if (artLeft < 0) artLeft = x;
+        artRight = x;
+        artCols += 1;
+      }
+      if (artLeft < 0 || artCols < sampleW * 0.45) return verticalOnly;
+      return {
+        left: artLeft / sampleW,
+        right: (sampleW - 1 - artRight) / sampleW,
+        top: artTop / sampleH,
+        bottom: (sampleH - 1 - artBottom) / sampleH,
+      };
+    } catch (_) {
+      return none;
+    }
+  };
+
+  const cropSizeForStory = (stem, img) => {
+    const mapped = storyCropMap && storyCropMap[stem];
+    if (mapped && mapped.w && mapped.h) {
+      return sizeFromStoryCrop(Number(mapped.w), Number(mapped.h), {
+        left: Number(mapped.left) || 0,
+        right: Number(mapped.right) || 0,
+        top: Number(mapped.top) || 0,
+        bottom: Number(mapped.bottom) || 0,
+      });
+    }
+    if (storyRuntimeCrops[stem]) return storyRuntimeCrops[stem];
+    if (!img || !img.complete || !img.naturalWidth) return null;
+    const size = sizeFromStoryCrop(img.naturalWidth, img.naturalHeight, detectStoryPanelCrop(img));
+    storyRuntimeCrops[stem] = size;
+    return size;
+  };
+
+  const applyStoryCrop = (host, img, size, maxWidth) => {
+    if (!host || !img || !size || maxWidth < 8) return;
+    const left = Number(size.cropLeft) || 0;
+    const right = Number(size.cropRight) || 0;
+    const top = Number(size.cropTop) || 0;
+    const bottom = Number(size.cropBottom) || 0;
+    const visibleW = Math.max(0.2, 1 - left - right);
+    const visibleH = Math.max(0.2, 1 - top - bottom);
+    const mappedW = Number(size.naturalW) || 0;
+    const mappedH = Number(size.naturalH) || 0;
+    const loadedW = img.naturalWidth || 0;
+    const loadedH = img.naturalHeight || 0;
+    let naturalW = mappedW || loadedW;
+    let naturalH = mappedH || loadedH;
+    if (loadedW > 0 && loadedH > 0 && mappedW > 0 && mappedH > 0) {
+      const loadedAspect = loadedW / loadedH;
+      const mappedAspect = mappedW / mappedH;
+      if (Math.abs(loadedAspect - mappedAspect) / mappedAspect > 0.01) {
+        naturalW = loadedW;
+        naturalH = loadedH;
+      }
+    }
+    if (naturalW < 1 || naturalH < 1) return;
+    const fittedW = Math.max(1, maxWidth);
+    const scale = fittedW / (naturalW * visibleW);
+    const fullWidth = naturalW * scale;
+    const fullHeight = naturalH * scale;
+    const fittedH = fullHeight * visibleH;
+    host.style.width = fittedW + "px";
+    host.style.height = fittedH + "px";
+    img.style.width = fullWidth + "px";
+    img.style.height = fullHeight + "px";
+    img.style.marginLeft = -fullWidth * left + "px";
+    img.style.marginTop = -fullHeight * top + "px";
+  };
+
+  const figureSlotWidth = (figure) => {
+    if (!figure) return 0;
+    const style = getComputedStyle(figure);
+    return Math.max(
+      0,
+      figure.clientWidth - (parseFloat(style.paddingLeft) || 0) - (parseFloat(style.paddingRight) || 0)
+    );
+  };
+
+  const cropStoryFigure = (story) => {
+    const figure = story && story.querySelector(".story__figure");
+    const img = storyIllustrationImg(story);
+    const stem = storyStemOf(story);
+    if (!figure || !img || !stem) return;
+    const host = figure.querySelector(".story__figure-open") || figure;
+    const paint = (attempt) => {
+      if (story.classList.contains("story--figure-hidden")) return;
+      const size = cropSizeForStory(stem, img);
+      if (!size) return;
+      const slot = figureSlotWidth(figure);
+      if (slot < 8) {
+        if ((attempt || 0) < 30) window.requestAnimationFrame(() => paint((attempt || 0) + 1));
+        return;
+      }
+      figure.classList.add("story__figure--panels");
+      applyStoryCrop(host, img, size, slot);
+    };
+    loadStoryCropMap().then(() => {
+      const next = bookIllustrationUrl(stem);
+      const fallback = storyIllustrationUrl(img);
+      if (img.getAttribute("src") !== next) {
+        img.removeAttribute("srcset");
+        img.removeAttribute("sizes");
+        img.addEventListener(
+          "error",
+          () => {
+            if (fallback && img.getAttribute("src") !== fallback) img.setAttribute("src", fallback);
+          },
+          { once: true }
+        );
+        img.setAttribute("src", next);
+      }
+      if (img.complete && img.naturalWidth) paint();
+      else img.addEventListener("load", paint, { once: true });
+    });
+  };
+
+  const cropVisibleStoryFigures = () => {
+    document.querySelectorAll("article.story").forEach((story) => {
+      if (story.querySelector(".story__figure img")) cropStoryFigure(story);
+    });
+  };
+
+  const initStoryIllustrationCrops = () => {
+    if (!document.querySelector("article.story, .story__figure") && !document.body.classList.contains("page-home") && !document.body.classList.contains("page-category")) {
+      return;
+    }
+    cropVisibleStoryFigures();
+    if (storyCropResizeBound) return;
+    storyCropResizeBound = true;
+    let resizeTimer = 0;
+    window.addEventListener("resize", () => {
+      window.clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(cropVisibleStoryFigures, 80);
+    });
+    if (typeof MutationObserver === "function") {
+      const observer = new MutationObserver((records) => {
+        records.forEach((record) => {
+          record.addedNodes.forEach((node) => {
+            if (!(node instanceof Element)) return;
+            if (node.matches && node.matches("article.story")) cropStoryFigure(node);
+            node.querySelectorAll && node.querySelectorAll("article.story").forEach((story) => cropStoryFigure(story));
+          });
+        });
+      });
+      observer.observe(document.body, { childList: true, subtree: true });
+    }
   };
 
   const isStoryTextVisible = (story) =>
@@ -2667,7 +3101,7 @@ window.__BIRINCI_STORY_ICONS__ = {"text": "<svg class=\"tools-bar__glyph\" viewB
 
   const applyLanguageGlobeIcons = (lang) => {
     const urls = languageGlobeUrls(lang);
-    document.querySelectorAll(".story-multilingual-btn").forEach((btn) => {
+    document.querySelectorAll(".story-multilingual-btn, .tools-bar__multilingual").forEach((btn) => {
       btn.setAttribute("data-globe-lang", urls.code);
       const source = btn.querySelector("source[type='image/webp']");
       const img = btn.querySelector("img.story-multilingual-btn__icon");
@@ -10214,7 +10648,9 @@ window.__BIRINCI_STORY_ICONS__ = {"text": "<svg class=\"tools-bar__glyph\" viewB
         <div class="illustration-lightbox__dialog" role="dialog" aria-modal="true" aria-label="${tUi("lightbox_illustration", "Böyüdülmüş illüstrasiya")}">
           <button type="button" class="illustration-lightbox__close" aria-label="${tUi("close", "Bağla")}">&times;</button>
           <div class="illustration-lightbox__frame">
-            <img class="illustration-lightbox__image" alt="" />
+            <div class="illustration-lightbox__crop">
+              <img class="illustration-lightbox__image" alt="" />
+            </div>
           </div>
           <p class="illustration-lightbox__caption"></p>
         </div>
@@ -10238,7 +10674,13 @@ window.__BIRINCI_STORY_ICONS__ = {"text": "<svg class=\"tools-bar__glyph\" viewB
       document.body.classList.remove("illustration-lightbox-open");
       if (imageEl) {
         imageEl.removeAttribute("src");
+        imageEl.removeAttribute("style");
         imageEl.alt = "";
+      }
+      const cropHost = overlay.querySelector(".illustration-lightbox__crop");
+      if (cropHost) {
+        cropHost.classList.remove("illustration-lightbox__crop--ready");
+        cropHost.removeAttribute("style");
       }
       if (captionEl) {
         captionEl.textContent = "";
@@ -10257,10 +10699,35 @@ window.__BIRINCI_STORY_ICONS__ = {"text": "<svg class=\"tools-bar__glyph\" viewB
       if (!img || !img.getAttribute("src")) return;
       ensureOverlay();
       lastFocus = document.activeElement;
-      const src = img.getAttribute("data-src") || img.getAttribute("src") || img.currentSrc;
+      const story = img.closest("article.story");
+      const stem = storyStemOf(story);
+      const src = (stem && bookIllustrationUrl(stem)) || img.getAttribute("data-src") || img.getAttribute("src") || img.currentSrc;
       const alt = img.getAttribute("alt") || "";
       imageEl.src = src;
       imageEl.alt = alt;
+      const cropHost = overlay.querySelector(".illustration-lightbox__crop");
+      const paintLightboxCrop = () => {
+        if (!cropHost || !stem) return;
+        loadStoryCropMap().then(() => {
+          const size = cropSizeForStory(stem, imageEl);
+          if (!size) return;
+          const frame = overlay.querySelector(".illustration-lightbox__frame");
+          const frameStyle = frame ? getComputedStyle(frame) : null;
+          const frameWidth = Math.max(
+            1,
+            frame
+              ? frame.clientWidth - (parseFloat(frameStyle.paddingLeft) || 0) - (parseFloat(frameStyle.paddingRight) || 0)
+              : window.innerWidth - 32
+          );
+          const maxHeight = Math.max(1, window.innerHeight * 0.8);
+          let maxWidth = frameWidth;
+          if ((maxWidth * size.h) / size.w > maxHeight) maxWidth = (maxHeight * size.w) / size.h;
+          cropHost.classList.add("illustration-lightbox__crop--ready");
+          applyStoryCrop(cropHost, imageEl, size, maxWidth);
+        });
+      };
+      if (imageEl.complete && imageEl.naturalWidth) paintLightboxCrop();
+      else imageEl.addEventListener("load", paintLightboxCrop, { once: true });
 
       captionEl.textContent = alt;
       captionEl.hidden = !alt;
@@ -10357,7 +10824,8 @@ window.__BIRINCI_STORY_ICONS__ = {"text": "<svg class=\"tools-bar__glyph\" viewB
         if (src) {
           const figure = document.createElement("figure");
           const img = document.createElement("img");
-          img.src = src;
+          const stem = storyStemOf(story);
+          img.src = (stem && bookIllustrationUrl(stem)) || src;
           img.alt = (srcImg && srcImg.getAttribute("alt")) || "";
           img.width = Number(srcImg && srcImg.getAttribute("width")) || 1536;
           img.height = Number(srcImg && srcImg.getAttribute("height")) || 1024;
@@ -10365,6 +10833,22 @@ window.__BIRINCI_STORY_ICONS__ = {"text": "<svg class=\"tools-bar__glyph\" viewB
           figure.className = "text-lightbox__figure";
           figure.appendChild(img);
           bodyEl.appendChild(figure);
+          const paintTextCrop = (attempt) => {
+            if (!stem) return;
+            loadStoryCropMap().then(() => {
+              const size = cropSizeForStory(stem, img);
+              if (!size) return;
+              const slot = figureSlotWidth(figure) || figure.clientWidth || bodyEl.clientWidth;
+              if (slot < 8) {
+                if ((attempt || 0) < 30) window.requestAnimationFrame(() => paintTextCrop((attempt || 0) + 1));
+                return;
+              }
+              figure.classList.add("story__figure--panels");
+              applyStoryCrop(figure, img, size, slot);
+            });
+          };
+          if (img.complete && img.naturalWidth) paintTextCrop();
+          else img.addEventListener("load", paintTextCrop, { once: true });
         }
       }
       const copy = document.createElement("div");
@@ -10577,6 +11061,7 @@ window.__BIRINCI_STORY_ICONS__ = {"text": "<svg class=\"tools-bar__glyph\" viewB
       story.classList.toggle("story--figure-hidden", !visible);
       setStoryModePressed(story, "data-images-mode", visible);
       syncStoryMediaGuards(story);
+      if (visible) cropStoryFigure(story);
       return true;
     };
 
@@ -10670,6 +11155,11 @@ window.__BIRINCI_STORY_ICONS__ = {"text": "<svg class=\"tools-bar__glyph\" viewB
     syncAllStoryMediaGuards();
   };
 
+  try {
+    initStoryIllustrationCrops();
+  } catch (err) {
+    console.error("initStoryIllustrationCrops failed", err);
+  }
   try {
     initIllustrationLightbox();
   } catch (err) {

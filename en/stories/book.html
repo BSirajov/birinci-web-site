@@ -17,27 +17,122 @@
   <link rel="alternate" hreflang="ru" href="https://birinci.cloud/ru/stories/book.html" />
   <link rel="icon" href="../../assets/favicon-32.png" type="image/png" sizes="32x32" />
   <link rel="stylesheet" href="../../assets/fonts.css?v=20261220hero" />
-  <link rel="stylesheet" href="../../assets/book.css?v=20261220booksync2" />
+  <link rel="stylesheet" href="../../assets/site.css?v=20261220radius1" />
+  <link rel="stylesheet" href="../../assets/book.css?v=20261220swipe1" />
 </head>
-<body class="book-page" data-lang="en">
-  <header class="book-bar">
-    <h1 class="visually-hidden">Book</h1>
-    <a class="book-bar__back" href="../index.html">Home</a>
-    <button type="button" class="book-bar__contents" id="book-contents-toggle" aria-expanded="false" aria-controls="book-contents">Contents</button>
-    <label class="book-bar__search">
-      <span class="visually-hidden" id="book-search-label">Search</span>
-      <input id="book-search" type="search" autocomplete="off" spellcheck="false" />
+<body class="book-page" data-lang="en" data-wisdom-static-breadcrumbs="true">
+  <div class="book-chrome">
+    <a class="skip-link" href="#book-stage">Skip to content</a>
+  <header class="site-header">
+  <div class="site-header__inner">
+    <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="primaryNav" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+    <a class="brand" href="../index.html">
+      <img class="brand__logo" src="../../assets/pearl.webp?v=20261216denav" alt="" width="40" height="40" />
+      <span class="brand__name">Birİnci</span>
+    </a>
+    <nav class="primary-nav" id="primaryNav" aria-label="Main menu">
+      <a class="primary-nav__link" href="../index.html?view=list" data-nav-stories-all><span class="menu-icon menu-icon--book" aria-hidden="true" style="--icon-from:#10b981;--icon-to:#059669;--icon-glow:#34d399"><svg class="menu-icon__svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#fff" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg></span><span>Wisdom stories</span></a>
+
+      <a class="primary-nav__link" href="../discoveries/discoveries-and-inventions.html"><span class="menu-icon menu-icon--lightbulb" aria-hidden="true" style="--icon-from:#fbbf24;--icon-to:#f97316;--icon-glow:#fcd34d"><svg class="menu-icon__svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#fff" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg></span><span>Discoveries and inventions</span></a>
+<details class="nav-dropdown nav-dropdown--about"><summary class="nav-dropdown__summary"><span class="menu-icon menu-icon--info" aria-hidden="true" style="--icon-from:#3b82f6;--icon-to:#1d4ed8;--icon-glow:#93c5fd"><svg class="menu-icon__svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#fff" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg></span><span>About us</span></summary><div class="nav-dropdown-panel nav-dropdown-panel--about"><div class="nav-mega-links nav-mega-links--about"><a class="nav-dropdown-link" href="../about/mission-vision-values.html" data-nav-id="mission"><span class="menu-icon menu-icon--sparkles" aria-hidden="true" style="--icon-from:#7c5cff;--icon-to:#b44dff;--icon-glow:#a78bfa"><svg class="menu-icon__svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#fff" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/><path d="M20 3v4"/><path d="M22 5h-4"/><path d="M4 17v2"/><path d="M5 18H3"/></svg></span><span class="nav-dropdown-link-copy"><span class="nav-dropdown-link-title">Our Mission, Vision, and Values</span><span class="nav-dropdown-link-desc">This page sets forth our purpose, our vision for the future, and our core principles. Our hearth aims to…</span></span></a><a class="nav-dropdown-link" href="../about/editorial-board.html" data-nav-id="editorial-board"><span class="menu-icon menu-icon--users" aria-hidden="true" style="--icon-from:#0ea5e9;--icon-to:#0369a1;--icon-glow:#7dd3fc"><svg class="menu-icon__svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#fff" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><span class="nav-dropdown-link-copy"><span class="nav-dropdown-link-title">Editorial Board</span><span class="nav-dropdown-link-desc">Responsible editors for each language edition of Birİnci.</span></span></a><div class="nav-dropdown--nested nav-dropdown--has-mega" data-nav-legal-group data-nav-branch="legal">
+            <button type="button" class="nav-dropdown-toggle" aria-expanded="false" aria-controls="about-legal-panel" data-nav-mega-toggle>
+              <span class="menu-icon menu-icon--scale" aria-hidden="true" style="--icon-from:#6366f1;--icon-to:#4f46e5;--icon-glow:#a5b4fc"><svg class="menu-icon__svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#fff" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></svg></span>
+              <span class="nav-dropdown-toggle__copy">
+                <span class="nav-dropdown-link-title">Legal information</span>
+                <span class="nav-dropdown-link-desc">Privacy notice, Terms of use, Cookie policy and Legal notice (Imprint)</span>
+              </span>
+              <span class="nav-dropdown-caret" aria-hidden="true"></span>
+            </button>
+            <div class="nav-dropdown-panel nav-dropdown-panel--mega" id="about-legal-panel" role="menu">
+              <div class="nav-mega-links"><a class="nav-dropdown-link" href="../privacy-notice.html" data-nav-id="privacy"><span class="menu-icon menu-icon--shield" aria-hidden="true" style="--icon-from:#818cf8;--icon-to:#4f46e5;--icon-glow:#c7d2fe"><svg class="menu-icon__svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#fff" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg></span><span class="nav-dropdown-link-copy"><span class="nav-dropdown-link-title">Privacy notice</span><span class="nav-dropdown-link-desc">How Birİnci uses information on this public website.</span></span></a><a class="nav-dropdown-link" href="../terms-of-use.html" data-nav-id="terms"><span class="menu-icon menu-icon--file" aria-hidden="true" style="--icon-from:#60a5fa;--icon-to:#2563eb;--icon-glow:#93c5fd"><svg class="menu-icon__svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#fff" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg></span><span class="nav-dropdown-link-copy"><span class="nav-dropdown-link-title">Terms of use</span><span class="nav-dropdown-link-desc">The rules for reading and using Birİnci’s public pages.</span></span></a><a class="nav-dropdown-link" href="../cookie-policy.html" data-nav-id="cookies"><span class="menu-icon menu-icon--cookie" aria-hidden="true" style="--icon-from:#a78bfa;--icon-to:#7c3aed;--icon-glow:#ddd6fe"><svg class="menu-icon__svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#fff" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 1 0 10 10 4 4 0 0 1-5-5 4 4 0 0 1-5-5"/><path d="M8.5 8.5h.01"/><path d="M16 15.5h.01"/><path d="M11.5 14.5h.01"/></svg></span><span class="nav-dropdown-link-copy"><span class="nav-dropdown-link-title">Cookie policy</span><span class="nav-dropdown-link-desc">What this site stores in your browser — and what it does not.</span></span></a><a class="nav-dropdown-link" href="../legal-notice.html" data-nav-id="imprint"><span class="menu-icon menu-icon--landmark" aria-hidden="true" style="--icon-from:#6366f1;--icon-to:#4338ca;--icon-glow:#a5b4fc"><svg class="menu-icon__svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#fff" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"><path d="M10 18v-7"/><path d="M11.12 2.198a2 2 0 0 1 1.76.006l7.866 3.847c.10.0.0.5-.22.949H3.474c-.53 0-.695-.716-.22-.949z"/><path d="M14 18v-7"/><path d="M18 18v-7"/><path d="M3 22h18"/><path d="M6 18v-7"/></svg></span><span class="nav-dropdown-link-copy"><span class="nav-dropdown-link-title">Legal notice (Imprint)</span><span class="nav-dropdown-link-desc">Imprint information required under Austrian and EU law (MedienG / ECG). Only details we can verify are filled in.</span></span></a></div>
+            </div>
+          </div></div></div></details><a class="primary-nav__link" href="../feedback.html" data-nav-id="feedback" data-nav-feedback><span class="menu-icon menu-icon--message" aria-hidden="true" style="--icon-from:#3b82f6;--icon-to:#1d4ed8;--icon-glow:#60a5fa"><svg class="menu-icon__svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#fff" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg></span><span>Feedback</span></a><a class="primary-nav__link" href="../sitemap.html" data-nav-sitemap><span class="menu-icon menu-icon--map" aria-hidden="true" style="--icon-from:#06b6d4;--icon-to:#0284c7;--icon-glow:#67e8f9"><svg class="menu-icon__svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#fff" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/><path d="M15 5.764v15"/><path d="M9 3.236v15"/></svg></span><span>Sitemap</span></a><a class="primary-nav__link" href="../user-manual.html" data-nav-help><span class="menu-icon menu-icon--help" aria-hidden="true" style="--icon-from:#38bdf8;--icon-to:#0369a1;--icon-glow:#7dd3fc"><svg class="menu-icon__svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#fff" stroke-width="2.15" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 0 1 5 0c0 2-2.5 2-2.5 4M12 16h.01"/></svg></span><span>Help</span></a>
+</nav>
+    <div class="site-header__actions">
+      <nav class="lang-switcher" aria-label="Language"><button type="button" class="lang-switcher__toggle" aria-expanded="false" aria-haspopup="listbox" aria-controls="lang-switcher-menu" title="English"><img class="lang-switcher__flag" src="../../flags/en.svg" alt="" width="20" height="14" decoding="async" /><span class="lang-switcher__name">EN</span><span class="lang-switcher__caret" aria-hidden="true"></span></button><div class="lang-switcher__menu" id="lang-switcher-menu" role="listbox" popover="manual" hidden><a class="lang-switcher__option" role="option" href="../../az/stories/book.html" data-book-lang="az" hreflang="az" data-lang="az" data-lang-target="../../az/stories/book.html" aria-selected="false" title="Azərbaycan"><img class="lang-switcher__flag" src="../../flags/az.svg" alt="" width="20" height="14" decoding="async" /><span>AZ</span></a><a class="lang-switcher__option" role="option" href="../../de/stories/book.html" data-book-lang="de" hreflang="de" data-lang="de" data-lang-target="../../de/stories/book.html" aria-selected="false" title="Deutsch"><img class="lang-switcher__flag" src="../../flags/de.svg" alt="" width="20" height="14" decoding="async" /><span>DE</span></a><a class="lang-switcher__option" role="option" href="../../en/stories/book.html" data-book-lang="en" hreflang="en" data-lang="en" data-lang-target="../../en/stories/book.html" aria-selected="true" title="English"><img class="lang-switcher__flag" src="../../flags/en.svg" alt="" width="20" height="14" decoding="async" /><span>EN</span></a><a class="lang-switcher__option" role="option" href="../../ky/stories/book.html" data-book-lang="ky" hreflang="ky" data-lang="ky" data-lang-target="../../ky/stories/book.html" aria-selected="false" title="Кыргызча"><img class="lang-switcher__flag" src="../../flags/ky.svg" alt="" width="20" height="14" decoding="async" /><span>KY</span></a><a class="lang-switcher__option" role="option" href="../../ru/stories/book.html" data-book-lang="ru" hreflang="ru" data-lang="ru" data-lang-target="../../ru/stories/book.html" aria-selected="false" title="Русский"><img class="lang-switcher__flag" src="../../flags/ru.svg" alt="" width="20" height="14" decoding="async" /><span>RU</span></a></div></nav>
+      <button type="button" class="global-search-toggle" id="global-search-toggle" aria-expanded="false" aria-controls="global-search" title="Search (Ctrl+K)" aria-label="Global search, Ctrl+K">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"></circle>
+          <path d="m20 20-3.5-3.5"></path>
+        </svg>
+        <span class="global-search-toggle__label">Search…</span>
+        <kbd class="global-search-toggle__kbd">Ctrl+K</kbd>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="global-search" id="global-search" hidden data-search-index="../assets/search-index.js?v=20261216denav">
+  <button type="button" class="global-search__backdrop" data-global-search-close tabindex="-1" aria-label="Close search"></button>
+  <div class="global-search__panel" role="dialog" aria-modal="true" aria-labelledby="global-search-title">
+    <div class="global-search__head">
+      <p id="global-search-title" class="global-search__title">Global search</p>
+      <button type="button" class="global-search__close" data-global-search-close aria-label="Close">×</button>
+    </div>
+    <label class="global-search__field">
+      <span class="visually-hidden">Search stories</span>
+      <input type="search" id="global-search-input" placeholder="Search all stories in every language…" autocomplete="off" />
     </label>
-    <nav class="book-bar__langs" aria-label="Language">
-      <a href="../../az/stories/book.html" hreflang="az" data-book-lang="az" title="Azərbaycan"><img class="book-bar__lang-flag" src="../../flags/az.svg" alt="" width="20" height="14" decoding="async" /><span>AZ</span></a>
-      <a href="../../de/stories/book.html" hreflang="de" data-book-lang="de" title="Deutsch"><img class="book-bar__lang-flag" src="../../flags/de.svg" alt="" width="20" height="14" decoding="async" /><span>DE</span></a>
-      <a href="../../en/stories/book.html" hreflang="en" data-book-lang="en" title="English"><img class="book-bar__lang-flag" src="../../flags/en.svg" alt="" width="20" height="14" decoding="async" /><span>EN</span></a>
-      <a href="../../ky/stories/book.html" hreflang="ky" data-book-lang="ky" title="Кыргызча"><img class="book-bar__lang-flag" src="../../flags/ky.svg" alt="" width="20" height="14" decoding="async" /><span>KY</span></a>
-      <a href="../../ru/stories/book.html" hreflang="ru" data-book-lang="ru" title="Русский"><img class="book-bar__lang-flag" src="../../flags/ru.svg" alt="" width="20" height="14" decoding="async" /><span>RU</span></a>
+    <p class="global-search__status" id="global-search-status" aria-live="polite"></p>
+    <div class="global-search__results" id="global-search-results"></div>
+  </div>
+</div>
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <div class="breadcrumbs__inner">
+        <ol class="breadcrumbs__list">
+          <li class="breadcrumbs__item"><a href="../../index.html">Home</a></li>
+          <li class="breadcrumbs__item"><a href="../index.html#kateqoriyalar">Wisdom stories</a></li>
+          <li class="breadcrumbs__item" aria-current="page"><span>Book</span></li>
+        </ol>
+      </div>
     </nav>
-    <div class="book-bar__results" id="book-results" hidden></div>
-    <p class="book-bar__status" id="book-status" aria-live="polite"></p>
-  </header>
+    <div class="book-bar">
+      <div class="book-bar__tools">
+        <h1 class="visually-hidden">Book</h1>
+        <button type="button" class="book-bar__contents" id="book-contents-toggle" aria-expanded="false" aria-controls="book-contents">
+          <span class="book-bar__contents-icon" aria-hidden="true"></span>
+          <span class="book-bar__contents-label">Contents</span>
+        </button>
+        <label class="book-bar__search">
+          <span class="visually-hidden" id="book-search-label">Search</span>
+          <input id="book-search" type="search" autocomplete="off" spellcheck="false" placeholder="Search…" />
+        </label>
+        <div class="book-bar__filter">
+          <span class="visually-hidden" id="book-author-label">Author</span>
+          <div class="book-bar__sel">
+            <select id="book-author" aria-labelledby="book-author-label" aria-label="Author">
+              <option value="">All authors</option>
+              <option value="bakhtiyar">Bakhtiyar Sirajov</option>
+              <option value="etibar">Etibar Siracsoy</option>
+            </select>
+            <button type="button" class="book-bar__clear" data-clear="author" title="Clear filter" aria-label="Clear filter">×</button>
+          </div>
+        </div>
+        <div class="book-bar__filter">
+          <span class="visually-hidden" id="book-category-label">Category</span>
+          <div class="book-bar__sel">
+            <select id="book-category" aria-labelledby="book-category-label" aria-label="Category">
+              <option value="">Category</option>
+            </select>
+            <button type="button" class="book-bar__clear" data-clear="category" title="Clear filter" aria-label="Clear filter">×</button>
+          </div>
+        </div>
+        <div class="book-bar__images" role="group" aria-label="Images">
+          <button type="button" class="book-bar__icon-btn" data-images-mode="show" aria-pressed="true" title="Show image" aria-label="Show image"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button>
+          <button type="button" class="book-bar__icon-btn" data-images-mode="hide" aria-pressed="false" title="Hide image" aria-label="Hide image"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18"/><path d="M10.6 10.6a3 3 0 0 0 4.2 4.2"/><path d="M9.9 5.1A11 11 0 0 1 12 5c6.5 0 10 7 10 7a19 19 0 0 1-3.2 4.1"/><path d="M6.1 6.1C3.6 7.8 2 12 2 12s3.5 7 10 7c1.6 0 3.1-.3 4.4-.9"/></svg></button>
+        </div>
+        <button type="button" class="book-bar__multilingual" id="book-multilingual" aria-label="Multilingual View" title="Multilingual View">
+          <picture>
+            <source type="image/webp" srcset="../../assets/language-globe-turk-plus-EN.webp" />
+            <img src="../../assets/language-globe-turk-plus-EN.png" alt="" width="28" height="28" decoding="async" draggable="false" />
+          </picture>
+        </button>
+        <div class="book-bar__results" id="book-results" hidden></div>
+        <p class="book-bar__status" id="book-status" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
 
   <main class="book-stage" id="book-stage">
     <div class="book" id="book">
@@ -54,7 +149,8 @@
     </div>
   </main>
 
-  <aside class="book-contents" id="book-contents" hidden>
+  <button type="button" class="book-contents-backdrop" id="book-contents-backdrop" hidden aria-label="Close contents"></button>
+  <aside class="book-contents" id="book-contents" aria-labelledby="book-contents-title">
     <div class="book-contents__head">
       <h2 id="book-contents-title">Contents</h2>
       <button type="button" class="book-contents__close" id="book-contents-close" aria-label="Close contents">&times;</button>
@@ -105,6 +201,8 @@
   </div>
 
   <div class="leaf leaf--measure" id="book-measure" aria-hidden="true"></div>
-  <script src="../../assets/book.js?v=20261220booksync2"></script>
+  <script src="../assets/i18n.js?v=20261219audiolabel"></script>
+  <script src="../../assets/site.js?v=20261220radius1" defer></script>
+  <script src="../../assets/book.js?v=20261220swipe1"></script>
 </body>
 </html>

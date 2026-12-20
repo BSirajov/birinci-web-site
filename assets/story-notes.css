@@ -4,16 +4,15 @@
 }
 
 /* Shared Wisdom Stories moral and source boxes.
-   Source MUST use .story__source-line block children (not bare <br> alone):
-   lexicon <span>s would otherwise become separate flex-column rows. */
+   Keep the credit as ordinary inline text so a dictionary span cannot
+   split a name such as Bəxtiyar Siracov onto two rows.
+   Multi-line credits still stack through .story__source-line blocks. */
 .story__text .story__source,
 .story .card-text .story__source,
 .text-lightbox__body .story__source,
 .sc-col__copy .story__source,
 .sc-col__source-slot .story__source {
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
+  display: block;
   box-sizing: border-box;
   width: 100%;
   max-width: none;
@@ -31,7 +30,7 @@
   text-align: center;
   text-justify: auto;
   hyphens: manual;
-  white-space: normal;
+  white-space: nowrap;
   background: #e5f0f8;
   border: 1px solid #e0e0e0;
   box-shadow:
@@ -47,6 +46,14 @@
   min-width: 0;
   overflow-wrap: anywhere;
   text-align: center;
+  white-space: normal;
+}
+.story__text .story__source .az-lex,
+.story .card-text .story__source .az-lex,
+.text-lightbox__body .story__source .az-lex,
+.sc-col__copy .story__source .az-lex,
+.sc-col__source-slot .story__source .az-lex {
+  display: inline;
 }
 .story__text .story__moral,
 .story .card-text .story__moral,

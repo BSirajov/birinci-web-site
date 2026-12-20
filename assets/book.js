@@ -29,6 +29,17 @@
       player: "Səs pleyeri",
       contents: "Mündəricat",
       closeContents: "Mündəricatı bağla",
+      author: "Müəllif",
+      allAuthors: "Bütün müəlliflər",
+      bakhtiyar: "Bəxtiyar Siracov",
+      etibar: "Etibar Siracsoy",
+      category: "Kateqoriya",
+      clearFilter: "Filtri sil",
+      images: "Şəkillər",
+      showImage: "Şəkli göstər",
+      hideImage: "Şəkli gizlət",
+      multilingual: "Çoxdilli görünüş",
+      closeCompare: "Bağla",
     },
     en: {
       search: "Search",
@@ -51,6 +62,17 @@
       player: "Audio player",
       contents: "Contents",
       closeContents: "Close contents",
+      author: "Author",
+      allAuthors: "All authors",
+      bakhtiyar: "Bakhtiyar Sirajov",
+      etibar: "Etibar Siracsoy",
+      category: "Category",
+      clearFilter: "Clear filter",
+      images: "Images",
+      showImage: "Show image",
+      hideImage: "Hide image",
+      multilingual: "Multilingual View",
+      closeCompare: "Close",
     },
     de: {
       search: "Suche",
@@ -73,6 +95,17 @@
       player: "Audioplayer",
       contents: "Inhalt",
       closeContents: "Inhalt schließen",
+      author: "Autor",
+      allAuthors: "Alle Autoren",
+      bakhtiyar: "Bakhtiyar Sirajov",
+      etibar: "Etibar Siracsoy",
+      category: "Kategorie",
+      clearFilter: "Filter zurücksetzen",
+      images: "Bilder",
+      showImage: "Bild anzeigen",
+      hideImage: "Bild ausblenden",
+      multilingual: "Mehrsprachige Ansicht",
+      closeCompare: "Schließen",
     },
     ru: {
       search: "Поиск",
@@ -95,6 +128,17 @@
       player: "Аудиоплеер",
       contents: "Содержание",
       closeContents: "Закрыть содержание",
+      author: "Автор",
+      allAuthors: "Все авторы",
+      bakhtiyar: "Бахтияр Сираджов",
+      etibar: "Этибар Сираджсой",
+      category: "Категория",
+      clearFilter: "Сбросить фильтр",
+      images: "Изображения",
+      showImage: "Показать изображение",
+      hideImage: "Скрыть изображение",
+      multilingual: "Многоязычный вид",
+      closeCompare: "Закрыть",
     },
     ky: {
       search: "Издөө",
@@ -117,6 +161,17 @@
       player: "Аудио плеер",
       contents: "Мазмуну",
       closeContents: "Мазмунду жабуу",
+      author: "Автор",
+      allAuthors: "Бардык авторлор",
+      bakhtiyar: "Бахтияр Сиражов",
+      etibar: "Этибар Сиражсой",
+      category: "Категория",
+      clearFilter: "Фильтрди тазалоо",
+      images: "Сүрөттөр",
+      showImage: "Сүрөттү көрсөтүү",
+      hideImage: "Сүрөттү жашыруу",
+      multilingual: "Көп тилдүү көрүнүш",
+      closeCompare: "Жабуу",
     },
   };
   const ALPHABETS = {
@@ -157,11 +212,16 @@
     close: document.getElementById("book-player-close"),
     goto: document.getElementById("book-goto-story"),
     measure: document.getElementById("book-measure"),
-    contentsToggle: document.getElementById("book-contents-toggle"),
     contents: document.getElementById("book-contents"),
     contentsTitle: document.getElementById("book-contents-title"),
-    contentsClose: document.getElementById("book-contents-close"),
     contentsList: document.getElementById("book-contents-list"),
+    contentsToggle: document.getElementById("book-contents-toggle"),
+    contentsClose: document.getElementById("book-contents-close"),
+    contentsBackdrop: document.getElementById("book-contents-backdrop"),
+    author: document.getElementById("book-author"),
+    category: document.getElementById("book-category"),
+    images: document.querySelector(".book-bar__images"),
+    multilingual: document.getElementById("book-multilingual"),
   };
 
   const state = {
@@ -175,16 +235,28 @@
     queue: false,
     playingStem: "",
     playerOpen: false,
+    swipeClick: false,
     layoutKey: "",
     cues: {},
     analyzedCues: {},
     spokenCue: -1,
+    allStories: [],
+    categories: [],
+    author: "",
+    category: "",
+    showImages: true,
   };
 
   const audio = document.getElementById("book-player");
 
   const ui = () => UI[state.lang] || UI.az;
-  const spreadMode = () => window.matchMedia("(min-width: 900px)").matches;
+  const syncSpreadClass = () => {
+    const stage = document.getElementById("book-stage");
+    const spread = !!(stage && stage.clientWidth >= 740);
+    document.body.classList.toggle("book-spread", spread);
+    return spread;
+  };
+  const spreadMode = () => document.body.classList.contains("book-spread");
   const pageStep = () => (spreadMode() ? 2 : 1);
   const spreadStart = (index) => {
     const step = pageStep();
@@ -532,7 +604,7 @@
     const figureGap = measureBlock(`<figure class="leaf__figure"><img alt="" width="8" height="8" style="width:8px;height:8px" /></figure>`, "left") - 8;
     state.stories.forEach((story, storyIndex) => {
       const queue = storyParagraphs(story);
-      let imagePending = !!(story.hasImage && state.imageSizes[story.stem]);
+      let imagePending = !!(state.showImages && story.hasImage && state.imageSizes[story.stem]);
       let guard = 0;
       while ((imagePending || queue.length || guard === 0) && guard < 40) {
         guard += 1;
@@ -638,7 +710,7 @@
   const layoutSignature = () => {
     const left = contentMetrics("left");
     const right = contentMetrics("right");
-    return [Math.round(left.width), Math.round(left.height), Math.round(right.width), Math.round(right.height), spreadMode() ? 2 : 1, state.stories.length].join(":");
+    return [Math.round(left.width), Math.round(left.height), Math.round(right.width), Math.round(right.height), spreadMode() ? 2 : 1, state.stories.length, state.showImages ? 1 : 0, state.author, state.category].join(":");
   };
 
   const detectPanelCrop = (img) => {
@@ -787,7 +859,7 @@
 
   const loadCropMap = async () => {
     try {
-      const response = await fetch("../assets/book-crops.json?v=20261220booksync2");
+      const response = await fetch("../assets/book-crops.json?v=20261220bookhome");
       if (!response.ok) return {};
       const data = await response.json();
       return data && typeof data === "object" ? data : {};
@@ -1223,8 +1295,9 @@
     const start = state.index;
     const end = Math.min(total, start + pageStep());
     document.documentElement.lang = state.lang;
-    els.search.placeholder = copy.search;
+    els.search.placeholder = `${copy.search}…`;
     els.searchLabel.textContent = copy.search;
+    syncFilterChrome();
     setNavButton(els.first, "«", copy.first);
     setNavButton(els.prev, "‹", copy.prev);
     setNavButton(els.next, "›", copy.next);
@@ -1261,23 +1334,196 @@
     syncPlayer();
   };
 
-  const contentsOpen = () => !!(els.contents && !els.contents.hidden);
+  const ETIBAR_STEMS = new Set([
+    "thoughtfulness",
+    "time-has-passed",
+    "life-flows-silently",
+    "flowers",
+    "another-day",
+    "reflections",
+    "my-lifes-journey",
+    "humanity-etibar-siracsoy",
+    "relationships",
+    "pandemic-and-quarantine",
+    "small-changes-great-value",
+  ]);
+  const ETIBAR_CREDIT_RE = /Etibar\s+Siracsoy|Этибар\s+Сираджсой|Этибар\s+Сиражсой/i;
+  const BAKHTIYAR_CREDIT_RE = /Bakhtiyar|Baxhtiyar|Bəxtiyar|Бахтияр|Sirajov|Siracov|Сираджов|Сиражов/i;
+
+  const storyAuthorKey = (story) => {
+    const stem = String((story && story.stem) || "").trim();
+    if (stem && ETIBAR_STEMS.has(stem)) return "etibar";
+    const paragraphs = (story && story.paragraphs) || [];
+    const source = String(paragraphs[paragraphs.length - 1] || "");
+    if (ETIBAR_CREDIT_RE.test(source)) return "etibar";
+    if (source.trim() && BAKHTIYAR_CREDIT_RE.test(source)) return "bakhtiyar";
+    return "";
+  };
+
+  const storyMatchesFilter = (story) => {
+    if (state.author && story.author !== state.author) return false;
+    if (state.category && story.categorySlug !== state.category) return false;
+    return true;
+  };
+
+  const syncFilterChrome = () => {
+    const copy = ui();
+    if (els.author) {
+      const wrap = els.author.closest(".book-bar__sel");
+      if (wrap) wrap.classList.toggle("active", !!els.author.value);
+      els.author.setAttribute("aria-label", copy.author);
+    }
+    if (els.category) {
+      const wrap = els.category.closest(".book-bar__sel");
+      if (wrap) wrap.classList.toggle("active", !!els.category.value);
+      els.category.setAttribute("aria-label", copy.category);
+    }
+    document.querySelectorAll(".book-bar__clear").forEach((button) => {
+      button.title = copy.clearFilter;
+      button.setAttribute("aria-label", copy.clearFilter);
+    });
+    if (els.images) {
+      els.images.setAttribute("aria-label", copy.images);
+      els.images.querySelectorAll("[data-images-mode]").forEach((button) => {
+        const show = button.getAttribute("data-images-mode") === "show";
+        const label = show ? copy.showImage : copy.hideImage;
+        button.title = label;
+        button.setAttribute("aria-label", label);
+        button.setAttribute("aria-pressed", state.showImages === show ? "true" : "false");
+      });
+    }
+    if (els.multilingual) {
+      els.multilingual.setAttribute("aria-label", copy.multilingual);
+      els.multilingual.title = copy.multilingual;
+    }
+  };
+
+  const fillCategorySelect = () => {
+    if (!els.category) return;
+    const copy = ui();
+    const keep = state.category;
+    els.category.innerHTML =
+      `<option value="">${escapeHtml(copy.category)}</option>` +
+      state.categories
+        .map((category) => `<option value="${escapeHtml(category.slug)}">${escapeHtml(category.title)}</option>`)
+        .join("");
+    els.category.value = state.categories.some((category) => category.slug === keep) ? keep : "";
+    state.category = els.category.value;
+  };
+
+  const applyStoryFilter = () => {
+    const stem = state.stories[state.focus] && state.stories[state.focus].stem;
+    state.stories = state.allStories.filter(storyMatchesFilter);
+    if (state.playingStem && !state.stories.some((story) => story.stem === state.playingStem)) {
+      stopAudio(false);
+    }
+    const nextFocus = state.stories.findIndex((story) => story.stem === stem);
+    state.focus = nextFocus >= 0 ? nextFocus : 0;
+    paginate();
+    state.layoutKey = layoutSignature();
+    state.index = state.pages.length ? spreadStart(storyFirstPage(state.focus)) : 0;
+    renderContents();
+    revealCurrentContents();
+    renderSpread();
+    placeContents();
+  };
+
+  const setShowImages = (show) => {
+    const next = !!show;
+    if (state.showImages === next) {
+      syncFilterChrome();
+      return;
+    }
+    state.showImages = next;
+    state.layoutKey = "";
+    relayout();
+    syncFilterChrome();
+  };
+
+  const closeCompareOverlay = () => {
+    const overlay = document.getElementById("story-compare-overlay");
+    if (!overlay) return;
+    const previous = overlay._bookPrevFocus;
+    overlay.remove();
+    document.body.classList.remove("story-compare-open");
+    if (previous && typeof previous.focus === "function") previous.focus({ preventScroll: true });
+  };
+
+  const openCompareOverlay = () => {
+    const story = state.stories[state.focus];
+    if (!story || !story.stem) return;
+    closeCompareOverlay();
+    const copy = ui();
+    const url = new URL("compare.html", window.location.href);
+    url.searchParams.set("stem", story.stem);
+    url.searchParams.set("from", state.lang);
+    const overlay = document.createElement("div");
+    overlay.id = "story-compare-overlay";
+    overlay.className = "story-compare-overlay";
+    overlay.setAttribute("role", "dialog");
+    overlay.setAttribute("aria-modal", "true");
+    overlay.setAttribute("aria-label", copy.multilingual);
+    overlay._bookPrevFocus = document.activeElement;
+    overlay.innerHTML =
+      `<div class="story-compare-overlay__chrome">` +
+      `<p class="story-compare-overlay__title">${escapeHtml(copy.multilingual)}</p>` +
+      `<button type="button" class="story-compare-overlay__close" data-story-compare-close aria-label="${escapeHtml(copy.closeCompare)}">&times;</button>` +
+      `</div>` +
+      `<iframe class="story-compare-overlay__frame" title="${escapeHtml(copy.multilingual)}" src="${escapeHtml(url.href)}"></iframe>`;
+    overlay.addEventListener("click", (event) => {
+      if (event.target.closest("[data-story-compare-close]")) closeCompareOverlay();
+    });
+    document.body.appendChild(overlay);
+    document.body.classList.add("story-compare-open");
+    const closeBtn = overlay.querySelector("[data-story-compare-close]");
+    if (closeBtn) closeBtn.focus({ preventScroll: true });
+  };
 
   const placeContents = () => {
-    const bar = document.querySelector(".book-bar");
+    const bar = document.querySelector(".book-chrome") || document.querySelector(".book-bar");
     const nav = document.querySelector(".book-nav");
     if (bar) document.body.style.setProperty("--book-bar-h", `${Math.ceil(bar.getBoundingClientRect().height)}px`);
     if (nav) document.body.style.setProperty("--book-nav-h", `${Math.ceil(nav.getBoundingClientRect().height)}px`);
   };
 
+  const contentsDrawerMode = () => window.matchMedia("(max-width: 899px)").matches;
+  const contentsDrawerOpen = () => document.body.classList.contains("book-contents-open");
+
+  const setContentsDrawer = (open) => {
+    const drawer = contentsDrawerMode();
+    const next = !!(drawer && open);
+    document.body.classList.toggle("book-contents-open", next);
+    if (els.contentsToggle) els.contentsToggle.setAttribute("aria-expanded", next ? "true" : "false");
+    if (els.contentsBackdrop) els.contentsBackdrop.hidden = !next;
+    if (els.contents) {
+      els.contents.setAttribute("aria-hidden", drawer && !next ? "true" : "false");
+      els.contents.inert = drawer && !next;
+    }
+    if (next) {
+      placeContents();
+      revealCurrentContents();
+      if (els.contentsClose) els.contentsClose.focus({ preventScroll: true });
+    }
+  };
+
   const syncContentsChrome = () => {
-    if (!els.contentsToggle || !els.contents) return;
+    if (!els.contents) return;
     const copy = ui();
-    els.contentsToggle.textContent = copy.contents;
     if (els.contentsTitle) els.contentsTitle.textContent = copy.contents;
+    if (els.contentsToggle) {
+      const label = els.contentsToggle.querySelector(".book-bar__contents-label");
+      if (label) label.textContent = copy.contents;
+      els.contentsToggle.setAttribute("aria-label", copy.contents);
+      els.contentsToggle.setAttribute("aria-expanded", contentsDrawerOpen() ? "true" : "false");
+    }
     if (els.contentsClose) els.contentsClose.setAttribute("aria-label", copy.closeContents);
-    els.contentsToggle.setAttribute("aria-expanded", contentsOpen() ? "true" : "false");
-    if (!contentsOpen() || !els.contentsList) return;
+    if (els.contentsBackdrop) els.contentsBackdrop.setAttribute("aria-label", copy.closeContents);
+    if (!contentsDrawerMode()) setContentsDrawer(false);
+    else if (!contentsDrawerOpen() && els.contents) {
+      els.contents.setAttribute("aria-hidden", "true");
+      els.contents.inert = true;
+    }
+    if (!els.contentsList) return;
     els.contentsList.querySelectorAll("[data-index]").forEach((button) => {
       const current = Number(button.dataset.index) === state.focus;
       if (current) button.setAttribute("aria-current", "true");
@@ -1287,29 +1533,22 @@
 
   const renderContents = () => {
     if (!els.contentsList) return;
-    els.contentsList.innerHTML = state.stories
-      .map((story, index) => {
-        const current = index === state.focus ? ' aria-current="true"' : "";
-        return `<li><button type="button" data-index="${index}"${current}><span class="book-contents__title">${escapeHtml(story.title)}</span><span class="book-contents__pages">${escapeHtml(storyPageLabel(index))}</span></button></li>`;
-      })
-      .join("");
+    if (!state.stories.length) {
+      els.contentsList.innerHTML = `<li class="book-contents__empty">${escapeHtml(ui().empty)}</li>`;
+    } else {
+      els.contentsList.innerHTML = state.stories
+        .map((story, index) => {
+          const current = index === state.focus ? ' aria-current="true"' : "";
+          return `<li><button type="button" data-index="${index}"${current}><span class="book-contents__title">${escapeHtml(story.title)}</span><span class="book-contents__pages">${escapeHtml(storyPageLabel(index))}</span></button></li>`;
+        })
+        .join("");
+    }
     syncContentsChrome();
   };
 
-  const setContentsOpen = (open) => {
-    if (!els.contents || !els.contentsToggle) return;
-    els.contents.hidden = !open;
-    document.body.toggleAttribute("data-book-contents", open);
-    if (open) {
-      placeContents();
-      renderContents();
-      const current = els.contentsList && els.contentsList.querySelector("[aria-current='true']");
-      if (current) current.scrollIntoView({ block: "nearest" });
-      if (els.contentsClose) els.contentsClose.focus({ preventScroll: true });
-    } else {
-      els.contentsToggle.focus({ preventScroll: true });
-    }
-    syncContentsChrome();
+  const revealCurrentContents = () => {
+    const current = els.contentsList && els.contentsList.querySelector("[aria-current='true']");
+    if (current) current.scrollIntoView({ block: "nearest" });
   };
 
   const renderSpread = () => {
@@ -1334,6 +1573,7 @@
 
   const relayout = () => {
     if (!state.stories.length || state.turning) return;
+    syncSpreadClass();
     syncChrome();
     void els.left.offsetHeight;
     const key = layoutSignature();
@@ -1347,7 +1587,8 @@
     state.layoutKey = key;
     state.index = spreadStart(pageForAnchor(anchor));
     state.focus = focusIndex;
-    if (contentsOpen()) renderContents();
+    renderContents();
+    revealCurrentContents();
     renderSpread();
   };
 
@@ -1440,7 +1681,7 @@
 
   let playToken = 0;
 
-  const stopAudio = () => {
+  const stopAudio = (shouldRelayout = true) => {
     playToken += 1;
     state.queue = false;
     state.playingStem = "";
@@ -1451,7 +1692,7 @@
     audio.pause();
     audio.removeAttribute("src");
     audio.load();
-    relayout();
+    if (shouldRelayout) relayout();
   };
 
   const pauseOrResumeCurrent = () => {
@@ -1526,6 +1767,7 @@
     );
     els.results.style.left = `${left}px`;
     els.results.style.width = `${width}px`;
+    els.results.style.transform = "none";
   };
 
   const renderResults = () => {
@@ -1600,8 +1842,72 @@
       const url = new URL(`../../${lang}/stories/book.html`, window.location.href);
       if (stem) url.searchParams.set("story", stem);
       link.setAttribute("href", url.pathname + url.search);
+      if (link.hasAttribute("data-lang-target")) link.setAttribute("data-lang-target", url.pathname + url.search);
       if (lang === state.lang) link.setAttribute("aria-current", "page");
       else link.removeAttribute("aria-current");
+    });
+  };
+
+  const bindBookSwipe = () => {
+    const stage = document.getElementById("book-stage");
+    if (!stage) return;
+    let gesture = null;
+
+    const swipeBlocked = (target) => {
+      if (document.getElementById("story-compare-overlay")) return true;
+      if (contentsDrawerOpen()) return true;
+      if (!target || !target.closest) return true;
+      return !!target.closest("button, a, input, select, textarea, .book-contents, .book-bar, .book-nav, .audio-player, .site-header, .breadcrumbs");
+    };
+
+    stage.addEventListener("pointerdown", (event) => {
+      if (event.pointerType !== "touch" && event.pointerType !== "pen") return;
+      if (!event.isPrimary || swipeBlocked(event.target) || !els.book.contains(event.target)) {
+        gesture = null;
+        return;
+      }
+      gesture = {
+        id: event.pointerId,
+        x: event.clientX,
+        y: event.clientY,
+        t: Date.now(),
+        vertical: false,
+      };
+      try {
+        stage.setPointerCapture(event.pointerId);
+      } catch (error) {
+        /* Pointer capture is optional; the swipe still finishes on pointerup. */
+      }
+    });
+
+    stage.addEventListener("pointermove", (event) => {
+      if (!gesture || event.pointerId !== gesture.id) return;
+      const dx = event.clientX - gesture.x;
+      const dy = event.clientY - gesture.y;
+      if (Math.abs(dy) > 24 && Math.abs(dy) > Math.abs(dx)) gesture.vertical = true;
+    });
+
+    const finishSwipe = (event) => {
+      if (!gesture || event.pointerId !== gesture.id) return;
+      const dx = event.clientX - gesture.x;
+      const dy = event.clientY - gesture.y;
+      const elapsed = Date.now() - gesture.t;
+      const vertical = gesture.vertical;
+      gesture = null;
+      if (vertical || elapsed > 900) return;
+      if (Math.abs(dx) < 56 || Math.abs(dx) < Math.abs(dy) * 1.35) return;
+      if (state.turning || contentsDrawerOpen() || document.getElementById("story-compare-overlay")) return;
+      state.swipeClick = true;
+      window.setTimeout(() => {
+        state.swipeClick = false;
+      }, 450);
+      if (dx < 0) go(state.index + pageStep(), "next");
+      else go(state.index - pageStep(), "prev");
+    };
+
+    stage.addEventListener("pointerup", finishSwipe);
+    stage.addEventListener("pointercancel", (event) => {
+      if (gesture && event.pointerId === gesture.id) gesture = null;
     });
   };
 
@@ -1611,6 +1917,11 @@
     els.next.addEventListener("click", () => go(state.index + pageStep(), "next"));
     els.last.addEventListener("click", () => go(state.pages.length - 1, "next"));
     els.book.addEventListener("click", (event) => {
+      if (state.swipeClick) {
+        event.preventDefault();
+        event.stopPropagation();
+        return;
+      }
       const button = event.target.closest("[data-story-tts]");
       if (button) {
         event.preventDefault();
@@ -1635,24 +1946,65 @@
       if (leaf === els.right && spreadMode() && pageAt(state.index + 1)) focusStory(pageAt(state.index + 1).storyIndex);
     });
     if (els.contentsToggle) {
-      els.contentsToggle.addEventListener("click", () => setContentsOpen(!contentsOpen()));
+      els.contentsToggle.addEventListener("click", () => setContentsDrawer(!contentsDrawerOpen()));
     }
     if (els.contentsClose) {
-      els.contentsClose.addEventListener("click", () => setContentsOpen(false));
+      els.contentsClose.addEventListener("click", () => {
+        setContentsDrawer(false);
+        if (els.contentsToggle) els.contentsToggle.focus({ preventScroll: true });
+      });
+    }
+    if (els.contentsBackdrop) {
+      els.contentsBackdrop.addEventListener("click", () => setContentsDrawer(false));
     }
     if (els.contentsList) {
       els.contentsList.addEventListener("click", (event) => {
         const button = event.target.closest("[data-index]");
         if (!button) return;
         const index = Number(button.dataset.index);
-        setContentsOpen(false);
         focusStory(index);
+        revealCurrentContents();
+        if (contentsDrawerMode()) setContentsDrawer(false);
       });
     }
     els.search.addEventListener("input", () => {
       renderResults();
       paintBookHighlights();
     });
+    if (els.author) {
+      els.author.addEventListener("change", () => {
+        state.author = els.author.value === "bakhtiyar" || els.author.value === "etibar" ? els.author.value : "";
+        applyStoryFilter();
+      });
+    }
+    if (els.category) {
+      els.category.addEventListener("change", () => {
+        state.category = els.category.value || "";
+        applyStoryFilter();
+      });
+    }
+    document.querySelectorAll(".book-bar__clear").forEach((button) => {
+      button.addEventListener("click", () => {
+        const which = button.getAttribute("data-clear");
+        if (which === "author" && els.author) {
+          els.author.value = "";
+          state.author = "";
+        }
+        if (which === "category" && els.category) {
+          els.category.value = "";
+          state.category = "";
+        }
+        applyStoryFilter();
+      });
+    });
+    if (els.images) {
+      els.images.addEventListener("click", (event) => {
+        const button = event.target.closest("[data-images-mode]");
+        if (!button) return;
+        setShowImages(button.getAttribute("data-images-mode") === "show");
+      });
+    }
+    if (els.multilingual) els.multilingual.addEventListener("click", openCompareOverlay);
     els.search.addEventListener("keydown", (event) => {
       if (event.key === "Enter") {
         const first = els.results.querySelector("[data-index]");
@@ -1667,13 +2019,21 @@
       const index = Number(button.dataset.index);
       focusStory(index, searchPageForStory(index));
     });
+    bindBookSwipe();
     document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape" && contentsOpen()) {
-        setContentsOpen(false);
+      if (event.key === "Escape" && document.getElementById("story-compare-overlay")) {
+        closeCompareOverlay();
         return;
       }
-      if (event.target === els.search) return;
-      if (contentsOpen() && els.contents && els.contents.contains(event.target)) return;
+      if (event.key === "Escape" && contentsDrawerOpen()) {
+        setContentsDrawer(false);
+        if (els.contentsToggle) els.contentsToggle.focus({ preventScroll: true });
+        return;
+      }
+      if (document.getElementById("story-compare-overlay")) return;
+      if (event.target === els.search || event.target === els.author || event.target === els.category) return;
+      if (els.contents && els.contents.contains(event.target)) return;
+      if (event.target.closest && event.target.closest(".site-header, .breadcrumbs, .global-search, .nav-dropdown")) return;
       if (event.key === "ArrowRight") go(state.index + pageStep(), "next");
       if (event.key === "ArrowLeft") go(state.index - pageStep(), "prev");
       if (event.key === "Home") go(0, "prev");
@@ -1743,7 +2103,8 @@
     });
     window.addEventListener("resize", () => {
       syncPlayer();
-      if (contentsOpen()) placeContents();
+      placeContents();
+      if (!contentsDrawerMode()) setContentsDrawer(false);
       placeResults();
       relayout();
     });
@@ -1758,16 +2119,30 @@
 
   const start = async () => {
     state.lang = chosenLang();
+    syncSpreadClass();
+    placeContents();
     bind();
+    if (contentsDrawerMode()) setContentsDrawer(false);
     const catalog = await loadCatalog(state.lang);
     const stories = [];
+    state.categories = (catalog.categories || []).map((category) => ({
+      slug: category.slug || "",
+      title: category.title || "",
+    }));
     (catalog.categories || []).forEach((category) => {
       (category.stories || []).forEach((story) => {
-        stories.push({ ...story, category: category.title || "" });
+        stories.push({
+          ...story,
+          category: category.title || "",
+          categorySlug: category.slug || "",
+          author: storyAuthorKey(story),
+        });
       });
     });
     stories.sort((a, b) => compareTitles(a.title || "", b.title || ""));
+    state.allStories = stories;
     state.stories = stories;
+    fillCategorySelect();
     const wanted = rememberedStem();
     const wantedIndex = stories.findIndex((story) => story.stem === wanted);
     state.focus = wantedIndex >= 0 ? wantedIndex : 0;
@@ -1775,11 +2150,14 @@
     await ensureBookFonts();
     await loadImageSizes();
     await loadSpeechCues();
+    syncSpreadClass();
     paginate();
     state.layoutKey = layoutSignature();
     state.index = spreadStart(storyFirstPage(state.focus));
     renderContents();
+    revealCurrentContents();
     renderSpread();
+    placeContents();
   };
 
   start().catch(() => {
