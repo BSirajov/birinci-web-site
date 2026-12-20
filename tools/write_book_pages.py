@@ -60,7 +60,7 @@ LANG_TITLES = {
     "ky": "Кыргызча",
     "de": "Deutsch",
 }
-VERSION = "20261219bookfast6"
+VERSION = "20261220booksync2"
 FONT_VERSION = "20261220hero"
 
 

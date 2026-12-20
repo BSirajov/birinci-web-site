@@ -467,6 +467,14 @@ mark.search-hit {
   -webkit-box-decoration-break: clone;
 }
 
+.cue-word.is-spoken {
+  background: #f6c453;
+  color: #2a2118;
+  border-radius: 0.15em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
 .story__actions {
   float: none;
   display: flex;
