@@ -111,6 +111,8 @@ DISABLE_DISCOVERY_VIDEOS = True
 SITE_ASSET_VERSION = "20261216denav"
 # Help guide script and stylesheet. Bumped when the guide's language switch must reload.
 USER_MANUAL_ASSET_VERSION = "20261220help"
+# Full-screen story book stylesheet and script.
+BOOK_ASSET_VERSION = "20261219bookfast6"
 # All active story illustration text panels synchronized with their Word sources.
 ILLUSTRATION_ASSET_VERSION = "20261109panels1530"
 # Shared site.css / site.js (phone illustration-control chrome).
@@ -179,6 +181,8 @@ KNOWN_ASSET_STAMPS = frozenset(
         "20261021de",  # German feedback form translations.
         COMPARE_WINDOW_JS_VERSION,
         DISCOVERY_COMPARE_ASSET_VERSION,
+        USER_MANUAL_ASSET_VERSION,
+        BOOK_ASSET_VERSION,
     }
 ) | ILLUSTRATION_STAMPS
 # Keep in sync with assets/site.js AUDIO_CONTROLS_ENABLED.
@@ -1786,6 +1790,8 @@ def pin_asset_versions(html: str) -> str:
             return match.group(1) + DISCOVERY_COMPARE_ASSET_VERSION
         if window.endswith("user-manual.js") or window.endswith("user-manual.css"):
             return match.group(1) + USER_MANUAL_ASSET_VERSION
+        if window.endswith("book.css") or window.endswith("book.js"):
+            return match.group(1) + BOOK_ASSET_VERSION
         # Story illustrations have their own cache version, independent of page chrome.
         lookback = html[max(0, match.start() - 220) : match.start()]
         if "/illustrations/" in lookback.lower() and lookback.rstrip().endswith((".webp", ".png")):
@@ -1796,6 +1802,8 @@ def pin_asset_versions(html: str) -> str:
             return match.group(0)
         if window.endswith("inventions-bridge.css"):
             return match.group(1) + INVENTIONS_BRIDGE_ASSET_VERSION
+        if window.endswith("fonts.css"):
+            return match.group(1) + SITE_CHROME_ASSET_VERSION
         return match.group(1) + SITE_ASSET_VERSION
 
     # Every page using shared chrome gets the same generated story routes.
@@ -1805,6 +1813,11 @@ def pin_asset_versions(html: str) -> str:
         lambda m: (f'<script src="{m[2]}story-routes.js?v={SITE_CHROME_ASSET_VERSION}" defer></script>\n'
                    f'<script src="{m[2]}story-navigation.js?v={SITE_CHROME_ASSET_VERSION}" defer></script>\n'
                    + m[0]), html)
+    html = re.sub(
+        r'(href=["\'][^"\']*assets/fonts\.css)(["\'])',
+        rf'\1?v={SITE_CHROME_ASSET_VERSION}\2',
+        html,
+    )
     html = _ASSET_VERSION_RE.sub(_repl, html)
     html = _DATA_ASSET_VERSION_RE.sub(f'data-asset-version="{SITE_ASSET_VERSION}"', html)
     html = _PEARL_SRC_RE.sub(rf"\1?v={SITE_ASSET_VERSION}\2", html)

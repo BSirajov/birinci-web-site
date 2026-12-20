@@ -8,6 +8,7 @@ ROOT = Path(__file__).resolve().parents[1]
 LANGS = {
     "az": {
         "title": "Kitab · Birİnci",
+        "heading": "Kitab",
         "description": "İbrətamiz hekayələri kitab səhifələri kimi oxuyun.",
         "back": "Ana səhifə",
         "search": "Axtar",
@@ -16,6 +17,7 @@ LANGS = {
     },
     "en": {
         "title": "Book · Birİnci",
+        "heading": "Book",
         "description": "Read the edifying stories as book pages.",
         "back": "Home",
         "search": "Search",
@@ -24,6 +26,7 @@ LANGS = {
     },
     "de": {
         "title": "Buch · Birİnci",
+        "heading": "Buch",
         "description": "Die lehrreichen Geschichten als Buchseiten lesen.",
         "back": "Startseite",
         "search": "Suche",
@@ -32,6 +35,7 @@ LANGS = {
     },
     "ru": {
         "title": "Книга · Birİnci",
+        "heading": "Книга",
         "description": "Читайте поучительные рассказы как страницы книги.",
         "back": "Главная",
         "search": "Поиск",
@@ -40,6 +44,7 @@ LANGS = {
     },
     "ky": {
         "title": "Китеп · Birİnci",
+        "heading": "Китеп",
         "description": "Таалим-тарбиялык аңгемелерди китеп барактарындай окуңуз.",
         "back": "Башкы бет",
         "search": "Издөө",
@@ -56,6 +61,7 @@ LANG_TITLES = {
     "de": "Deutsch",
 }
 VERSION = "20261219bookfast6"
+FONT_VERSION = "20261220hero"
 
 
 def page_html(lang: str) -> str:
@@ -88,11 +94,12 @@ def page_html(lang: str) -> str:
   <link rel="alternate" hreflang="x-default" href="https://birinci.cloud/en/stories/book.html" />
 {alternates}
   <link rel="icon" href="../../assets/favicon-32.png" type="image/png" sizes="32x32" />
-  <link rel="stylesheet" href="../../assets/fonts.css" />
+  <link rel="stylesheet" href="../../assets/fonts.css?v={FONT_VERSION}" />
   <link rel="stylesheet" href="../../assets/book.css?v={VERSION}" />
 </head>
 <body class="book-page" data-lang="{lang}">
   <header class="book-bar">
+    <h1 class="visually-hidden">{copy["heading"]}</h1>
     <a class="book-bar__back" href="../index.html">{copy["back"]}</a>
     <button type="button" class="book-bar__contents" id="book-contents-toggle" aria-expanded="false" aria-controls="book-contents">{copy["contents"]}</button>
     <label class="book-bar__search">
