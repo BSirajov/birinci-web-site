@@ -1,0 +1,1365 @@
+(function () {
+  "use strict";
+
+  const LANGS = ["az", "en", "ru", "ky", "de"];
+  const AUDIO_LANGS = { az: 1, de: 1 };
+  const LISTEN_ICON =
+    '<svg class="tools-bar__glyph" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>';
+  const STOP_ICON =
+    '<svg class="tools-bar__glyph" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path><path d="M3 3l18 18"></path></svg>';
+  const UI = {
+    az: {
+      search: "Axtar",
+      audio: "Audio",
+      listen: "Mətni dinlə",
+      stop: "Dayandır",
+      first: "Birinci",
+      prev: "Əvvəlki",
+      next: "Növbəti",
+      last: "Sonuncu",
+      empty: "Uyğun hekayə yoxdur.",
+      noAudio: "Bu hekayənin səs yazısı yoxdur.",
+      page: "Səhifə",
+      play: "Oynat",
+      resume: "Davam et",
+      mute: "Səssiz",
+      speed: "Sürət",
+      close: "Pleyeri bağla",
+      goto: "Cari hekayəyə keç",
+      player: "Səs pleyeri",
+      contents: "Mündəricat",
+      closeContents: "Mündəricatı bağla",
+    },
+    en: {
+      search: "Search",
+      audio: "AUDIO",
+      listen: "Listen",
+      stop: "Stop",
+      first: "First",
+      prev: "Previous",
+      next: "Next",
+      last: "Last",
+      empty: "No matching story.",
+      noAudio: "This story has no recording.",
+      page: "Page",
+      play: "Play",
+      resume: "Resume",
+      mute: "Mute",
+      speed: "Speed",
+      close: "Close player",
+      goto: "Go to current story",
+      player: "Audio player",
+      contents: "Contents",
+      closeContents: "Close contents",
+    },
+    de: {
+      search: "Suche",
+      audio: "AUDIO",
+      listen: "Anhören",
+      stop: "Stoppen",
+      first: "Erste",
+      prev: "Vorherige",
+      next: "Nächste",
+      last: "Letzte",
+      empty: "Keine passende Geschichte.",
+      noAudio: "Für diese Geschichte gibt es keine Aufnahme.",
+      page: "Seite",
+      play: "Abspielen",
+      resume: "Fortsetzen",
+      mute: "Stummschalten",
+      speed: "Geschwindigkeit",
+      close: "Wiedergabe schließen",
+      goto: "Zur aktuellen Geschichte",
+      player: "Audioplayer",
+      contents: "Inhalt",
+      closeContents: "Inhalt schließen",
+    },
+    ru: {
+      search: "Поиск",
+      audio: "АУДИО",
+      listen: "Слушать",
+      stop: "Стоп",
+      first: "Первая",
+      prev: "Предыдущая",
+      next: "Следующая",
+      last: "Последняя",
+      empty: "Подходящих рассказов нет.",
+      noAudio: "У этого рассказа нет записи.",
+      page: "Страница",
+      play: "Играть",
+      resume: "Продолжить",
+      mute: "Без звука",
+      speed: "Скорость",
+      close: "Закрыть плеер",
+      goto: "К текущему рассказу",
+      player: "Аудиоплеер",
+      contents: "Содержание",
+      closeContents: "Закрыть содержание",
+    },
+    ky: {
+      search: "Издөө",
+      audio: "АУДИО",
+      listen: "Текстти угуу",
+      stop: "Токтотуу",
+      first: "Биринчи",
+      prev: "Мурунку",
+      next: "Кийинки",
+      last: "Акыркы",
+      empty: "Дал келген аңгеме жок.",
+      noAudio: "Бул аңгеменин үн жазуусу жок.",
+      page: "Бет",
+      play: "Ойнотуу",
+      resume: "Улантуу",
+      mute: "Үнсүз",
+      speed: "Ылдамдык",
+      close: "Плеерди жабуу",
+      goto: "Учурдагы аңгемеге өтүү",
+      player: "Аудио плеер",
+      contents: "Мазмуну",
+      closeContents: "Мазмунду жабуу",
+    },
+  };
+  const ALPHABETS = {
+    az: "A B C Ç D E Ə F G Ğ H X I İ J K Q L M N O Ö P R S Ş T U Ü V Y Z",
+    ky: "А Б В Г Д Е Ё Ж З И Й К Л М Н Ң О Ө П Р С Т У Ү Ф Х Ц Ч Ш Щ Ъ Ы Ь Э Ю Я",
+  };
+  const MORAL_RE = /^(ibrət|ibret|nəticə|moral|lesson|(?:die\s+)?lehre|мораль|урок|үлгү|сабак)\s*:/i;
+  const isMoralParagraph = (text) => MORAL_RE.test(String(text || "").trim().replace(/\u0130/g, "i"));
+
+  const els = {
+    search: document.getElementById("book-search"),
+    searchLabel: document.getElementById("book-search-label"),
+    results: document.getElementById("book-results"),
+    status: document.getElementById("book-status"),
+    left: document.getElementById("page-left"),
+    right: document.getElementById("page-right"),
+    flip: document.getElementById("flip"),
+    flipFront: document.getElementById("flip-front"),
+    flipBack: document.getElementById("flip-back"),
+    first: document.getElementById("book-first"),
+    prev: document.getElementById("book-prev"),
+    next: document.getElementById("book-next"),
+    last: document.getElementById("book-last"),
+    count: document.getElementById("book-count"),
+    book: document.getElementById("book"),
+    player: document.getElementById("book-mini-player"),
+    title: document.getElementById("book-player-title"),
+    current: document.getElementById("book-player-current"),
+    duration: document.getElementById("book-player-duration"),
+    seek: document.getElementById("book-player-seek"),
+    play: document.getElementById("book-player-play"),
+    back: document.getElementById("book-player-back"),
+    fwd: document.getElementById("book-player-fwd"),
+    speed: document.getElementById("book-player-speed"),
+    speedLabel: document.getElementById("book-player-speed-label"),
+    mute: document.getElementById("book-player-mute"),
+    volume: document.getElementById("book-player-volume"),
+    close: document.getElementById("book-player-close"),
+    goto: document.getElementById("book-goto-story"),
+    measure: document.getElementById("book-measure"),
+    contentsToggle: document.getElementById("book-contents-toggle"),
+    contents: document.getElementById("book-contents"),
+    contentsTitle: document.getElementById("book-contents-title"),
+    contentsClose: document.getElementById("book-contents-close"),
+    contentsList: document.getElementById("book-contents-list"),
+  };
+
+  const state = {
+    lang: "az",
+    stories: [],
+    pages: [],
+    imageSizes: {},
+    index: 0,
+    focus: 0,
+    turning: false,
+    queue: false,
+    playingStem: "",
+    playerOpen: false,
+    layoutKey: "",
+  };
+
+  const audio = document.getElementById("book-player");
+
+  const ui = () => UI[state.lang] || UI.az;
+  const spreadMode = () => window.matchMedia("(min-width: 900px)").matches;
+  const pageStep = () => (spreadMode() ? 2 : 1);
+  const spreadStart = (index) => {
+    const step = pageStep();
+    const last = Math.max(0, state.pages.length - 1);
+    const safe = Math.max(0, Math.min(index, last));
+    return Math.max(0, Math.min(safe - (safe % step), last));
+  };
+  const storyFirstPage = (storyIndex) => {
+    const found = state.pages.findIndex((page) => page.storyIndex === storyIndex);
+    return found < 0 ? 0 : found;
+  };
+  const storyPageLabel = (storyIndex) => {
+    const first = storyFirstPage(storyIndex);
+    let last = first;
+    while (last + 1 < state.pages.length && state.pages[last + 1].storyIndex === storyIndex) last += 1;
+    const start = first + 1;
+    const end = last + 1;
+    return start === end ? String(start) : `${start}–${end}`;
+  };
+  const pageAt = (index) => state.pages[index] || null;
+  const storyOnPage = (index) => {
+    const page = pageAt(index);
+    return page ? state.stories[page.storyIndex] || null : null;
+  };
+  const audioActive = () => state.playerOpen && !!state.playingStem;
+  const playingIndex = () => state.stories.findIndex((story) => story.stem === state.playingStem);
+
+  const escapeHtml = (value) =>
+    String(value || "")
+      .replaceAll("&", "&amp;")
+      .replaceAll("<", "&lt;")
+      .replaceAll(">", "&gt;")
+      .replaceAll('"', "&quot;");
+
+  const fold = (value) =>
+    String(value || "")
+      .normalize("NFD")
+      .replace(/\p{M}/gu, "")
+      .toLocaleLowerCase(state.lang);
+
+  const foldWithMap = (value) => {
+    const source = String(value || "");
+    let folded = "";
+    const map = [];
+    for (let i = 0; i < source.length; ) {
+      const point = source.codePointAt(i);
+      const char = String.fromCodePoint(point);
+      const piece = fold(char);
+      for (let k = 0; k < piece.length; k++) map.push(i);
+      folded += piece;
+      i += char.length;
+    }
+    map.push(source.length);
+    return { source, folded, map };
+  };
+
+  const clearSearchHits = (root) => {
+    if (!root) return;
+    root.querySelectorAll("mark.search-hit").forEach((mark) => {
+      const parent = mark.parentNode;
+      if (!parent) return;
+      while (mark.firstChild) parent.insertBefore(mark.firstChild, mark);
+      parent.removeChild(mark);
+      try {
+        parent.normalize();
+      } catch (_) {}
+    });
+  };
+
+  const paintSearchHits = (root) => {
+    if (!root) return;
+    clearSearchHits(root);
+    const raw = String(els.search && els.search.value || "").trim();
+    const needle = fold(raw);
+    if (!needle) return;
+    const scopes = root.querySelectorAll(".leaf__title, .leaf__text");
+    scopes.forEach((scope) => {
+      const walker = document.createTreeWalker(scope, NodeFilter.SHOW_TEXT);
+      const nodes = [];
+      while (walker.nextNode()) nodes.push(walker.currentNode);
+      nodes.forEach((node) => {
+        if (!needle || !node.nodeValue) return;
+        const mapped = foldWithMap(node.nodeValue);
+        let from = 0;
+        let at = mapped.folded.indexOf(needle, from);
+        if (at < 0) return;
+        const frag = document.createDocumentFragment();
+        while (at >= 0) {
+          const start = mapped.map[at];
+          const end = mapped.map[at + needle.length];
+          if (start > from) frag.appendChild(document.createTextNode(mapped.source.slice(from, start)));
+          const mark = document.createElement("mark");
+          mark.className = "search-hit";
+          mark.textContent = mapped.source.slice(start, end);
+          frag.appendChild(mark);
+          from = end;
+          at = mapped.folded.indexOf(needle, at + needle.length);
+        }
+        if (from < mapped.source.length) frag.appendChild(document.createTextNode(mapped.source.slice(from)));
+        if (node.parentNode) node.parentNode.replaceChild(frag, node);
+      });
+    });
+  };
+
+  const paintBookHighlights = () => {
+    paintSearchHits(els.left);
+    paintSearchHits(els.right);
+    if (els.flip && !els.flip.hidden) {
+      paintSearchHits(els.flipFront);
+      paintSearchHits(els.flipBack);
+    }
+  };
+
+  const compareTitles = (left, right) => {
+    const collator = new Intl.Collator(state.lang, { usage: "sort", sensitivity: "accent" });
+    const alphabet = (ALPHABETS[state.lang] || "").split(" ").filter(Boolean);
+    if (!alphabet.length || !alphabet.some((letter, i) => i && collator.compare(alphabet[i - 1], letter) >= 0)) {
+      return collator.compare(left, right);
+    }
+    const normalize = (text) =>
+      (state.lang === "az" ? text.replace(/I/g, "ı").replace(/İ/g, "i") : text).toLocaleLowerCase(state.lang);
+    const ranks = new Map(alphabet.map((letter, i) => [normalize(letter), i]));
+    const a = Array.from(normalize(left));
+    const b = Array.from(normalize(right));
+    for (let i = 0; i < Math.min(a.length, b.length); i++) {
+      if (a[i] === b[i]) continue;
+      const ra = ranks.has(a[i]) ? ranks.get(a[i]) : 1000 + a[i].charCodeAt(0);
+      const rb = ranks.has(b[i]) ? ranks.get(b[i]) : 1000 + b[i].charCodeAt(0);
+      if (ra !== rb) return ra - rb;
+    }
+    return a.length - b.length;
+  };
+
+  const storyHasAudio = (story) => !!(story && story.hasAudio && AUDIO_LANGS[state.lang]);
+
+  const formatTime = (seconds) => {
+    const total = Math.max(0, Math.floor(Number(seconds) || 0));
+    const mins = Math.floor(total / 60);
+    const secs = String(total % 60).padStart(2, "0");
+    return `${mins}:${secs}`;
+  };
+
+  const audioGroupHtml = (story) => {
+    const copy = ui();
+    const missing = !storyHasAudio(story);
+    const active = audioActive() && story && story.stem === state.playingStem;
+    const disabledAttrs = missing ? ' disabled aria-disabled="true"' : "";
+    const missingAttr = missing ? ' data-audio-missing="1"' : "";
+    return `
+      <div class="story__actions">
+        <div class="story__action-group story__action-group--audio">
+          <span class="tools-bar__label">${escapeHtml(copy.audio)}</span>
+          <div class="tools-bar__views" role="group" aria-label="${escapeHtml(copy.audio)}">
+            <button type="button" class="story-tts tools-bar__view-btn tools-bar__view-btn--icon" data-story-tts data-tts-mode="listen" data-stem="${escapeHtml(story.stem)}" aria-pressed="${active && !audio.paused ? "true" : "false"}" title="${escapeHtml(copy.listen)}" aria-label="${escapeHtml(copy.listen)}"${disabledAttrs}${missingAttr}>${LISTEN_ICON}</button>
+            <button type="button" class="story-tts tools-bar__view-btn tools-bar__view-btn--icon" data-story-tts data-tts-mode="stop" data-stem="${escapeHtml(story.stem)}" aria-pressed="${active ? "false" : "true"}" title="${escapeHtml(copy.stop)}" aria-label="${escapeHtml(copy.stop)}"${disabledAttrs}${missingAttr}>${STOP_ICON}</button>
+          </div>
+        </div>
+      </div>
+    `;
+  };
+
+  const imageSrc = (story) =>
+    `../wisdom-stories/illustrations/${encodeURIComponent(story.stem)}.webp`;
+
+  const headHtml = (story) => `
+      <div class="leaf__head">
+        <div class="leaf__heading">
+          <p class="leaf__kicker">${escapeHtml(story.category || "")}</p>
+          <h2 class="leaf__title">${escapeHtml(story.title)}</h2>
+        </div>
+        ${audioGroupHtml(story)}
+      </div>`;
+
+  const paragraphHtml = (paragraph) =>
+    `<p${paragraph.moral ? ' class="is-moral"' : ""}>${escapeHtml(paragraph.text)}</p>`;
+
+  const figureHtml = (story, image, measureOnly = false) => {
+    if (!story || !image) return "";
+    if (measureOnly) {
+      return `<figure class="leaf__figure leaf__figure--panels" style="width:${image.width}px;height:${image.height}px"></figure>`;
+    }
+    const size = state.imageSizes[story.stem] || {};
+    const left = Number(size.cropLeft) || 0;
+    const right = Number(size.cropRight) || 0;
+    const top = Number(size.cropTop) || 0;
+    const bottom = Number(size.cropBottom) || 0;
+    const visibleW = Math.max(0.2, 1 - left - right);
+    const visibleH = Math.max(0.2, 1 - top - bottom);
+    const fullWidth = image.width / visibleW;
+    const fullHeight = image.height / visibleH;
+    const shiftX = fullWidth * left;
+    const shiftY = fullHeight * top;
+    return `<figure class="leaf__figure leaf__figure--panels" style="width:${image.width}px;height:${image.height}px"><img src="${imageSrc(story)}" alt="" width="${Math.round(fullWidth)}" height="${Math.round(fullHeight)}" style="width:${fullWidth}px;height:${fullHeight}px;margin-left:-${shiftX}px;margin-top:-${shiftY}px" /></figure>`;
+  };
+
+  const pageHtml = (page, pageNumber) => {
+    if (!page) {
+      return `<div class="leaf--empty">${escapeHtml(ui().empty)}</div>`;
+    }
+    const story = state.stories[page.storyIndex];
+    const text = (page.paragraphs || []).map(paragraphHtml).join("");
+    return `
+      <div class="leaf__body">
+        ${headHtml(story)}
+        ${figureHtml(story, page.image)}
+        <div class="leaf__text">${text}</div>
+      </div>
+      <p class="leaf__page">${pageNumber}</p>
+    `;
+  };
+
+  const renderLeaf = (node, page, pageNumber) => {
+    node.innerHTML = pageHtml(page, pageNumber);
+    node.dataset.stem = page ? page.stem : "";
+    node.dataset.storyIndex = page ? String(page.storyIndex) : "";
+    node.scrollTop = 0;
+    node.hidden = !spreadMode() && node === els.right;
+    paintSearchHits(node);
+  };
+
+  const visiblePages = () => {
+    const start = state.index;
+    return {
+      start,
+      left: pageAt(start),
+      right: spreadMode() ? pageAt(start + 1) : null,
+    };
+  };
+
+  const pageSide = (pageIndex) => (!spreadMode() || pageIndex % 2 === 0 ? "left" : "right");
+
+  const contentMetrics = (side = "left") => {
+    const leaf = side === "right" && spreadMode() && els.right ? els.right : els.left;
+    const style = getComputedStyle(leaf);
+    const width = Math.max(0, leaf.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight));
+    const height = Math.max(0, leaf.clientHeight - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom));
+    return { width, height };
+  };
+
+  const measureBlock = (html, side = "left") => {
+    const metrics = contentMetrics(side);
+    els.measure.style.width = `${metrics.width}px`;
+    els.measure.innerHTML = html;
+    const node = els.measure.firstElementChild;
+    if (!node) return 0;
+    const rect = node.getBoundingClientRect();
+    const style = getComputedStyle(node);
+    return rect.height + (parseFloat(style.marginTop) || 0) + (parseFloat(style.marginBottom) || 0);
+  };
+
+  const pageBodyHtml = (story, page) => `
+      <div class="leaf__body">
+        ${headHtml(story)}
+        ${figureHtml(story, page.image, true)}
+        <div class="leaf__text">${(page.paragraphs || []).map(paragraphHtml).join("")}</div>
+      </div>`;
+
+  const pageFits = (story, page, side) => {
+    const metrics = contentMetrics(side);
+    els.measure.style.width = `${metrics.width}px`;
+    els.measure.innerHTML = pageBodyHtml(story, page);
+    const body = els.measure.firstElementChild;
+    if (!body) return true;
+    const last =
+      body.querySelector(".leaf__text")?.lastElementChild ||
+      body.querySelector(".leaf__figure") ||
+      body.querySelector(".leaf__head") ||
+      body;
+    const bottom = last.getBoundingClientRect().bottom - body.getBoundingClientRect().top;
+    return bottom <= metrics.height + 0.5;
+  };
+
+  const fitImage = (size, maxWidth, maxHeight) => {
+    if (!size || !size.w || !size.h || maxWidth < 8 || maxHeight < 8) return null;
+    const scale = Math.min(maxWidth / size.w, maxHeight / size.h, 1);
+    return {
+      width: Math.max(1, Math.floor(size.w * scale)),
+      height: Math.max(1, Math.floor(size.h * scale)),
+    };
+  };
+
+  const splitParagraph = (paragraph, story, page, side) => {
+    const words = String(paragraph.text || "").trim().split(/\s+/).filter(Boolean);
+    if (words.length <= 1) return { head: paragraph, tail: null };
+    let low = 1;
+    let high = words.length - 1;
+    let best = 1;
+    while (low <= high) {
+      const mid = Math.floor((low + high) / 2);
+      const trial = {
+        image: page.image,
+        paragraphs: page.paragraphs.concat([{ text: words.slice(0, mid).join(" "), moral: paragraph.moral }]),
+      };
+      if (pageFits(story, trial, side)) {
+        best = mid;
+        low = mid + 1;
+      } else {
+        high = mid - 1;
+      }
+    }
+    const headText = words.slice(0, best).join(" ");
+    const tailText = words.slice(best).join(" ");
+    if (!tailText) return { head: paragraph, tail: null };
+    return {
+      head: { text: headText, moral: paragraph.moral },
+      tail: { text: tailText, moral: paragraph.moral },
+    };
+  };
+
+  const storyParagraphs = (story) => {
+    const paragraphs = Array.isArray(story.paragraphs) ? story.paragraphs : [];
+    let moralIndex = -1;
+    paragraphs.forEach((paragraph, i) => {
+      if (isMoralParagraph(paragraph)) moralIndex = i;
+    });
+    return paragraphs
+      .map((paragraph, i) => ({
+        text: String(paragraph || "").trim(),
+        moral: i === moralIndex,
+      }))
+      .filter((paragraph) => paragraph.text);
+  };
+
+  const paginate = () => {
+    const pages = [];
+    const figureGap = measureBlock(`<figure class="leaf__figure"><img alt="" width="8" height="8" style="width:8px;height:8px" /></figure>`, "left") - 8;
+    state.stories.forEach((story, storyIndex) => {
+      const queue = storyParagraphs(story);
+      let imagePending = !!(story.hasImage && state.imageSizes[story.stem]);
+      let guard = 0;
+      while ((imagePending || queue.length || guard === 0) && guard < 40) {
+        guard += 1;
+        const side = pageSide(pages.length);
+        const metrics = contentMetrics(side);
+        const page = {
+          storyIndex,
+          stem: story.stem,
+          image: null,
+          paragraphs: [],
+        };
+        if (imagePending) {
+          const headHeight = measureBlock(headHtml(story), side);
+          const maxHeight = metrics.height - headHeight - Math.max(0, figureGap);
+          const fitted = fitImage(state.imageSizes[story.stem], metrics.width, maxHeight);
+          if (fitted && maxHeight >= 48) {
+            page.image = fitted;
+            imagePending = false;
+          }
+        }
+        while (!imagePending && queue.length) {
+          const next = queue[0];
+          const trial = { image: page.image, paragraphs: page.paragraphs.concat([next]) };
+          if (pageFits(story, trial, side)) {
+            page.paragraphs.push(next);
+            queue.shift();
+            continue;
+          }
+          if (!page.paragraphs.length && !page.image) {
+            const split = splitParagraph(next, story, page, side);
+            page.paragraphs.push(split.head);
+            if (split.tail) queue[0] = split.tail;
+            else queue.shift();
+          }
+          break;
+        }
+        pages.push(page);
+        if (!imagePending && !queue.length) break;
+      }
+    });
+    state.pages = pages.length ? pages : [{ storyIndex: 0, stem: "", image: null, paragraphs: [] }];
+  };
+
+  const pageAnchor = (page) => {
+    if (!page) return null;
+    const first = storyFirstPage(page.storyIndex);
+    return {
+      storyIndex: page.storyIndex,
+      offset: Math.max(0, state.index - first),
+      image: !!page.image,
+      text: page.paragraphs && page.paragraphs[0] ? page.paragraphs[0].text : "",
+    };
+  };
+
+  const pageForAnchor = (anchor) => {
+    if (!anchor) return 0;
+    const matches = [];
+    state.pages.forEach((page, index) => {
+      if (page.storyIndex === anchor.storyIndex) matches.push({ page, index });
+    });
+    if (!matches.length) return 0;
+    if (anchor.image) {
+      const withImage = matches.find(({ page }) => page.image);
+      if (withImage) return withImage.index;
+    }
+    if (anchor.text) {
+      const prefix = anchor.text.slice(0, 48);
+      const containing = matches.find(({ page }) =>
+        page.paragraphs.some((paragraph) => paragraph.text === anchor.text || paragraph.text.startsWith(prefix) || anchor.text.startsWith(paragraph.text))
+      );
+      if (containing) return containing.index;
+    }
+    const offset = Math.max(0, Math.min(anchor.offset || 0, matches.length - 1));
+    return matches[offset].index;
+  };
+
+  const layoutSignature = () => {
+    const left = contentMetrics("left");
+    const right = contentMetrics("right");
+    return [Math.round(left.width), Math.round(left.height), Math.round(right.width), Math.round(right.height), spreadMode() ? 2 : 1, state.stories.length].join(":");
+  };
+
+  const detectPanelCrop = (img) => {
+    const none = { left: 0, right: 0, top: 0, bottom: 0 };
+    if (!img.naturalWidth || !img.naturalHeight) return none;
+    const sampleW = Math.min(768, img.naturalWidth);
+    const sampleH = Math.max(1, Math.round((img.naturalHeight * sampleW) / img.naturalWidth));
+    const canvas = document.createElement("canvas");
+    canvas.width = sampleW;
+    canvas.height = sampleH;
+    const ctx = canvas.getContext("2d", { willReadFrequently: true });
+    if (!ctx) return none;
+    try {
+      ctx.drawImage(img, 0, 0, sampleW, sampleH);
+      const pixels = ctx.getImageData(0, 0, sampleW, sampleH).data;
+      const lumAt = (x, y) => {
+        const i = (y * sampleW + x) * 4;
+        return 0.2126 * pixels[i] + 0.7152 * pixels[i + 1] + 0.0722 * pixels[i + 2];
+      };
+      const x0 = Math.floor(sampleW * 0.05);
+      const x1 = Math.ceil(sampleW * 0.95);
+      const rows = [];
+      for (let y = 0; y < sampleH; y++) {
+        let sum = 0;
+        let sum2 = 0;
+        let satSum = 0;
+        let count = 0;
+        for (let x = x0; x < x1; x++) {
+          const i = (y * sampleW + x) * 4;
+          const r = pixels[i];
+          const g = pixels[i + 1];
+          const b = pixels[i + 2];
+          const lum = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+          sum += lum;
+          sum2 += lum * lum;
+          satSum += Math.max(r, g, b) - Math.min(r, g, b);
+          count += 1;
+        }
+        const mean = sum / count;
+        rows.push({
+          sat: satSum / count,
+          var: Math.sqrt(Math.max(0, sum2 / count - mean * mean)),
+        });
+      }
+      const gold = (row) => row.sat >= 48 && row.var <= 16;
+      const topHits = [];
+      const bottomHits = [];
+      for (let y = 4; y < Math.floor(sampleH * 0.28); y++) if (gold(rows[y])) topHits.push(y);
+      for (let y = Math.floor(sampleH * 0.7); y < sampleH - 3; y++) if (gold(rows[y])) bottomHits.push(y);
+      if (!topHits.length || !bottomHits.length) return none;
+      const goldTop = Math.max(...topHits);
+      const goldBottom = Math.min(...bottomHits);
+      if (goldBottom - goldTop < sampleH * 0.4) return none;
+      const bandTop = Math.max(0, goldTop - 2);
+      const bandBottom = Math.min(sampleH, goldBottom + 3);
+      const rowVar = (y) => {
+        let sum = 0;
+        let sum2 = 0;
+        for (let x = 0; x < sampleW; x++) {
+          const lum = lumAt(x, y);
+          sum += lum;
+          sum2 += lum * lum;
+        }
+        const mean = sum / sampleW;
+        return Math.sqrt(Math.max(0, sum2 / sampleW - mean * mean));
+      };
+      let artTop = -1;
+      let artBottom = -1;
+      let artRows = 0;
+      for (let y = bandTop; y < bandBottom; y++) {
+        if (rowVar(y) < 18) continue;
+        if (artTop < 0) artTop = y;
+        artBottom = y;
+        artRows += 1;
+      }
+      const verticalOnly = {
+        left: 0,
+        right: 0,
+        top: goldTop / sampleH,
+        bottom: (sampleH - goldBottom) / sampleH,
+      };
+      if (artTop < 0 || artRows < (bandBottom - bandTop) * 0.35) return verticalOnly;
+      const colVar = (x) => {
+        let sum = 0;
+        let sum2 = 0;
+        let count = 0;
+        for (let y = artTop; y <= artBottom; y++) {
+          const lum = lumAt(x, y);
+          sum += lum;
+          sum2 += lum * lum;
+          count += 1;
+        }
+        const mean = sum / count;
+        return Math.sqrt(Math.max(0, sum2 / count - mean * mean));
+      };
+      let artLeft = -1;
+      let artRight = -1;
+      let artCols = 0;
+      for (let x = 0; x < sampleW; x++) {
+        if (colVar(x) < 18) continue;
+        if (artLeft < 0) artLeft = x;
+        artRight = x;
+        artCols += 1;
+      }
+      if (artLeft < 0 || artCols < sampleW * 0.45) return verticalOnly;
+      return {
+        left: artLeft / sampleW,
+        right: (sampleW - 1 - artRight) / sampleW,
+        top: artTop / sampleH,
+        bottom: (sampleH - 1 - artBottom) / sampleH,
+      };
+    } catch (_) {
+      return none;
+    }
+  };
+
+  const rememberImageSize = (story, naturalW, naturalH, crop) => {
+    const visibleW = Math.max(0.2, 1 - crop.left - crop.right);
+    const visibleH = Math.max(0.2, 1 - crop.top - crop.bottom);
+    state.imageSizes[story.stem] = {
+      w: Math.max(1, Math.round(naturalW * visibleW)),
+      h: Math.max(1, Math.round(naturalH * visibleH)),
+      cropLeft: crop.left,
+      cropRight: crop.right,
+      cropTop: crop.top,
+      cropBottom: crop.bottom,
+    };
+  };
+
+  const FONT_SAMPLE = "AaƏəĞğİıÖöŞşÜüÇçWw АаБбВвҮүӨөҢңWw";
+
+  const ensureBookFonts = async () => {
+    if (!document.fonts || typeof document.fonts.load !== "function") return;
+    try {
+      await Promise.all([
+        document.fonts.load('400 1.02rem "Source Serif 4"', FONT_SAMPLE),
+        document.fonts.load('700 1.02rem "Source Serif 4"', FONT_SAMPLE),
+        document.fonts.load('italic 400 1.02rem "Source Serif 4"', FONT_SAMPLE),
+        document.fonts.load('italic 700 1.02rem "Source Serif 4"', FONT_SAMPLE),
+        document.fonts.load('650 1.55rem Fraunces', FONT_SAMPLE),
+        document.fonts.load('600 0.75rem "Source Sans 3"', FONT_SAMPLE),
+      ]);
+      if (document.fonts.ready) await document.fonts.ready;
+    } catch (_) {}
+  };
+
+  const loadCropMap = async () => {
+    try {
+      const response = await fetch("../assets/book-crops.json?v=20261219bookfast6");
+      if (!response.ok) return {};
+      const data = await response.json();
+      return data && typeof data === "object" ? data : {};
+    } catch (_) {
+      return {};
+    }
+  };
+
+  const loadImageSizes = async () => {
+    const crops = await loadCropMap();
+    const missing = [];
+    state.stories
+      .filter((story) => story.hasImage)
+      .forEach((story) => {
+        const entry = crops[story.stem];
+        if (entry && entry.w && entry.h) {
+          rememberImageSize(story, Number(entry.w), Number(entry.h), {
+            left: Number(entry.left) || 0,
+            right: Number(entry.right) || 0,
+            top: Number(entry.top) || 0,
+            bottom: Number(entry.bottom) || 0,
+          });
+          return;
+        }
+        missing.push(story);
+      });
+    if (!missing.length) return;
+    await Promise.all(
+      missing.map(
+        (story) =>
+          new Promise((resolve) => {
+            const img = new Image();
+            img.onload = () => {
+              rememberImageSize(story, img.naturalWidth, img.naturalHeight, detectPanelCrop(img));
+              resolve();
+            };
+            img.onerror = () => resolve();
+            img.src = imageSrc(story);
+          })
+      )
+    );
+  };
+
+  const syncPlayer = () => {
+    const copy = ui();
+    const active = audioActive();
+    els.player.hidden = !active;
+    els.player.toggleAttribute("hidden", !active);
+    document.body.classList.toggle("audio-player-open", active);
+    els.player.setAttribute("aria-label", copy.player);
+    els.goto.textContent = copy.goto;
+    els.goto.hidden = !active;
+    els.goto.disabled = !active;
+    els.goto.toggleAttribute("hidden", !active);
+    els.speedLabel.textContent = copy.speed;
+    els.speed.setAttribute("aria-label", copy.speed);
+    els.mute.setAttribute("aria-label", copy.mute);
+    els.mute.textContent = copy.mute;
+    els.close.setAttribute("aria-label", copy.close);
+    els.seek.setAttribute("aria-label", copy.play);
+    const playing = active && !audio.paused && !audio.ended;
+    els.play.setAttribute("aria-pressed", playing ? "true" : "false");
+    els.play.setAttribute("aria-label", playing ? copy.stop : audio.paused && audio.currentTime ? copy.resume : copy.play);
+    els.play.textContent = playing ? "❚❚" : "▶";
+    if (active) {
+      const story = state.stories[playingIndex()];
+      els.title.textContent = story ? story.title : "";
+    }
+    const duration = Number.isFinite(audio.duration) ? audio.duration : 0;
+    els.current.textContent = formatTime(audio.currentTime);
+    els.duration.textContent = formatTime(duration);
+    els.seek.max = String(duration || 0);
+    if (document.activeElement !== els.seek) els.seek.value = String(audio.currentTime || 0);
+    if (active) {
+      const height = Math.ceil(els.player.getBoundingClientRect().height);
+      if (height > 0) document.body.style.setProperty("--audio-player-h", `${height}px`);
+    } else {
+      document.body.style.removeProperty("--audio-player-h");
+    }
+  };
+
+  const setNavButton = (button, glyph, label) => {
+    if (!button) return;
+    if (button.getAttribute("aria-label") !== label || !button.querySelector(".book-nav__glyph")) {
+      button.innerHTML = `<span class="book-nav__glyph" aria-hidden="true">${glyph}</span>`;
+      button.setAttribute("aria-label", label);
+    }
+  };
+
+  const syncChrome = () => {
+    const copy = ui();
+    const total = state.pages.length;
+    const start = state.index;
+    const end = Math.min(total, start + pageStep());
+    document.documentElement.lang = state.lang;
+    els.search.placeholder = copy.search;
+    els.searchLabel.textContent = copy.search;
+    setNavButton(els.first, "«", copy.first);
+    setNavButton(els.prev, "‹", copy.prev);
+    setNavButton(els.next, "›", copy.next);
+    setNavButton(els.last, "»", copy.last);
+    els.count.textContent = total ? `${start + 1}–${end} / ${total}` : "0 / 0";
+    els.first.disabled = start <= 0 || state.turning;
+    els.prev.disabled = start <= 0 || state.turning;
+    els.next.disabled = end >= total || state.turning;
+    els.last.disabled = end >= total || state.turning;
+    const focused = state.stories[state.focus];
+    if (focused && focused.stem) rememberStem(focused.stem);
+    syncLangLinks();
+    const leftPage = pageAt(start);
+    const rightPage = spreadMode() ? pageAt(start + 1) : null;
+    els.left.classList.toggle("is-focused", !!(leftPage && leftPage.storyIndex === state.focus));
+    els.right.classList.toggle("is-focused", !!(rightPage && rightPage.storyIndex === state.focus));
+    els.left.classList.toggle("is-playing", !!(audioActive() && leftPage && state.playingStem === leftPage.stem));
+    els.right.classList.toggle("is-playing", !!(audioActive() && rightPage && state.playingStem === rightPage.stem));
+    document.querySelectorAll("[data-story-tts]").forEach((button) => {
+      const active = audioActive() && button.getAttribute("data-stem") === state.playingStem;
+      if (button.getAttribute("data-tts-mode") === "listen") {
+        button.setAttribute("aria-pressed", active && !audio.paused ? "true" : "false");
+      } else {
+        button.setAttribute("aria-pressed", active ? "false" : "true");
+      }
+    });
+    document.body.toggleAttribute("data-audio-playing", audioActive());
+    if (focused && !storyHasAudio(focused) && !audioActive()) {
+      els.status.textContent = copy.noAudio;
+    } else {
+      els.status.textContent = "";
+    }
+    syncContentsChrome();
+    syncPlayer();
+  };
+
+  const contentsOpen = () => !!(els.contents && !els.contents.hidden);
+
+  const placeContents = () => {
+    const bar = document.querySelector(".book-bar");
+    const nav = document.querySelector(".book-nav");
+    if (bar) document.body.style.setProperty("--book-bar-h", `${Math.ceil(bar.getBoundingClientRect().height)}px`);
+    if (nav) document.body.style.setProperty("--book-nav-h", `${Math.ceil(nav.getBoundingClientRect().height)}px`);
+  };
+
+  const syncContentsChrome = () => {
+    if (!els.contentsToggle || !els.contents) return;
+    const copy = ui();
+    els.contentsToggle.textContent = copy.contents;
+    if (els.contentsTitle) els.contentsTitle.textContent = copy.contents;
+    if (els.contentsClose) els.contentsClose.setAttribute("aria-label", copy.closeContents);
+    els.contentsToggle.setAttribute("aria-expanded", contentsOpen() ? "true" : "false");
+    if (!contentsOpen() || !els.contentsList) return;
+    els.contentsList.querySelectorAll("[data-index]").forEach((button) => {
+      const current = Number(button.dataset.index) === state.focus;
+      if (current) button.setAttribute("aria-current", "true");
+      else button.removeAttribute("aria-current");
+    });
+  };
+
+  const renderContents = () => {
+    if (!els.contentsList) return;
+    els.contentsList.innerHTML = state.stories
+      .map((story, index) => {
+        const current = index === state.focus ? ' aria-current="true"' : "";
+        return `<li><button type="button" data-index="${index}"${current}><span class="book-contents__title">${escapeHtml(story.title)}</span><span class="book-contents__pages">${escapeHtml(storyPageLabel(index))}</span></button></li>`;
+      })
+      .join("");
+    syncContentsChrome();
+  };
+
+  const setContentsOpen = (open) => {
+    if (!els.contents || !els.contentsToggle) return;
+    els.contents.hidden = !open;
+    document.body.toggleAttribute("data-book-contents", open);
+    if (open) {
+      placeContents();
+      renderContents();
+      const current = els.contentsList && els.contentsList.querySelector("[aria-current='true']");
+      if (current) current.scrollIntoView({ block: "nearest" });
+      if (els.contentsClose) els.contentsClose.focus({ preventScroll: true });
+    } else {
+      els.contentsToggle.focus({ preventScroll: true });
+    }
+    syncContentsChrome();
+  };
+
+  const renderSpread = () => {
+    const view = visiblePages();
+    renderLeaf(els.left, view.left, view.start + 1);
+    renderLeaf(els.right, view.right, view.start + 2);
+    const visible = [view.left, view.right].filter(Boolean);
+    if (!visible.some((page) => page.storyIndex === state.focus) && visible[0]) {
+      state.focus = visible[0].storyIndex;
+    }
+    syncChrome();
+  };
+
+  const visibleFocusPage = () => {
+    const view = visiblePages();
+    const pages = [view.left, view.right].filter(Boolean);
+    return pages.find((page) => page.storyIndex === state.focus) || pages[0] || pageAt(state.index);
+  };
+
+  const relayout = () => {
+    if (!state.stories.length || state.turning) return;
+    syncChrome();
+    void els.left.offsetHeight;
+    const key = layoutSignature();
+    if (key === state.layoutKey && state.pages.length) {
+      renderSpread();
+      return;
+    }
+    const focusIndex = state.focus;
+    const anchor = pageAnchor(visibleFocusPage()) || { storyIndex: focusIndex, image: false, text: "" };
+    paginate();
+    state.layoutKey = key;
+    state.index = spreadStart(pageForAnchor(anchor));
+    state.focus = focusIndex;
+    if (contentsOpen()) renderContents();
+    renderSpread();
+  };
+
+  const wait = (ms) => new Promise((resolve) => window.setTimeout(resolve, ms));
+
+  const turnTo = async (nextIndex, direction) => {
+    const total = state.pages.length;
+    const target = spreadStart(Math.max(0, Math.min(nextIndex, Math.max(0, total - 1))));
+    if (target === state.index || state.turning) {
+      renderSpread();
+      return;
+    }
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce) {
+      state.index = target;
+      renderSpread();
+      return;
+    }
+    state.turning = true;
+    syncChrome();
+    const goingNext = direction !== "prev" && target > state.index;
+    const current = visiblePages();
+    const upcomingStart = target;
+    const frontPage = goingNext ? (spreadMode() ? current.right : current.left) : current.left;
+    const backPage = goingNext
+      ? pageAt(upcomingStart)
+      : spreadMode()
+        ? pageAt(upcomingStart + 1) || pageAt(upcomingStart)
+        : pageAt(upcomingStart);
+    els.flip.hidden = false;
+    els.flip.className = "flip " + (goingNext ? "flip--next" : "flip--prev");
+    els.flipFront.innerHTML = pageHtml(frontPage, goingNext ? (spreadMode() ? state.index + 2 : state.index + 1) : state.index + 1);
+    els.flipBack.innerHTML = pageHtml(
+      backPage,
+      goingNext ? upcomingStart + 1 : spreadMode() ? upcomingStart + 2 : upcomingStart + 1
+    );
+    paintSearchHits(els.flipFront);
+    paintSearchHits(els.flipBack);
+    if (goingNext && spreadMode()) {
+      renderLeaf(els.right, pageAt(upcomingStart + 1), upcomingStart + 2);
+    } else if (!goingNext && spreadMode()) {
+      renderLeaf(els.left, pageAt(upcomingStart), upcomingStart + 1);
+    }
+    els.flip.classList.add("is-turning");
+    await wait(740);
+    els.flip.classList.remove("is-turning");
+    els.flip.hidden = true;
+    state.index = target;
+    state.turning = false;
+    renderSpread();
+  };
+
+  const go = (index, direction) => {
+    const pageIndex = Math.max(0, Math.min(index, Math.max(0, state.pages.length - 1)));
+    const page = pageAt(spreadStart(pageIndex));
+    if (page) state.focus = page.storyIndex;
+    return turnTo(pageIndex, direction);
+  };
+
+  const searchPageForStory = (storyIndex) => {
+    const first = storyFirstPage(storyIndex);
+    const needle = fold(String(els.search && els.search.value || "").trim());
+    if (!needle) return first;
+    const story = state.stories[storyIndex];
+    if (story && fold(story.title).includes(needle)) return first;
+    const hit = state.pages.findIndex((page) =>
+      page.storyIndex === storyIndex &&
+      fold((page.paragraphs || []).map((paragraph) => paragraph.text).join(" ")).includes(needle)
+    );
+    return hit >= 0 ? hit : first;
+  };
+
+  const focusStory = (index, pageIndex) => {
+    state.focus = index;
+    const targetPage = Number.isInteger(pageIndex) ? pageIndex : storyFirstPage(index);
+    const start = spreadStart(targetPage);
+    if (start !== state.index) {
+      return turnTo(targetPage, targetPage > state.index ? "next" : "prev");
+    }
+    syncChrome();
+    const leaf = spreadMode() && targetPage === state.index + 1 ? els.right : els.left;
+    leaf.focus({ preventScroll: true });
+    return Promise.resolve();
+  };
+
+  let playToken = 0;
+
+  const stopAudio = () => {
+    playToken += 1;
+    state.queue = false;
+    state.playingStem = "";
+    state.playerOpen = false;
+    audio.pause();
+    audio.removeAttribute("src");
+    audio.load();
+    relayout();
+  };
+
+  const pauseOrResumeCurrent = () => {
+    if (!audioActive()) return;
+    if (audio.paused) {
+      const token = playToken;
+      audio.play().catch(() => {
+        if (token === playToken) stopAudio();
+      });
+    } else {
+      audio.pause();
+    }
+    syncChrome();
+  };
+
+  const playIndex = async (index, { follow = true } = {}) => {
+    const story = state.stories[index];
+    if (!storyHasAudio(story)) return;
+    const token = ++playToken;
+    audio.pause();
+    state.queue = true;
+    state.playingStem = story.stem;
+    state.playerOpen = true;
+    state.focus = index;
+    syncChrome();
+    if (follow) await focusStory(index);
+    if (token !== playToken) return;
+    relayout();
+    if (token !== playToken) return;
+    audio.src = `../wisdom-stories/audio/${encodeURIComponent(story.stem)}.mp3`;
+    audio.playbackRate = Number(els.speed.querySelector('[aria-pressed="true"]')?.dataset.speed || 1);
+    try {
+      await audio.play();
+    } catch (_) {
+      if (token === playToken) stopAudio();
+      return;
+    }
+    if (token !== playToken) return;
+    syncChrome();
+  };
+
+  const nextAudioIndex = (fromIndex) => {
+    for (let i = fromIndex + 1; i < state.stories.length; i++) {
+      if (storyHasAudio(state.stories[i])) return i;
+    }
+    return -1;
+  };
+
+  const playNextInQueue = () => {
+    if (!state.queue) return;
+    const next = nextAudioIndex(playingIndex());
+    if (next < 0) {
+      stopAudio();
+      return;
+    }
+    playIndex(next, { follow: true });
+  };
+
+  const placeResults = () => {
+    if (!els.results || !els.search || els.results.hidden) return;
+    const bar = els.results.parentElement;
+    if (!bar) return;
+    const barRect = bar.getBoundingClientRect();
+    const inputRect = els.search.getBoundingClientRect();
+    const width = Math.min(Math.max(inputRect.width, 12 * 16), Math.max(0, barRect.width - 16));
+    const left = Math.min(
+      Math.max(8, inputRect.left - barRect.left),
+      Math.max(8, barRect.width - width - 8)
+    );
+    els.results.style.left = `${left}px`;
+    els.results.style.width = `${width}px`;
+  };
+
+  const renderResults = () => {
+    const query = fold(els.search.value.trim());
+    if (!query) {
+      els.results.hidden = true;
+      els.results.innerHTML = "";
+      return;
+    }
+    const matches = state.stories
+      .map((story, index) => ({ story, index }))
+      .filter(({ story }) => fold(story.title).includes(query) || fold((story.paragraphs || []).join(" ")).includes(query))
+      .slice(0, 8);
+    if (!matches.length) {
+      els.results.hidden = false;
+      els.results.innerHTML = `<button type="button" disabled>${escapeHtml(ui().empty)}</button>`;
+      placeResults();
+      return;
+    }
+    els.results.hidden = false;
+    els.results.innerHTML = matches
+      .map(({ story, index }) => `<button type="button" data-index="${index}">${escapeHtml(story.title)}</button>`)
+      .join("");
+    placeResults();
+  };
+
+  const loadCatalog = (lang) =>
+    new Promise((resolve, reject) => {
+      const script = document.createElement("script");
+      script.src = "../assets/stories-data.js";
+      script.onload = () => resolve(window.__BIRINCI_STORIES__);
+      script.onerror = () => reject(new Error("catalog"));
+      document.head.appendChild(script);
+    });
+
+  const chosenLang = () => {
+    const pathLang = (window.location.pathname.match(/\/(az|en|ru|ky|de)\/stories\/book\.html$/i) || [])[1];
+    if (pathLang) return pathLang.toLowerCase();
+    const query = new URLSearchParams(window.location.search).get("lang");
+    if (LANGS.includes(query)) return query;
+    return "az";
+  };
+
+  const storageKey = () => `birinci-book-stem-${state.lang}`;
+
+  const rememberedStem = () => {
+    const query = new URLSearchParams(window.location.search).get("story");
+    if (query) return query;
+    try {
+      return localStorage.getItem(storageKey()) || "";
+    } catch (_) {
+      return "";
+    }
+  };
+
+  const rememberStem = (stem) => {
+    if (!stem) return;
+    try {
+      localStorage.setItem(storageKey(), stem);
+    } catch (_) {}
+    const url = new URL(window.location.href);
+    if (url.searchParams.get("story") !== stem) {
+      url.searchParams.set("story", stem);
+      window.history.replaceState(null, "", url);
+    }
+  };
+
+  const syncLangLinks = () => {
+    const stem = state.stories[state.focus] && state.stories[state.focus].stem;
+    document.querySelectorAll("[data-book-lang]").forEach((link) => {
+      const lang = link.getAttribute("data-book-lang");
+      const url = new URL(`../../${lang}/stories/book.html`, window.location.href);
+      if (stem) url.searchParams.set("story", stem);
+      link.setAttribute("href", url.pathname + url.search);
+      if (lang === state.lang) link.setAttribute("aria-current", "page");
+      else link.removeAttribute("aria-current");
+    });
+  };
+
+  const bind = () => {
+    els.first.addEventListener("click", () => go(0, "prev"));
+    els.prev.addEventListener("click", () => go(state.index - pageStep(), "prev"));
+    els.next.addEventListener("click", () => go(state.index + pageStep(), "next"));
+    els.last.addEventListener("click", () => go(state.pages.length - 1, "next"));
+    els.book.addEventListener("click", (event) => {
+      const button = event.target.closest("[data-story-tts]");
+      if (button) {
+        event.preventDefault();
+        event.stopPropagation();
+        if (button.disabled || button.getAttribute("data-audio-missing") === "1") return;
+        const stem = button.getAttribute("data-stem");
+        const index = state.stories.findIndex((story) => story.stem === stem);
+        if (index < 0) return;
+        if (button.getAttribute("data-tts-mode") === "stop") {
+          if (audioActive() && state.playingStem === stem) stopAudio();
+          return;
+        }
+        if (audioActive() && state.playingStem === stem) {
+          pauseOrResumeCurrent();
+          return;
+        }
+        playIndex(index, { follow: false });
+        return;
+      }
+      const leaf = event.target.closest(".leaf");
+      if (leaf === els.left && pageAt(state.index)) focusStory(pageAt(state.index).storyIndex);
+      if (leaf === els.right && spreadMode() && pageAt(state.index + 1)) focusStory(pageAt(state.index + 1).storyIndex);
+    });
+    if (els.contentsToggle) {
+      els.contentsToggle.addEventListener("click", () => setContentsOpen(!contentsOpen()));
+    }
+    if (els.contentsClose) {
+      els.contentsClose.addEventListener("click", () => setContentsOpen(false));
+    }
+    if (els.contentsList) {
+      els.contentsList.addEventListener("click", (event) => {
+        const button = event.target.closest("[data-index]");
+        if (!button) return;
+        const index = Number(button.dataset.index);
+        setContentsOpen(false);
+        focusStory(index);
+      });
+    }
+    els.search.addEventListener("input", () => {
+      renderResults();
+      paintBookHighlights();
+    });
+    els.search.addEventListener("keydown", (event) => {
+      if (event.key === "Enter") {
+        const first = els.results.querySelector("[data-index]");
+        if (first) first.click();
+      }
+      if (event.key === "Escape") els.results.hidden = true;
+    });
+    els.results.addEventListener("click", (event) => {
+      const button = event.target.closest("[data-index]");
+      if (!button) return;
+      els.results.hidden = true;
+      const index = Number(button.dataset.index);
+      focusStory(index, searchPageForStory(index));
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && contentsOpen()) {
+        setContentsOpen(false);
+        return;
+      }
+      if (event.target === els.search) return;
+      if (contentsOpen() && els.contents && els.contents.contains(event.target)) return;
+      if (event.key === "ArrowRight") go(state.index + pageStep(), "next");
+      if (event.key === "ArrowLeft") go(state.index - pageStep(), "prev");
+      if (event.key === "Home") go(0, "prev");
+      if (event.key === "End") go(state.pages.length - 1, "next");
+    });
+    els.play.addEventListener("click", () => {
+      if (!audioActive()) return;
+      if (audio.paused) audio.play();
+      else audio.pause();
+      syncChrome();
+    });
+    els.back.addEventListener("click", () => {
+      audio.currentTime = Math.max(0, audio.currentTime - 15);
+    });
+    els.fwd.addEventListener("click", () => {
+      audio.currentTime = Math.min(audio.duration || 0, audio.currentTime + 15);
+    });
+    els.seek.addEventListener("input", () => {
+      audio.currentTime = Number(els.seek.value) || 0;
+    });
+    els.speed.addEventListener("click", (event) => {
+      const button = event.target.closest("[data-speed]");
+      if (!button) return;
+      els.speed.querySelectorAll("[data-speed]").forEach((item) => item.setAttribute("aria-pressed", item === button ? "true" : "false"));
+      audio.playbackRate = Number(button.dataset.speed) || 1;
+    });
+    els.volume.addEventListener("input", () => {
+      audio.volume = Number(els.volume.value);
+      audio.muted = audio.volume === 0;
+      els.mute.setAttribute("aria-pressed", audio.muted ? "true" : "false");
+    });
+    els.mute.addEventListener("click", () => {
+      audio.muted = !audio.muted;
+      els.mute.setAttribute("aria-pressed", audio.muted ? "true" : "false");
+    });
+    els.close.addEventListener("click", stopAudio);
+    els.goto.addEventListener("click", () => {
+      if (!audioActive()) return;
+      const index = playingIndex();
+      if (index >= 0) focusStory(index);
+    });
+    audio.volume = Number(els.volume.value);
+    audio.addEventListener("timeupdate", syncPlayer);
+    audio.addEventListener("loadedmetadata", syncPlayer);
+    audio.addEventListener("play", syncChrome);
+    audio.addEventListener("pause", syncChrome);
+    audio.addEventListener("ended", playNextInQueue);
+    window.addEventListener("resize", () => {
+      syncPlayer();
+      if (contentsOpen()) placeContents();
+      placeResults();
+      relayout();
+    });
+    if (document.fonts) {
+      document.fonts.addEventListener("loadingdone", () => {
+        if (!state.pages.length) return;
+        state.layoutKey = "";
+        relayout();
+      });
+    }
+  };
+
+  const start = async () => {
+    state.lang = chosenLang();
+    bind();
+    const catalog = await loadCatalog(state.lang);
+    const stories = [];
+    (catalog.categories || []).forEach((category) => {
+      (category.stories || []).forEach((story) => {
+        stories.push({ ...story, category: category.title || "" });
+      });
+    });
+    stories.sort((a, b) => compareTitles(a.title || "", b.title || ""));
+    state.stories = stories;
+    const wanted = rememberedStem();
+    const wantedIndex = stories.findIndex((story) => story.stem === wanted);
+    state.focus = wantedIndex >= 0 ? wantedIndex : 0;
+    state.index = 0;
+    await ensureBookFonts();
+    await loadImageSizes();
+    paginate();
+    state.layoutKey = layoutSignature();
+    state.index = spreadStart(storyFirstPage(state.focus));
+    renderContents();
+    renderSpread();
+  };
+
+  start().catch(() => {
+    els.status.textContent = "Stories could not be loaded.";
+  });
+})();

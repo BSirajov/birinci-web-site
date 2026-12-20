@@ -109,17 +109,23 @@ DISABLE_DISCOVERY_VIDEOS = True
 
 # Keep in sync with tools/build_website.py SITE_ASSET_VERSION
 SITE_ASSET_VERSION = "20261216denav"
+# Help guide script and stylesheet. Bumped when the guide's language switch must reload.
+USER_MANUAL_ASSET_VERSION = "20261220help"
+# Full-screen story book stylesheet and script.
+BOOK_ASSET_VERSION = "20261219bookfast6"
 # All active story illustration text panels synchronized with their Word sources.
 ILLUSTRATION_ASSET_VERSION = "20261109panels1530"
 # Shared site.css / site.js (phone illustration-control chrome).
-SITE_CHROME_ASSET_VERSION = "20261219audiofocus"
+SITE_CHROME_ASSET_VERSION = "20261220hero"
 INVENTIONS_BRIDGE_ASSET_VERSION = "20260924bg"
 # Discoveries catalog JS (view=list URL cache-bust). Independent of site chrome.
 KT_INVENTIONS_JS_VERSION = "20261004qa1"
-STORY_COMPARE_CSS_VERSION = "20261219audiotitle3"
-STORY_COMPARE_JS_VERSION = "20261219audiogate"
+STORY_COMPARE_CSS_VERSION = "20261220font"
+STORY_COMPARE_JS_VERSION = "20261219source"
+# EN/DE/RU/KY i18n.js carries the updated Audio button labels.
+I18N_JS_VERSION = "20261219audiolabel"
 FEEDBACK_FORM_JS_VERSION = "20261216toofast"
-COMPARE_WINDOW_JS_VERSION = "20261219audiofocus"
+COMPARE_WINDOW_JS_VERSION = "20261219caption"
 DISCOVERY_COMPARE_ASSET_VERSION = "20261006noaud"
 ILLUSTRATION_STAMPS = frozenset(
     {
@@ -170,10 +176,13 @@ KNOWN_ASSET_STAMPS = frozenset(
         KT_INVENTIONS_JS_VERSION,
         STORY_COMPARE_CSS_VERSION,
         STORY_COMPARE_JS_VERSION,
+        I18N_JS_VERSION,
         FEEDBACK_FORM_JS_VERSION,
         "20261021de",  # German feedback form translations.
         COMPARE_WINDOW_JS_VERSION,
         DISCOVERY_COMPARE_ASSET_VERSION,
+        USER_MANUAL_ASSET_VERSION,
+        BOOK_ASSET_VERSION,
     }
 ) | ILLUSTRATION_STAMPS
 # Keep in sync with assets/site.js AUDIO_CONTROLS_ENABLED.
@@ -1763,6 +1772,10 @@ def pin_asset_versions(html: str) -> str:
             return match.group(1) + KT_INVENTIONS_JS_VERSION
         if window.endswith("story-compare.js"):
             return match.group(1) + STORY_COMPARE_JS_VERSION
+        if window.endswith("i18n.js"):
+            if stamp in (SITE_ASSET_VERSION, I18N_JS_VERSION):
+                return match.group(0)
+            return match.group(1) + I18N_JS_VERSION
         if window.endswith("feedback-form.js"):
             return match.group(1) + FEEDBACK_FORM_JS_VERSION
         if window.endswith("story-compare.css"):
@@ -1775,6 +1788,10 @@ def pin_asset_versions(html: str) -> str:
             return match.group(1) + COMPARE_WINDOW_JS_VERSION
         if window.endswith("discovery-compare.js"):
             return match.group(1) + DISCOVERY_COMPARE_ASSET_VERSION
+        if window.endswith("user-manual.js") or window.endswith("user-manual.css"):
+            return match.group(1) + USER_MANUAL_ASSET_VERSION
+        if window.endswith("book.css") or window.endswith("book.js"):
+            return match.group(1) + BOOK_ASSET_VERSION
         # Story illustrations have their own cache version, independent of page chrome.
         lookback = html[max(0, match.start() - 220) : match.start()]
         if "/illustrations/" in lookback.lower() and lookback.rstrip().endswith((".webp", ".png")):
@@ -1785,6 +1802,8 @@ def pin_asset_versions(html: str) -> str:
             return match.group(0)
         if window.endswith("inventions-bridge.css"):
             return match.group(1) + INVENTIONS_BRIDGE_ASSET_VERSION
+        if window.endswith("fonts.css"):
+            return match.group(1) + SITE_CHROME_ASSET_VERSION
         return match.group(1) + SITE_ASSET_VERSION
 
     # Every page using shared chrome gets the same generated story routes.
@@ -1794,6 +1813,11 @@ def pin_asset_versions(html: str) -> str:
         lambda m: (f'<script src="{m[2]}story-routes.js?v={SITE_CHROME_ASSET_VERSION}" defer></script>\n'
                    f'<script src="{m[2]}story-navigation.js?v={SITE_CHROME_ASSET_VERSION}" defer></script>\n'
                    + m[0]), html)
+    html = re.sub(
+        r'(href=["\'][^"\']*assets/fonts\.css)(["\'])',
+        rf'\1?v={SITE_CHROME_ASSET_VERSION}\2',
+        html,
+    )
     html = _ASSET_VERSION_RE.sub(_repl, html)
     html = _DATA_ASSET_VERSION_RE.sub(f'data-asset-version="{SITE_ASSET_VERSION}"', html)
     html = _PEARL_SRC_RE.sub(rf"\1?v={SITE_ASSET_VERSION}\2", html)
@@ -2083,6 +2107,82 @@ def _inventions_toolbar_list_controls_html(labels: dict[str, str]) -> str:
         f"    </div>\n"
         f"  </div>\n"
     )
+
+
+_BOOK_ICON = (
+    '<svg class="tools-bar__glyph" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" '
+    'fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
+    '<path d="M12 7v14"/>'
+    '<path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/>'
+    "</svg>"
+)
+
+
+_BOOK_VIEW_LINK_RE = re.compile(
+    r'\s*<a\b[^>]*\bdata-home-view="book"[^>]*>[\s\S]*?</a>',
+    re.I,
+)
+_BOOK_OPEN_RE = re.compile(
+    r'\s*<span class="tools-bar__book-sep"[^>]*>\s*</span>\s*'
+    r'<a\b[^>]*\bdata-book-open\b[^>]*>[\s\S]*?</a>',
+    re.I,
+)
+
+
+def _story_toolbar_book_href(rel_path: str) -> str:
+    path = (rel_path or "").replace("\\", "/")
+    if "/categories/" in path:
+        return "../stories/book.html"
+    return "stories/book.html"
+
+
+def _insert_before_story_toolbar_close(markup: str, block: str) -> str:
+    match = re.search(
+        r'<div\b[^>]*\bdata-tools="(?:home|category)"[^>]*>',
+        markup,
+        re.I,
+    )
+    if not match:
+        return markup
+    depth = 0
+    pos = match.start()
+    while pos < len(markup):
+        next_open = markup.find("<div", pos)
+        next_close = markup.find("</div>", pos)
+        if next_close < 0:
+            return markup
+        if next_open != -1 and next_open < next_close:
+            depth += 1
+            pos = next_open + 4
+            continue
+        depth -= 1
+        if depth == 0:
+            return markup[:next_close] + block + markup[next_close:]
+        pos = next_close + 6
+    return markup
+
+
+def ensure_book_view_link(markup: str, lang: str, rel_path: str = "") -> str:
+    """Place the book link at the far right of story toolbars."""
+    path = (rel_path or "").replace("\\", "/")
+    is_home = path.endswith("/index.html") or path == "index.html"
+    is_category = "/categories/" in path and path.endswith(".html")
+    if path and not is_home and not is_category:
+        return markup
+    if 'data-tools="home"' not in markup and 'data-tools="category"' not in markup:
+        return markup
+    loc = _load_locale(lang)
+    ui = loc.get("ui") if isinstance(loc.get("ui"), dict) else {}
+    label = html.escape(str(ui.get("view_book") or "Book"))
+    href = _story_toolbar_book_href(path)
+    block = (
+        f'\n  <span class="tools-bar__book-sep" aria-hidden="true"></span>\n'
+        f'  <a class="tools-bar__book" data-book-open href="{href}" '
+        f'aria-label="{label}">{_BOOK_ICON}</a>\n'
+    )
+    cleaned = _BOOK_VIEW_LINK_RE.sub("", markup)
+    cleaned = _BOOK_OPEN_RE.sub("", cleaned)
+    return _insert_before_story_toolbar_close(cleaned, block)
 
 
 def ensure_story_toolbar_list_controls(markup: str, lang: str) -> str:
@@ -3819,6 +3919,8 @@ def ensure_stories_inventions_chrome(html: str) -> str:
     lang_match = re.search(r'<html[^>]*\blang="([a-z]{2})"', html, re.I)
     if lang_match:
         html = ensure_story_toolbar_list_controls(html, lang_match.group(1))
+        if is_home:
+            html = ensure_book_view_link(html, lang_match.group(1), f"{lang_match.group(1)}/index.html")
     if is_home and "inventions-page-body" not in html:
         html = re.sub(
             r'(<div class="page-home__content">)',
@@ -3997,18 +4099,19 @@ def split_site_js_i18n(js: str) -> tuple[str, str]:
 def ensure_shared_site_js_tags(markup: str, lang: str, rel_path: str = "") -> str:
     rel_path = rel_path or infer_html_rel_path(markup, lang)
     depth = _html_asset_depth(markup, rel_path)
+    i18n_ver = SITE_ASSET_VERSION if lang == "az" else I18N_JS_VERSION
     if depth <= 0:
         i18n_src = f"az/assets/i18n.js?v={SITE_ASSET_VERSION}"
         tts_src = f"assets/tts-proxy.js?v={SITE_ASSET_VERSION}"
         site_src = f"assets/site.js?v={SITE_ASSET_VERSION}"
     elif depth == 1:
-        i18n_src = f"assets/i18n.js?v={SITE_ASSET_VERSION}"
+        i18n_src = f"assets/i18n.js?v={i18n_ver}"
         tts_src = f"../assets/tts-proxy.js?v={SITE_ASSET_VERSION}"
         site_src = f"../assets/site.js?v={SITE_ASSET_VERSION}"
     else:
         # Nested pages ({lang}/categories|about|discoveries/...): i18n is
         # per-language under {lang}/assets/, shared JS under /assets/.
-        i18n_src = f"../assets/i18n.js?v={SITE_ASSET_VERSION}"
+        i18n_src = f"../assets/i18n.js?v={i18n_ver}"
         tts_src = f"../../assets/tts-proxy.js?v={SITE_ASSET_VERSION}"
         site_src = f"../../assets/site.js?v={SITE_ASSET_VERSION}"
     # Idempotent: drop every existing i18n tag first so repeated restores
@@ -4875,6 +4978,7 @@ def patch_emitted_html(
     html = ensure_story_listen_markup(html, lang)
     html = strip_tools_bar_listen_page(html)
     html = ensure_story_toolbar_list_controls(html, lang)
+    html = ensure_book_view_link(html, lang, rel_path)
     html = ensure_inventions_toolbar_list_controls(html, lang)
     html = strip_google_fonts(html)
     html = strip_stories_json_refs(html)
@@ -5803,6 +5907,9 @@ def write_public_seo_files(*, include_discoveries: bool | None = None) -> None:
             disc = ROOT / lang / "discoveries" / "discoveries-and-inventions.html"
             if disc.is_file():
                 urls.append(_public_url(f"{lang}/discoveries/discoveries-and-inventions.html"))
+        book = ROOT / lang / "stories" / "book.html"
+        if book.is_file():
+            urls.append(_public_url(f"{lang}/stories/book.html"))
         cat = ROOT / lang / "categories"
         if cat.is_dir():
             for path in sorted(cat.glob("*.html")):
@@ -5810,7 +5917,7 @@ def write_public_seo_files(*, include_discoveries: bool | None = None) -> None:
         if lang == "de":
             for section in ("stories", "authors"):
                 for path in sorted((ROOT / lang / section).glob("*.html")):
-                    if section == "stories" and path.name == "compare.html":
+                    if section == "stories" and path.name in {"compare.html", "book.html"}:
                         continue
                     urls.append(_public_url(f"{lang}/{section}/{path.name}"))
     today = datetime.now(timezone.utc).date().isoformat()

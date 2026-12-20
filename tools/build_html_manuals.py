@@ -21,7 +21,7 @@ LABELS = {
 GROUPS = ['navigation','reading','navigation','reading','reading','comparison','settings','settings','feedback','feedback','navigation','navigation']
 CONTENTS_GROUPS = [
  ('navigation', ['home','search','sitemap','help','footer']),
- ('reading', ['category','story','reading','comparison']),
+ ('reading', ['category','story','reading','audio','book','comparison']),
  ('devices', ['languages','mobile']),
  ('offline', ['offline-install','offline-download','offline-test','offline-usb']),
  ('feedback', ['feedback','attachment']),

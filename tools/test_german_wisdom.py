@@ -281,7 +281,8 @@ class Audit:
             except ValueError:
                 continue
             if target and target[0].parent == self.root / "de/stories" and target[0].suffix == ".html":
-                found.add(target[0].stem)
+                if target[0].stem not in {"book", "compare"}:
+                    found.add(target[0].stem)
             if target and target[0].parent == self.root / "de/categories" and target[1] in self.story_stems:
                 found.add(target[1])
         self.exact(self.label(path) + " story membership", sorted(found), sorted(expected))
@@ -449,7 +450,7 @@ class Audit:
         except (OSError, ValueError, KeyError, TypeError) as exc:
             self.fail(f"DE generated catalog: {exc}")
         story_dir = self.root / "de/stories"
-        self.exact("DE legacy story pages replaced by redirects", sorted(p.name for p in story_dir.glob("*.html")), ["compare.html"])
+        self.exact("DE legacy story pages replaced by redirects", sorted(p.name for p in story_dir.glob("*.html")), ["book.html", "compare.html"])
         routes = {s["stem"]: c["slug"] for c in catalog(self.root / "de/assets/stories-data.js")["categories"] for s in c["stories"]}
         redirect_text = (story_dir / ".htaccess").read_text(encoding="utf-8")
         self.counts["story_redirects"] = len(routes)

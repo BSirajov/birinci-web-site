@@ -2,32 +2,32 @@
   "lang": "de",
   "title": "Benutzerhandbuch für die Birİnci-Website",
   "subtitle": "Anleitung auf Deutsch",
-  "date": "10. November 2026",
+  "date": "20. Dezember 2026",
   "contents": "Inhaltsverzeichnis",
   "figure": "Abbildung",
-  "intro": "Diese Anleitung erklärt, wie du auf Birİnci Geschichten findest und liest, Illustrationen ansiehst, Sprachversionen vergleichst und Feedback sendest. Sie enthält Hinweise für Computer und Smartphone, Bildschirmaufnahmen und eine Kurzübersicht. Zum Lesen brauchst du kein Benutzerkonto. Außerdem erklärt sie die Offline-Installation auf iPad und Android-Tablets, das Herunterladen von Sprachpaketen und die USB-Nutzung unter Windows und macOS.",
-  "scope": "Die Anleitung behandelt die öffentlich zugänglichen Geschichtenseiten. Audiowiedergabe und Kontoregistrierung werden derzeit nicht angeboten. Der Bereich Entdeckungen und Erfindungen ist nicht in der veröffentlichten Version enthalten.",
+  "intro": "Diese Anleitung erklärt, wie du auf Birİnci Geschichten findest und liest, Illustrationen ansiehst, Aufnahmen hörst, die Buchansicht nutzt, Sprachversionen vergleichst und Feedback sendest. Sie enthält Hinweise für Computer und Smartphone, Bildschirmaufnahmen und eine Kurzübersicht. Zum Lesen brauchst du kein Benutzerkonto. Außerdem erklärt sie die Offline-Installation auf iPad und Android-Tablets, das Herunterladen von Sprachpaketen und die USB-Nutzung unter Windows und macOS.",
+  "scope": "Die Anleitung behandelt die öffentlich zugänglichen Geschichtenseiten, vorhandene Aufnahmen, die Buchansicht und die mehrsprachige Ansicht. Eine Kontoregistrierung wird nicht angeboten. Der Bereich Entdeckungen und Erfindungen ist nicht in der veröffentlichten Version enthalten.",
   "sections": [
     {
       "title": "Navigation und Sprachauswahl",
       "shot": "home",
-      "caption": "Die Startseite mit Hauptmenü, Hilfe, Sprachauswahl und Themenkarten.",
+      "caption": "Die Startseite mit Hauptmenü, Hilfe, Sprachauswahl, Geschichtenwerkzeugen und der Schaltfläche Buch.",
       "paras": [
         "Öffne https://birinci.cloud. Über das Birİnci-Logo gelangst du zur Startseite. Im Hauptmenü stehen „Weisheitsgeschichten“, „Über uns“, „Feedback“ und „Seitenübersicht“. Über das Menü „Über uns“ erreichst du die Mission und die rechtlichen Informationen. Wähle „Hilfe“ am Ende der Hauptnavigation, um das Benutzerhandbuch in der aktuellen Sprache zu öffnen.",
         "Öffne rechts im Kopfbereich die Sprachauswahl: AZ — Azərbaycan, DE — Deutsch, EN — English, KY — Кыргызча, RU — Русский. Die Kürzel sind nach dem lateinischen Alphabet sortiert. Wenn eine entsprechende Übersetzung vorhanden ist, öffnet sich dieselbe Seite oder Geschichte in der gewählten Sprache.",
-        "Der Navigationspfad unter dem Kopfbereich führt zur Startseite oder zum übergeordneten Bereich zurück. Mit den Pfeilen unten rechts gelangst du zum Seitenende oder Seitenanfang. Die Fußzeile enthält Kontakt, Feedback, rechtliche Hinweise und die Seitenübersicht; mit dem QR-Code öffnest du die Website auf einem anderen Gerät.",
+        "Unter dem Navigationspfad liegt die Werkzeugleiste der Geschichten. Sie enthält die Seitensuche, den Autorenfilter, die Ansichtsschalter und ganz rechts die Schaltfläche Buch. Der Navigationspfad führt zur Startseite oder zum übergeordneten Bereich zurück. Mit den Pfeilen unten rechts gelangst du zum Seitenende oder Seitenanfang. Die Fußzeile enthält Kontakt, Feedback, rechtliche Hinweise und die Seitenübersicht; mit dem QR-Code öffnest du die Website auf einem anderen Gerät.",
         "Mit Tab wechselst du zwischen Links und Bedienelementen. Wenn der erste Link zum Hauptinhalt erscheint, drücke Enter. Eine ausgewählte Schaltfläche lässt sich mit Enter oder der Leertaste betätigen."
       ]
     },
     {
       "title": "Geschichten auswählen und filtern",
       "shot": "category",
-      "caption": "Kategorieseite mit Suche, Autorenfilter und Ansichtsschaltern.",
+      "caption": "Kategorieseite mit Suche, Autorenfilter, Bildschaltern und der Schaltfläche Buch.",
       "paras": [
-        "„Nach Kategorie“ zeigt Themenkarten mit Namen, Kurzbeschreibung und Anzahl der Geschichten. Wähle ein Thema, um die Kategorie zu öffnen. „Liste“ zeigt die Geschichten in einer fortlaufenden Leseansicht.",
-        "Wähle links im Geschichtenverzeichnis einen Titel, um zur betreffenden Geschichte zu springen. Auch über die Vorschaukarte einer Geschichte öffnest du diese in der Listenansicht. Die Zahlen neben den Überschriften geben an, wie viele Geschichten die aktuelle Seite enthält. Sie können sich ändern, wenn Inhalte aktualisiert werden.",
+        "„Nach Kategorie“ zeigt Themenkarten mit Namen, Kurzbeschreibung und Anzahl der Geschichten. Wähle ein Thema, um die Kategorie zu öffnen. „Liste“ zeigt die Geschichten in einer fortlaufenden Leseansicht. In der Liste der Startseite öffnen oder schließen „Alle ausklappen“ und „Alle einklappen“ die Kategoriegruppen.",
+        "Wähle im Geschichtenverzeichnis einen Titel, um zur betreffenden Geschichte zu springen. Die Zahlen neben den Überschriften geben an, wie viele Geschichten die aktuelle Seite enthält. Sie können sich ändern, wenn Inhalte aktualisiert werden. Ist das Verzeichnis auf einem schmalen Bildschirm eingeklappt, öffne es zuerst.",
         "Wähle im Autorenfilter einen Autor. Mit „Alle Autoren“ setzt du die Autorenauswahl zurück. Wo eine Kategorieauswahl vorhanden ist, kannst du damit das Thema wechseln. Die Schaltfläche × neben dem Suchfeld (Tooltip: „Filter zurücksetzen“) löscht nur den Suchtext; die Auswahl von Autor und Kategorie bleibt unverändert.",
-        "Die Bild- und Textschaltflächen in der Werkzeugleiste gelten für alle Geschichten auf der Seite. Schaltflächen innerhalb einer Geschichte wirken sich nur auf diese Geschichte aus. Für Geschichten gibt es keine Zufallsreihenfolge und keine Funktion „Alle aufklappen“."
+        "„Bild anzeigen“ und „Bild ausblenden“ in der Werkzeugleiste der Liste gelten für alle Geschichten auf der Seite. Dieselben Schalter innerhalb einer Geschichte wirken sich nur auf diese Geschichte aus. Der Geschichtentext bleibt sichtbar. Die Schaltfläche Buch öffnet die Buchansicht im Vollbild."
       ]
     },
     {
@@ -38,17 +38,17 @@
         "Das Suchfeld in der Werkzeugleiste der Seite filtert die Karten oder Geschichten der aktuellen Seite. Gib einen Suchbegriff ein und wähle einen Treffer. Gibt es keine Treffer, kürze den Begriff und prüfe die aktiven Autoren- und Kategoriefilter. Lösche den Suchtext, um die Liste wiederherzustellen.",
         "Für eine sprachübergreifende Suche wähle die Lupe oder die Suche im Kopfbereich. Strg+K unter Windows/Linux oder Command+K auf dem Mac öffnet ebenfalls die Website-Suche. Prüfe bei den Ergebnissen den Titel, die Sprache und die Kategorie.",
         "Ein Treffer öffnet die Seite mit der betreffenden Geschichte. Ein anderssprachiger Treffer führt zur entsprechenden Sprachversion. Schließe die Suche mit ×, Esc oder einem Klick auf den abgedunkelten Bereich außerhalb des Fensters.",
-        "Die Seitenübersicht hat ein eigenes Suchfeld. Es filtert nur die dort aufgeführten Bereiche und Links zu Geschichten. Es ist von der Suche auf der gesamten Website zu unterscheiden."
+        "Die Seitenübersicht hat ein eigenes Suchfeld. Es filtert nur die dort aufgeführten Bereiche und Links zu Geschichten. Die Buchansicht hat eine eigene Suche; sie ist im Buchabschnitt beschrieben. Beide sind von der Suche auf der gesamten Website zu unterscheiden."
       ]
     },
     {
       "title": "Geschichtentext und Illustrationen",
       "shot": "story",
-      "caption": "Geschichtentext, Moral auf hellcremefarbenem Hintergrund und Schaltflächen für die Bildanzeige.",
+      "caption": "Geschichtentext, Moral, Audioschalter und Schaltflächen für die Bildanzeige.",
       "paras": [
-        "Die meisten Geschichten enthalten einen Titel, den Haupttext, eine hervorgehobene Moral und eine Illustration. Manche literarischen Texte, etwa Gedichte, haben keine gesonderte Moral. Die Moral steht in einem hellcremefarbenen Feld. Illustrationen auf Geschichtenseiten sind beim ersten Besuch sichtbar. Du musst ihre Anzeige nicht erst aktivieren.",
-        "Mit dem Bildschalter zum Ausblenden verbirgst du eine Illustration; mit dem Schalter zum Anzeigen blendest du sie wieder ein. Für den Text gibt es eigene Schalter. Text und Bild lassen sich nicht gleichzeitig ausblenden: Mindestens eines bleibt sichtbar. Auf Smartphones können die Textschalter fehlen, während der Text lesbar bleibt.",
-        "Autoren- und Quellenangaben werden angezeigt, soweit sie vorhanden sind. Nicht jede Geschichte enthält einen eigenen Quellenhinweis.",
+        "Die meisten Geschichten enthalten einen Titel, den Haupttext, eine hervorgehobene Moral und eine Illustration. Manche literarischen Texte, etwa Gedichte, haben keine gesonderte Moral. Die Moral steht in einem hellcremefarbenen Feld. Beim ersten Besuch sind die Illustrationen auf den Geschichtenseiten ausgeblendet. Wähle „Bild anzeigen“, um sie einzublenden. Danach zeigen die Geschichtenseiten die vollständige Illustration einschließlich der Felder für Titel und Moral.",
+        "Mit „Bild ausblenden“ verbirgst du eine Illustration; mit „Bild anzeigen“ blendest du sie wieder ein. Der Geschichtentext bleibt sichtbar. Autoren- und Quellenangaben werden angezeigt, soweit sie vorhanden sind. Nicht jede Geschichte enthält einen eigenen Quellenhinweis.",
+        "Jede Geschichte zeigt eine Audiobeschriftung und eine Schaltfläche zum Anhören: „Audio“ auf Aserbaidschanisch, „AUDIO“ auf Englisch und Deutsch sowie „АУДИО“ auf Kirgisisch und Russisch. Die Schaltfläche spielt eine vorhandene Aufnahme ab. Die Wiedergabe ist in einem der folgenden Abschnitte beschrieben.",
         "Um eine Geschichte zu teilen, kopiere nach dem Aufrufen ihre Browseradresse. Behalte das # und die Kennung am Ende bei, zum Beispiel #friendship-of-horses.",
         "Die Illustrationen verschiedener Sprachfassungen können dieselbe Geschichte mit unterschiedlichen Szenen erzählen. Die Felder für Titel und Moral sind einheitlich gestaltet."
       ]
@@ -58,21 +58,45 @@
       "shot": "reading",
       "caption": "Die erweiterte Leseansicht wird über den Geschichtentitel geöffnet.",
       "paras": [
-        "Klicke auf den Geschichtentitel selbst. In der erweiterten Leseansicht findest du Text, Moral und vorhandene Autoren- oder Quellenangaben. Scrolle bei Bedarf innerhalb des Fensters. Über die Weltkugel neben dem Titel öffnest du den Sprachvergleich. Steht die Illustration vor dem Text, scrolle zum Text hinunter.",
-        "Klicke auf eine Illustration, um sie in einem eigenen Fenster zu vergrößern. Ist sie ausgeblendet, zeige sie zuerst mit dem Bildschalter an. In der vergrößerten Ansicht lassen sich Titel und Moral innerhalb des Bildes leichter lesen.",
+        "Klicke auf den Geschichtentitel selbst. In der erweiterten Leseansicht findest du Text, Moral und vorhandene Autoren- oder Quellenangaben. Scrolle bei Bedarf innerhalb des Fensters. Über die Weltkugel neben dem Titel („Diese Geschichte in der mehrsprachigen Ansicht öffnen“) öffnest du die mehrsprachige Ansicht. Steht die Illustration vor dem Text, scrolle zum Text hinunter.",
+        "Klicke auf eine Illustration, um sie in einem eigenen Fenster zu vergrößern. Ist sie ausgeblendet, zeige sie zuerst mit „Bild anzeigen“ an. In der vergrößerten Ansicht lassen sich Titel und Moral innerhalb des Bildes leichter lesen.",
         "Schließe Lese- und Bildfenster mit × oder Esc. Das Bildfenster schließt sich auch durch einen Klick auf den abgedunkelten Außenbereich. Danach kannst du in der Geschichtenliste weiterlesen.",
-        "Mit „Anhören“ kannst du eine Geschichte hören. Vorhandene Aufnahmen öffnen den Mini-Player; sonst nutzt die Seite die Vorlesefunktion des Browsers."
+        "Zum Anhören verwendest du die Schaltfläche, die im nächsten Abschnitt beschrieben ist. Das erweiterte Fenster enthält ebenfalls die Audioschalter der Geschichte."
+      ]
+    },
+    {
+      "id": "audio",
+      "shot": "audio",
+      "title": "Eine Geschichte anhören",
+      "caption": "Der Mini-Player während der Wiedergabe einer vorhandenen Aufnahme.",
+      "paras": [
+        "Für die aserbaidschanischen und deutschen Geschichten gibt es vorbereitete Aufnahmen. Auf diesen Seiten ist die Schaltfläche zum Anhören aktiv. Englische, kirgisische und russische Seiten zeigen ebenfalls die Audiobeschriftung und die Schaltfläche; sie bleibt deaktiviert, solange für diese Geschichte keine Aufnahme vorliegt. Eine deaktivierte Schaltfläche startet keine Wiedergabe.",
+        "Wähle die Schaltfläche zum Anhören, um die Aufnahme zu starten. Unten auf der Seite öffnet sich der Mini-Player. Er zeigt den Geschichtentitel, den Fortschritt, Wiedergabe und Pause, Sprünge um 15 Sekunden, Geschwindigkeit, Lautstärke und Schließen. Wähle dieselbe Schaltfläche erneut, um zu pausieren, und noch einmal, um an derselben Stelle fortzufahren. Wähle die Schaltfläche einer anderen Geschichte, um die laufende Aufnahme zu beenden und die neue zu starten. Die gerade gelesene Geschichte wird hervorgehoben.",
+        "Während eine Aufnahme läuft, bleiben die anderen Schaltflächen zum Anhören auf den Geschichtenseiten verfügbar. Eine andere Geschichte übernimmt die Wiedergabe. Schließe den Mini-Player danach mit ×. In der mehrsprachigen Ansicht hat jede Sprachspalte ihre eigene Schaltfläche für die Aufnahme dieser Sprache.",
+        "Die Buchansicht verwendet dieselben Aufnahmen und blättert weiter, während eine Geschichte gelesen wird. Diese Buchschalter sind im Buchabschnitt beschrieben."
+      ]
+    },
+    {
+      "id": "book",
+      "shot": "book",
+      "title": "In der Buchansicht lesen",
+      "caption": "Die Buchansicht mit Inhaltsliste, Sprachschaltflächen und Seitensteuerung.",
+      "paras": [
+        "Wähle die Schaltfläche Buch rechts in der Werkzeugleiste. Das Buch öffnet sich im Vollbild. Auf einem breiten Bildschirm zeigt es zwei Seiten nebeneinander, auf einem kleineren Bildschirm eine Seite. Die Geschichten erscheinen in der aktuellen Sprache und sind alphabetisch sortiert. „Startseite“ führt zurück zur Startseite der Geschichten.",
+        "Mit «, ‹, › und » gelangst du zur ersten, vorherigen, nächsten oder letzten Seite. Beim Überfahren oder Fokussieren erscheint der Name der Schaltfläche. Unten auf jeder Seite steht die Seitenzahl. Die Anzeige unter dem Buch zeigt die aktuelle Seite oder den Seitenbereich und die Gesamtzahl der Seiten. „Inhalt“ öffnet eine Liste der Geschichtentitel mit ihren Seitenzahlen oder Seitenbereichen; wähle einen Titel, um zu dieser Geschichte zu springen.",
+        "Gib einen Suchbegriff in das Suchfeld des Buches ein. Passende Wörter werden im Geschichtentext hervorgehoben. Wähle einen Treffer, um die Seite zu öffnen. Die Sprachschaltflächen AZ, DE, EN, KY und RU stellen das Buch auf diese Sprache um und behalten die alphabetische Reihenfolge bei.",
+        "Jede Geschichte im Buch hat ihre eigene Schaltfläche zum Anhören. Gibt es für die geöffnete Geschichte keine Aufnahme, zeigt das Buch „Für diese Geschichte gibt es keine Aufnahme.“ und die Schaltfläche bleibt deaktiviert. Während eine Aufnahme läuft, zeigt der Mini-Player „Zur aktuellen Geschichte“, und das Buch blättert weiter, wenn die Wiedergabe die nächste Geschichte erreicht. In der Buchansicht kannst du jederzeit die Schaltfläche einer anderen Geschichte wählen; die Wiedergabe wechselt zu dieser Geschichte. Illustrationen im Buch zeigen nur das Bild. Die Moral steht in fetter Kursivschrift."
       ]
     },
     {
       "title": "Sprachversionen vergleichen",
       "shot": "comparison",
-      "caption": "Dieselbe Geschichte in fünf Sprachen mit der Bedienleiste darüber.",
+      "caption": "Dieselbe Geschichte in mehreren Sprachen, mit einer Schaltfläche zum Anhören in jeder Sprachspalte.",
       "paras": [
-        "Öffne über die Weltkugel neben dem Titel die mehrsprachige Ansicht. Verfügbare Übersetzungen derselben Geschichte erscheinen nebeneinander. Mit AZ, DE, EN, KY und RU blendest du Sprachspalten ein oder aus. Lass für eine bessere Lesbarkeit nur die benötigten Sprachen geöffnet.",
-        "Text und Bilder lassen sich getrennt ein- und ausblenden. Text und Bild dürfen nicht gleichzeitig ausgeblendet sein. Beim ersten Öffnen der Vergleichsansicht ist der Text sichtbar, die Illustrationen sind ausgeblendet. Blende sie bei Bedarf über die Bildschaltfläche ein. Später werden die gespeicherte Sprachauswahl und Bildeinstellung wiederhergestellt.",
+        "Öffne über die Weltkugel neben dem Titel („Diese Geschichte in der mehrsprachigen Ansicht öffnen“) die mehrsprachige Ansicht. Verfügbare Übersetzungen derselben Geschichte erscheinen nebeneinander. Mit AZ, DE, EN, KY und RU blendest du Sprachspalten ein oder aus. Mindestens eine Sprache bleibt sichtbar. Die Sprachschaltflächen folgen derselben Reihenfolge wie sonst auf der Website.",
+        "Der Geschichtentext bleibt in jeder Spalte sichtbar. Illustrationen haben eigene Schalter „Bild anzeigen“ und „Bild ausblenden“. Beim ersten Öffnen der mehrsprachigen Ansicht sind die Illustrationen ausgeblendet. Blende sie mit „Bild anzeigen“ ein. Die Ansicht zeigt dann das Bild, angepasst an die Spalte. Jede Spalte lässt sich einzeln scrollen, sodass ein langer Text oder eine Illustration nicht abgeschnitten wird. Moral, Quellenzeilen und Illustrationen stehen in den Spalten auf gleicher Höhe.",
         "< und > führen zur vorherigen und nächsten Geschichte, << und >> zur ersten und letzten. Das Zahlenfeld zeigt die aktuelle Position und die Gesamtzahl. Gib eine gültige Geschichtennummer ein und drücke Enter. Diese Nummer bezeichnet eine Listenposition, keine dauerhafte Kennung der Geschichte.",
-        "Scrolle, um längere Texte in den Spalten zu lesen. Manche Geschichten sind nicht in allen Sprachen verfügbar. Mit × oben rechts oder Esc schließt du den Vergleich und kehrst zur Hauptseite zurück."
+        "Jede Sprachspalte hat ihre eigene Audiobeschriftung und Schaltfläche zum Anhören. Die Schaltfläche ist nur aktiv, wenn diese Sprache eine Aufnahme der Geschichte hat. Manche Geschichten sind nicht in allen Sprachen verfügbar. Mit der Zurück-Schaltfläche des Browsers kehrst du zur vorherigen Seite zurück."
       ]
     },
     {
@@ -80,10 +104,10 @@
       "shot": "languages",
       "caption": "Sprachauswahl und im Browser gespeicherte Leseeinstellungen.",
       "paras": [
-        "Die Website merkt sich einige Einstellungen im aktuellen Browser: Sprache, Ansicht auf Start- und Kategorieseiten, sichtbare Bilder und gegebenenfalls sichtbaren Text. Die Ansichten der Startseite und der Kategorien können getrennt gespeichert werden.",
-        "Der Vergleich speichert die ausgewählten Sprachen und die Sichtbarkeit der Illustrationen. Die Einstellung zum Ausblenden des Textes im Sprachvergleich wird nicht dauerhaft gespeichert. Verlasse dich nicht darauf, dass Suchbegriffe und sämtliche Filter dauerhaft erhalten bleiben.",
+        "Die Website merkt sich einige Einstellungen im aktuellen Browser: Sprache, Ansicht auf Start- und Kategorieseiten und sichtbare Bilder. Die Ansichten der Startseite und der Kategorien können getrennt gespeichert werden. Der Geschichtentext bleibt sichtbar.",
+        "Die mehrsprachige Ansicht speichert die ausgewählten Sprachen und die Sichtbarkeit der Illustrationen. Suchbegriffe und manche Filtereinstellungen werden beim nächsten Besuch möglicherweise nicht wiederhergestellt.",
         "Diese Einstellungen sind keinem Konto zugeordnet und werden nicht automatisch zwischen Geräten synchronisiert. In einem anderen Browser, auf einem anderen Gerät oder in einem privaten Fenster können andere Einstellungen gelten. Das Löschen der Website-Daten kann gespeicherte Einstellungen ebenfalls entfernen.",
-        "Fehlen Bilder, prüfe zuerst den Schalter zum Anzeigen. Beim ersten Besuch sind Bilder sichtbar. Der Browser kann sich jedoch merken, dass du sie später ausgeblendet hast. Wenn die Seite anders aussieht als erwartet, prüfe die Anzeigeeinstellungen und aktiven Filter und lade sie neu."
+        "Fehlen Bilder, prüfe zuerst „Bild anzeigen“. Beim ersten Besuch sind die Illustrationen ausgeblendet. Der Browser kann sich auch eine spätere Wahl merken, sie anzuzeigen oder auszublenden. Wenn die Seite anders aussieht als erwartet, prüfe die Anzeigeeinstellungen und aktiven Filter und lade sie neu."
       ]
     },
     {
@@ -92,8 +116,8 @@
       "caption": "Das geöffnete Hauptmenü auf einem schmalen Bildschirm.",
       "paras": [
         "Auf schmalen Bildschirmen öffnest du das Hauptmenü über die Schaltfläche „Menü öffnen“ mit den drei waagerechten Strichen. Wähle anschließend einen Bereich. Mit „Menü schließen“ schließt du das Menü wieder. Sprache und Suche bleiben im Kopfbereich; die Suche kann nur als Lupensymbol erscheinen.",
-        "Ist das Geschichtenverzeichnis eingeklappt, wähle „Geschichtenmenü öffnen“. Tippe auf einen Titel, um zur Geschichte zu gelangen. Textschalter können auf Smartphones fehlen; die Bildschalter bleiben für die Illustrationen verfügbar.",
-        "Wähle im Vergleich für kleine Bildschirme weniger Sprachen und scrolle durch längere Inhalte. Auch die erweiterte Leseansicht erleichtert das Lesen. Mit der Tastatur erreichst du Links über Tab, öffnest sie mit Enter und schließt Dialoge mit Esc."
+        "Ist das Geschichtenverzeichnis eingeklappt, wähle „Geschichtenmenü öffnen“. Tippe auf einen Titel, um zur Geschichte zu gelangen. Der Geschichtentext bleibt auf dem Smartphone sichtbar. Die Bildschalter bleiben für die Illustrationen verfügbar. Die Schaltfläche Buch öffnet die einseitige Buchansicht.",
+        "Wähle im Vergleich für kleine Bildschirme weniger Sprachen und scrolle durch längere Inhalte. Auch die erweiterte Leseansicht erleichtert das Lesen. Mit der Tastatur erreichst du Links über Tab, öffnest sie mit Enter und schließt Dialoge mit Esc. In der Buchansicht blättern die Pfeiltasten."
       ]
     },
     {
@@ -123,8 +147,8 @@
       "shot": "sitemap",
       "caption": "Die Seitenübersicht enthält Links zu Bereichen und Geschichten sowie ein eigenes Suchfeld.",
       "paras": [
-        "Die „Seitenübersicht“ enthält Links zu den Hauptbereichen, Kategorien und einzelnen Geschichten. Über die Links zu den Bereichen oben springst du zum gewünschten Abschnitt. Das eigene Suchfeld filtert den Inhalt der Übersicht. Ändere oder lösche die Suche, wenn keine Treffer erscheinen.",
-        "Im unteren Bereich stehen die Sprachschaltflächen in einer einzigen Reihe: AZ, DE, EN, KY, RU. Wähle die gewünschte Sprachversion.",
+        "Die „Seitenübersicht“ enthält Links zu den Hauptbereichen, Kategorien und einzelnen Geschichten. Sie verweist auch auf die Buchansicht und auf „Geschichten vergleichen“. Über die Links zu den Bereichen oben springst du zum gewünschten Abschnitt. Das eigene Suchfeld filtert den Inhalt der Übersicht. Ändere oder lösche die Suche, wenn keine Treffer erscheinen.",
+        "Im unteren Bereich stehen die Sprachschaltflächen in einer einzigen Reihe: AZ, DE, EN, KY, RU. Wähle die gewünschte Sprachversion. Das Autorenverzeichnis erreichst du über authors/index.html in der Seitenübersicht. Dort findest du die Seiten der einzelnen Autoren.",
         "„Unsere Mission, Vision und Werte“ erläutert den Zweck der Website und ihre Grundsätze. Wähle einen Wert aus, um die zugehörige Erklärung zu lesen. Du erreichst diese Seite über „Über uns“ oder die Seitenübersicht.",
         "Die rechtlichen Seiten haben unterschiedliche Aufgaben: die Seite „Datenschutzhinweise“ erläutert die Verwendung von Daten, „Nutzungsbedingungen“ die Website-Nutzung, „Cookie-Richtlinie“ die Speicherung im Browser und „Impressum“ die rechtlichen Angaben zur Website. Den vollständigen aktuellen Text findest du jeweils auf der verlinkten Seite."
       ]
@@ -134,10 +158,10 @@
       "shot": "footer",
       "caption": "Die Fußzeile verlinkt Kontakt, Feedback, rechtliche Angaben und Seitenübersicht.",
       "paras": [
-        "Geschichte auswählen: Themenkarte → Kategorie → Geschichtenverzeichnis. Suchen: Seitensuche oder Website-Suche im Kopfbereich. Suchtext löschen: × neben dem Suchfeld. Autorenauswahl zurücksetzen: „Alle Autoren“.",
-        "Lesen: Geschichtentitel → erweiterte Leseansicht. Bild vergrößern: sichtbare Illustration auswählen. Vergleichen: Weltkugel → Sprachen wählen → bei Bedarf Bilder anzeigen. Schließen: × oder Esc.",
+        "Geschichte auswählen: Themenkarte → Kategorie → Geschichtenverzeichnis. Suchen: Seitensuche oder Website-Suche im Kopfbereich. Suchtext löschen: × neben dem Suchfeld. Autorenauswahl zurücksetzen: „Alle Autoren“. Buch öffnen: Schaltfläche Buch in der Werkzeugleiste.",
+        "Lesen: Geschichtentitel → erweiterte Leseansicht. Bild vergrößern: sichtbare Illustration auswählen. Anhören: Schaltfläche unter der Audiobeschriftung. Vergleichen: Weltkugel → Sprachen wählen → bei Bedarf Bilder anzeigen. Aus dem Vergleich zurück: Zurück-Schaltfläche des Browsers. Dialog schließen: × oder Esc.",
         "Sprache wechseln: Sprachschaltfläche im Kopfbereich → AZ / DE / EN / KY / RU. Geschichte teilen: vollständige Adresse einschließlich #-Teil kopieren. Feedback: Formular → Pflichtfelder → Datenschutzbestätigung → absenden.",
-        "Fehlen Inhalte, prüfe Suche, Filter sowie Bild- und Textschalter. Lade die Seite neu. Besteht das Problem weiter, füge deiner Rückmeldung die Seitenadresse und einen Screenshot bei. Kontakt: info@birinci.cloud."
+        "Fehlen Inhalte, prüfe Suche, Filter und Bildschalter. Lade die Seite neu. Besteht das Problem weiter, füge deiner Rückmeldung die Seitenadresse und einen Screenshot bei. Kontakt: info@birinci.cloud."
       ]
     },
     {
@@ -215,12 +239,12 @@
       "title": "Die Hilfe verwenden",
       "caption": "Die Hilfeseite mit der Schaltfläche Hilfe, der Suche, dem Themenfilter und dem Inhaltsverzeichnis.",
       "paras": [
-        "Wähle „Hilfe“ am Ende der Hauptnavigation, um das Benutzerhandbuch in der aktuellen Sprache zu öffnen. Dort erfährst du, wie du Geschichten liest, Illustrationen ansiehst, Sprachversionen vergleichst, Feedback sendest und die Offline-Ausgabe nutzt. Öffne auf einem Smartphone oder schmalen Tablet zuerst das Menü mit den drei Linien und wähle dann „Hilfe“.",
+        "Wähle „Hilfe“ am Ende der Hauptnavigation, um das Benutzerhandbuch in der aktuellen Sprache zu öffnen. Dort erfährst du, wie du Geschichten liest, Illustrationen ansiehst, Aufnahmen hörst, die Buchansicht nutzt, Sprachversionen vergleichst, Feedback sendest und die Offline-Ausgabe nutzt. Öffne auf einem Smartphone oder schmalen Tablet zuerst das Menü mit den drei Linien und wähle dann „Hilfe“.",
         "Gib ein Wort oder eine Formulierung in das Suchfeld ein, um die passende Anleitung zu finden. Über die Auswahlliste kannst du die angezeigten Abschnitte auf eine Kategorie beschränken. Die Kategorien entsprechen den Gruppen im Inhaltsverzeichnis. Suche und Kategoriefilter lassen sich gemeinsam nutzen. Leere das Suchfeld und wähle „Alle Themen“, um wieder das gesamte Handbuch anzuzeigen.",
         "Die Themen im Inhaltsverzeichnis sind nach Kategorien gruppiert. Klicke auf eine Kategorieüberschrift, um die Gruppe auf- oder zuzuklappen. Wähle anschließend ein Thema, um zum entsprechenden Abschnitt zu springen. Der gerade gelesene Abschnitt wird hervorgehoben, und seine Gruppe öffnet sich automatisch. Auf breiten Bildschirmen bleibt das Inhaltsverzeichnis beim Scrollen unter dem Suchfeld sichtbar. Auf schmalen Bildschirmen öffnest du es bei Bedarf. Mit der Abschnittsüberschrift im Hauptbereich kannst du die jeweilige Anleitung ein- oder ausklappen.",
         "Wähle einen Screenshot zum Vergrößern und schließe ihn mit × oder Esc. „Link zum Abschnitt“ führt direkt zur betreffenden Anleitung. Mit den Pfeilen gelangst du zum Anfang oder Ende der Seite. Über die Sprachauswahl öffnest du das Handbuch in einer anderen Sprache; über die Hauptnavigation gelangst du zurück zu den Geschichten."
       ]
     }
   ],
-  "screenshot_dir": "screenshots-20261110"
+  "screenshot_dir": "screenshots-20261220"
 }

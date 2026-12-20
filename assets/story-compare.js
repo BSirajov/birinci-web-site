@@ -221,10 +221,10 @@
   const RECORDED_AUDIO_LANGS = { az: 1, de: 1 };
   const AUDIO_UI = {
     az: { label: "Audio", listen: "Mətni dinlə", stop: "Dayandır" },
-    de: { label: "Audio", listen: "Anhören", stop: "Stoppen" },
-    en: { label: "Audio", listen: "Listen", stop: "Stop" },
-    ru: { label: "Audio", listen: "Слушать", stop: "Стоп" },
-    ky: { label: "Audio", listen: "Текстти угуу", stop: "Токтотуу" },
+    de: { label: "AUDIO", listen: "Anhören", stop: "Stoppen" },
+    en: { label: "AUDIO", listen: "Listen", stop: "Stop" },
+    ru: { label: "АУДИО", listen: "Слушать", stop: "Стоп" },
+    ky: { label: "АУДИО", listen: "Текстти угуу", stop: "Токтотуу" },
   };
 
   const columnHasAudio = (code, story) => {
@@ -546,24 +546,26 @@
       "{title}",
       title || (story && story.stem) || ""
     );
-    const illustW = String(story.imageWidth || 1530);
-    const illustH = String(story.imageHeight || 1200);
+    const cropStem = (story && story.stem) || "";
     const imgSrc = escapeHtml(
       illustrationUrl(code, story && (story.imageStem || story.stem), ctx.assetQuery, story && story.image)
     );
     const imgHtml =
-      '<img class="sc-col__image" src="' +
-      imgSrc +
-      '" srcset="' + escapeHtml(new URL('../../' + code + '/assets/story-previews/' + story.stem + '.webp' + (typeof ctx.assetQuery === 'function' ? ctx.assetQuery() : ctx.assetQuery || ''), window.location.href).href) + ' 960w, ' + imgSrc + ' ' + illustW + 'w" sizes="(max-width: 768px) 90vw, 40vw" alt="' +
+      '<img class="sc-col__image" alt="' +
       escapeHtml(alt) +
-      '" loading="lazy" decoding="async" width="' +
-      illustW +
-      '" height="' +
-      illustH +
-      '" onerror="this.closest(\'figure\').hidden=true" />';
+      '" decoding="async" data-fallback-src="' +
+      imgSrc +
+      '" />';
     let figureHtml = "";
     if (showImage) {
-      figureHtml = '<figure class="sc-col__figure">' + imgHtml + "</figure>";
+      figureHtml =
+        '<figure class="sc-col__figure sc-col__figure--crop" data-crop-lang="' +
+        escapeHtml(code) +
+        '" data-crop-stem="' +
+        escapeHtml(cropStem) +
+        '">' +
+        imgHtml +
+        "</figure>";
     }
     return (
       '<article class="sc-col sc-col--align" data-lang="' +
@@ -584,6 +586,7 @@
       "</h2>" +
       audioHtml +
       "</div>" +
+      '<div class="sc-col__panel-scroll">' +
       '<div class="sc-col__prose">' +
       bodyHtml +
       "</div>" +
@@ -595,6 +598,7 @@
       "</div>" +
       '<div class="sc-col__figure-slot">' +
       figureHtml +
+      "</div>" +
       "</div>" +
       "</article>"
     );
@@ -610,16 +614,379 @@
       .join(". ");
   };
 
+  const CROP_MAP_VERSION = "20261219bookcrop";
+  const cropMaps = {};
+  const cropMapLoads = {};
+  const runtimeCrops = {};
+  let fitGeneration = 0;
+
+  const standardIllustrationUrl = (lang, stem) =>
+    new URL(
+      "../../" + lang + "/wisdom-stories/illustrations/" + encodeURIComponent(stem) + ".webp",
+      window.location.href
+    ).href;
+
+  const loadCropMap = (lang) => {
+    if (cropMaps[lang]) return Promise.resolve(cropMaps[lang]);
+    if (cropMapLoads[lang]) return cropMapLoads[lang];
+    if (typeof fetch !== "function") {
+      cropMaps[lang] = {};
+      return Promise.resolve(cropMaps[lang]);
+    }
+    cropMapLoads[lang] = fetch(
+      new URL("../../" + lang + "/assets/book-crops.json?v=" + CROP_MAP_VERSION, window.location.href).href
+    )
+      .then((response) => (response.ok ? response.json() : {}))
+      .then((data) => {
+        cropMaps[lang] = data && typeof data === "object" ? data : {};
+        return cropMaps[lang];
+      })
+      .catch(() => {
+        cropMaps[lang] = {};
+        return cropMaps[lang];
+      });
+    return cropMapLoads[lang];
+  };
+
+  const detectPanelCrop = (img) => {
+    const none = { left: 0, right: 0, top: 0, bottom: 0 };
+    if (!img.naturalWidth || !img.naturalHeight) return none;
+    const sampleW = Math.min(768, img.naturalWidth);
+    const sampleH = Math.max(1, Math.round((img.naturalHeight * sampleW) / img.naturalWidth));
+    const canvas = document.createElement("canvas");
+    canvas.width = sampleW;
+    canvas.height = sampleH;
+    const ctx = canvas.getContext("2d", { willReadFrequently: true });
+    if (!ctx) return none;
+    try {
+      ctx.drawImage(img, 0, 0, sampleW, sampleH);
+      const pixels = ctx.getImageData(0, 0, sampleW, sampleH).data;
+      const lumAt = (x, y) => {
+        const i = (y * sampleW + x) * 4;
+        return 0.2126 * pixels[i] + 0.7152 * pixels[i + 1] + 0.0722 * pixels[i + 2];
+      };
+      const x0 = Math.floor(sampleW * 0.05);
+      const x1 = Math.ceil(sampleW * 0.95);
+      const rows = [];
+      for (let y = 0; y < sampleH; y++) {
+        let sum = 0;
+        let sum2 = 0;
+        let satSum = 0;
+        let count = 0;
+        for (let x = x0; x < x1; x++) {
+          const i = (y * sampleW + x) * 4;
+          const r = pixels[i];
+          const g = pixels[i + 1];
+          const b = pixels[i + 2];
+          const lum = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+          sum += lum;
+          sum2 += lum * lum;
+          satSum += Math.max(r, g, b) - Math.min(r, g, b);
+          count += 1;
+        }
+        const mean = sum / count;
+        rows.push({
+          sat: satSum / count,
+          var: Math.sqrt(Math.max(0, sum2 / count - mean * mean)),
+        });
+      }
+      const gold = (row) => row.sat >= 48 && row.var <= 16;
+      const topHits = [];
+      const bottomHits = [];
+      for (let y = 4; y < Math.floor(sampleH * 0.28); y++) if (gold(rows[y])) topHits.push(y);
+      for (let y = Math.floor(sampleH * 0.7); y < sampleH - 3; y++) if (gold(rows[y])) bottomHits.push(y);
+      if (!topHits.length || !bottomHits.length) return none;
+      const goldTop = Math.max(...topHits);
+      const goldBottom = Math.min(...bottomHits);
+      if (goldBottom - goldTop < sampleH * 0.4) return none;
+      const bandTop = Math.max(0, goldTop - 2);
+      const bandBottom = Math.min(sampleH, goldBottom + 3);
+      const rowVar = (y) => {
+        let sum = 0;
+        let sum2 = 0;
+        for (let x = 0; x < sampleW; x++) {
+          const lum = lumAt(x, y);
+          sum += lum;
+          sum2 += lum * lum;
+        }
+        const mean = sum / sampleW;
+        return Math.sqrt(Math.max(0, sum2 / sampleW - mean * mean));
+      };
+      let artTop = -1;
+      let artBottom = -1;
+      let artRows = 0;
+      for (let y = bandTop; y < bandBottom; y++) {
+        if (rowVar(y) < 18) continue;
+        if (artTop < 0) artTop = y;
+        artBottom = y;
+        artRows += 1;
+      }
+      const verticalOnly = {
+        left: 0,
+        right: 0,
+        top: goldTop / sampleH,
+        bottom: (sampleH - goldBottom) / sampleH,
+      };
+      if (artTop < 0 || artRows < (bandBottom - bandTop) * 0.35) return verticalOnly;
+      const colVar = (x) => {
+        let sum = 0;
+        let sum2 = 0;
+        let count = 0;
+        for (let y = artTop; y <= artBottom; y++) {
+          const lum = lumAt(x, y);
+          sum += lum;
+          sum2 += lum * lum;
+          count += 1;
+        }
+        const mean = sum / count;
+        return Math.sqrt(Math.max(0, sum2 / count - mean * mean));
+      };
+      let artLeft = -1;
+      let artRight = -1;
+      let artCols = 0;
+      for (let x = 0; x < sampleW; x++) {
+        if (colVar(x) < 18) continue;
+        if (artLeft < 0) artLeft = x;
+        artRight = x;
+        artCols += 1;
+      }
+      if (artLeft < 0 || artCols < sampleW * 0.45) return verticalOnly;
+      return {
+        left: artLeft / sampleW,
+        right: (sampleW - 1 - artRight) / sampleW,
+        top: artTop / sampleH,
+        bottom: (sampleH - 1 - artBottom) / sampleH,
+      };
+    } catch (_) {
+      return none;
+    }
+  };
+
+  const sizeFromCrop = (naturalW, naturalH, crop) => {
+    const visibleW = Math.max(0.2, 1 - crop.left - crop.right);
+    const visibleH = Math.max(0.2, 1 - crop.top - crop.bottom);
+    return {
+      w: Math.max(1, Math.round(naturalW * visibleW)),
+      h: Math.max(1, Math.round(naturalH * visibleH)),
+      cropLeft: crop.left,
+      cropRight: crop.right,
+      cropTop: crop.top,
+      cropBottom: crop.bottom,
+    };
+  };
+
+  const fitCroppedImage = (size, maxWidth) => {
+    if (!size || !size.w || !size.h || maxWidth < 8) return null;
+    const scale = Math.min(maxWidth / size.w, 1);
+    return {
+      width: Math.max(1, Math.floor(size.w * scale)),
+      height: Math.max(1, Math.floor(size.h * scale)),
+    };
+  };
+
+  const slotContentWidth = (slot) => {
+    if (!slot) return 0;
+    const style = getComputedStyle(slot);
+    return Math.max(
+      0,
+      slot.clientWidth - (parseFloat(style.paddingLeft) || 0) - (parseFloat(style.paddingRight) || 0)
+    );
+  };
+
+  const applyCroppedFigure = (figure, size) => {
+    const slot = figure.parentElement;
+    const fitted = fitCroppedImage(size, slotContentWidth(slot));
+    const img = figure.querySelector(".sc-col__image");
+    if (!fitted || !img) return;
+    const left = Number(size.cropLeft) || 0;
+    const right = Number(size.cropRight) || 0;
+    const top = Number(size.cropTop) || 0;
+    const bottom = Number(size.cropBottom) || 0;
+    const visibleW = Math.max(0.2, 1 - left - right);
+    const visibleH = Math.max(0.2, 1 - top - bottom);
+    const fullWidth = fitted.width / visibleW;
+    const fullHeight = fitted.height / visibleH;
+    figure.style.width = fitted.width + "px";
+    figure.style.height = fitted.height + "px";
+    img.style.width = fullWidth + "px";
+    img.style.height = fullHeight + "px";
+    img.style.marginLeft = -fullWidth * left + "px";
+    img.style.marginTop = -fullHeight * top + "px";
+    figure.dataset.cropReady = "1";
+  };
+
+  const cropForFigure = (figure, img) => {
+    const lang = figure.getAttribute("data-crop-lang") || "";
+    const stem = figure.getAttribute("data-crop-stem") || "";
+    const mapped = cropMaps[lang] && cropMaps[lang][stem];
+    if (mapped && mapped.w && mapped.h) {
+      return sizeFromCrop(Number(mapped.w), Number(mapped.h), {
+        left: Number(mapped.left) || 0,
+        right: Number(mapped.right) || 0,
+        top: Number(mapped.top) || 0,
+        bottom: Number(mapped.bottom) || 0,
+      });
+    }
+    const cached = runtimeCrops[lang] && runtimeCrops[lang][stem];
+    if (cached) return cached;
+    if (!img || !img.complete || !img.naturalWidth) return null;
+    const detected = detectPanelCrop(img);
+    const size = sizeFromCrop(img.naturalWidth, img.naturalHeight, detected);
+    if (!runtimeCrops[lang]) runtimeCrops[lang] = {};
+    runtimeCrops[lang][stem] = size;
+    return size;
+  };
+
+  const prepareFigureImage = (figure) => {
+    const img = figure.querySelector(".sc-col__image");
+    if (!img) return;
+    const lang = figure.getAttribute("data-crop-lang") || "";
+    const stem = figure.getAttribute("data-crop-stem") || "";
+    const mapped = cropMaps[lang] && cropMaps[lang][stem];
+    const nextSrc = mapped && mapped.w ? standardIllustrationUrl(lang, stem) : img.getAttribute("data-fallback-src");
+    if (nextSrc && img.getAttribute("src") !== nextSrc) {
+      img.addEventListener(
+        "error",
+        () => {
+          const fallback = img.getAttribute("data-fallback-src");
+          if (fallback && img.getAttribute("src") !== fallback) {
+            img.setAttribute("src", fallback);
+            return;
+          }
+          figure.hidden = true;
+        },
+        { once: true }
+      );
+      img.setAttribute("src", nextSrc);
+    }
+  };
+
+  const syncPanelViewport = () => {
+    const scroll = document.getElementById("sc-scroll");
+    if (!scroll) return;
+    document.documentElement.style.setProperty("--sc-panel-max", scroll.clientHeight + "px");
+  };
+
+  const panelColumnCount = () => {
+    const grid = document.getElementById("sc-grid");
+    if (!grid) return 1;
+    const tracks = getComputedStyle(grid).gridTemplateColumns;
+    if (!tracks || tracks === "none") return 1;
+    return tracks.split(" ").filter(Boolean).length;
+  };
+
+  const clearPanelAlignment = (cols) => {
+    cols.forEach((col) => {
+      const titleRow = col.querySelector(".sc-col__title-row");
+      const prose = col.querySelector(".sc-col__prose");
+      const moral = col.querySelector(".sc-col__moral-slot");
+      const source = col.querySelector(".sc-col__source-slot");
+      if (titleRow) titleRow.style.minHeight = "";
+      if (prose) prose.style.minHeight = "";
+      if (moral) moral.style.minHeight = "";
+      if (source) source.style.minHeight = "";
+    });
+  };
+
+  const alignStoryPanels = () => {
+    if (typeof document === "undefined") return;
+    const cols = Array.prototype.slice.call(document.querySelectorAll(".sc-col--align"));
+    clearPanelAlignment(cols);
+    if (cols.length < 2 || panelColumnCount() < 2) return;
+    const rows = cols.map((col) => ({
+      titleRow: col.querySelector(".sc-col__title-row"),
+      prose: col.querySelector(".sc-col__prose"),
+      moral: col.querySelector(".sc-col__moral-slot"),
+      source: col.querySelector(".sc-col__source-slot"),
+    }));
+    const maxTitle = Math.max.apply(
+      null,
+      rows.map((row) => (row.titleRow ? row.titleRow.getBoundingClientRect().height : 0))
+    );
+    rows.forEach((row) => {
+      if (row.titleRow && maxTitle > 0) row.titleRow.style.minHeight = Math.ceil(maxTitle) + "px";
+    });
+    const maxProse = Math.max.apply(
+      null,
+      rows.map((row) => (row.prose ? row.prose.getBoundingClientRect().height : 0))
+    );
+    rows.forEach((row) => {
+      if (row.prose && maxProse > 0) row.prose.style.minHeight = Math.ceil(maxProse) + "px";
+    });
+    const maxMoral = Math.max.apply(
+      null,
+      rows.map((row) => (row.moral ? row.moral.getBoundingClientRect().height : 0))
+    );
+    rows.forEach((row) => {
+      if (row.moral && maxMoral > 0) row.moral.style.minHeight = Math.ceil(maxMoral) + "px";
+    });
+    const maxSource = Math.max.apply(
+      null,
+      rows.map((row) => (row.source ? row.source.getBoundingClientRect().height : 0))
+    );
+    rows.forEach((row) => {
+      if (row.source && maxSource > 0) row.source.style.minHeight = Math.ceil(maxSource) + "px";
+    });
+  };
+
+  const fitStoryFigures = async () => {
+    const generation = ++fitGeneration;
+    syncPanelViewport();
+    alignStoryPanels();
+    const figures = Array.prototype.slice.call(document.querySelectorAll(".sc-col__figure--crop"));
+    const langs = [];
+    figures.forEach((figure) => {
+      const lang = figure.getAttribute("data-crop-lang");
+      if (lang && langs.indexOf(lang) < 0) langs.push(lang);
+    });
+    await Promise.all(langs.map((lang) => loadCropMap(lang)));
+    if (generation !== fitGeneration) return;
+    figures.forEach((figure) => {
+      if (!figure.isConnected) return;
+      prepareFigureImage(figure);
+      const img = figure.querySelector(".sc-col__image");
+      const size = cropForFigure(figure, img);
+      if (size) applyCroppedFigure(figure, size);
+      if (!img || img.dataset.cropBound === "1") return;
+      img.dataset.cropBound = "1";
+      const refit = () => {
+        if (!figure.isConnected) return;
+        const next = cropForFigure(figure, img);
+        if (next) applyCroppedFigure(figure, next);
+      };
+      img.addEventListener("load", refit);
+      if (img.complete) refit();
+    });
+    alignStoryPanels();
+  };
+
+  if (typeof document !== "undefined" && document.fonts) {
+    if (document.fonts.ready) {
+      document.fonts.ready.then(() => alignStoryPanels()).catch(() => {});
+    }
+    if (typeof document.fonts.addEventListener === "function") {
+      document.fonts.addEventListener("loadingdone", () => alignStoryPanels());
+    }
+  }
+
+  if (typeof fetch === "function") {
+    ["az", "de", "en", "ky", "ru"].forEach((lang) => {
+      loadCropMap(lang);
+    });
+  }
+
   window.__birinciBootCompareWindow({
     scriptName: "story-compare.js",
     languages: ["az", "de", "en", "ky", "ru"],
     showContentViews: true,
+    showTextToggle: false,
     pagerLabelKey: "stories_nav",
     pagerLabelFallback: "Stories",
     loadLang: loadCatalog,
     findItem: findStory,
     flattenStems,
     renderColumn,
+    afterRender: fitStoryFigures,
     columnSpeakText,
     audioUrl,
     logLoadFailure: (info) => {

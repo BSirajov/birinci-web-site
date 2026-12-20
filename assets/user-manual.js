@@ -98,7 +98,7 @@
   let printState;
   window.addEventListener('beforeprint', () => { printState = sections.map(s => s.querySelector('details').open); sections.forEach(s => { s.querySelector('details').open = true; }); });
   window.addEventListener('afterprint', () => { if (printState) sections.forEach((s,i) => { s.querySelector('details').open = printState[i]; }); });
-  document.querySelectorAll('.lang-switcher__option').forEach(a => a.addEventListener('click', () => { const url = new URL(a.href); url.hash = location.hash; if (topic.value !== 'all') url.searchParams.set('topic',topic.value); a.href = url.href; a.setAttribute('data-lang-target',url.href); }));
+  document.querySelectorAll('.lang-switcher__option').forEach(a => a.addEventListener('click', () => { const url = new URL(a.href); url.hash = location.hash; if (topic.value !== 'all') url.searchParams.set('topic', topic.value); a.href = url.href; }));
   $('.controls').hidden = false;
   const toolbar = $('.manual-tools');
   const measureToolbar = () => document.documentElement.style.setProperty('--manual-tools-h', `${Math.ceil(toolbar.getBoundingClientRect().height)}px`);
