@@ -126,8 +126,8 @@ LANG_TITLES = {
     "ky": "Кыргызча",
     "de": "Deutsch",
 }
-VERSION = "20261220swipe2"
-BOOK_JS_VERSION = "20261220swipe2"
+VERSION = "20261221narrow6"
+BOOK_JS_VERSION = "20261221narrow6"
 FONT_VERSION = "20261220radius1"
 SITE_CSS_VERSION = "20261220radius1"
 SITE_JS_VERSION = "20261220radius1"
@@ -159,6 +159,19 @@ def site_chrome(lang: str) -> tuple[str, str]:
     i18n = re.search(r'src="\.\./assets/i18n\.js\?v=([^"]+)"', source)
     i18n_version = i18n.group(1) if i18n else "20261219audiolabel"
     return chrome, i18n_version
+
+
+def contents_toggle(label: str) -> str:
+    return (
+        '<button type="button" class="book-bar__contents" id="book-contents-toggle"'
+        f' aria-expanded="false" aria-controls="book-contents" aria-label="{label}" title="{label}">'
+        '<svg class="book-bar__contents-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">'
+        '<path d="M9 7h11M9 12h11M9 17h11"/>'
+        '<path d="M5 7h.01M5 12h.01M5 17h.01"/>'
+        "</svg>"
+        f'<span class="book-bar__contents-label">{label}</span>'
+        "</button>"
+    )
 
 
 def page_html(lang: str) -> str:
@@ -204,10 +217,6 @@ def page_html(lang: str) -> str:
     <div class="book-bar">
       <div class="book-bar__tools">
         <h1 class="visually-hidden">{copy["heading"]}</h1>
-        <button type="button" class="book-bar__contents" id="book-contents-toggle" aria-expanded="false" aria-controls="book-contents">
-          <span class="book-bar__contents-icon" aria-hidden="true"></span>
-          <span class="book-bar__contents-label">{copy["contents"]}</span>
-        </button>
         <label class="book-bar__search">
           <span class="visually-hidden" id="book-search-label">{copy["search"]}</span>
           <input id="book-search" type="search" autocomplete="off" spellcheck="false" placeholder="{copy["searchPlaceholder"]}" />
@@ -273,6 +282,7 @@ def page_html(lang: str) -> str:
   </aside>
 
   <nav class="book-nav" aria-label="Book pages">
+    {contents_toggle(copy["contents"])}
     <button type="button" id="book-first" aria-label="First"><span class="book-nav__glyph" aria-hidden="true">«</span></button>
     <button type="button" id="book-prev" aria-label="Previous"><span class="book-nav__glyph" aria-hidden="true">‹</span></button>
     <p class="book-nav__count" id="book-count"></p>
