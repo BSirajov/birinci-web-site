@@ -126,8 +126,8 @@ LANG_TITLES = {
     "ky": "Кыргызча",
     "de": "Deutsch",
 }
-VERSION = "20261220swipe1"
-BOOK_JS_VERSION = "20261220swipe1"
+VERSION = "20261220swipe2"
+BOOK_JS_VERSION = "20261220swipe2"
 FONT_VERSION = "20261220radius1"
 SITE_CSS_VERSION = "20261220radius1"
 SITE_JS_VERSION = "20261220radius1"
@@ -144,6 +144,8 @@ def site_chrome(lang: str) -> tuple[str, str]:
     chrome = source[start:end].strip()
     chrome = chrome.replace('href="#main"', 'href="#book-stage"', 1)
     chrome = chrome.replace("/categories/aile-ve-terbiye.html", "/stories/book.html")
+    chrome = chrome.replace('href="aile-ve-terbiye.html"', 'href="book.html"')
+    chrome = chrome.replace('data-lang-target="aile-ve-terbiye.html"', 'data-lang-target="book.html"')
     chrome = chrome.replace(
         '<a class="brand" href="../../index.html">',
         '<a class="brand" href="../index.html">',

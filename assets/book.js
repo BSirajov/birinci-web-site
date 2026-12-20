@@ -418,8 +418,19 @@
     `;
   };
 
-  const imageSrc = (story) =>
-    `../wisdom-stories/illustrations/${encodeURIComponent(story.stem)}.webp`;
+  const imageSrc = (story) => {
+    const image = String((story && story.image) || "").trim().replace(/\\/g, "/");
+    if (image) {
+      return "../" + image.split("/").map((part) => {
+        try {
+          return encodeURIComponent(decodeURIComponent(part));
+        } catch (_) {
+          return encodeURIComponent(part);
+        }
+      }).join("/");
+    }
+    return `../wisdom-stories/illustrations/${encodeURIComponent(story.stem)}.webp`;
+  };
 
   const splitWords = (text) => String(text || "").trim().split(/\s+/).filter(Boolean);
 
