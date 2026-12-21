@@ -251,10 +251,13 @@
 
   const ui = () => UI[state.lang] || UI.az;
   const NARROW_BOOK_QUERY = "(max-width: 1400px)";
+  const LANDSCAPE_SPREAD_QUERY = "(orientation: landscape) and (min-width: 1024px)";
   const narrowBook = () => window.matchMedia(NARROW_BOOK_QUERY).matches;
+  const landscapeSpread = () => window.matchMedia(LANDSCAPE_SPREAD_QUERY).matches;
   const syncSpreadClass = () => {
     const stage = document.getElementById("book-stage");
-    const spread = !narrowBook() && !!(stage && stage.clientWidth >= 740);
+    const roomForSpread = !!(stage && stage.clientWidth >= 740);
+    const spread = roomForSpread && (!narrowBook() || landscapeSpread());
     document.body.classList.toggle("book-spread", spread);
     return spread;
   };
@@ -2124,6 +2127,9 @@
       placeContents();
       if (!contentsDrawerMode()) setContentsDrawer(false);
       placeResults();
+      relayout();
+    });
+    window.matchMedia(LANDSCAPE_SPREAD_QUERY).addEventListener("change", () => {
       relayout();
     });
     if (document.fonts) {

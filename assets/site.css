@@ -3520,6 +3520,118 @@ body.has-page-toolbar.page-category .category-layout > .category-hero {
     min-height: 1.85rem;
   }
 }
+
+/* iPad and wider: the story control panel stays on one row.
+   Two-row and phone packing start only below 768px. */
+@media (min-width: 768px) {
+  :is(.page-home, .page-category) .page-toolbar > .tools-bar.tools-bar--inventions {
+    flex-wrap: nowrap;
+    align-items: center;
+  }
+  :is(.page-home, .page-category) .page-toolbar .tools-bar.tools-bar--inventions > .tools-bar__search-row,
+  :is(.page-home, .page-category) .page-toolbar .tools-bar.tools-bar--inventions > .tools-bar__control-row {
+    flex-wrap: nowrap;
+    min-width: 0;
+    overflow: visible;
+  }
+  :is(.page-home, .page-category) .tools-bar.tools-bar--inventions > .tools-bar__book-sep {
+    margin-left: auto;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1180px) {
+  :is(.page-home, .page-category) .page-toolbar > .tools-bar.tools-bar--inventions {
+    --tools-bar-pill-height: 2.75rem;
+    justify-content: flex-start;
+    gap: 0.22rem;
+    padding: 0.38rem 0.4rem;
+  }
+  :is(.page-home, .page-category) .tools-bar.tools-bar--inventions > .tools-bar__search-row {
+    flex: 1 1 auto;
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 0.22rem;
+    width: auto;
+    max-width: none;
+  }
+  :is(.page-home, .page-category) .tools-bar.tools-bar--inventions > .tools-bar__control-row {
+    flex: 0 0 auto;
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 0.18rem;
+    width: auto;
+  }
+  :is(.page-home, .page-category) .tools-bar.tools-bar--inventions > .tools-bar__search-row > .tools-bar__search,
+  :is(.page-home, .page-category) .tools-bar.tools-bar--inventions > .tools-bar__search-row > .tools-bar__field--filter,
+  :is(.page-home, .page-category) .tools-bar.tools-bar--inventions > .tools-bar__search-row > [data-story-author-filter] {
+    flex: 1 1 0;
+    width: auto;
+    min-width: 0;
+    max-width: none;
+  }
+  :is(
+      html[data-home-view="cards"] :is(.page-home, .page-category),
+      :is(.page-home, .page-category).category-view-cards
+    )
+    .tools-bar.tools-bar--inventions
+    > .tools-bar__search-row
+    > .tools-bar__search,
+  :is(
+      html[data-home-view="cards"] :is(.page-home, .page-category),
+      :is(.page-home, .page-category).category-view-cards
+    )
+    .tools-bar.tools-bar--inventions
+    > .tools-bar__search-row
+    > .tools-bar__field--filter,
+  :is(
+      html[data-home-view="cards"] :is(.page-home, .page-category),
+      :is(.page-home, .page-category).category-view-cards
+    )
+    .tools-bar.tools-bar--inventions
+    > .tools-bar__search-row
+    > [data-story-author-filter] {
+    flex: 1 1 0;
+    width: auto;
+    min-width: 0;
+    max-width: none;
+  }
+  :is(.page-home, .page-category) .tools-bar.tools-bar--inventions .tools-bar__search input,
+  :is(.page-home, .page-category) .tools-bar.tools-bar--inventions .tools-bar__field--filter .sel-wrap,
+  :is(.page-home, .page-category) .tools-bar.tools-bar--inventions .tools-bar__field--filter .sel-wrap select,
+  :is(.page-home, .page-category) .tools-bar.tools-bar--inventions .tools-bar__field--filter .kt-multi-filter,
+  :is(.page-home, .page-category) .tools-bar.tools-bar--inventions .tools-bar__field--filter .kt-multi-filter__trigger,
+  :is(.page-home, .page-category) .tools-bar.tools-bar--inventions .tools-bar__views {
+    height: 2.75rem;
+    min-height: 2.75rem;
+    max-height: 2.75rem;
+  }
+  :is(.page-home, .page-category) .tools-bar.tools-bar--inventions .tools-bar__view-btn,
+  :is(.page-home, .page-category) .tools-bar.tools-bar--inventions .tools-bar__view-btn--icon,
+  :is(.page-home, .page-category) .tools-bar.tools-bar--inventions .tools-bar__control-row .tools-bar__view-btn,
+  :is(.page-home, .page-category) .tools-bar.tools-bar--inventions .tools-bar__control-row .tools-bar__view-btn--icon {
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    height: 100%;
+    padding-inline: 0.35rem;
+  }
+  :is(.page-home, .page-category) .tools-bar.tools-bar--inventions .tools-bar__book,
+  :is(.page-home, .page-category) .tools-bar.tools-bar--inventions .tools-bar__multilingual,
+  :is(.page-home, .page-category) .tools-bar.tools-bar--dense.tools-bar--inventions .tools-bar__book,
+  :is(.page-home, .page-category) .tools-bar.tools-bar--dense.tools-bar--inventions .tools-bar__multilingual {
+    width: 2.75rem;
+    height: 2.75rem;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+  }
+  :is(.page-home, .page-category) .tools-bar.tools-bar--inventions .tools-bar__field--filter .sel-wrap select,
+  :is(.page-home, .page-category) .tools-bar.tools-bar--inventions .tools-bar__field--filter .kt-multi-filter__trigger {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
 .story.story--text-hidden .story__text {
   display: none;
 }
