@@ -409,7 +409,9 @@
     "holding-a-grudge": "holding-a-grudge",
     "living-alone": "living-alone",
     "most-important-part-of-chair": "most-important-part-of-chair",
-    "red-scarves": "red-scarves"
+    "red-scarves": "red-scarves",
+    "pencil-and-eraser": "pencil-and-eraser",
+    "knowing-your-own-worth": "knowing-your-own-worth"
   },
   "sources": {
     "az": {
@@ -679,7 +681,9 @@
       "holding-a-grudge": "az/wisdom-stories/holding-a-grudge.docx",
       "living-alone": "az/wisdom-stories/living-alone.docx",
       "most-important-part-of-chair": "az/wisdom-stories/most-important-part-of-chair.docx",
-      "red-scarves": "az/wisdom-stories/red-scarves.docx"
+      "red-scarves": "az/wisdom-stories/red-scarves.docx",
+      "pencil-and-eraser": "az/wisdom-stories/pencil-and-eraser.docx",
+      "knowing-your-own-worth": "az/wisdom-stories/knowing-your-own-worth.docx"
     },
     "en": {
       "before-you-marry": "en/wisdom-stories/before-you-marry.docx",
@@ -943,7 +947,9 @@
       "holding-a-grudge": "en/wisdom-stories/holding-a-grudge.docx",
       "living-alone": "en/wisdom-stories/living-alone.docx",
       "most-important-part-of-chair": "en/wisdom-stories/most-important-part-of-chair.docx",
-      "red-scarves": "en/wisdom-stories/red-scarves.docx"
+      "red-scarves": "en/wisdom-stories/red-scarves.docx",
+      "pencil-and-eraser": "en/wisdom-stories/pencil-and-eraser.docx",
+      "knowing-your-own-worth": "en/wisdom-stories/knowing-your-own-worth.docx"
     },
     "ru": {
       "before-you-marry": "ru/wisdom-stories/before-you-marry.docx",
@@ -1207,7 +1213,9 @@
       "holding-a-grudge": "ru/wisdom-stories/holding-a-grudge.docx",
       "living-alone": "ru/wisdom-stories/living-alone.docx",
       "most-important-part-of-chair": "ru/wisdom-stories/most-important-part-of-chair.docx",
-      "red-scarves": "ru/wisdom-stories/red-scarves.docx"
+      "red-scarves": "ru/wisdom-stories/red-scarves.docx",
+      "pencil-and-eraser": "ru/wisdom-stories/pencil-and-eraser.docx",
+      "knowing-your-own-worth": "ru/wisdom-stories/knowing-your-own-worth.docx"
     },
     "de": {
       "before-you-marry": "de/wisdom-stories/before-you-marry.docx",
@@ -1476,7 +1484,9 @@
       "holding-a-grudge": "de/wisdom-stories/holding-a-grudge.docx",
       "living-alone": "de/wisdom-stories/living-alone.docx",
       "most-important-part-of-chair": "de/wisdom-stories/most-important-part-of-chair.docx",
-      "red-scarves": "de/wisdom-stories/red-scarves.docx"
+      "red-scarves": "de/wisdom-stories/red-scarves.docx",
+      "pencil-and-eraser": "de/wisdom-stories/pencil-and-eraser.docx",
+      "knowing-your-own-worth": "de/wisdom-stories/knowing-your-own-worth.docx"
     },
     "ky": {
       "before-you-marry": "ky/wisdom-stories/before-you-marry.docx",
@@ -1740,7 +1750,9 @@
       "holding-a-grudge": "ky/wisdom-stories/holding-a-grudge.docx",
       "living-alone": "ky/wisdom-stories/living-alone.docx",
       "most-important-part-of-chair": "ky/wisdom-stories/most-important-part-of-chair.docx",
-      "red-scarves": "ky/wisdom-stories/red-scarves.docx"
+      "red-scarves": "ky/wisdom-stories/red-scarves.docx",
+      "pencil-and-eraser": "ky/wisdom-stories/pencil-and-eraser.docx",
+      "knowing-your-own-worth": "ky/wisdom-stories/knowing-your-own-worth.docx"
     }
   }
 }

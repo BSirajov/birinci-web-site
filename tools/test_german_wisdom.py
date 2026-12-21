@@ -22,8 +22,8 @@ from story_source_policy import is_german_editorial_review
 from unpublished_stories import UNPUBLISHED_STEMS
 from publish_policy import SEPARATELY_PUBLISHED_URLS
 
-EXPECTED_AZ = 268
-EXPECTED_DE = 263
+EXPECTED_AZ = 270
+EXPECTED_DE = 265
 # Etibar verse published in AZ but omitted from the German site.
 ETIBAR_POETRY_STEMS = {
     "time-has-passed",

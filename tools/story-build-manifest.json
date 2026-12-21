@@ -500,7 +500,7 @@
         "title": "Dostluq və insan münasibətləri",
         "slug": "dostluq-ve-insan-munasibetleri",
         "blurb": "Dost seçimi, mərhəmət və insanlara münasibət.",
-        "count": 32,
+        "count": 33,
         "stories": [
           {
             "stem": "friendship-of-horses",
@@ -702,6 +702,13 @@
             "title": "Yol yormursa, yoldaşındandır",
             "hasImage": true,
             "source": "az/wisdom-stories/sharing-the-burden.docx"
+          },
+          {
+            "stem": "pencil-and-eraser",
+            "title": "Qələm və pozan",
+            "hasImage": true,
+            "source": "az/wisdom-stories/pencil-and-eraser.docx",
+            "fullFrame": true
           }
         ]
       },
@@ -1073,7 +1080,7 @@
         "title": "Hikmət və həyat dərsləri",
         "slug": "hikmet-ve-heyat-dersleri",
         "blurb": "Həyatın mənası, seçimlər və düşüncə tərzi.",
-        "count": 47,
+        "count": 48,
         "stories": [
           {
             "stem": "different-door",
@@ -1360,6 +1367,13 @@
             "title": "Stulun ən vacib hissəsi",
             "hasImage": true,
             "source": "az/wisdom-stories/most-important-part-of-chair.docx",
+            "fullFrame": true
+          },
+          {
+            "stem": "knowing-your-own-worth",
+            "title": "Öz dəyərini bil",
+            "hasImage": true,
+            "source": "az/wisdom-stories/knowing-your-own-worth.docx",
             "fullFrame": true
           }
         ]
@@ -2195,7 +2209,7 @@
         "title": "Friendship and human relations",
         "slug": "dostluq-ve-insan-munasibetleri",
         "blurb": "Choosing friends, compassion, and how we treat people.",
-        "count": 31,
+        "count": 32,
         "stories": [
           {
             "stem": "compliment",
@@ -2394,6 +2408,13 @@
             "title": "Your friends",
             "hasImage": true,
             "source": "en/wisdom-stories/your-friends.docx"
+          },
+          {
+            "stem": "pencil-and-eraser",
+            "title": "The Pencil and the Eraser",
+            "hasImage": true,
+            "source": "en/wisdom-stories/pencil-and-eraser.docx",
+            "fullFrame": true
           }
         ]
       },
@@ -2790,7 +2811,7 @@
         "title": "Wisdom and life lessons",
         "slug": "hikmet-ve-heyat-dersleri",
         "blurb": "Meaning, choices, and ways of thinking.",
-        "count": 44,
+        "count": 45,
         "stories": [
           {
             "stem": "human-being-emerged",
@@ -3067,6 +3088,13 @@
             "title": "The Most Important Part of a Chair",
             "hasImage": true,
             "source": "en/wisdom-stories/most-important-part-of-chair.docx",
+            "fullFrame": true
+          },
+          {
+            "stem": "knowing-your-own-worth",
+            "title": "Knowing Your Own Worth",
+            "hasImage": true,
+            "source": "en/wisdom-stories/knowing-your-own-worth.docx",
             "fullFrame": true
           }
         ]
@@ -3933,7 +3961,7 @@
         "title": "Дружба и человеческие отношения",
         "slug": "dostluq-ve-insan-munasibetleri",
         "blurb": "Выбор друзей, милосердие и отношение к людям.",
-        "count": 31,
+        "count": 32,
         "stories": [
           {
             "stem": "respecting-boundaries",
@@ -4138,6 +4166,13 @@
             "source": "ru/wisdom-stories/humanity.docx",
             "imageAlt": "Иллюстрация: Испытание человечности",
             "imageOpenLabel": "Увеличить Испытание человечности"
+          },
+          {
+            "stem": "pencil-and-eraser",
+            "title": "Карандаш и ластик",
+            "hasImage": true,
+            "source": "ru/wisdom-stories/pencil-and-eraser.docx",
+            "fullFrame": true
           }
         ]
       },
@@ -4511,7 +4546,7 @@
         "title": "Мудрость и уроки жизни",
         "slug": "hikmet-ve-heyat-dersleri",
         "blurb": "Смысл жизни, выборы и образ мышления.",
-        "count": 44,
+        "count": 45,
         "stories": [
           {
             "stem": "its-pointless",
@@ -4790,6 +4825,13 @@
             "title": "Самая важная деталь стула",
             "hasImage": true,
             "source": "ru/wisdom-stories/most-important-part-of-chair.docx",
+            "fullFrame": true
+          },
+          {
+            "stem": "knowing-your-own-worth",
+            "title": "Знай себе цену",
+            "hasImage": true,
+            "source": "ru/wisdom-stories/knowing-your-own-worth.docx",
             "fullFrame": true
           }
         ]
@@ -5632,7 +5674,7 @@
         "title": "Достук жана адамдык мамилелер",
         "slug": "dostluq-ve-insan-munasibetleri",
         "blurb": "Дос тандоо, мээрим жана адамдарга мамиле.",
-        "count": 31,
+        "count": 32,
         "stories": [
           {
             "stem": "humanity",
@@ -5837,6 +5879,13 @@
             "title": "Эшиктин коңгуроосу...",
             "hasImage": true,
             "source": "ky/wisdom-stories/doorbell.docx"
+          },
+          {
+            "stem": "pencil-and-eraser",
+            "title": "Карандаш менен өчүргүч",
+            "hasImage": true,
+            "source": "ky/wisdom-stories/pencil-and-eraser.docx",
+            "fullFrame": true
           }
         ]
       },
@@ -6210,7 +6259,7 @@
         "title": "Акылмандык жана өмүр сабактары",
         "slug": "hikmet-ve-heyat-dersleri",
         "blurb": "Өмүрдүн мааниси, тандоолор жана ой жүгүртүү.",
-        "count": 44,
+        "count": 45,
         "stories": [
           {
             "stem": "another-day",
@@ -6490,6 +6539,13 @@
             "title": "Отургучтун эң маанилүү бөлүгү",
             "hasImage": true,
             "source": "ky/wisdom-stories/most-important-part-of-chair.docx",
+            "fullFrame": true
+          },
+          {
+            "stem": "knowing-your-own-worth",
+            "title": "Өз кадырыңды бил",
+            "hasImage": true,
+            "source": "ky/wisdom-stories/knowing-your-own-worth.docx",
             "fullFrame": true
           }
         ]
@@ -7711,7 +7767,7 @@
         "slug": "dostluq-ve-insan-munasibetleri",
         "title": "Freundschaft und menschliche Beziehungen",
         "blurb": "Die Wahl von Freunden, Mitgefühl und der Umgang miteinander.",
-        "count": 31,
+        "count": 32,
         "stories": [
           {
             "stem": "friendship-of-horses",
@@ -8058,6 +8114,18 @@
             "hasImage": true,
             "href": "categories/dostluq-ve-insan-munasibetleri.html#sharing-the-burden",
             "source": "de/wisdom-stories/sharing-the-burden.docx"
+          },
+          {
+            "stem": "pencil-and-eraser",
+            "title": "Der Bleistift und der Radiergummi",
+            "hasImage": true,
+            "source": "de/wisdom-stories/pencil-and-eraser.docx",
+            "fullFrame": true,
+            "path": "de/wisdom-stories/pencil-and-eraser.docx",
+            "imageStem": "pencil-and-eraser",
+            "authorKey": "",
+            "image": "wisdom-stories/illustrations/pencil-and-eraser.webp",
+            "href": "categories/dostluq-ve-insan-munasibetleri.html#pencil-and-eraser"
           }
         ]
       },
@@ -8713,7 +8781,7 @@
         "slug": "hikmet-ve-heyat-dersleri",
         "title": "Weisheit und Lebenslehren",
         "blurb": "Sinn, Entscheidungen und Denkweisen.",
-        "count": 44,
+        "count": 45,
         "stories": [
           {
             "stem": "different-door",
@@ -9199,6 +9267,18 @@
             "authorKey": "",
             "image": "wisdom-stories/illustrations/most-important-part-of-chair.webp",
             "href": "categories/hikmet-ve-heyat-dersleri.html#most-important-part-of-chair"
+          },
+          {
+            "stem": "knowing-your-own-worth",
+            "title": "Kenne deinen eigenen Wert",
+            "hasImage": true,
+            "source": "de/wisdom-stories/knowing-your-own-worth.docx",
+            "fullFrame": true,
+            "path": "de/wisdom-stories/knowing-your-own-worth.docx",
+            "imageStem": "knowing-your-own-worth",
+            "authorKey": "",
+            "image": "wisdom-stories/illustrations/knowing-your-own-worth.webp",
+            "href": "categories/hikmet-ve-heyat-dersleri.html#knowing-your-own-worth"
           }
         ]
       },
