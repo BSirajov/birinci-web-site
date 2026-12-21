@@ -25,6 +25,8 @@ LANGS = {
         "showImage": "Şəkli göstər",
         "hideImage": "Şəkli gizlət",
         "multilingual": "Çoxdilli görünüş",
+        "fullscreen": "Tam ekran",
+        "exitFullscreen": "Tam ekrandan çıx",
         "crumbHome": "Ana səhifə",
         "crumbStories": "İbrətamiz hekayələr",
         "crumbLabel": "Səhifə yolu",
@@ -47,6 +49,8 @@ LANGS = {
         "showImage": "Show image",
         "hideImage": "Hide image",
         "multilingual": "Multilingual View",
+        "fullscreen": "Full screen",
+        "exitFullscreen": "Exit full screen",
         "crumbHome": "Home",
         "crumbStories": "Wisdom stories",
         "crumbLabel": "Breadcrumb",
@@ -69,6 +73,8 @@ LANGS = {
         "showImage": "Bild anzeigen",
         "hideImage": "Bild ausblenden",
         "multilingual": "Mehrsprachige Ansicht",
+        "fullscreen": "Vollbild",
+        "exitFullscreen": "Vollbild beenden",
         "crumbHome": "Startseite",
         "crumbStories": "Weisheitsgeschichten",
         "crumbLabel": "Brotkrumennavigation",
@@ -91,6 +97,8 @@ LANGS = {
         "showImage": "Показать изображение",
         "hideImage": "Скрыть изображение",
         "multilingual": "Многоязычный вид",
+        "fullscreen": "Полный экран",
+        "exitFullscreen": "Выйти из полного экрана",
         "crumbHome": "Главная",
         "crumbStories": "Нравоучительные рассказы",
         "crumbLabel": "Breadcrumb",
@@ -113,6 +121,8 @@ LANGS = {
         "showImage": "Сүрөттү көрсөтүү",
         "hideImage": "Сүрөттү жашыруу",
         "multilingual": "Көп тилдүү көрүнүш",
+        "fullscreen": "Толук экран",
+        "exitFullscreen": "Толук экрандан чыгуу",
         "crumbHome": "Башкы бет",
         "crumbStories": "Үлгүлүү аңгемелер",
         "crumbLabel": "Breadcrumb",
@@ -126,8 +136,8 @@ LANG_TITLES = {
     "ky": "Кыргызча",
     "de": "Deutsch",
 }
-VERSION = "20261221spread2"
-BOOK_JS_VERSION = "20261221spread2"
+VERSION = "20261221read21"
+BOOK_JS_VERSION = "20261221read21"
 FONT_VERSION = "20261221ipad2"
 SITE_CSS_VERSION = "20261221ipad2"
 SITE_JS_VERSION = "20261221ipad2"
@@ -161,6 +171,15 @@ def site_chrome(lang: str) -> tuple[str, str]:
     return chrome, i18n_version
 
 
+def site_footer(lang: str) -> str:
+    source = (ROOT / lang / "categories" / "aile-ve-terbiye.html").read_text(encoding="utf-8")
+    start = source.find('<nav class="page-jump"')
+    end = source.find("</footer>", start)
+    if start < 0 or end < 0:
+        raise SystemExit(f"Could not copy site footer from {lang} category page")
+    return source[start : end + len("</footer>")].strip()
+
+
 def contents_toggle(label: str) -> str:
     return (
         '<button type="button" class="book-bar__contents" id="book-contents-toggle"'
@@ -180,6 +199,7 @@ def page_html(lang: str) -> str:
     globe_png = ROOT / "assets" / f"language-globe-turk-plus-{globe}.png"
     globe_img = globe_png.name if globe_png.exists() else f"language-globe-turk-plus-{globe}.webp"
     chrome, i18n_version = site_chrome(lang)
+    footer = site_footer(lang)
     alternates = "\n".join(
         f'  <link rel="alternate" hreflang="{code}" href="https://birinci.cloud/{code}/stories/book.html" />'
         for code in LANG_LINKS
@@ -203,6 +223,7 @@ def page_html(lang: str) -> str:
   <link rel="stylesheet" href="../../assets/book.css?v={VERSION}" />
 </head>
 <body class="book-page" data-lang="{lang}" data-wisdom-static-breadcrumbs="true">
+  <div class="book-viewport">
   <div class="book-chrome">
     {chrome}
     <nav class="breadcrumbs" aria-label="{copy["crumbLabel"]}">
@@ -250,6 +271,10 @@ def page_html(lang: str) -> str:
             <source type="image/webp" srcset="../../assets/language-globe-turk-plus-{globe}.webp" />
             <img src="../../assets/{globe_img}" alt="" width="28" height="28" decoding="async" draggable="false" />
           </picture>
+        </button>
+        <button type="button" class="book-bar__fullscreen" id="book-fullscreen" aria-pressed="false" title="{copy["fullscreen"]}" aria-label="{copy["fullscreen"]}">
+          <svg class="book-bar__fullscreen-expand" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M16 3h3a2 2 0 0 1 2 2v3"/><path d="M8 21H5a2 2 0 0 1-2-2v-3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg>
+          <svg class="book-bar__fullscreen-collapse" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" hidden fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3v3a2 2 0 0 1-2 2H3"/><path d="M16 3v3a2 2 0 0 0 2 2h3"/><path d="M8 21v-3a2 2 0 0 0-2-2H3"/><path d="M16 21v-3a2 2 0 0 1 2-2h3"/></svg>
         </button>
         <div class="book-bar__results" id="book-results" hidden></div>
         <p class="book-bar__status" id="book-status" aria-live="polite"></p>
@@ -325,6 +350,9 @@ def page_html(lang: str) -> str:
   </div>
 
   <div class="leaf leaf--measure" id="book-measure" aria-hidden="true"></div>
+  </div>
+
+  {footer}
   <script src="../assets/i18n.js?v={i18n_version}"></script>
   <script src="../../assets/site.js?v={SITE_JS_VERSION}" defer></script>
   <script src="../../assets/book.js?v={BOOK_JS_VERSION}"></script>

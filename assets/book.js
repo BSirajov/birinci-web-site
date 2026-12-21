@@ -39,6 +39,8 @@
       showImage: "Şəkli göstər",
       hideImage: "Şəkli gizlət",
       multilingual: "Çoxdilli görünüş",
+      fullscreen: "Tam ekran",
+      exitFullscreen: "Tam ekrandan çıx",
       closeCompare: "Bağla",
     },
     en: {
@@ -72,6 +74,8 @@
       showImage: "Show image",
       hideImage: "Hide image",
       multilingual: "Multilingual View",
+      fullscreen: "Full screen",
+      exitFullscreen: "Exit full screen",
       closeCompare: "Close",
     },
     de: {
@@ -105,6 +109,8 @@
       showImage: "Bild anzeigen",
       hideImage: "Bild ausblenden",
       multilingual: "Mehrsprachige Ansicht",
+      fullscreen: "Vollbild",
+      exitFullscreen: "Vollbild beenden",
       closeCompare: "Schließen",
     },
     ru: {
@@ -138,6 +144,8 @@
       showImage: "Показать изображение",
       hideImage: "Скрыть изображение",
       multilingual: "Многоязычный вид",
+      fullscreen: "Полный экран",
+      exitFullscreen: "Выйти из полного экрана",
       closeCompare: "Закрыть",
     },
     ky: {
@@ -171,6 +179,8 @@
       showImage: "Сүрөттү көрсөтүү",
       hideImage: "Сүрөттү жашыруу",
       multilingual: "Көп тилдүү көрүнүш",
+      fullscreen: "Толук экран",
+      exitFullscreen: "Толук экрандан чыгуу",
       closeCompare: "Жабуу",
     },
   };
@@ -222,6 +232,7 @@
     category: document.getElementById("book-category"),
     images: document.querySelector(".book-bar__images"),
     multilingual: document.getElementById("book-multilingual"),
+    fullscreen: document.getElementById("book-fullscreen"),
   };
 
   const state = {
@@ -245,6 +256,10 @@
     author: "",
     category: "",
     showImages: true,
+    reading: false,
+    readingUsedFullscreen: false,
+    paginating: false,
+    relayoutQueued: false,
   };
 
   const audio = document.getElementById("book-player");
@@ -269,14 +284,30 @@
     const safe = Math.max(0, Math.min(index, last));
     return Math.max(0, Math.min(safe - (safe % step), last));
   };
+  const pageBlocks = (page) => {
+    if (!page) return [];
+    if (Array.isArray(page.blocks)) return page.blocks;
+    return [page];
+  };
+  const pageHasStory = (page, storyIndex) => pageBlocks(page).some((block) => block.storyIndex === storyIndex);
+  const pageBlockFor = (page, storyIndex) => pageBlocks(page).find((block) => block.storyIndex === storyIndex) || null;
+  const mirrorPage = (page) => {
+    const first = pageBlocks(page)[0] || { storyIndex: 0, stem: "", image: null, wrap: false, paragraphs: [] };
+    page.storyIndex = first.storyIndex;
+    page.stem = first.stem || "";
+    page.image = first.image || null;
+    page.wrap = !!first.wrap;
+    page.paragraphs = first.paragraphs || [];
+    return page;
+  };
   const storyFirstPage = (storyIndex) => {
-    const found = state.pages.findIndex((page) => page.storyIndex === storyIndex);
+    const found = state.pages.findIndex((page) => pageHasStory(page, storyIndex));
     return found < 0 ? 0 : found;
   };
   const storyPageLabel = (storyIndex) => {
     const first = storyFirstPage(storyIndex);
     let last = first;
-    while (last + 1 < state.pages.length && state.pages[last + 1].storyIndex === storyIndex) last += 1;
+    while (last + 1 < state.pages.length && pageHasStory(state.pages[last + 1], storyIndex)) last += 1;
     const start = first + 1;
     const end = last + 1;
     return start === end ? String(start) : `${start}–${end}`;
@@ -284,7 +315,8 @@
   const pageAt = (index) => state.pages[index] || null;
   const storyOnPage = (index) => {
     const page = pageAt(index);
-    return page ? state.stories[page.storyIndex] || null : null;
+    const block = pageBlocks(page)[0];
+    return block ? state.stories[block.storyIndex] || null : null;
   };
   const audioActive = () => state.playerOpen && !!state.playingStem;
   const playingIndex = () => state.stories.findIndex((story) => story.stem === state.playingStem);
@@ -468,10 +500,11 @@
   const paragraphHtml = (paragraph) =>
     `<p${paragraph.moral ? ' class="is-moral"' : ""}>${cueWordsHtml(paragraph.text, Number.isInteger(paragraph.cueStart) ? paragraph.cueStart : -1)}</p>`;
 
-  const figureHtml = (story, image, measureOnly = false) => {
+  const figureHtml = (story, image, measureOnly = false, wrap = false) => {
     if (!story || !image) return "";
+    const wrapClass = wrap ? " leaf__figure--wrap" : "";
     if (measureOnly) {
-      return `<figure class="leaf__figure leaf__figure--panels" style="width:${image.width}px;height:${image.height}px"></figure>`;
+      return `<figure class="leaf__figure leaf__figure--panels${wrapClass}" style="width:${image.width}px;height:${image.height}px"></figure>`;
     }
     const size = state.imageSizes[story.stem] || {};
     const left = Number(size.cropLeft) || 0;
@@ -484,23 +517,37 @@
     const fullHeight = image.height / visibleH;
     const shiftX = fullWidth * left;
     const shiftY = fullHeight * top;
-    return `<figure class="leaf__figure leaf__figure--panels" style="width:${image.width}px;height:${image.height}px"><img src="${imageSrc(story)}" alt="" width="${Math.round(fullWidth)}" height="${Math.round(fullHeight)}" style="width:${fullWidth}px;height:${fullHeight}px;margin-left:-${shiftX}px;margin-top:-${shiftY}px" /></figure>`;
+    return `<figure class="leaf__figure leaf__figure--panels${wrapClass}" style="width:${image.width}px;height:${image.height}px"><img src="${imageSrc(story)}" alt="" width="${Math.round(fullWidth)}" height="${Math.round(fullHeight)}" style="width:${fullWidth}px;height:${fullHeight}px;margin-left:-${shiftX}px;margin-top:-${shiftY}px" /></figure>`;
+  };
+
+  const blockHtml = (block, measureOnly = false) => {
+    const story = state.stories[block.storyIndex];
+    if (!story) return "";
+    const text = (block.paragraphs || []).map(paragraphHtml).join("");
+    return `<section class="leaf__story" data-story-index="${block.storyIndex}" data-stem="${escapeHtml(story.stem)}">
+        ${headHtml(story, Number.isInteger(block.titleCueStart) ? block.titleCueStart : -1)}
+        ${figureHtml(story, block.image, measureOnly, block.wrap)}
+        <div class="leaf__text">${text}</div>
+      </section>`;
   };
 
   const pageHtml = (page, pageNumber) => {
     if (!page) {
       return `<div class="leaf--empty">${escapeHtml(ui().empty)}</div>`;
     }
-    const story = state.stories[page.storyIndex];
-    const text = (page.paragraphs || []).map(paragraphHtml).join("");
     return `
       <div class="leaf__body">
-        ${headHtml(story, Number.isInteger(page.titleCueStart) ? page.titleCueStart : -1)}
-        ${figureHtml(story, page.image)}
-        <div class="leaf__text">${text}</div>
+        ${pageBlocks(page).map((block) => blockHtml(block, false)).join("")}
       </div>
       <p class="leaf__page">${pageNumber}</p>
     `;
+  };
+
+  const markPlayingStories = (node) => {
+    if (!node) return;
+    node.querySelectorAll(".leaf__story").forEach((storyNode) => {
+      storyNode.classList.toggle("is-playing", !!(audioActive() && storyNode.dataset.stem === state.playingStem));
+    });
   };
 
   const renderLeaf = (node, page, pageNumber) => {
@@ -509,6 +556,7 @@
     node.dataset.storyIndex = page ? String(page.storyIndex) : "";
     node.scrollTop = 0;
     node.hidden = !spreadMode() && node === els.right;
+    markPlayingStories(node);
     paintSearchHits(node);
   };
 
@@ -542,26 +590,56 @@
     return rect.height + (parseFloat(style.marginTop) || 0) + (parseFloat(style.marginBottom) || 0);
   };
 
-  const pageBodyHtml = (story, page) => `
+  const pageBodyHtml = (page) => `
       <div class="leaf__body">
-        ${headHtml(story)}
-        ${figureHtml(story, page.image, true)}
-        <div class="leaf__text">${(page.paragraphs || []).map(paragraphHtml).join("")}</div>
+        ${pageBlocks(page).map((block) => blockHtml(block, true)).join("")}
       </div>`;
 
-  const pageFits = (story, page, side) => {
+  const pageContentBottom = (body) => {
+    const top = body.getBoundingClientRect().top;
+    let bottom = 0;
+    body.querySelectorAll(".leaf__story, .leaf__head, .leaf__figure, .leaf__text p").forEach((node) => {
+      bottom = Math.max(bottom, node.getBoundingClientRect().bottom - top);
+    });
+    return bottom;
+  };
+
+  const pageFits = (page, side) => {
     const metrics = contentMetrics(side);
     els.measure.style.width = `${metrics.width}px`;
-    els.measure.innerHTML = pageBodyHtml(story, page);
+    els.measure.innerHTML = pageBodyHtml(page);
     const body = els.measure.firstElementChild;
     if (!body) return true;
-    const last =
-      body.querySelector(".leaf__text")?.lastElementChild ||
-      body.querySelector(".leaf__figure") ||
-      body.querySelector(".leaf__head") ||
-      body;
-    const bottom = last.getBoundingClientRect().bottom - body.getBoundingClientRect().top;
-    return bottom <= metrics.height + 0.5;
+    return pageContentBottom(body) <= metrics.height + 0.5;
+  };
+
+  const pageUsedHeight = (page, side) => {
+    if (!pageBlocks(page).length) return 0;
+    const metrics = contentMetrics(side);
+    els.measure.style.width = `${metrics.width}px`;
+    els.measure.innerHTML = pageBodyHtml(page);
+    const body = els.measure.firstElementChild;
+    return body ? pageContentBottom(body) : 0;
+  };
+
+  const shortLandscapeBook = () => window.matchMedia("(orientation: landscape) and (max-height: 520px)").matches;
+
+  const readingImageBudget = (metrics, headHeight, figureGap) => {
+    const available = metrics.height - headHeight - Math.max(0, figureGap);
+    const shortLandscape = !state.reading && shortLandscapeBook();
+    if (!state.reading && !shortLandscape) return { maxWidth: metrics.width, maxHeight: available, wrap: false };
+    const root = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+    const wrapWidth = Math.floor(metrics.width * (shortLandscape ? 0.36 : 0.42));
+    const textWidth = metrics.width - wrapWidth - Math.round(0.9 * root);
+    const wrap = textWidth >= (shortLandscape ? 14 : 18) * root;
+    const heightCap = Math.floor(metrics.height * (wrap ? 0.62 : 0.46));
+    let maxHeight = Math.min(available, heightCap);
+    if (maxHeight < 48 && available >= 48) maxHeight = available;
+    return {
+      maxWidth: wrap ? wrapWidth : metrics.width,
+      maxHeight,
+      wrap,
+    };
   };
 
   const fitImage = (size, maxWidth, maxHeight) => {
@@ -573,7 +651,14 @@
     };
   };
 
-  const splitParagraph = (paragraph, story, page, side) => {
+  const clonePage = (page) => ({
+    blocks: pageBlocks(page).map((block) => ({
+      ...block,
+      paragraphs: (block.paragraphs || []).map((paragraph) => ({ ...paragraph })),
+    })),
+  });
+
+  const splitParagraph = (paragraph, page, blockIndex, side) => {
     const words = splitWords(paragraph.text);
     if (words.length <= 1) return { head: paragraph, tail: null };
     let low = 1;
@@ -581,11 +666,10 @@
     let best = 1;
     while (low <= high) {
       const mid = Math.floor((low + high) / 2);
-      const trial = {
-        image: page.image,
-        paragraphs: page.paragraphs.concat([{ text: words.slice(0, mid).join(" "), moral: paragraph.moral }]),
-      };
-      if (pageFits(story, trial, side)) {
+      const trial = clonePage(page);
+      const block = trial.blocks[blockIndex];
+      block.paragraphs = block.paragraphs.concat([{ text: words.slice(0, mid).join(" "), moral: paragraph.moral }]);
+      if (pageFits(trial, side)) {
         best = mid;
         low = mid + 1;
       } else {
@@ -615,53 +699,156 @@
       .filter((paragraph) => paragraph.text);
   };
 
-  const paginate = () => {
+  const openingParagraphs = (queue, side) => {
+    if (!queue.length) return [];
+    const root = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+    const need = 3 * 1.02 * 1.5 * root;
+    const chosen = [];
+    const heightOf = (paragraphs) => measureBlock(`<div class="leaf__text">${paragraphs.map(paragraphHtml).join("")}</div>`, side);
+    for (const paragraph of queue) {
+      const words = splitWords(paragraph.text);
+      let low = 1;
+      let high = words.length;
+      let best = words.length;
+      while (low <= high) {
+        const mid = Math.floor((low + high) / 2);
+        const trial = chosen.concat([{ text: words.slice(0, mid).join(" "), moral: paragraph.moral }]);
+        if (heightOf(trial) >= need) {
+          best = mid;
+          high = mid - 1;
+        } else {
+          low = mid + 1;
+        }
+      }
+      chosen.push({ text: words.slice(0, best).join(" "), moral: paragraph.moral });
+      if (heightOf(chosen) >= need) break;
+    }
+    return chosen;
+  };
+
+  const fitStoryImage = (story, side, roomHeight, figureGapFor) => {
+    const metrics = contentMetrics(side);
+    const room = { width: metrics.width, height: Math.max(0, roomHeight) };
+    const headHeight = measureBlock(headHtml(story), side);
+    const probe = readingImageBudget(room, headHeight, 0);
+    const figureGap = figureGapFor(probe.wrap);
+    const budget = readingImageBudget(room, headHeight, figureGap);
+    const fitted = fitImage(state.imageSizes[story.stem], budget.maxWidth, budget.maxHeight);
+    return { fitted, budget };
+  };
+
+  const storyOpeningFits = (page, story, storyIndex, side, imagePending, queue, figureGapFor) => {
+    const metrics = contentMetrics(side);
+    const roomHeight = metrics.height - pageUsedHeight(page, side);
+    if (roomHeight < 48) return false;
+    const trial = clonePage(page);
+    const block = {
+      storyIndex,
+      stem: story.stem,
+      image: null,
+      wrap: false,
+      paragraphs: openingParagraphs(queue, side),
+    };
+    if (imagePending) {
+      const placed = fitStoryImage(story, side, roomHeight, figureGapFor);
+      if (!placed.fitted || placed.budget.maxHeight < 48) return false;
+      block.image = placed.fitted;
+      block.wrap = placed.budget.wrap;
+    }
+    trial.blocks.push(block);
+    return pageFits(trial, side);
+  };
+
+  const createPaginator = () => {
     const pages = [];
-    const figureGap = measureBlock(`<figure class="leaf__figure"><img alt="" width="8" height="8" style="width:8px;height:8px" /></figure>`, "left") - 8;
-    state.stories.forEach((story, storyIndex) => {
+    const figureGapFor = (wrap) => measureBlock(`<figure class="leaf__figure${wrap ? " leaf__figure--wrap" : ""}"><img alt="" width="8" height="8" style="width:8px;height:8px" /></figure>`, "left") - 8;
+    let page = null;
+    const startPage = () => {
+      page = { blocks: [] };
+      pages.push(page);
+      return page;
+    };
+    const addStory = (story, storyIndex) => {
       const queue = storyParagraphs(story);
       let imagePending = !!(state.showImages && story.hasImage && state.imageSizes[story.stem]);
       let guard = 0;
-      while ((imagePending || queue.length || guard === 0) && guard < 40) {
+      let opened = false;
+      while ((imagePending || queue.length || !opened) && guard < 40) {
         guard += 1;
-        const side = pageSide(pages.length);
-        const metrics = contentMetrics(side);
-        const page = {
+        if (!page) startPage();
+        const side = pageSide(pages.length - 1);
+        if (!opened && page.blocks.length) {
+          if (!state.reading || !storyOpeningFits(page, story, storyIndex, side, imagePending, queue, figureGapFor)) {
+            startPage();
+          }
+        }
+        const block = {
           storyIndex,
           stem: story.stem,
           image: null,
+          wrap: false,
           paragraphs: [],
         };
+        page.blocks.push(block);
+        opened = true;
+        const blockIndex = page.blocks.length - 1;
+        let deferImage = false;
         if (imagePending) {
-          const headHeight = measureBlock(headHtml(story), side);
-          const maxHeight = metrics.height - headHeight - Math.max(0, figureGap);
-          const fitted = fitImage(state.imageSizes[story.stem], metrics.width, maxHeight);
-          if (fitted && maxHeight >= 48) {
-            page.image = fitted;
+          const metrics = contentMetrics(side);
+          const roomHeight = page.blocks.length > 1 ? metrics.height - pageUsedHeight({ blocks: page.blocks.slice(0, -1) }, side) : metrics.height;
+          const placed = fitStoryImage(story, side, roomHeight, figureGapFor);
+          if (placed.fitted && placed.budget.maxHeight >= 48) {
+            block.image = placed.fitted;
+            block.wrap = placed.budget.wrap;
+            imagePending = false;
+          } else if (queue.length) {
+            deferImage = true;
+          } else {
+            if (placed.fitted) {
+              block.image = placed.fitted;
+              block.wrap = placed.budget.wrap;
+            }
             imagePending = false;
           }
         }
-        while (!imagePending && queue.length) {
+        while ((!imagePending || deferImage) && queue.length) {
           const next = queue[0];
-          const trial = { image: page.image, paragraphs: page.paragraphs.concat([next]) };
-          if (pageFits(story, trial, side)) {
-            page.paragraphs.push(next);
+          const trial = clonePage(page);
+          trial.blocks[blockIndex].paragraphs = trial.blocks[blockIndex].paragraphs.concat([next]);
+          if (pageFits(trial, side)) {
+            block.paragraphs.push(next);
             queue.shift();
             continue;
           }
-          if (!page.paragraphs.length && !page.image) {
-            const split = splitParagraph(next, story, page, side);
-            page.paragraphs.push(split.head);
-            if (split.tail) queue[0] = split.tail;
-            else queue.shift();
+          if (!block.paragraphs.length) {
+            const split = splitParagraph(next, page, blockIndex, side);
+            const splitTrial = clonePage(page);
+            splitTrial.blocks[blockIndex].paragraphs = [split.head];
+            if (!block.image || pageFits(splitTrial, side)) {
+              block.paragraphs.push(split.head);
+              if (split.tail) queue[0] = split.tail;
+              else queue.shift();
+            }
           }
           break;
         }
-        pages.push(page);
-        if (!imagePending && !queue.length) break;
+        mirrorPage(page);
+        if (!imagePending && !queue.length) {
+          if (!state.reading) page = null;
+          break;
+        }
+        page = null;
       }
-    });
-    state.pages = pages.length ? pages : [{ storyIndex: 0, stem: "", image: null, paragraphs: [] }];
+      if (imagePending || queue.length) page = null;
+    };
+    const finish = () => (pages.length ? pages.map(mirrorPage) : [mirrorPage({ blocks: [{ storyIndex: 0, stem: "", image: null, paragraphs: [] }] })]);
+    return { addStory, finish };
+  };
+
+  const paginate = () => {
+    const paginator = createPaginator();
+    state.stories.forEach((story, storyIndex) => paginator.addStory(story, storyIndex));
+    state.pages = paginator.finish();
     assignSpeechCues();
   };
 
@@ -672,32 +859,37 @@
       let cue = splitWords(story.title).length;
       let firstPage = true;
       state.pages.forEach((page) => {
-        if (page.storyIndex !== storyIndex) return;
-        page.titleCueStart = firstPage ? 0 : -1;
-        page.bodyCueStart = cue;
-        (page.paragraphs || []).forEach((paragraph) => {
-          const last = String(paragraph.text || "").trim() === lastText;
-          if (isCreditParagraph(paragraph.text, last)) {
-            paragraph.cueStart = -1;
-            return;
-          }
-          paragraph.cueStart = cue;
-          cue += splitWords(paragraph.text).length;
+        pageBlocks(page).forEach((block) => {
+          if (block.storyIndex !== storyIndex) return;
+          block.titleCueStart = firstPage ? 0 : -1;
+          block.bodyCueStart = cue;
+          (block.paragraphs || []).forEach((paragraph) => {
+            const last = String(paragraph.text || "").trim() === lastText;
+            if (isCreditParagraph(paragraph.text, last)) {
+              paragraph.cueStart = -1;
+              return;
+            }
+            paragraph.cueStart = cue;
+            cue += splitWords(paragraph.text).length;
+          });
+          block.bodyCueEnd = cue;
+          firstPage = false;
         });
-        page.bodyCueEnd = cue;
-        firstPage = false;
+        mirrorPage(page);
       });
     });
   };
 
   const pageAnchor = (page) => {
     if (!page) return null;
-    const first = storyFirstPage(page.storyIndex);
+    const block = pageBlockFor(page, state.focus) || pageBlocks(page)[0];
+    if (!block) return null;
+    const first = storyFirstPage(block.storyIndex);
     return {
-      storyIndex: page.storyIndex,
+      storyIndex: block.storyIndex,
       offset: Math.max(0, state.index - first),
-      image: !!page.image,
-      text: page.paragraphs && page.paragraphs[0] ? page.paragraphs[0].text : "",
+      image: !!block.image,
+      text: block.paragraphs && block.paragraphs[0] ? block.paragraphs[0].text : "",
     };
   };
 
@@ -705,28 +897,30 @@
     if (!anchor) return 0;
     const matches = [];
     state.pages.forEach((page, index) => {
-      if (page.storyIndex === anchor.storyIndex) matches.push({ page, index });
+      const block = pageBlockFor(page, anchor.storyIndex);
+      if (block) matches.push({ page, block, index });
     });
     if (!matches.length) return 0;
     if (anchor.image) {
-      const withImage = matches.find(({ page }) => page.image);
+      const withImage = matches.find(({ block }) => block.image);
       if (withImage) return withImage.index;
     }
     if (anchor.text) {
       const prefix = anchor.text.slice(0, 48);
-      const containing = matches.find(({ page }) =>
-        page.paragraphs.some((paragraph) => paragraph.text === anchor.text || paragraph.text.startsWith(prefix) || anchor.text.startsWith(paragraph.text))
+      const containing = matches.find(({ block }) =>
+        (block.paragraphs || []).some((paragraph) => paragraph.text === anchor.text || paragraph.text.startsWith(prefix) || anchor.text.startsWith(paragraph.text))
       );
       if (containing) return containing.index;
     }
-    const offset = Math.max(0, Math.min(anchor.offset || 0, matches.length - 1));
+    const storyOffset = Number.isInteger(anchor.offset) ? anchor.offset : Math.max(0, state.index - storyFirstPage(anchor.storyIndex));
+    const offset = Math.max(0, Math.min(storyOffset, matches.length - 1));
     return matches[offset].index;
   };
 
   const layoutSignature = () => {
     const left = contentMetrics("left");
     const right = contentMetrics("right");
-    return [Math.round(left.width), Math.round(left.height), Math.round(right.width), Math.round(right.height), spreadMode() ? 2 : 1, state.stories.length, state.showImages ? 1 : 0, state.author, state.category].join(":");
+    return [Math.round(left.width), Math.round(left.height), Math.round(right.width), Math.round(right.height), spreadMode() ? 2 : 1, state.stories.length, state.showImages ? 1 : 0, state.reading ? 1 : 0, state.author, state.category].join(":");
   };
 
   const detectPanelCrop = (img) => {
@@ -1022,10 +1216,11 @@
     let last = -1;
     for (let i = 0; i < state.pages.length; i++) {
       const page = state.pages[i];
-      if (page.storyIndex !== storyIndex) continue;
+      const block = pageBlockFor(page, storyIndex);
+      if (!block) continue;
       last = i;
-      const titleHit = page.titleCueStart === 0 && cue < splitWords(state.stories[storyIndex].title).length;
-      const bodyHit = cue >= page.bodyCueStart && cue < page.bodyCueEnd;
+      const titleHit = block.titleCueStart === 0 && cue < splitWords(state.stories[storyIndex].title).length;
+      const bodyHit = cue >= block.bodyCueStart && cue < block.bodyCueEnd;
       if (titleHit || bodyHit) return i;
     }
     return last;
@@ -1034,7 +1229,7 @@
   const paintSpokenWord = () => {
     document.querySelectorAll(".cue-word.is-spoken").forEach((node) => node.classList.remove("is-spoken"));
     if (!audioActive() || state.spokenCue < 0 || !state.playingStem) return;
-    const scope = `.leaf[data-stem="${CSS.escape(state.playingStem)}"], .flip__face[data-stem="${CSS.escape(state.playingStem)}"]`;
+    const scope = `.leaf .leaf__story[data-stem="${CSS.escape(state.playingStem)}"], .flip__face .leaf__story[data-stem="${CSS.escape(state.playingStem)}"]`;
     document.querySelectorAll(scope).forEach((root) => {
       root.querySelectorAll(`.cue-word[data-cue="${state.spokenCue}"]`).forEach((node) => node.classList.add("is-spoken"));
     });
@@ -1042,7 +1237,7 @@
 
   let followTicket = 0;
   const followSpokenPage = () => {
-    if (!audioActive() || state.turning || state.spokenCue < 0) return;
+    if (!audioActive() || state.turning || state.paginating || state.spokenCue < 0) return;
     const storyIndex = playingIndex();
     if (storyIndex < 0) return;
     const pageIndex = pageIndexForCue(storyIndex, state.spokenCue);
@@ -1259,6 +1454,8 @@
     }, 8000);
   };
 
+  let audioLayoutHeight = 0;
+
   const syncPlayer = () => {
     const copy = ui();
     const active = audioActive();
@@ -1289,11 +1486,21 @@
     els.duration.textContent = formatTime(duration);
     els.seek.max = String(duration || 0);
     if (document.activeElement !== els.seek) els.seek.value = String(audio.currentTime || 0);
+    let nextHeight = 0;
     if (active) {
       const height = Math.ceil(els.player.getBoundingClientRect().height);
-      if (height > 0) document.body.style.setProperty("--audio-player-h", `${height}px`);
+      if (height > 0) {
+        document.body.style.setProperty("--audio-player-h", `${height}px`);
+        nextHeight = height;
+      } else {
+        nextHeight = audioLayoutHeight;
+      }
     } else {
       document.body.style.removeProperty("--audio-player-h");
+    }
+    if (nextHeight !== audioLayoutHeight) {
+      audioLayoutHeight = nextHeight;
+      if (state.pages.length) scheduleDeferredRelayout();
     }
   };
 
@@ -1328,10 +1535,12 @@
     syncLangLinks();
     const leftPage = pageAt(start);
     const rightPage = spreadMode() ? pageAt(start + 1) : null;
-    els.left.classList.toggle("is-focused", !!(leftPage && leftPage.storyIndex === state.focus));
-    els.right.classList.toggle("is-focused", !!(rightPage && rightPage.storyIndex === state.focus));
-    els.left.classList.toggle("is-playing", !!(audioActive() && leftPage && state.playingStem === leftPage.stem));
-    els.right.classList.toggle("is-playing", !!(audioActive() && rightPage && state.playingStem === rightPage.stem));
+    els.left.classList.toggle("is-focused", !!(leftPage && pageHasStory(leftPage, state.focus)));
+    els.right.classList.toggle("is-focused", !!(rightPage && pageHasStory(rightPage, state.focus)));
+    els.left.classList.toggle("is-playing", !!(audioActive() && leftPage && pageBlocks(leftPage).some((block) => block.stem === state.playingStem)));
+    els.right.classList.toggle("is-playing", !!(audioActive() && rightPage && pageBlocks(rightPage).some((block) => block.stem === state.playingStem)));
+    markPlayingStories(els.left);
+    markPlayingStories(els.right);
     document.querySelectorAll("[data-story-tts]").forEach((button) => {
       const active = audioActive() && button.getAttribute("data-stem") === state.playingStem;
       if (button.getAttribute("data-tts-mode") === "listen") {
@@ -1343,6 +1552,7 @@
     document.body.toggleAttribute("data-audio-playing", audioActive());
     els.status.textContent = "";
     syncContentsChrome();
+    syncReadingButton();
     syncPlayer();
   };
 
@@ -1431,6 +1641,7 @@
     }
     const nextFocus = state.stories.findIndex((story) => story.stem === stem);
     state.focus = nextFocus >= 0 ? nextFocus : 0;
+    cancelLayoutJob();
     paginate();
     state.layoutKey = layoutSignature();
     state.index = state.pages.length ? spreadStart(storyFirstPage(state.focus)) : 0;
@@ -1498,8 +1709,166 @@
     if (nav) document.body.style.setProperty("--book-nav-h", `${Math.ceil(nav.getBoundingClientRect().height)}px`);
   };
 
-  const contentsDrawerMode = () => narrowBook();
+  const contentsDrawerMode = () => narrowBook() || state.reading;
   const contentsDrawerOpen = () => document.body.classList.contains("book-contents-open");
+  const READING_KEY = "birinci-book-reading";
+
+  const fullscreenElement = () => document.fullscreenElement || document.webkitFullscreenElement || null;
+
+  const rememberReading = (on) => {
+    try {
+      sessionStorage.setItem(READING_KEY, on ? "1" : "0");
+    } catch (_) {}
+  };
+
+  const readingRemembered = () => {
+    try {
+      return sessionStorage.getItem(READING_KEY) === "1";
+    } catch (_) {
+      return false;
+    }
+  };
+
+  const syncReadingButton = () => {
+    if (!els.fullscreen) return;
+    const copy = ui();
+    const label = state.reading ? copy.exitFullscreen : copy.fullscreen;
+    els.fullscreen.setAttribute("aria-pressed", state.reading ? "true" : "false");
+    els.fullscreen.setAttribute("aria-label", label);
+    els.fullscreen.title = label;
+    const expand = els.fullscreen.querySelector(".book-bar__fullscreen-expand");
+    const collapse = els.fullscreen.querySelector(".book-bar__fullscreen-collapse");
+    if (expand) expand.hidden = state.reading;
+    if (collapse) collapse.hidden = !state.reading;
+  };
+
+  let readingLayoutToken = 0;
+  let readingLayoutTimer = 0;
+  let readingLayoutQueued = false;
+  let fullscreenPending = false;
+
+  const cancelReadingLayoutWait = () => {
+    readingLayoutToken += 1;
+    readingLayoutQueued = false;
+    if (readingLayoutTimer) window.clearTimeout(readingLayoutTimer);
+    readingLayoutTimer = 0;
+  };
+
+  const refreshReadingLayout = () => {
+    placeContents();
+    state.layoutKey = "";
+    if (state.stories.length) relayout({ defer: true });
+    else syncSpreadClass();
+  };
+
+  const beginReadingLayout = (token, started) => {
+    if (token !== readingLayoutToken) return;
+    const waitingForFullscreen = state.reading && fullscreenPending && !fullscreenElement() && performance.now() - started < 280;
+    if (waitingForFullscreen) {
+      readingLayoutTimer = window.setTimeout(() => beginReadingLayout(token, started), 32);
+      return;
+    }
+    readingLayoutTimer = 0;
+    readingLayoutQueued = false;
+    refreshReadingLayout();
+  };
+
+  const scheduleReadingLayout = () => {
+    cancelReadingLayoutWait();
+    readingLayoutQueued = true;
+    const token = readingLayoutToken;
+    window.requestAnimationFrame(() => {
+      if (token !== readingLayoutToken) return;
+      window.requestAnimationFrame(() => {
+        if (token !== readingLayoutToken) return;
+        readingLayoutTimer = window.setTimeout(() => {
+          if (token !== readingLayoutToken) return;
+          beginReadingLayout(token, performance.now());
+        }, 0);
+      });
+    });
+  };
+
+  const setReadingMode = (on, options = {}) => {
+    const next = !!on;
+    if (state.reading === next && !options.force) {
+      syncReadingButton();
+      return;
+    }
+    state.reading = next;
+    if (!next) state.readingUsedFullscreen = false;
+    rememberReading(next);
+    document.body.classList.toggle("book-reading", next);
+    document.documentElement.classList.toggle("book-reading", next);
+    if (next) window.scrollTo(0, 0);
+    setContentsDrawer(false);
+    syncReadingButton();
+    scheduleReadingLayout();
+  };
+
+  const requestBookFullscreen = () => {
+    const root = document.documentElement;
+    const request = root.requestFullscreen || root.webkitRequestFullscreen;
+    if (!request) {
+      fullscreenPending = false;
+      state.readingUsedFullscreen = false;
+      return;
+    }
+    fullscreenPending = true;
+    try {
+      const result = request.call(root);
+      if (result && typeof result.then === "function") {
+        result.then(() => {
+          fullscreenPending = false;
+          state.readingUsedFullscreen = !!fullscreenElement();
+        }).catch(() => {
+          fullscreenPending = false;
+          state.readingUsedFullscreen = false;
+        });
+      } else {
+        fullscreenPending = false;
+        state.readingUsedFullscreen = !!fullscreenElement();
+      }
+    } catch (_) {
+      fullscreenPending = false;
+      state.readingUsedFullscreen = false;
+    }
+  };
+
+  const leaveBookFullscreen = () => {
+    if (!fullscreenElement()) return;
+    const exit = document.exitFullscreen || document.webkitExitFullscreen;
+    if (!exit) return;
+    try {
+      const result = exit.call(document);
+      if (result && typeof result.catch === "function") result.catch(() => {});
+    } catch (_) {}
+  };
+
+  const enterReadingMode = () => {
+    if (state.reading) return;
+    setReadingMode(true);
+    requestBookFullscreen();
+  };
+
+  const exitReadingMode = () => {
+    if (!state.reading && !fullscreenElement()) return;
+    setReadingMode(false, { force: true });
+    leaveBookFullscreen();
+  };
+
+  const toggleReadingMode = () => {
+    if (state.reading) exitReadingMode();
+    else enterReadingMode();
+  };
+
+  const onFullscreenChange = () => {
+    if (fullscreenElement()) {
+      if (state.reading) state.readingUsedFullscreen = true;
+      return;
+    }
+    if (state.reading && state.readingUsedFullscreen) exitReadingMode();
+  };
 
   const setContentsDrawer = (open) => {
     const drawer = contentsDrawerMode();
@@ -1521,7 +1890,9 @@
   const syncContentsChrome = () => {
     if (!els.contents) return;
     const copy = ui();
-    if (els.contentsTitle) els.contentsTitle.textContent = copy.contents;
+    if (els.contentsTitle) {
+      els.contentsTitle.textContent = `${copy.contents} (${state.stories.length})`;
+    }
     if (els.contentsToggle) {
       const label = els.contentsToggle.querySelector(".book-bar__contents-label");
       if (label) label.textContent = copy.contents;
@@ -1576,7 +1947,7 @@
     if (els.right) els.right.dataset.storyIndex = view.right ? String(view.right.storyIndex) : "";
     paintSpokenWord();
     const visible = [view.left, view.right].filter(Boolean);
-    if (!visible.some((page) => page.storyIndex === state.focus) && visible[0]) {
+    if (!visible.some((page) => pageHasStory(page, state.focus)) && visible[0]) {
       state.focus = visible[0].storyIndex;
     }
     syncChrome();
@@ -1585,33 +1956,118 @@
   const visibleFocusPage = () => {
     const view = visiblePages();
     const pages = [view.left, view.right].filter(Boolean);
-    return pages.find((page) => page.storyIndex === state.focus) || pages[0] || pageAt(state.index);
+    return pages.find((page) => pageHasStory(page, state.focus)) || pages[0] || pageAt(state.index);
   };
 
-  const relayout = () => {
-    if (!state.stories.length || state.turning) return;
-    syncSpreadClass();
-    syncChrome();
-    void els.left.offsetHeight;
-    const key = layoutSignature();
-    if (key === state.layoutKey && state.pages.length) {
-      renderSpread();
-      return;
-    }
-    const focusIndex = state.focus;
-    const anchor = pageAnchor(visibleFocusPage()) || { storyIndex: focusIndex, image: false, text: "" };
-    paginate();
+  let layoutJobToken = 0;
+  let deferredRelayoutTimer = 0;
+
+  const cancelLayoutJob = () => {
+    layoutJobToken += 1;
+    state.paginating = false;
+  };
+
+  const applyRelayout = (key, anchor, focusIndex) => {
     state.layoutKey = key;
     state.index = spreadStart(pageForAnchor(anchor));
     state.focus = focusIndex;
+    state.paginating = false;
     renderContents();
     revealCurrentContents();
     renderSpread();
   };
 
+  const showStoryPreview = (anchor) => {
+    const storyIndex = Number.isInteger(anchor.storyIndex) ? anchor.storyIndex : state.focus;
+    const story = state.stories[storyIndex];
+    if (!story) return;
+    const paginator = createPaginator();
+    paginator.addStory(story, storyIndex);
+    const previewPages = paginator.finish();
+    const savedPages = state.pages;
+    state.pages = previewPages;
+    assignSpeechCues();
+    const previewIndex = spreadStart(pageForAnchor(anchor));
+    const left = previewPages[previewIndex] || previewPages[0] || null;
+    const right = spreadMode() ? previewPages[previewIndex + 1] || null : null;
+    state.pages = savedPages;
+    renderLeaf(els.left, left, state.index + 1);
+    renderLeaf(els.right, right, state.index + 2);
+    if (els.left) els.left.dataset.storyIndex = left ? String(left.storyIndex) : "";
+    if (els.right) els.right.dataset.storyIndex = right ? String(right.storyIndex) : "";
+    paintSpokenWord();
+  };
+
+  const startDeferredRelayout = (key, anchor, focusIndex) => {
+    const token = ++layoutJobToken;
+    state.paginating = true;
+    state.layoutKey = "";
+    showStoryPreview(anchor);
+    const paginator = createPaginator();
+    let storyIndex = 0;
+    const step = () => {
+      if (token !== layoutJobToken) return;
+      const deadline = performance.now() + 12;
+      do {
+        paginator.addStory(state.stories[storyIndex], storyIndex);
+        storyIndex += 1;
+      } while (storyIndex < state.stories.length && performance.now() < deadline);
+      if (storyIndex < state.stories.length) {
+        window.setTimeout(step, 0);
+        return;
+      }
+      if (token !== layoutJobToken) return;
+      if (layoutSignature() !== key) {
+        relayout({ defer: true });
+        return;
+      }
+      state.pages = paginator.finish();
+      assignSpeechCues();
+      applyRelayout(key, anchor, focusIndex);
+    };
+    window.requestAnimationFrame(() => {
+      window.setTimeout(step, 0);
+    });
+  };
+
+  const scheduleDeferredRelayout = () => {
+    window.clearTimeout(deferredRelayoutTimer);
+    deferredRelayoutTimer = window.setTimeout(() => {
+      deferredRelayoutTimer = 0;
+      if (!state.stories.length || readingLayoutQueued) return;
+      relayout({ defer: true });
+    }, 80);
+  };
+
+  const relayout = (options = {}) => {
+    if (!state.stories.length) return;
+    if (state.turning) {
+      state.relayoutQueued = true;
+      return;
+    }
+    if (!options.defer) cancelLayoutJob();
+    syncSpreadClass();
+    syncChrome();
+    void els.left.offsetHeight;
+    const key = layoutSignature();
+    if (key === state.layoutKey && state.pages.length && !state.paginating) {
+      renderSpread();
+      return;
+    }
+    const focusIndex = state.focus;
+    const anchor = pageAnchor(visibleFocusPage()) || { storyIndex: focusIndex, image: false, text: "" };
+    if (options.defer) {
+      startDeferredRelayout(key, anchor, focusIndex);
+      return;
+    }
+    paginate();
+    applyRelayout(key, anchor, focusIndex);
+  };
+
   const wait = (ms) => new Promise((resolve) => window.setTimeout(resolve, ms));
 
   const turnTo = async (nextIndex, direction) => {
+    if (state.paginating) return Promise.resolve();
     const total = state.pages.length;
     const target = spreadStart(Math.max(0, Math.min(nextIndex, Math.max(0, total - 1))));
     if (target === state.index || state.turning) {
@@ -1622,6 +2078,10 @@
     if (reduce) {
       state.index = target;
       renderSpread();
+      if (state.relayoutQueued) {
+        state.relayoutQueued = false;
+        relayout({ defer: true });
+      }
       return;
     }
     state.turning = true;
@@ -1646,6 +2106,8 @@
     els.flipBack.dataset.storyIndex = backPage ? String(backPage.storyIndex) : "";
     els.flipFront.dataset.stem = frontPage ? frontPage.stem : "";
     els.flipBack.dataset.stem = backPage ? backPage.stem : "";
+    markPlayingStories(els.flipFront);
+    markPlayingStories(els.flipBack);
     paintSearchHits(els.flipFront);
     paintSearchHits(els.flipBack);
     paintSpokenWord();
@@ -1661,6 +2123,10 @@
     state.index = target;
     state.turning = false;
     renderSpread();
+    if (state.relayoutQueued) {
+      state.relayoutQueued = false;
+      relayout({ defer: true });
+    }
   };
 
   const go = (index, direction) => {
@@ -1676,14 +2142,15 @@
     if (!needle) return first;
     const story = state.stories[storyIndex];
     if (story && fold(story.title).includes(needle)) return first;
-    const hit = state.pages.findIndex((page) =>
-      page.storyIndex === storyIndex &&
-      fold((page.paragraphs || []).map((paragraph) => paragraph.text).join(" ")).includes(needle)
-    );
+    const hit = state.pages.findIndex((page) => {
+      const block = pageBlockFor(page, storyIndex);
+      return block && fold((block.paragraphs || []).map((paragraph) => paragraph.text).join(" ")).includes(needle);
+    });
     return hit >= 0 ? hit : first;
   };
 
   const focusStory = (index, pageIndex) => {
+    if (state.paginating) return Promise.resolve();
     state.focus = index;
     const targetPage = Number.isInteger(pageIndex) ? pageIndex : storyFirstPage(index);
     const start = spreadStart(targetPage);
@@ -1959,8 +2426,14 @@
         return;
       }
       const leaf = event.target.closest(".leaf");
-      if (leaf === els.left && pageAt(state.index)) focusStory(pageAt(state.index).storyIndex);
-      if (leaf === els.right && spreadMode() && pageAt(state.index + 1)) focusStory(pageAt(state.index + 1).storyIndex);
+      const storyNode = event.target.closest(".leaf__story");
+      const clickedStory = storyNode ? Number(storyNode.dataset.storyIndex) : NaN;
+      if (leaf === els.left && pageAt(state.index)) {
+        focusStory(Number.isInteger(clickedStory) ? clickedStory : pageAt(state.index).storyIndex);
+      }
+      if (leaf === els.right && spreadMode() && pageAt(state.index + 1)) {
+        focusStory(Number.isInteger(clickedStory) ? clickedStory : pageAt(state.index + 1).storyIndex);
+      }
     });
     if (els.contentsToggle) {
       els.contentsToggle.addEventListener("click", () => setContentsDrawer(!contentsDrawerOpen()));
@@ -2022,6 +2495,9 @@
       });
     }
     if (els.multilingual) els.multilingual.addEventListener("click", openCompareOverlay);
+    if (els.fullscreen) els.fullscreen.addEventListener("click", toggleReadingMode);
+    document.addEventListener("fullscreenchange", onFullscreenChange);
+    document.addEventListener("webkitfullscreenchange", onFullscreenChange);
     els.search.addEventListener("keydown", (event) => {
       if (event.key === "Enter") {
         const first = els.results.querySelector("[data-index]");
@@ -2045,6 +2521,10 @@
       if (event.key === "Escape" && contentsDrawerOpen()) {
         setContentsDrawer(false);
         if (els.contentsToggle) els.contentsToggle.focus({ preventScroll: true });
+        return;
+      }
+      if (event.key === "Escape" && state.reading) {
+        exitReadingMode();
         return;
       }
       if (document.getElementById("story-compare-overlay")) return;
@@ -2123,10 +2603,14 @@
       placeContents();
       if (!contentsDrawerMode()) setContentsDrawer(false);
       placeResults();
-      relayout();
+      if (state.reading && state.readingUsedFullscreen && !fullscreenElement()) {
+        exitReadingMode();
+        return;
+      }
+      scheduleDeferredRelayout();
     });
     window.matchMedia(LANDSCAPE_SPREAD_QUERY).addEventListener("change", () => {
-      relayout();
+      scheduleDeferredRelayout();
     });
     if (document.fonts) {
       document.fonts.addEventListener("loadingdone", () => {
@@ -2142,6 +2626,7 @@
     syncSpreadClass();
     placeContents();
     bind();
+    if (readingRemembered()) setReadingMode(true, { force: true });
     if (contentsDrawerMode()) setContentsDrawer(false);
     const catalog = await loadCatalog(state.lang);
     const stories = [];
@@ -2171,6 +2656,7 @@
     await loadImageSizes();
     await loadSpeechCues();
     syncSpreadClass();
+    cancelLayoutJob();
     paginate();
     state.layoutKey = layoutSignature();
     state.index = spreadStart(storyFirstPage(state.focus));
