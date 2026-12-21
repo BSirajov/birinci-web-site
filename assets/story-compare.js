@@ -228,8 +228,8 @@
   };
 
   const columnHasAudio = (code, story) => {
-    if (!AUDIO_UI[code]) return false;
-    return !!(story && story.stem);
+    if (!AUDIO_UI[code] || !RECORDED_AUDIO_LANGS[code]) return false;
+    return !!(story && story.stem && story.hasAudio);
   };
 
   const columnAudioHtml = (code, story, ctx) => {
@@ -243,8 +243,7 @@
     const listen = escapeHtml(ui.listen);
     const stop = escapeHtml(ui.stop);
     const stemAttr = escapeHtml(stem);
-    const missing = !RECORDED_AUDIO_LANGS[code];
-    const disabledAttrs = missing ? ' disabled aria-disabled="true" data-audio-missing="1" tabindex="-1"' : "";
+    const disabledAttrs = "";
     return (
       '<div class="sc-col__audio story__action-group story__action-group--audio" data-sc-audio-slot>' +
       '<span class="tools-bar__label">' +

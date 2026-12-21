@@ -52,10 +52,10 @@ window.__BIRINCI_STORY_ICONS__ = {"text": "<svg class=\"tools-bar__glyph\" viewB
   };
   const setStoryAudioControl = (el, available) => {
     if (!el || !el.setAttribute) return;
-    el.hidden = false;
-    el.removeAttribute("hidden");
-    el.removeAttribute("aria-hidden");
     if (available) {
+      el.hidden = false;
+      el.removeAttribute("hidden");
+      el.removeAttribute("aria-hidden");
       el.removeAttribute("data-audio-missing");
       el.removeAttribute("data-audio-lock");
       el.removeAttribute("disabled");
@@ -63,6 +63,9 @@ window.__BIRINCI_STORY_ICONS__ = {"text": "<svg class=\"tools-bar__glyph\" viewB
       el.removeAttribute("tabindex");
       return;
     }
+    el.hidden = true;
+    el.setAttribute("hidden", "");
+    el.setAttribute("aria-hidden", "true");
     el.setAttribute("data-audio-missing", "1");
     el.setAttribute("disabled", "");
     el.setAttribute("aria-disabled", "true");
@@ -227,6 +230,16 @@ window.__BIRINCI_STORY_ICONS__ = {"text": "<svg class=\"tools-bar__glyph\" viewB
         return;
       }
       setStoryAudioControl(el, storyButtonHasMp3(el));
+    });
+    scope.querySelectorAll(".story__action-group--audio, .text-lightbox__tts, .sc-col__audio").forEach((group) => {
+      if (group.querySelector("[data-discovery-tts], [data-article-tts]")) return;
+      const buttons = [...group.querySelectorAll("[data-story-tts], [data-lightbox-tts], [data-sc-tts]")];
+      if (!buttons.length) return;
+      const available = buttons.some((btn) => btn.getAttribute("data-audio-missing") !== "1");
+      group.hidden = !available;
+      group.toggleAttribute("hidden", !available);
+      if (available) group.removeAttribute("aria-hidden");
+      else group.setAttribute("aria-hidden", "true");
     });
   };
   const liveI18n = () => window.__BIRINCI_I18N__ || I18N;
@@ -1911,6 +1924,7 @@ window.__BIRINCI_STORY_ICONS__ = {"text": "<svg class=\"tools-bar__glyph\" viewB
     document.querySelectorAll("article.story").forEach((story) => {
       const actions = story.querySelector(".story__actions");
       if (!actions || actions.querySelector("[data-story-tts]")) return;
+      if (!story.getAttribute("data-audio")) return;
       const wrap = document.createElement("div");
       wrap.innerHTML = `
         <div class="story__action-group story__action-group--audio">
@@ -1957,7 +1971,7 @@ window.__BIRINCI_STORY_ICONS__ = {"text": "<svg class=\"tools-bar__glyph\" viewB
     document.querySelectorAll("a.cat-card[data-stem]").forEach((card) => {
       if (card.querySelector("[data-story-tts]")) return;
       const stem = (card.getAttribute("data-stem") || "").trim();
-      if (!stem) return;
+      if (!stem || !storyStemHasMp3(stem)) return;
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "story-tts cat-card__listen";
@@ -8173,7 +8187,7 @@ window.__BIRINCI_STORY_ICONS__ = {"text": "<svg class=\"tools-bar__glyph\" viewB
       const audioLabel = escapeHtml(tUi("story_audio_label", "Audio"));
       const imageLabel = escapeHtml(tUi("story_image_label", "Şəkil"));
       const textLabel = escapeHtml(tUi("story_text_label", "Mətn"));
-      const audioToggle = `
+      const audioToggle = story.hasAudio ? `
           <div class="story__action-group story__action-group--audio">
             <span class="tools-bar__label">${audioLabel}</span>
             <div class="tools-bar__views" role="group" aria-label="${audioLabel}">
@@ -8184,7 +8198,7 @@ window.__BIRINCI_STORY_ICONS__ = {"text": "<svg class=\"tools-bar__glyph\" viewB
               ${STORY_ICONS.stop}
             </button>
             </div>
-          </div>`;
+          </div>` : "";
       // Each language's illustrations keep their own stamp so a cached page
       // cannot keep serving the previous picture.
       const pageLang = (document.documentElement.lang || "").toLowerCase();
@@ -9894,6 +9908,12 @@ window.__BIRINCI_STORY_ICONS__ = {"text": "<svg class=\"tools-bar__glyph\" viewB
         updatePlayButton(false);
         syncPlayVisibleButton();
         if (btn) {
+          if (!storyButtonHasMp3(btn)) {
+            if (fromQueue && typeof window.__birinciQueueAdvance === "function") {
+              window.__birinciQueueAdvance();
+            }
+            return;
+          }
           if (pageLocaleCode() === "az" && !browserSupportsAzTts()) {
             showNote(btn, audioFailedMessage);
             if (fromQueue && typeof window.__birinciQueueAdvance === "function") {
@@ -9935,6 +9955,10 @@ window.__BIRINCI_STORY_ICONS__ = {"text": "<svg class=\"tools-bar__glyph\" viewB
           markPlaying(btn, false);
           updatePlayButton(false);
           if (btn) {
+            if (!storyButtonHasMp3(btn)) {
+              if (fromQueue) advanceQueue();
+              return;
+            }
             if (pageLocaleCode() === "az" && !browserSupportsAzTts()) {
               showNote(btn, audioFailedMessage);
               if (fromQueue) advanceQueue();
@@ -9944,7 +9968,6 @@ window.__BIRINCI_STORY_ICONS__ = {"text": "<svg class=\"tools-bar__glyph\" viewB
             return;
           }
           if (fromQueue) advanceQueue();
-          else showNote(btn, audioFailedMessage);
         });
       }
     };
@@ -10795,8 +10818,13 @@ window.__BIRINCI_STORY_ICONS__ = {"text": "<svg class=\"tools-bar__glyph\" viewB
         if (label) label.textContent = audio;
         if (views) views.setAttribute("aria-label", audio);
         ttsWrap.querySelectorAll("[data-story-tts], [data-lightbox-tts]").forEach((el) => {
-          setStoryAudioControl(el, SHOW_AUDIO_CONTROLS && storyButtonHasMp3(el));
+          setStoryAudioControl(el, SHOW_AUDIO_CONTROLS && storyStemHasMp3(activeStem));
         });
+        const lightboxHasAudio = SHOW_AUDIO_CONTROLS && storyStemHasMp3(activeStem);
+        ttsWrap.hidden = !lightboxHasAudio;
+        ttsWrap.toggleAttribute("hidden", !lightboxHasAudio);
+        if (lightboxHasAudio) ttsWrap.removeAttribute("aria-hidden");
+        else ttsWrap.setAttribute("aria-hidden", "true");
       }
       ttsBtns.forEach((el) => {
         const mode = el.getAttribute("data-tts-mode");

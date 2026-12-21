@@ -406,10 +406,10 @@
 
   const audioGroupHtml = (story) => {
     const copy = ui();
-    const missing = !storyHasAudio(story);
+    if (!storyHasAudio(story)) return "";
     const active = audioActive() && story && story.stem === state.playingStem;
-    const disabledAttrs = missing ? ' disabled aria-disabled="true"' : "";
-    const missingAttr = missing ? ' data-audio-missing="1"' : "";
+    const disabledAttrs = "";
+    const missingAttr = "";
     return `
       <div class="story__actions">
         <div class="story__action-group story__action-group--audio">
@@ -1341,11 +1341,7 @@
       }
     });
     document.body.toggleAttribute("data-audio-playing", audioActive());
-    if (focused && !storyHasAudio(focused) && !audioActive()) {
-      els.status.textContent = copy.noAudio;
-    } else {
-      els.status.textContent = "";
-    }
+    els.status.textContent = "";
     syncContentsChrome();
     syncPlayer();
   };

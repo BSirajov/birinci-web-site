@@ -1601,3 +1601,58 @@ body.audio-player-open .book {
     animation: none;
   }
 }
+
+/* iPad portrait: the book toolbar uses the screen width, not the single-page
+   book width, so every control stays on one row. */
+@media (min-width: 744px) {
+  html:not(.is-phone) .book-bar {
+    padding-inline: 0.45rem;
+  }
+
+  html:not(.is-phone) .book-bar__tools,
+  html:not(.is-phone) body:not(.book-spread) .book-bar__tools {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 0.22rem;
+    width: 100%;
+    max-width: none;
+    padding: 0.38rem 0.4rem;
+  }
+
+  html:not(.is-phone) .book-bar__search,
+  html:not(.is-phone) .book-bar__filter {
+    flex: 1 1 0;
+    min-width: 0;
+    max-width: none;
+  }
+
+  html:not(.is-phone) .book-bar__search input,
+  html:not(.is-phone) .book-bar__sel select {
+    width: 100%;
+    max-width: none;
+    min-height: 2.75rem;
+    height: 2.75rem;
+  }
+
+  html:not(.is-phone) .book-bar__images {
+    flex: 0 0 auto;
+    height: 2.75rem;
+  }
+
+  html:not(.is-phone) .book-bar__icon-btn {
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+  }
+
+  html:not(.is-phone) .book-bar__multilingual {
+    flex: 0 0 auto;
+    width: 2.75rem;
+    height: 2.75rem;
+    margin-left: auto;
+  }
+
+  html:not(.is-phone) .book-bar__status {
+    display: none;
+  }
+}

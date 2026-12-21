@@ -126,11 +126,11 @@ LANG_TITLES = {
     "ky": "Кыргызча",
     "de": "Deutsch",
 }
-VERSION = "20261221spread1"
-BOOK_JS_VERSION = "20261221spread1"
-FONT_VERSION = "20261221ipad1"
-SITE_CSS_VERSION = "20261221ipad1"
-SITE_JS_VERSION = "20261221ipad1"
+VERSION = "20261221spread2"
+BOOK_JS_VERSION = "20261221spread2"
+FONT_VERSION = "20261221ipad2"
+SITE_CSS_VERSION = "20261221ipad2"
+SITE_JS_VERSION = "20261221ipad2"
 
 
 def site_chrome(lang: str) -> tuple[str, str]:

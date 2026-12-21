@@ -112,16 +112,16 @@ SITE_ASSET_VERSION = "20261216denav"
 # Help guide script and stylesheet. Bumped when the guide's language switch must reload.
 USER_MANUAL_ASSET_VERSION = "20261220help"
 # Full-screen story book stylesheet and script.
-BOOK_ASSET_VERSION = "20261221spread1"
+BOOK_ASSET_VERSION = "20261221spread2"
 # All active story illustration text panels synchronized with their Word sources.
 ILLUSTRATION_ASSET_VERSION = "20261109panels1530"
 # Shared site.css / site.js (phone illustration-control chrome).
-SITE_CHROME_ASSET_VERSION = "20261221ipad1"
+SITE_CHROME_ASSET_VERSION = "20261221ipad2"
 INVENTIONS_BRIDGE_ASSET_VERSION = "20260924bg"
 # Discoveries catalog JS (view=list URL cache-bust). Independent of site chrome.
 KT_INVENTIONS_JS_VERSION = "20261004qa1"
 STORY_COMPARE_CSS_VERSION = "20261220radius1"
-STORY_COMPARE_JS_VERSION = "20261219source"
+STORY_COMPARE_JS_VERSION = "20261221noaudio1"
 # EN/DE/RU/KY i18n.js carries the updated Audio button labels.
 I18N_JS_VERSION = "20261219audiolabel"
 FEEDBACK_FORM_JS_VERSION = "20261216toofast"

@@ -58,13 +58,14 @@ for (const lang of ['az', 'de', 'en', 'ky', 'ru']) {
     assert.ok(html.includes('sc-col__panel-scroll'), lang + '/' + story.stem);
     assert.ok(!html.includes('sc-ky-slice'), lang + '/' + story.stem);
     assert.ok(!html.includes('story-previews/'), 'Compare crop must use the book illustration: ' + lang + '/' + story.stem);
-        assert.ok(html.includes('data-sc-tts="listen"') && html.includes('sc-col__audio'), lang + '/' + story.stem);
         const audioLabel = lang === 'ru' || lang === 'ky' ? 'АУДИО' : lang === 'az' ? 'Audio' : 'AUDIO';
-        assert.ok(html.includes('>' + audioLabel + '<'), lang + '/' + story.stem + ' audio label');
-        if (lang === 'az' || lang === 'de') {
+        if ((lang === 'az' || lang === 'de') && story.hasAudio) {
+          assert.ok(html.includes('data-sc-tts="listen"') && html.includes('sc-col__audio'), lang + '/' + story.stem);
+          assert.ok(html.includes('>' + audioLabel + '<'), lang + '/' + story.stem + ' audio label');
           assert.ok(!html.includes('data-audio-missing'), lang + '/' + story.stem);
         } else {
-          assert.ok(html.includes('data-audio-missing="1"') && html.includes(' disabled'), lang + '/' + story.stem);
+          assert.ok(!html.includes('sc-col__audio') && !html.includes('data-sc-tts'), lang + '/' + story.stem + ' silent story');
+          assert.ok(!html.includes('>' + audioLabel + '<'), lang + '/' + story.stem + ' silent label');
         }
     assert.ok(!/width="(?:undefined|NaN)"|height="(?:undefined|NaN)"/.test(html));
     count++;
