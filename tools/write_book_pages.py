@@ -222,7 +222,7 @@ def page_html(lang: str) -> str:
   <link rel="stylesheet" href="../../assets/site.css?v={SITE_CSS_VERSION}" />
   <link rel="stylesheet" href="../../assets/book.css?v={VERSION}" />
 </head>
-<body class="book-page" data-lang="{lang}" data-wisdom-static-breadcrumbs="true">
+<body id="top" class="book-page" data-lang="{lang}" data-wisdom-static-breadcrumbs="true">
   <div class="book-viewport">
   <div class="book-chrome">
     {chrome}
