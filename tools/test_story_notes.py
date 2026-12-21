@@ -67,14 +67,17 @@ for (language of ["az","en","ru","ky","de"]) {
       if(!morals) noMoral++;
       const moralIndex=story.paragraphs.findIndex(p=>/^(?:ibrət|ibret|nəticə|moral|lesson|(?:die\s+)?lehre|мораль|урок|үлгү|сабак)\s*:/i.test(p.trim().replace(/[İIı]/g,"i")));
       if(moralIndex>=0) assert.equal(sources,story.paragraphs.length-moralIndex-1,language+" "+story.stem+" credits changed");
-      else assert.ok(sources>=1,language+" "+story.stem+" has no author credit");
+      else if (["do-not-covet", "help-you-receive-in-times-of-need"].includes(story.stem)) {
+        assert.equal(morals,0,language+" "+story.stem+" gained a moral");
+        assert.equal(sources,0,language+" "+story.stem+" gained an author credit");
+      } else assert.ok(sources>=1,language+" "+story.stem+" has no author credit");
       if(language==="en" && story.stem==="mercedes") assert.equal(sources,0);
     }
   }
-  assert.equal(noMoral,language==="az"?5:0,language);
+  assert.equal(noMoral,language==="az"?7:2,language);
 }
 """.replace("RENDERER", renderer)
-    result = subprocess.run([node, "-e", script], cwd=root, capture_output=True, text=True, encoding="utf-8")
+    result = subprocess.run([node, "-e", script], cwd=root, capture_output=True, text=True, encoding="utf-8", stdin=subprocess.DEVNULL)
     assert result.returncode == 0, result.stderr
 
 def test_comparison_keeps_all_credits_after_the_moral():
@@ -96,7 +99,7 @@ const de = classifyParagraphs(['Body', 'Lehre: Learn', 'Bakhtiyar Sirajov'], 'te
 assert.deepEqual(de.body, ['Body']);
 assert.equal(de.source, 'Bakhtiyar Sirajov');
 '''.replace("CLASSIFIER", source[start:end])
-    result = subprocess.run([node, "-e", script], capture_output=True, text=True, encoding="utf-8")
+    result = subprocess.run([node, "-e", script], capture_output=True, text=True, encoding="utf-8", stdin=subprocess.DEVNULL)
     assert result.returncode == 0, result.stderr
 
 

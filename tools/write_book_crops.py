@@ -71,10 +71,18 @@ def detect_crop(path: Path) -> dict | None:
 
 def write_lang(lang: str) -> None:
     folder = ROOT / lang / "wisdom-stories" / "illustrations"
+    manifest = json.loads((ROOT / "tools/story-build-manifest.json").read_text(encoding="utf-8"))
+    full_frames = {s.get("imageStem") or s["stem"] for category in manifest[lang]["categories"]
+                   for s in category["stories"] if s.get("fullFrame")}
     crops = {}
     missing = []
     for path in sorted(folder.glob("*.webp")):
-        crop = detect_crop(path)
+        if path.stem in full_frames:
+            with Image.open(path) as image:
+                w, h = image.size
+            crop = {"w": w, "h": h, "left": 0, "right": 0, "top": 0, "bottom": 0}
+        else:
+            crop = detect_crop(path)
         if not crop:
             missing.append(path.stem)
             continue

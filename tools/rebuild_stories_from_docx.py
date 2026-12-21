@@ -15,7 +15,7 @@ import argparse
 import re
 import sys
 from dataclasses import dataclass
-from story_source_policy import is_story_collection, visible_story_paragraphs
+from story_source_policy import APHORISM_STEMS, is_story_collection, visible_story_paragraphs
 from pathlib import Path
 
 from docx import Document
@@ -118,10 +118,14 @@ def parse_story_docx(path: Path) -> ParsedStory:
         raise ValueError("no body/moral after title")
 
     moral_raw = rest[-1]
-    if not MORAL_RE.match(moral_raw):
+    if MORAL_RE.match(moral_raw):
+        moral = " ".join(moral_raw.split()).strip()
+        rest = rest[:-1]
+    elif (story_stem_from_docx(path) or path.stem) in APHORISM_STEMS:
+        moral = ""
+    else:
         raise ValueError(f"moral not found; last content={moral_raw[:120]!r}")
-    moral = " ".join(moral_raw.split()).strip()
-    body = [" ".join(p.split()).strip() for p in rest[:-1]]
+    body = [" ".join(p.split()).strip() for p in rest]
     body = [p for p in body if p]
     if not title:
         raise ValueError("empty title")
@@ -222,7 +226,7 @@ def _patch_stories_blob(data: dict, parsed: ParsedStory, lang: str) -> str:
     """Update in-memory stories-data; return category slug."""
     source = (parsed.source or "").strip() or SITE_SOURCE[lang]
     paragraphs = visible_story_paragraphs(
-        list(parsed.body) + [strip_moral_label(parsed.moral), source]
+        list(parsed.body) + ([strip_moral_label(parsed.moral)] if parsed.moral else []) + [source]
     )
     for cat in data.get("categories") or []:
         for story in cat.get("stories") or []:

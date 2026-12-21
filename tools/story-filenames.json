@@ -402,7 +402,14 @@
     "the-woman-and-the-mirror": "woman-and-the-mirror",
     "the-cost-of-indifference": "cost-of-indifference",
     "the-silent-corridor": "silent-corridor",
-    "the-nails-lesson": "nails-lesson"
+    "the-nails-lesson": "nails-lesson",
+    "do-not-covet": "do-not-covet",
+    "helping-a-butterfly": "helping-a-butterfly",
+    "help-you-receive-in-times-of-need": "help-you-receive-in-times-of-need",
+    "holding-a-grudge": "holding-a-grudge",
+    "living-alone": "living-alone",
+    "most-important-part-of-chair": "most-important-part-of-chair",
+    "red-scarves": "red-scarves"
   },
   "sources": {
     "az": {
@@ -665,7 +672,14 @@
       "yellow-and-red-flowers": "az/wisdom-stories/yellow-and-red-flowers.docx",
       "alis-unreliable-rope": "az/wisdom-stories/alis-unreliable-rope.docx",
       "your-friends": "az/wisdom-stories/your-friends.docx",
-      "hands-at-work-hope-in-god": "az/wisdom-stories/hands-at-work-hope-in-god.docx"
+      "hands-at-work-hope-in-god": "az/wisdom-stories/hands-at-work-hope-in-god.docx",
+      "do-not-covet": "az/wisdom-stories/do-not-covet.docx",
+      "helping-a-butterfly": "az/wisdom-stories/helping-a-butterfly.docx",
+      "help-you-receive-in-times-of-need": "az/wisdom-stories/help-you-receive-in-times-of-need.docx",
+      "holding-a-grudge": "az/wisdom-stories/holding-a-grudge.docx",
+      "living-alone": "az/wisdom-stories/living-alone.docx",
+      "most-important-part-of-chair": "az/wisdom-stories/most-important-part-of-chair.docx",
+      "red-scarves": "az/wisdom-stories/red-scarves.docx"
     },
     "en": {
       "before-you-marry": "en/wisdom-stories/before-you-marry.docx",
@@ -922,7 +936,14 @@
       "yellow-and-red-flowers": "en/wisdom-stories/yellow-and-red-flowers.docx",
       "alis-unreliable-rope": "en/wisdom-stories/alis-unreliable-rope.docx",
       "your-friends": "en/wisdom-stories/your-friends.docx",
-      "hands-at-work-hope-in-god": "en/wisdom-stories/hands-at-work-hope-in-god.docx"
+      "hands-at-work-hope-in-god": "en/wisdom-stories/hands-at-work-hope-in-god.docx",
+      "do-not-covet": "en/wisdom-stories/do-not-covet.docx",
+      "helping-a-butterfly": "en/wisdom-stories/helping-a-butterfly.docx",
+      "help-you-receive-in-times-of-need": "en/wisdom-stories/help-you-receive-in-times-of-need.docx",
+      "holding-a-grudge": "en/wisdom-stories/holding-a-grudge.docx",
+      "living-alone": "en/wisdom-stories/living-alone.docx",
+      "most-important-part-of-chair": "en/wisdom-stories/most-important-part-of-chair.docx",
+      "red-scarves": "en/wisdom-stories/red-scarves.docx"
     },
     "ru": {
       "before-you-marry": "ru/wisdom-stories/before-you-marry.docx",
@@ -1179,7 +1200,14 @@
       "yellow-and-red-flowers": "ru/wisdom-stories/yellow-and-red-flowers.docx",
       "alis-unreliable-rope": "ru/wisdom-stories/alis-unreliable-rope.docx",
       "your-friends": "ru/wisdom-stories/your-friends.docx",
-      "hands-at-work-hope-in-god": "ru/wisdom-stories/hands-at-work-hope-in-god.docx"
+      "hands-at-work-hope-in-god": "ru/wisdom-stories/hands-at-work-hope-in-god.docx",
+      "do-not-covet": "ru/wisdom-stories/do-not-covet.docx",
+      "helping-a-butterfly": "ru/wisdom-stories/helping-a-butterfly.docx",
+      "help-you-receive-in-times-of-need": "ru/wisdom-stories/help-you-receive-in-times-of-need.docx",
+      "holding-a-grudge": "ru/wisdom-stories/holding-a-grudge.docx",
+      "living-alone": "ru/wisdom-stories/living-alone.docx",
+      "most-important-part-of-chair": "ru/wisdom-stories/most-important-part-of-chair.docx",
+      "red-scarves": "ru/wisdom-stories/red-scarves.docx"
     },
     "de": {
       "before-you-marry": "de/wisdom-stories/before-you-marry.docx",
@@ -1441,7 +1469,14 @@
       "yellow-and-red-flowers": "de/wisdom-stories/yellow-and-red-flowers.docx",
       "alis-unreliable-rope": "de/wisdom-stories/alis-unreliable-rope.docx",
       "your-friends": "de/wisdom-stories/your-friends.docx",
-      "hands-at-work-hope-in-god": "de/wisdom-stories/hands-at-work-hope-in-god.docx"
+      "hands-at-work-hope-in-god": "de/wisdom-stories/hands-at-work-hope-in-god.docx",
+      "do-not-covet": "de/wisdom-stories/do-not-covet.docx",
+      "helping-a-butterfly": "de/wisdom-stories/helping-a-butterfly.docx",
+      "help-you-receive-in-times-of-need": "de/wisdom-stories/help-you-receive-in-times-of-need.docx",
+      "holding-a-grudge": "de/wisdom-stories/holding-a-grudge.docx",
+      "living-alone": "de/wisdom-stories/living-alone.docx",
+      "most-important-part-of-chair": "de/wisdom-stories/most-important-part-of-chair.docx",
+      "red-scarves": "de/wisdom-stories/red-scarves.docx"
     },
     "ky": {
       "before-you-marry": "ky/wisdom-stories/before-you-marry.docx",
@@ -1698,7 +1733,14 @@
       "yellow-and-red-flowers": "ky/wisdom-stories/yellow-and-red-flowers.docx",
       "alis-unreliable-rope": "ky/wisdom-stories/alis-unreliable-rope.docx",
       "your-friends": "ky/wisdom-stories/your-friends.docx",
-      "hands-at-work-hope-in-god": "ky/wisdom-stories/hands-at-work-hope-in-god.docx"
+      "hands-at-work-hope-in-god": "ky/wisdom-stories/hands-at-work-hope-in-god.docx",
+      "do-not-covet": "ky/wisdom-stories/do-not-covet.docx",
+      "helping-a-butterfly": "ky/wisdom-stories/helping-a-butterfly.docx",
+      "help-you-receive-in-times-of-need": "ky/wisdom-stories/help-you-receive-in-times-of-need.docx",
+      "holding-a-grudge": "ky/wisdom-stories/holding-a-grudge.docx",
+      "living-alone": "ky/wisdom-stories/living-alone.docx",
+      "most-important-part-of-chair": "ky/wisdom-stories/most-important-part-of-chair.docx",
+      "red-scarves": "ky/wisdom-stories/red-scarves.docx"
     }
   }
 }

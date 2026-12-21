@@ -7,7 +7,7 @@
         "title": "İman və mənəviyyat",
         "slug": "iman-ve-meneviyyat",
         "blurb": "İman, ibadət və ruhi yol axtarışına dair hekayələr.",
-        "count": 33,
+        "count": 34,
         "stories": [
           {
             "stem": "friend-of-allah",
@@ -208,6 +208,13 @@
             "title": "Şəhadət şərbəti içmək",
             "hasImage": true,
             "source": "az/wisdom-stories/drinking-the-sherbet-of-martyrdom.docx"
+          },
+          {
+            "stem": "help-you-receive-in-times-of-need",
+            "title": "Dara düşəndə aldığın kömək",
+            "hasImage": true,
+            "source": "az/wisdom-stories/help-you-receive-in-times-of-need.docx",
+            "fullFrame": true
           }
         ]
       },
@@ -215,7 +222,7 @@
         "title": "Ailə və tərbiyə",
         "slug": "aile-ve-terbiye",
         "blurb": "Ana-ata sevgisi, övlad tərbiyəsi və yuva qurmaq.",
-        "count": 22,
+        "count": 23,
         "stories": [
           {
             "stem": "hour-with-dad",
@@ -350,6 +357,13 @@
             "title": "Yuvanın qurucusu",
             "hasImage": true,
             "source": "az/wisdom-stories/nest-builder.docx"
+          },
+          {
+            "stem": "helping-a-butterfly",
+            "title": "Kəpənəyə yardım",
+            "hasImage": true,
+            "source": "az/wisdom-stories/helping-a-butterfly.docx",
+            "fullFrame": true
           }
         ]
       },
@@ -357,7 +371,7 @@
         "title": "Sevgi və evlilik",
         "slug": "sevgi-ve-evlilik",
         "blurb": "Eşq, vəfa və birgə ömrün sınaqları.",
-        "count": 19,
+        "count": 20,
         "stories": [
           {
             "stem": "purple-jacket",
@@ -472,6 +486,13 @@
             "title": "Vəfa nədir?",
             "hasImage": true,
             "source": "az/wisdom-stories/what-is-loyalty.docx"
+          },
+          {
+            "stem": "red-scarves",
+            "title": "Qırmızı yaylıqlar",
+            "hasImage": true,
+            "source": "az/wisdom-stories/red-scarves.docx",
+            "fullFrame": true
           }
         ]
       },
@@ -688,7 +709,7 @@
         "title": "Əxlaq və xarakter",
         "slug": "exlaq-ve-xarakter",
         "blurb": "Dürüstlük, səxavət və şəxsi kamillik.",
-        "count": 43,
+        "count": 45,
         "stories": [
           {
             "stem": "being-human",
@@ -947,6 +968,20 @@
             "title": "Əlini daşın altına qoymaq",
             "hasImage": true,
             "source": "az/wisdom-stories/courage-to-act.docx"
+          },
+          {
+            "stem": "holding-a-grudge",
+            "title": "Kin saxlamaq",
+            "hasImage": true,
+            "source": "az/wisdom-stories/holding-a-grudge.docx",
+            "fullFrame": true
+          },
+          {
+            "stem": "living-alone",
+            "title": "Tək yaşamaq",
+            "hasImage": true,
+            "source": "az/wisdom-stories/living-alone.docx",
+            "fullFrame": true
           }
         ]
       },
@@ -1038,7 +1073,7 @@
         "title": "Hikmət və həyat dərsləri",
         "slug": "hikmet-ve-heyat-dersleri",
         "blurb": "Həyatın mənası, seçimlər və düşüncə tərzi.",
-        "count": 46,
+        "count": 47,
         "stories": [
           {
             "stem": "different-door",
@@ -1319,6 +1354,13 @@
             "title": "Yaxşı yaşamaq üçün sadə vərdişlər",
             "hasImage": true,
             "source": "az/wisdom-stories/living-well.docx"
+          },
+          {
+            "stem": "most-important-part-of-chair",
+            "title": "Stulun ən vacib hissəsi",
+            "hasImage": true,
+            "source": "az/wisdom-stories/most-important-part-of-chair.docx",
+            "fullFrame": true
           }
         ]
       },
@@ -1326,7 +1368,7 @@
         "title": "Əmək, ruzi və sərvət",
         "slug": "emek-ruzi-ve-servet",
         "blurb": "Zəhmət, ruzi və var-dövlətə baxış.",
-        "count": 18,
+        "count": 19,
         "stories": [
           {
             "stem": "fish-shop",
@@ -1437,6 +1479,13 @@
             "title": "Əli işdədir",
             "hasImage": true,
             "source": "az/wisdom-stories/busy-but-unproductive.docx"
+          },
+          {
+            "stem": "do-not-covet",
+            "title": "Göz dikmə",
+            "hasImage": true,
+            "source": "az/wisdom-stories/do-not-covet.docx",
+            "fullFrame": true
           }
         ]
       },
@@ -1646,7 +1695,7 @@
         "title": "Faith and spirituality",
         "slug": "iman-ve-meneviyyat",
         "blurb": "Stories of belief, worship, and the inner path.",
-        "count": 32,
+        "count": 33,
         "stories": [
           {
             "stem": "honestly-earned-morsel",
@@ -1847,6 +1896,13 @@
             "title": "Why wait for the last day of the world?",
             "hasImage": true,
             "source": "en/wisdom-stories/why-wait.docx"
+          },
+          {
+            "stem": "help-you-receive-in-times-of-need",
+            "title": "Help in Times of Need",
+            "hasImage": true,
+            "source": "en/wisdom-stories/help-you-receive-in-times-of-need.docx",
+            "fullFrame": true
           }
         ]
       },
@@ -1854,7 +1910,7 @@
         "title": "Family and upbringing",
         "slug": "aile-ve-terbiye",
         "blurb": "Parental love, raising children, and building a home.",
-        "count": 22,
+        "count": 23,
         "stories": [
           {
             "stem": "fathers-footsteps",
@@ -1991,6 +2047,13 @@
             "title": "Weeds",
             "hasImage": true,
             "source": "en/wisdom-stories/Bakhtiyar Sirajov/weeds.docx"
+          },
+          {
+            "stem": "helping-a-butterfly",
+            "title": "Helping a Butterfly",
+            "hasImage": true,
+            "source": "en/wisdom-stories/helping-a-butterfly.docx",
+            "fullFrame": true
           }
         ]
       },
@@ -1998,7 +2061,7 @@
         "title": "Love and marriage",
         "slug": "sevgi-ve-evlilik",
         "blurb": "Love, loyalty, and the trials of a shared life.",
-        "count": 19,
+        "count": 20,
         "stories": [
           {
             "stem": "those-who-give-love-receive-love",
@@ -2118,6 +2181,13 @@
             "title": "Yellow and red flowers",
             "hasImage": true,
             "source": "en/wisdom-stories/yellow-and-red-flowers.docx"
+          },
+          {
+            "stem": "red-scarves",
+            "title": "Red Scarves",
+            "hasImage": true,
+            "source": "en/wisdom-stories/red-scarves.docx",
+            "fullFrame": true
           }
         ]
       },
@@ -2331,7 +2401,7 @@
         "title": "Morals and character",
         "slug": "exlaq-ve-xarakter",
         "blurb": "Honesty, generosity, and personal integrity.",
-        "count": 43,
+        "count": 45,
         "stories": [
           {
             "stem": "generous-man",
@@ -2612,6 +2682,20 @@
             "title": "The Courage to Act",
             "hasImage": true,
             "source": "en/wisdom-stories/courage-to-act.docx"
+          },
+          {
+            "stem": "holding-a-grudge",
+            "title": "Holding a Grudge",
+            "hasImage": true,
+            "source": "en/wisdom-stories/holding-a-grudge.docx",
+            "fullFrame": true
+          },
+          {
+            "stem": "living-alone",
+            "title": "Living Alone",
+            "hasImage": true,
+            "source": "en/wisdom-stories/living-alone.docx",
+            "fullFrame": true
           }
         ]
       },
@@ -2706,7 +2790,7 @@
         "title": "Wisdom and life lessons",
         "slug": "hikmet-ve-heyat-dersleri",
         "blurb": "Meaning, choices, and ways of thinking.",
-        "count": 43,
+        "count": 44,
         "stories": [
           {
             "stem": "human-being-emerged",
@@ -2977,6 +3061,13 @@
             "title": "Where does this road go?",
             "hasImage": true,
             "source": "en/wisdom-stories/where-does-this-road-go.docx"
+          },
+          {
+            "stem": "most-important-part-of-chair",
+            "title": "The Most Important Part of a Chair",
+            "hasImage": true,
+            "source": "en/wisdom-stories/most-important-part-of-chair.docx",
+            "fullFrame": true
           }
         ]
       },
@@ -2984,7 +3075,7 @@
         "title": "Work, livelihood, and wealth",
         "slug": "emek-ruzi-ve-servet",
         "blurb": "Labor, provision, and our view of wealth.",
-        "count": 18,
+        "count": 19,
         "stories": [
           {
             "stem": "without-a-plan",
@@ -3101,6 +3192,13 @@
             "title": "Giving without money",
             "hasImage": true,
             "source": "en/wisdom-stories/giving-without-money.docx"
+          },
+          {
+            "stem": "do-not-covet",
+            "title": "Do Not Covet",
+            "hasImage": true,
+            "source": "en/wisdom-stories/do-not-covet.docx",
+            "fullFrame": true
           }
         ]
       },
@@ -3336,7 +3434,7 @@
         "title": "Вера и духовность",
         "slug": "iman-ve-meneviyyat",
         "blurb": "Рассказы о вере, поклонении и внутреннем пути.",
-        "count": 32,
+        "count": 33,
         "stories": [
           {
             "stem": "devil-out-of-work",
@@ -3539,6 +3637,13 @@
             "title": "Церковный колокол",
             "hasImage": true,
             "source": "ru/wisdom-stories/church-bell.docx"
+          },
+          {
+            "stem": "help-you-receive-in-times-of-need",
+            "title": "Помощь в трудную минуту",
+            "hasImage": true,
+            "source": "ru/wisdom-stories/help-you-receive-in-times-of-need.docx",
+            "fullFrame": true
           }
         ]
       },
@@ -3546,7 +3651,7 @@
         "title": "Семья и воспитание",
         "slug": "aile-ve-terbiye",
         "blurb": "Родительская любовь, воспитание детей и дом.",
-        "count": 22,
+        "count": 23,
         "stories": [
           {
             "stem": "waiting-for-the-teeth",
@@ -3685,6 +3790,13 @@
             "title": "Я устал, мама",
             "hasImage": true,
             "source": "ru/wisdom-stories/im-tired-mom.docx"
+          },
+          {
+            "stem": "helping-a-butterfly",
+            "title": "Помощь бабочке",
+            "hasImage": true,
+            "source": "ru/wisdom-stories/helping-a-butterfly.docx",
+            "fullFrame": true
           }
         ]
       },
@@ -3692,7 +3804,7 @@
         "title": "Любовь и брак",
         "slug": "sevgi-ve-evlilik",
         "blurb": "Любовь, верность и испытания совместной жизни.",
-        "count": 19,
+        "count": 20,
         "stories": [
           {
             "stem": "five-more-minutes",
@@ -3807,6 +3919,13 @@
             "title": "Целую твои глаза",
             "hasImage": true,
             "source": "ru/wisdom-stories/i-kiss-your-eyes.docx"
+          },
+          {
+            "stem": "red-scarves",
+            "title": "Красные платки",
+            "hasImage": true,
+            "source": "ru/wisdom-stories/red-scarves.docx",
+            "fullFrame": true
           }
         ]
       },
@@ -4026,7 +4145,7 @@
         "title": "Нравственность и характер",
         "slug": "exlaq-ve-xarakter",
         "blurb": "Честность, щедрость и личная цельность.",
-        "count": 43,
+        "count": 45,
         "stories": [
           {
             "stem": "question-the-question",
@@ -4287,6 +4406,20 @@
             "title": "Смелость действовать",
             "hasImage": true,
             "source": "ru/wisdom-stories/courage-to-act.docx"
+          },
+          {
+            "stem": "holding-a-grudge",
+            "title": "Затаённая обида",
+            "hasImage": true,
+            "source": "ru/wisdom-stories/holding-a-grudge.docx",
+            "fullFrame": true
+          },
+          {
+            "stem": "living-alone",
+            "title": "Жизнь в уединении",
+            "hasImage": true,
+            "source": "ru/wisdom-stories/living-alone.docx",
+            "fullFrame": true
           }
         ]
       },
@@ -4378,7 +4511,7 @@
         "title": "Мудрость и уроки жизни",
         "slug": "hikmet-ve-heyat-dersleri",
         "blurb": "Смысл жизни, выборы и образ мышления.",
-        "count": 43,
+        "count": 44,
         "stories": [
           {
             "stem": "its-pointless",
@@ -4651,6 +4784,13 @@
             "title": "Эффект Дидро",
             "hasImage": true,
             "source": "ru/wisdom-stories/diderot-effect.docx"
+          },
+          {
+            "stem": "most-important-part-of-chair",
+            "title": "Самая важная деталь стула",
+            "hasImage": true,
+            "source": "ru/wisdom-stories/most-important-part-of-chair.docx",
+            "fullFrame": true
           }
         ]
       },
@@ -4658,7 +4798,7 @@
         "title": "Труд, удел и богатство",
         "slug": "emek-ruzi-ve-servet",
         "blurb": "Труд, пропитание и взгляд на достаток.",
-        "count": 18,
+        "count": 19,
         "stories": [
           {
             "stem": "plastic-cup",
@@ -4771,6 +4911,13 @@
             "title": "Сад и садовник",
             "hasImage": true,
             "source": "ru/wisdom-stories/garden-and-the-gardener.docx"
+          },
+          {
+            "stem": "do-not-covet",
+            "title": "Не зарься на чужое",
+            "hasImage": true,
+            "source": "ru/wisdom-stories/do-not-covet.docx",
+            "fullFrame": true
           }
         ]
       },
@@ -4988,7 +5135,7 @@
         "title": "Иман жана руханият",
         "slug": "iman-ve-meneviyyat",
         "blurb": "Ишеним, сыйынуу жана ички жол изденүү жөнүндө аңгемелер.",
-        "count": 32,
+        "count": 33,
         "stories": [
           {
             "stem": "door-to-the-heart",
@@ -5187,6 +5334,13 @@
             "preserveLineBreaks": [
               0
             ]
+          },
+          {
+            "stem": "help-you-receive-in-times-of-need",
+            "title": "Кыйын күндө келген жардам",
+            "hasImage": true,
+            "source": "ky/wisdom-stories/help-you-receive-in-times-of-need.docx",
+            "fullFrame": true
           }
         ]
       },
@@ -5194,7 +5348,7 @@
         "title": "Үй-бүлө жана тарбия",
         "slug": "aile-ve-terbiye",
         "blurb": "Ата-эненин сүйүүсү, бала тарбиялоо жана үй куруу.",
-        "count": 22,
+        "count": 23,
         "stories": [
           {
             "stem": "father-and-son",
@@ -5333,6 +5487,13 @@
             "title": "Үй-бүлөңүздүн баркы",
             "hasImage": true,
             "source": "ky/wisdom-stories/hour-with-dad.docx"
+          },
+          {
+            "stem": "helping-a-butterfly",
+            "title": "Көпөлөккө жардам",
+            "hasImage": true,
+            "source": "ky/wisdom-stories/helping-a-butterfly.docx",
+            "fullFrame": true
           }
         ]
       },
@@ -5340,7 +5501,7 @@
         "title": "Сүйүү жана нике",
         "slug": "sevgi-ve-evlilik",
         "blurb": "Сүйүү, берилгендик жана бирге жашоонун сыноолору.",
-        "count": 19,
+        "count": 20,
         "stories": [
           {
             "stem": "loving-from-afar",
@@ -5457,6 +5618,13 @@
             "source": "ky/wisdom-stories/before-you-marry.docx",
             "imageAlt": "Үй-бүлө курууга камынгандарга кеңеш сүрөтү",
             "imageOpenLabel": "Үй-бүлө курууга камынгандарга кеңеш сүрөтүн чоңойтуу"
+          },
+          {
+            "stem": "red-scarves",
+            "title": "Кызыл жоолуктар",
+            "hasImage": true,
+            "source": "ky/wisdom-stories/red-scarves.docx",
+            "fullFrame": true
           }
         ]
       },
@@ -5676,7 +5844,7 @@
         "title": "Адеп жана мүнөз",
         "slug": "exlaq-ve-xarakter",
         "blurb": "Ак ниеттүүлүк, жоомарттык жана жеке бүтүндүк.",
-        "count": 43,
+        "count": 45,
         "stories": [
           {
             "stem": "try-again",
@@ -5937,6 +6105,20 @@
             "title": "Колуңду таштын астына коюу",
             "hasImage": true,
             "source": "ky/wisdom-stories/courage-to-act.docx"
+          },
+          {
+            "stem": "holding-a-grudge",
+            "title": "Кек сактоо",
+            "hasImage": true,
+            "source": "ky/wisdom-stories/holding-a-grudge.docx",
+            "fullFrame": true
+          },
+          {
+            "stem": "living-alone",
+            "title": "Жалгыз жашоо",
+            "hasImage": true,
+            "source": "ky/wisdom-stories/living-alone.docx",
+            "fullFrame": true
           }
         ]
       },
@@ -6028,7 +6210,7 @@
         "title": "Акылмандык жана өмүр сабактары",
         "slug": "hikmet-ve-heyat-dersleri",
         "blurb": "Өмүрдүн мааниси, тандоолор жана ой жүгүртүү.",
-        "count": 43,
+        "count": 44,
         "stories": [
           {
             "stem": "another-day",
@@ -6302,6 +6484,13 @@
             "title": "Өткөн менен жашоо",
             "hasImage": true,
             "source": "ky/wisdom-stories/living-in-the-past.docx"
+          },
+          {
+            "stem": "most-important-part-of-chair",
+            "title": "Отургучтун эң маанилүү бөлүгү",
+            "hasImage": true,
+            "source": "ky/wisdom-stories/most-important-part-of-chair.docx",
+            "fullFrame": true
           }
         ]
       },
@@ -6309,7 +6498,7 @@
         "title": "Эмгек, ырыскы жана байлык",
         "slug": "emek-ruzi-ve-servet",
         "blurb": "Эмгек, ырыскы жана байлыкка көз караш.",
-        "count": 18,
+        "count": 19,
         "stories": [
           {
             "stem": "everyone-has-work-to-do",
@@ -6425,6 +6614,13 @@
             "title": "Ысык нан",
             "hasImage": true,
             "source": "ky/wisdom-stories/hot-bread.docx"
+          },
+          {
+            "stem": "do-not-covet",
+            "title": "Көз артпа",
+            "hasImage": true,
+            "source": "ky/wisdom-stories/do-not-covet.docx",
+            "fullFrame": true
           }
         ]
       },
@@ -6645,7 +6841,7 @@
         "slug": "iman-ve-meneviyyat",
         "title": "Glaube und Spiritualität",
         "blurb": "Geschichten über Glauben, Gottesverehrung und den inneren Weg.",
-        "count": 32,
+        "count": 33,
         "stories": [
           {
             "stem": "friend-of-allah",
@@ -7004,6 +7200,18 @@
             "hasImage": true,
             "href": "categories/iman-ve-meneviyyat.html#drinking-the-sherbet-of-martyrdom",
             "source": "de/wisdom-stories/drinking-the-sherbet-of-martyrdom.docx"
+          },
+          {
+            "stem": "help-you-receive-in-times-of-need",
+            "title": "Hilfe in der Not",
+            "hasImage": true,
+            "source": "de/wisdom-stories/help-you-receive-in-times-of-need.docx",
+            "fullFrame": true,
+            "path": "de/wisdom-stories/help-you-receive-in-times-of-need.docx",
+            "imageStem": "help-you-receive-in-times-of-need",
+            "authorKey": "",
+            "image": "wisdom-stories/illustrations/help-you-receive-in-times-of-need.webp",
+            "href": "categories/iman-ve-meneviyyat.html#help-you-receive-in-times-of-need"
           }
         ]
       },
@@ -7011,7 +7219,7 @@
         "slug": "aile-ve-terbiye",
         "title": "Familie und Erziehung",
         "blurb": "Elternliebe, Kindererziehung und das Schaffen eines Zuhauses.",
-        "count": 22,
+        "count": 23,
         "stories": [
           {
             "stem": "hour-with-dad",
@@ -7254,6 +7462,18 @@
             "hasImage": true,
             "href": "categories/aile-ve-terbiye.html#nest-builder",
             "source": "de/wisdom-stories/nest-builder.docx"
+          },
+          {
+            "stem": "helping-a-butterfly",
+            "title": "Einem Schmetterling helfen",
+            "hasImage": true,
+            "source": "de/wisdom-stories/helping-a-butterfly.docx",
+            "fullFrame": true,
+            "path": "de/wisdom-stories/helping-a-butterfly.docx",
+            "imageStem": "helping-a-butterfly",
+            "authorKey": "",
+            "image": "wisdom-stories/illustrations/helping-a-butterfly.webp",
+            "href": "categories/aile-ve-terbiye.html#helping-a-butterfly"
           }
         ]
       },
@@ -7261,7 +7481,7 @@
         "slug": "sevgi-ve-evlilik",
         "title": "Liebe und Ehe",
         "blurb": "Liebe, Treue und die Prüfungen eines gemeinsamen Lebens.",
-        "count": 19,
+        "count": 20,
         "stories": [
           {
             "stem": "purple-jacket",
@@ -7472,6 +7692,18 @@
             "hasImage": true,
             "href": "categories/sevgi-ve-evlilik.html#what-is-loyalty",
             "source": "de/wisdom-stories/what-is-loyalty.docx"
+          },
+          {
+            "stem": "red-scarves",
+            "title": "Rote Tücher",
+            "hasImage": true,
+            "source": "de/wisdom-stories/red-scarves.docx",
+            "fullFrame": true,
+            "path": "de/wisdom-stories/red-scarves.docx",
+            "imageStem": "red-scarves",
+            "authorKey": "",
+            "image": "wisdom-stories/illustrations/red-scarves.webp",
+            "href": "categories/sevgi-ve-evlilik.html#red-scarves"
           }
         ]
       },
@@ -7833,7 +8065,7 @@
         "slug": "exlaq-ve-xarakter",
         "title": "Moral und Charakter",
         "blurb": "Ehrlichkeit, Großzügigkeit und persönliche Integrität.",
-        "count": 43,
+        "count": 45,
         "stories": [
           {
             "stem": "being-human",
@@ -8307,6 +8539,30 @@
             "hasImage": true,
             "href": "categories/exlaq-ve-xarakter.html#courage-to-act",
             "source": "de/wisdom-stories/courage-to-act.docx"
+          },
+          {
+            "stem": "holding-a-grudge",
+            "title": "Groll hegen",
+            "hasImage": true,
+            "source": "de/wisdom-stories/holding-a-grudge.docx",
+            "fullFrame": true,
+            "path": "de/wisdom-stories/holding-a-grudge.docx",
+            "imageStem": "holding-a-grudge",
+            "authorKey": "",
+            "image": "wisdom-stories/illustrations/holding-a-grudge.webp",
+            "href": "categories/exlaq-ve-xarakter.html#holding-a-grudge"
+          },
+          {
+            "stem": "living-alone",
+            "title": "Allein leben",
+            "hasImage": true,
+            "source": "de/wisdom-stories/living-alone.docx",
+            "fullFrame": true,
+            "path": "de/wisdom-stories/living-alone.docx",
+            "imageStem": "living-alone",
+            "authorKey": "",
+            "image": "wisdom-stories/illustrations/living-alone.webp",
+            "href": "categories/exlaq-ve-xarakter.html#living-alone"
           }
         ]
       },
@@ -8457,7 +8713,7 @@
         "slug": "hikmet-ve-heyat-dersleri",
         "title": "Weisheit und Lebenslehren",
         "blurb": "Sinn, Entscheidungen und Denkweisen.",
-        "count": 43,
+        "count": 44,
         "stories": [
           {
             "stem": "different-door",
@@ -8931,6 +9187,18 @@
             "hasImage": true,
             "href": "categories/hikmet-ve-heyat-dersleri.html#living-well",
             "source": "de/wisdom-stories/living-well.docx"
+          },
+          {
+            "stem": "most-important-part-of-chair",
+            "title": "Der wichtigste Teil eines Stuhls",
+            "hasImage": true,
+            "source": "de/wisdom-stories/most-important-part-of-chair.docx",
+            "fullFrame": true,
+            "path": "de/wisdom-stories/most-important-part-of-chair.docx",
+            "imageStem": "most-important-part-of-chair",
+            "authorKey": "",
+            "image": "wisdom-stories/illustrations/most-important-part-of-chair.webp",
+            "href": "categories/hikmet-ve-heyat-dersleri.html#most-important-part-of-chair"
           }
         ]
       },
@@ -8938,7 +9206,7 @@
         "slug": "emek-ruzi-ve-servet",
         "title": "Arbeit, Lebensunterhalt und Wohlstand",
         "blurb": "Arbeit, Versorgung und unser Blick auf Reichtum.",
-        "count": 18,
+        "count": 19,
         "stories": [
           {
             "stem": "fish-shop",
@@ -9137,6 +9405,18 @@
             "hasImage": true,
             "href": "categories/emek-ruzi-ve-servet.html#busy-but-unproductive",
             "source": "de/wisdom-stories/busy-but-unproductive.docx"
+          },
+          {
+            "stem": "do-not-covet",
+            "title": "Begehre nicht fremdes Gut",
+            "hasImage": true,
+            "source": "de/wisdom-stories/do-not-covet.docx",
+            "fullFrame": true,
+            "path": "de/wisdom-stories/do-not-covet.docx",
+            "imageStem": "do-not-covet",
+            "authorKey": "",
+            "image": "wisdom-stories/illustrations/do-not-covet.webp",
+            "href": "categories/emek-ruzi-ve-servet.html#do-not-covet"
           }
         ]
       },

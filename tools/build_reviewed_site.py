@@ -21,7 +21,7 @@ from normalize_runtime_html import normalize as normalize_html
 
 from chrome_restore import pin_asset_versions
 from story_note_markup import MORAL, strip_moral_label
-from story_source_policy import is_generic_story_notice, is_german_editorial_review, is_story_collection
+from story_source_policy import APHORISM_STEMS, is_generic_story_notice, is_german_editorial_review, is_story_collection
 from unpublished_stories import UNPUBLISHED_STEMS
 from story_routes import routes_script
 
@@ -79,7 +79,7 @@ def read_story(path, lang, stem, approved_title, keep_urls=False, preserve_break
     # Drop a blank line immediately before the poem author/source line.
     if stem in POEMS and len(body) >= 2 and body[-2] == "":
         body.pop(-2)
-    if not any(MORAL.match(p) for p in body) and stem not in POEMS:
+    if not any(MORAL.match(p) for p in body) and stem not in POEMS and stem not in APHORISM_STEMS:
         raise ValueError(f"Missing moral: {path}")
     if credit_display:
         for i, p in enumerate(body):
@@ -208,6 +208,7 @@ def plan_build(root, langs):
                 stem = story['stem']
                 if stem in UNPUBLISHED_STEMS or stem in stories:
                     raise ValueError(f"Unpublished or duplicate story: {lang}/{stem}")
+                story.pop('fullFrame', None)
                 source = (root / story.pop('source')).resolve()
                 if not source.is_relative_to(root.resolve()):
                     raise ValueError(f"Source outside project: {source}")

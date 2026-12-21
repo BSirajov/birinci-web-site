@@ -1,6 +1,6 @@
 """Verify all five languages' active DOCX sources, catalogs, HTML and search."""
 from story_note_markup import strip_moral_label
-from story_source_policy import is_german_editorial_review, is_story_collection
+from story_source_policy import APHORISM_STEMS, is_german_editorial_review, is_story_collection
 from unpublished_stories import UNPUBLISHED_STEMS
 from pathlib import Path
 from copy import deepcopy
@@ -47,6 +47,8 @@ def parse(path,lang):
     mi=next((i for i in range(len(paras)-1,-1,-1) if paras[i] and rebuild.MORAL_RE.match(paras[i])),None)
     if mi is not None:
         moral=paras[mi];body=paras[:mi]
+    elif stem in APHORISM_STEMS:
+        body=paras
     else:
         assert lang=='az' and stem in POEMS,'Missing moral '+str(path)
         body=paras[:-1]
@@ -68,7 +70,7 @@ def audit(root=ROOT):
         # Source filenames may change while public story identifiers stay stable.
         source_ids={(root/s['source']).resolve():s['stem'] for c in manifest[lang]['categories'] for s in c['stories']}
         sources={source_ids.get(p.resolve(),p.stem):p for p in docs}
-        expected_count=(261 if lang=='az' else 256)-(len(retained_docs)-len(docs))
+        expected_count=sum(len(c['stories']) for c in manifest[lang]['categories'])
         def check(ok,detail):
             if not ok:errors.append({'language':lang,'detail':detail})
         check(len(docs)==len(sources)==len(entries)==len(stories)==expected_count,'Inventory count or duplicate mismatch')

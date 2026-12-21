@@ -5,6 +5,9 @@ from pathlib import Path
 from functools import lru_cache
 
 
+APHORISM_STEMS = frozenset({"do-not-covet", "help-you-receive-in-times-of-need"})
+
+
 def _notice_key(text):
     # HTML spans and Word paragraphs may join the two sentences without a space.
     return re.sub(r"\s+", "", str(text)).strip("*").casefold()

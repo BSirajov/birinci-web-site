@@ -23,7 +23,7 @@ from typing import Any
 
 from docx import Document
 from story_note_markup import MORAL as MORAL_RE, strip_moral_label
-from story_source_policy import is_generic_story_notice, visible_story_paragraphs
+from story_source_policy import APHORISM_STEMS, is_generic_story_notice, visible_story_paragraphs
 
 ROOT = Path(__file__).resolve().parents[1]
 HOST = "127.0.0.1"
@@ -97,7 +97,9 @@ def update_docx(
         keep_source = bool(SOURCE_RE.search(last)) and not MORAL_RE.match(last)
         source_text = last if keep_source else None
 
-    target = [title, *[p for p in body if p.strip()], moral]
+    target = [title, *[p for p in body if p.strip()]]
+    if moral:
+        target.append(moral)
     if keep_source and source_text:
         target.append(source_text)
 
@@ -137,7 +139,7 @@ def update_stories_data(
     category_slug = None
     found = False
     source = (source or "").strip() or SITE_SOURCE[lang]
-    paragraphs = visible_story_paragraphs(list(body) + [moral, source])
+    paragraphs = visible_story_paragraphs(list(body) + ([moral] if moral else []) + [source])
     for cat in data.get("categories") or []:
         for story in cat.get("stories") or []:
             if story.get("stem") != stem:
@@ -196,7 +198,8 @@ def update_search_index(
 def _story_body_html(body: list[str], moral: str, lang: str, source: str | None = None) -> str:
     source_text = (source or "").strip() or SITE_SOURCE[lang]
     parts = [f"<p>{html.escape(p)}</p>" for p in body]
-    parts.append(f'<p class="story__moral">{html.escape(strip_moral_label(moral))}</p>')
+    if moral:
+        parts.append(f'<p class="story__moral">{html.escape(strip_moral_label(moral))}</p>')
     parts.append(_source_paragraph_html(source_text))
     return "".join(parts)
 
@@ -378,7 +381,7 @@ def save_story(payload: dict[str, Any]) -> dict[str, Any]:
         raise ValueError("title required")
     if not body:
         raise ValueError("body required")
-    if not moral:
+    if not moral and stem not in APHORISM_STEMS:
         raise ValueError("moral required")
     source = " ".join(str(payload.get("source") or "").split()).strip()
 
@@ -416,7 +419,7 @@ def save_story(payload: dict[str, Any]) -> dict[str, Any]:
 
     from story_filename_map import source_path
     docx_path = source_path(lang, stem)
-    if not MORAL_RE.match(moral):
+    if moral and not MORAL_RE.match(moral):
         moral = {"az": "İbrət: ", "en": "Moral: ", "ru": "Мораль: ", "ky": "Сабак: "}[lang] + moral
     update_docx(docx_path, title, body, moral, source=source or None)
     update_stories_data(lang, stem, title, body, moral, source=source or None)
