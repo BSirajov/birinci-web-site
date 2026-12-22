@@ -23,7 +23,7 @@ titles = {
 }
 edits = {
  'home': {
- 0:'Sayta https://birinci.cloud ünvanından daxil olun. Birİnci loqosuna basdıqda saytın giriş səhifəsi açılır. Əsas menyuda «İbrətamiz hekayələr», «Haqqımızda», «Rəy və təklif», «Saytın xəritəsi» və «Kömək» keçidləri yerləşir. «Haqqımızda» menyusundan saytın məramı və hüquqi məlumatlarla tanış ola bilərsiniz. «Kömək» düyməsi seçdiyiniz dildə istifadəçi təlimatını açır.',
+ 0:'Sayta https://birinci.cloud ünvanından daxil olun. Birİnci loqosuna basdıqda saytın giriş səhifəsi açılır. Əsas menyuda «Ədəbiyyat və incəsənət», «Haqqımızda», «Rəy və təklif», «Saytın xəritəsi» və «Kömək» keçidləri yerləşir. «Haqqımızda» menyusundan saytın məramı və hüquqi məlumatlarla tanış ola bilərsiniz. «Kömək» düyməsi seçdiyiniz dildə istifadəçi təlimatını açır.',
  1:'Saytın yuxarı sağ hissəsindəki dil düyməsinə basaraq istədiyiniz dili seçin: AZ — Azərbaycan, DE — Deutsch, EN — English, KY — Кыргызча, RU — Русский. Dil kodları latın əlifbası sırası ilə düzülüb. Açıq olan səhifənin və ya hekayənin seçdiyiniz dildə qarşılığı varsa, həmin məzmuna keçəcəksiniz.',
  2:'Əsas menyunun altındakı keçidlər vasitəsilə ana səhifəyə və aid olduğunuz bölməyə qayıda bilərsiniz. Sağ aşağı küncdəki oxlar səhifənin əvvəlinə və sonuna keçmək üçündür. Səhifənin aşağı hissəsində əlaqə, rəy, hüquqi məlumat və sayt xəritəsi keçidləri yerləşir. QR-kodu skan edərək saytı başqa cihazda aça bilərsiniz.',
  3:'Keçidlər və düymələr arasında hərəkət etmək üçün Tab düyməsindən istifadə edin. «Məzmuna keç» keçidi seçildikdə Enter düyməsini basaraq əsas məzmuna keçin. Seçilmiş düyməni Enter və ya boşluq düyməsi ilə aktivləşdirə bilərsiniz.'},

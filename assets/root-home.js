@@ -10,6 +10,11 @@
     return;
   }
   var langs = Object.keys(pack);
+  function musiciansHrefForEnv(prodHref) {
+    var host = String((typeof location !== "undefined" && location.hostname) || "").toLowerCase();
+    var local = host === "localhost" || host === "127.0.0.1" || host === "[::1]" || host === "::1";
+    return local ? "http://127.0.0.1:8877/" : (prodHref || "https://mircavad.birinci.cloud/");
+  }
   function normLang(code) {
     return langs.indexOf(code) >= 0 ? code : "az";
   }
@@ -64,11 +69,43 @@
     }
     var footerAbout = document.querySelector(".footer-about");
     if (footerAbout && L.footer_about) footerAbout.textContent = L.footer_about;
+    var litDrop = document.querySelector(".nav-dropdown--literature");
+    var litSummary = litDrop && litDrop.querySelector(".nav-dropdown__summary > span:not(.menu-icon)");
+    if (litSummary && L.nav_label) litSummary.textContent = L.nav_label;
     var storiesAll = document.querySelector("[data-nav-stories-all]");
     if (storiesAll) {
       if (L.stories_all_href) storiesAll.href = L.stories_all_href;
-      var litNav = storiesAll.querySelector("span:not(.menu-icon)");
-      if (litNav && L.nav_label) litNav.textContent = L.nav_label;
+      var storiesTitle = storiesAll.querySelector(".nav-dropdown-link-title");
+      if (storiesTitle) {
+        storiesTitle.textContent = L.nav_stories_item || L.nav_label || storiesTitle.textContent;
+      } else {
+        var litNav = storiesAll.querySelector("span:not(.menu-icon)");
+        if (litNav && L.nav_label) litNav.textContent = L.nav_label;
+      }
+    }
+    var novelsLink = document.querySelector("[data-nav-novels]");
+    if (novelsLink) {
+      if (code === "az" && L.novels_href) {
+        novelsLink.hidden = false;
+        novelsLink.removeAttribute("hidden");
+        novelsLink.href = L.novels_href;
+        var novelsTitle = novelsLink.querySelector(".nav-dropdown-link-title");
+        if (novelsTitle && L.nav_novels_item) novelsTitle.textContent = L.nav_novels_item;
+      } else {
+        novelsLink.hidden = true;
+      }
+    }
+    var musiciansLink = document.querySelector("[data-nav-musicians]");
+    if (musiciansLink) {
+      if (code === "az" && L.musicians_href) {
+        musiciansLink.hidden = false;
+        musiciansLink.removeAttribute("hidden");
+        musiciansLink.href = musiciansHrefForEnv(L.musicians_href);
+        var musiciansTitle = musiciansLink.querySelector(".nav-dropdown-link-title");
+        if (musiciansTitle && L.nav_musicians_item) musiciansTitle.textContent = L.nav_musicians_item;
+      } else {
+        musiciansLink.hidden = true;
+      }
     }
     var search = document.getElementById("global-search");
     if (search && L.search_index) search.setAttribute("data-search-index", L.search_index);

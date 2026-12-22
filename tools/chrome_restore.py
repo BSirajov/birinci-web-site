@@ -112,11 +112,11 @@ SITE_ASSET_VERSION = "20261216denav"
 # Help guide script and stylesheet. Bumped when the guide's language switch must reload.
 USER_MANUAL_ASSET_VERSION = "20261220help"
 # Full-screen story book stylesheet and script.
-BOOK_ASSET_VERSION = "20261221read21"
+BOOK_ASSET_VERSION = "20261222novel"
 # All active story illustration text panels synchronized with their Word sources.
 ILLUSTRATION_ASSET_VERSION = "20261109panels1530"
 # Shared site.css / site.js (phone illustration-control chrome).
-SITE_CHROME_ASSET_VERSION = "20261221ipad2"
+SITE_CHROME_ASSET_VERSION = "20261222mircadev"
 INVENTIONS_BRIDGE_ASSET_VERSION = "20260924bg"
 # Discoveries catalog JS (view=list URL cache-bust). Independent of site chrome.
 KT_INVENTIONS_JS_VERSION = "20261004qa1"
@@ -375,12 +375,28 @@ OLD_NAV_LITERATURE = {
     "ky": "Адабият",
 }
 NAV_LITERATURE_LABEL = {
-    "az": "İbrətamiz hekayələr",
+    "az": "Ədəbiyyat və incəsənət",
     "en": "Wisdom stories",
     "ru": "Нравоучительные рассказы",
     "ky": "Үлгүлүү аңгемелер",
     "de": "Weisheitsgeschichten",
 }
+# AZ literature dropdown. Other languages keep a direct stories link until they
+# have a novels destination of their own.
+NAV_STORIES_ITEM_LABEL = {
+    "az": "Hekayələr",
+}
+NAV_NOVELS_ITEM_LABEL = {
+    "az": "Romanlar",
+}
+NAV_MUSICIANS_ITEM_LABEL = {
+    "az": "Musiqi dünyası",
+}
+NOVEL_LANDING_REL = "atamin-sesi/index.html"
+MUSICIANS_HREF = "https://mircavad.birinci.cloud/"
+# Local Mircavad preview: python -m http.server 8877 in C:\dev\Mircavad-web-site.
+# Runtime JS uses this only on localhost / 127.0.0.1; published HTML keeps MUSICIANS_HREF.
+MUSICIANS_DEV_HREF = "http://127.0.0.1:8877/"
 _LIT_NAV_SPAN_RE = re.compile(
     r'(<details class="nav-dropdown nav-dropdown--literature">[\s\S]*?'
     r'<summary class="nav-dropdown__summary">[\s\S]*?</svg></span>\s*<span>)'
@@ -3312,6 +3328,10 @@ def build_root_intro_hero_html() -> str:
         f'        <img src="../assets/pearl-hero.webp?v={ROOT_HOME_ASSET_VERSION}" '
         'alt="Birİnci" width="1536" height="1024" decoding="async" />\n'
         "      </div>\n"
+        '      <a class="intro__novel-book" href="az/atamin-sesi/book.html">\n'
+        '        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg>\n'
+        "        <span>Atamın səsi</span>\n"
+        "      </a>\n"
         "    </div>\n"
         "  </section>"
     )
@@ -3439,6 +3459,15 @@ _ICON_LIST = (
     '<circle cx="4" cy="12" r="1.2"/><circle cx="4" cy="18" r="1.2"/>'
     "</svg></span>"
 )
+_ICON_MUSIC = (
+    '<span class="menu-icon menu-icon--music" aria-hidden="true" '
+    'style="--icon-from:#8b5cf6;--icon-to:#6d28d9;--icon-glow:#c4b5fd">'
+    '<svg class="menu-icon__svg" viewBox="0 0 24 24" width="18" height="18" '
+    'fill="none" stroke="#fff" stroke-width="2.15" stroke-linecap="round" '
+    'stroke-linejoin="round"><path d="M9 18V5l12-2v13"/>'
+    '<circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>'
+    "</svg></span>"
+)
 
 
 _LIT_FLAT_LINK_RE = re.compile(
@@ -3515,7 +3544,10 @@ def _load_locale_nav_copy(lang: str) -> dict[str, str]:
         try:
             data = json.loads(path.read_text(encoding="utf-8"))
             return {
-                "label": data.get("nav_stories_label") or NAV_LITERATURE_LABEL.get(lang, ""),
+                "label": data.get("nav_label")
+                or NAV_LITERATURE_LABEL.get(lang, "")
+                or data.get("nav_stories_label")
+                or "",
                 "desc": data.get("nav_stories_desc") or "",
                 "all": data.get("nav_stories_all") or NAV_STORIES_ALL.get(lang, ""),
                 "by_category": data.get("nav_stories_by_category")
@@ -3597,44 +3629,60 @@ def _literature_book_icon(lang: str) -> str:
     )
 
 
+def _novels_available(lang: str) -> bool:
+    return (ROOT / lang / NOVEL_LANDING_REL).is_file()
+
+
+def _novels_href(html_src: str, lang: str) -> str:
+    if "page-root-home" in html_src:
+        return f"{lang}/{NOVEL_LANDING_REL}"
+    if (
+        "page-inventions" in html_src
+        or 'data-lang-page="discoveries/' in html_src
+        or re.search(r'href="\.\./(?:about|categories|discoveries)/', html_src)
+        or re.search(r'href="\.\./\.\./', html_src)
+    ):
+        return f"../{NOVEL_LANDING_REL}"
+    return NOVEL_LANDING_REL
+
+
+def _literature_flat_link(source: str, lang: str) -> str:
+    copy = _load_locale_nav_copy(lang)
+    label = html.escape(copy["label"] or NAV_LITERATURE_LABEL.get(lang) or NAV_LITERATURE_LABEL["en"])
+    href = html.escape(_stories_all_href(source, lang), quote=True)
+    book_icon = _literature_book_icon(lang)
+    return (
+        f'<a class="primary-nav__link" href="{href}" '
+        f'data-nav-stories-all>{book_icon}<span>{label}</span></a>'
+    )
+
+
 def _build_literature_nav_dropdown(source: str, lang: str) -> str:
     copy = _load_locale_nav_copy(lang)
-    label = html.escape(copy["label"])
-    all_label = html.escape(copy["all"])
-    by_cat = html.escape(copy["by_category"])
-    desc = html.escape(copy["desc"])
-    all_href = html.escape(_stories_all_href(source, lang), quote=True)
-    mega = _literature_mega_grid(lang, source)
-    book_icon = _literature_book_icon(lang)
-    all_link = (
-        f'<a class="nav-dropdown-link" href="{all_href}" data-nav-stories-all>{_ICON_LIST}'
-        f'<span class="nav-dropdown-link-copy">'
-        f'<span class="nav-dropdown-link-title">{all_label}</span>'
-        f"</span></a>\n          "
+    label = html.escape(copy["label"] or NAV_LITERATURE_LABEL.get(lang) or NAV_LITERATURE_LABEL["en"])
+    stories_label = html.escape(
+        NAV_STORIES_ITEM_LABEL.get(lang) or copy["label"] or NAV_LITERATURE_LABEL.get(lang, "")
     )
-    mega_block = ""
-    if mega:
-        mega_block = (
-            f'{all_link}<div class="nav-dropdown--nested nav-dropdown--has-mega" data-nav-branch="stories">\n'
-            f'            <button type="button" class="nav-dropdown-toggle" aria-expanded="false" '
-            f'aria-controls="literature-mega-panel" data-nav-mega-toggle>\n'
-            f"              {_LIT_MEGA_TOGGLE_ICON}\n"
-            f'              <span class="nav-dropdown-toggle__copy">\n'
-            f'                <span class="nav-dropdown-link-title">{by_cat}</span>\n'
-            f'                <span class="nav-dropdown-link-desc">{desc}</span>\n'
-            f"              </span>\n"
-            f'              <span class="nav-dropdown-caret" aria-hidden="true"></span>\n'
-            f"            </button>\n"
-            f'            <div class="nav-dropdown-panel nav-dropdown-panel--mega" id="literature-mega-panel">\n'
-            f"              {mega}\n"
-            f"            </div>\n"
-            f"          </div>"
-        )
-    else:
-        mega_block = (
-            f'<a class="nav-dropdown-link" href="{all_href}" data-nav-stories-all>{_ICON_LIST}'
+    novels_label = html.escape(NAV_NOVELS_ITEM_LABEL.get(lang) or "Novels")
+    musicians_label = html.escape(NAV_MUSICIANS_ITEM_LABEL.get(lang) or "")
+    stories_href = html.escape(_stories_all_href(source, lang), quote=True)
+    novels_href = html.escape(_novels_href(source, lang), quote=True)
+    musicians_href = html.escape(MUSICIANS_HREF, quote=True)
+    book_icon = _literature_book_icon(lang)
+    novels_link = ""
+    if _novels_available(lang) and lang in NAV_NOVELS_ITEM_LABEL:
+        novels_link = (
+            f'<a class="nav-dropdown-link" href="{novels_href}" data-nav-novels>{book_icon}'
             f'<span class="nav-dropdown-link-copy">'
-            f'<span class="nav-dropdown-link-title">{all_label}</span>'
+            f'<span class="nav-dropdown-link-title">{novels_label}</span>'
+            f"</span></a>"
+        )
+    musicians_link = ""
+    if lang in NAV_MUSICIANS_ITEM_LABEL:
+        musicians_link = (
+            f'<a class="nav-dropdown-link" href="{musicians_href}" data-nav-musicians>{_ICON_MUSIC}'
+            f'<span class="nav-dropdown-link-copy">'
+            f'<span class="nav-dropdown-link-title">{musicians_label}</span>'
             f"</span></a>"
         )
     return (
@@ -3644,43 +3692,52 @@ def _build_literature_nav_dropdown(source: str, lang: str) -> str:
         f"          <span>{label}</span>\n"
         f"        </summary>\n"
         f'        <div class="nav-dropdown-panel">\n'
-        f"          {mega_block}\n"
+        f'          <a class="nav-dropdown-link" href="{stories_href}" data-nav-stories-all>{_ICON_LIST}'
+        f'<span class="nav-dropdown-link-copy">'
+        f'<span class="nav-dropdown-link-title">{stories_label}</span>'
+        f"</span></a>\n"
+        f"          {novels_link}\n"
+        f"          {musicians_link}\n"
         f"        </div>\n"
         f"      </details>"
     )
 
 
 def ensure_literature_submenu(source: str, lang: str) -> str:
-    """Stories top-nav is a single link to the full collection (no submenu)."""
-    copy = _load_locale_nav_copy(lang)
-    label = html.escape(copy["label"] or NAV_LITERATURE_LABEL.get(lang) or NAV_LITERATURE_LABEL["en"])
-    href = html.escape(_stories_all_href(source, lang), quote=True)
-    book_icon = _literature_book_icon(lang)
-    link = (
-        f'<a class="primary-nav__link" href="{href}" '
-        f'data-nav-stories-all>{book_icon}<span>{label}</span></a>'
+    """AZ stories nav is a dropdown: Hekayələr, Romanlar, and Musiqi dünyası. Other languages stay a stories link."""
+    use_dropdown = lang == "az" and _novels_available(lang)
+    replacement = (
+        _build_literature_nav_dropdown(source, lang)
+        if use_dropdown
+        else _literature_flat_link(source, lang)
     )
 
     if "nav-dropdown--literature" in source:
-        source = _replace_balanced_details(source, "nav-dropdown--literature", link)
+        source = _replace_balanced_details(source, "nav-dropdown--literature", replacement)
         return ensure_literature_nav_label(source, lang)
 
+    flat = re.search(
+        r'<a class="primary-nav__link" href="[^"]*" data-nav-stories-all>[\s\S]*?</a>',
+        source,
+        re.I,
+    )
+    if use_dropdown and flat:
+        source = source[: flat.start()] + replacement + source[flat.end() :]
+        return ensure_literature_nav_label(source, lang)
+
+    copy = _load_locale_nav_copy(lang)
+    label = html.escape(copy["label"] or NAV_LITERATURE_LABEL.get(lang) or NAV_LITERATURE_LABEL["en"])
+    href = html.escape(_stories_all_href(source, lang), quote=True)
     if _LIT_FLAT_LINK_RE.search(source):
         source = _LIT_FLAT_LINK_RE.sub(
             lambda m, h=href, t=label: m.group(1) + h + m.group(2) + t + m.group(4),
             source,
             count=1,
         )
-    elif 'data-nav-stories-all' not in source:
-        plain = re.search(
-            r'<a class="primary-nav__link" href="[^"]*" data-nav-stories-all>[\s\S]*?</a>',
-            source,
-            re.I,
-        )
-        if not plain:
-            nav_m = re.search(r'(<nav class="primary-nav"[^>]*>)', source, re.I)
-            if nav_m:
-                source = source[: nav_m.end()] + "\n      " + link + source[nav_m.end() :]
+    elif "data-nav-stories-all" not in source:
+        nav_m = re.search(r'(<nav class="primary-nav"[^>]*>)', source, re.I)
+        if nav_m:
+            source = source[: nav_m.end()] + "\n      " + replacement + source[nav_m.end() :]
     return ensure_literature_nav_label(source, lang)
 
 
@@ -3968,17 +4025,24 @@ def ensure_stories_inventions_chrome(html: str) -> str:
 
 
 def ensure_literature_nav_label(source: str, lang: str) -> str:
-    """Rename the Literature top-nav item to the stories-section label."""
+    """Keep the Literature top-nav item on the current menu label.
+
+    Breadcrumbs keep the stories-section name, which can differ from the top menu.
+    """
     new_label = NAV_LITERATURE_LABEL.get(lang) or NAV_LITERATURE_LABEL["en"]
     old_label = OLD_NAV_LITERATURE.get(lang)
     escaped = html.escape(new_label)
+    locale = _load_locale(lang)
+    stories_section = html.escape(
+        locale.get("nav_stories_label") or new_label
+    )
 
     def _span(match: re.Match[str], title: str = escaped) -> str:
         return match.group(1) + title + match.group(3)
 
     source, _ = _LIT_NAV_SPAN_RE.subn(_span, source, count=1)
 
-    def _crumb(match: re.Match[str], title: str = escaped, old: str | None = old_label) -> str:
+    def _crumb(match: re.Match[str], title: str = stories_section, old: str | None = old_label) -> str:
         first, second = match.group(2), match.group(5)
         if first == title and second == title:
             return match.group(4) + title + match.group(6)
@@ -3991,8 +4055,8 @@ def ensure_literature_nav_label(source: str, lang: str) -> str:
         return match.group(0)
 
     source = _LIT_CRUMB_DUP_RE.sub(_crumb, source)
-    if old_label and old_label != new_label:
-        source = source.replace(f">{old_label}</a>", f">{escaped}</a>")
+    if old_label and old_label != stories_section:
+        source = source.replace(f">{old_label}</a>", f">{stories_section}</a>")
     return source
 
 
@@ -5350,6 +5414,11 @@ _ROOT_ENTRY_SCRIPT = """\
     return;
   }
   var langs = Object.keys(pack);
+  function musiciansHrefForEnv(prodHref) {
+    var host = String((typeof location !== "undefined" && location.hostname) || "").toLowerCase();
+    var local = host === "localhost" || host === "127.0.0.1" || host === "[::1]" || host === "::1";
+    return local ? "http://127.0.0.1:8877/" : (prodHref || "https://mircavad.birinci.cloud/");
+  }
   function normLang(code) {
     return langs.indexOf(code) >= 0 ? code : "az";
   }
@@ -5409,11 +5478,43 @@ _ROOT_ENTRY_SCRIPT = """\
       footerCreator.textContent = L.footer_creator_credit;
       footerCreator.setAttribute("lang", code);
     }
+    var litDrop = document.querySelector(".nav-dropdown--literature");
+    var litSummary = litDrop && litDrop.querySelector(".nav-dropdown__summary > span:not(.menu-icon)");
+    if (litSummary && L.nav_label) litSummary.textContent = L.nav_label;
     var storiesAll = document.querySelector("[data-nav-stories-all]");
     if (storiesAll) {
       if (L.stories_all_href) storiesAll.href = L.stories_all_href;
-      var litNav = storiesAll.querySelector("span:not(.menu-icon)");
-      if (litNav && L.nav_label) litNav.textContent = L.nav_label;
+      var storiesTitle = storiesAll.querySelector(".nav-dropdown-link-title");
+      if (storiesTitle) {
+        storiesTitle.textContent = L.nav_stories_item || L.nav_label || storiesTitle.textContent;
+      } else {
+        var litNav = storiesAll.querySelector("span:not(.menu-icon)");
+        if (litNav && L.nav_label) litNav.textContent = L.nav_label;
+      }
+    }
+    var novelsLink = document.querySelector("[data-nav-novels]");
+    if (novelsLink) {
+      if (code === "az" && L.novels_href) {
+        novelsLink.hidden = false;
+        novelsLink.removeAttribute("hidden");
+        novelsLink.href = L.novels_href;
+        var novelsTitle = novelsLink.querySelector(".nav-dropdown-link-title");
+        if (novelsTitle && L.nav_novels_item) novelsTitle.textContent = L.nav_novels_item;
+      } else {
+        novelsLink.hidden = true;
+      }
+    }
+    var musiciansLink = document.querySelector("[data-nav-musicians]");
+    if (musiciansLink) {
+      if (code === "az" && L.musicians_href) {
+        musiciansLink.hidden = false;
+        musiciansLink.removeAttribute("hidden");
+        musiciansLink.href = musiciansHrefForEnv(L.musicians_href);
+        var musiciansTitle = musiciansLink.querySelector(".nav-dropdown-link-title");
+        if (musiciansTitle && L.nav_musicians_item) musiciansTitle.textContent = L.nav_musicians_item;
+      } else {
+        musiciansLink.hidden = true;
+      }
     }
     var search = document.getElementById("global-search");
     if (search && L.search_index) search.setAttribute("data-search-index", L.search_index);
@@ -5654,6 +5755,11 @@ def _root_entry_locale_pack(lang: str) -> dict:
         "nav_stories_by_category": data.get("nav_stories_by_category")
         or NAV_STORIES_BY_CATEGORY.get(lang, "By Category"),
         "stories_all_href": f"{lang}/index.html?view=list",
+        "novels_href": f"{lang}/{NOVEL_LANDING_REL}" if _novels_available(lang) else "",
+        "musicians_href": MUSICIANS_HREF if lang in NAV_MUSICIANS_ITEM_LABEL else "",
+        "nav_stories_item": NAV_STORIES_ITEM_LABEL.get(lang, ""),
+        "nav_novels_item": NAV_NOVELS_ITEM_LABEL.get(lang, ""),
+        "nav_musicians_item": NAV_MUSICIANS_ITEM_LABEL.get(lang, ""),
         "footer_about": FOOTER_ABOUT_SHORT.get(lang)
         or ui.get("footer_about")
         or DISCOVERIES_HERO.get(lang, ""),
@@ -5934,6 +6040,13 @@ def write_public_seo_files(*, include_discoveries: bool | None = None) -> None:
         book = ROOT / lang / "stories" / "book.html"
         if book.is_file():
             urls.append(_public_url(f"{lang}/stories/book.html"))
+        if lang == "az":
+            novel_index = ROOT / "az" / "atamin-sesi" / "index.html"
+            novel_book = ROOT / "az" / "atamin-sesi" / "book.html"
+            if novel_index.is_file():
+                urls.append(_public_url("az/atamin-sesi/index.html"))
+            if novel_book.is_file():
+                urls.append(_public_url("az/atamin-sesi/book.html"))
         cat = ROOT / lang / "categories"
         if cat.is_dir():
             for path in sorted(cat.glob("*.html")):
@@ -6055,6 +6168,13 @@ def apply_all_html() -> int:
         cat = base / "categories"
         if cat.is_dir():
             paths.extend(sorted(cat.glob("*.html")))
+        book = base / "stories" / "book.html"
+        if book.is_file():
+            paths.append(book)
+        if lang == "az":
+            novel_dir = base / "atamin-sesi"
+            if novel_dir.is_dir():
+                paths.extend(sorted(novel_dir.glob("*.html")))
         if lang == "de":
             for section in ("stories", "authors"):
                 section_dir = base / section

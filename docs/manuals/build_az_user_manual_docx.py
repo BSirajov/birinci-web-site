@@ -301,7 +301,7 @@ def build():
     bullets(
         doc,
         [
-            ui("İbrətamiz hekayələr") + " — hekayə ana səhifəsini ardıcıl (siyahı) görünüşündə açır.",
+            ui("Ədəbiyyat və incəsənət") + " — hekayə ana səhifəsini ardıcıl (siyahı) görünüşündə açır.",
             ui("Haqqımızda") + " — açılan menyu (aşağıda).",
             ui("Sayt xəritəsi") + " — bütün ictimai keçidlərin xəritəsi (əsas səviyyədə ayrıca bənd).",
         ],
@@ -328,7 +328,7 @@ def build():
     heading(doc, "1.3. Mobil menyu («Menyunu aç»)", 2)
     body(
         doc,
-        "Daha dar ekranda (telefon və bir çox planşet) üfüqi menyu yığılır. Solda üç xətli düymə görünür; əlçatımlıq adı " + ui("Menyunu aç") + "-dır. Basınca menyu açılır, düymə isə bağlama (×) görünüşünə keçir və adı " + ui("Menyunu bağla") + " olur. Açılan siyahıda eyni bəndlər durur: " + ui("İbrətamiz hekayələr") + ", " + ui("Haqqımızda") + " (açılan), " + ui("Sayt xəritəsi") + ".",
+        "Daha dar ekranda (telefon və bir çox planşet) üfüqi menyu yığılır. Solda üç xətli düymə görünür; əlçatımlıq adı " + ui("Menyunu aç") + "-dır. Basınca menyu açılır, düymə isə bağlama (×) görünüşünə keçir və adı " + ui("Menyunu bağla") + " olur. Açılan siyahıda eyni bəndlər durur: " + ui("Ədəbiyyat və incəsənət") + ", " + ui("Haqqımızda") + " (açılan), " + ui("Sayt xəritəsi") + ".",
         first_line=False,
     )
     add_shot(
@@ -665,7 +665,7 @@ def build():
                 set_run_font(r, size=10, bold=True, color=RGBColor(255, 255, 255))
     rows = [
         ("Kateqoriyaya keçmək", "Təsnifatlı kartdakı mövzu adı"),
-        ("Bütün hekayələr", "Menyuda «İbrətamiz hekayələr» və ya «Ardıcıl»"),
+        ("Bütün hekayələr", "Menyuda «Ədəbiyyat və incəsənət» və ya «Ardıcıl»"),
         ("Hekayə tapmaq", "«Axtar…» (səhifədə) və ya «Qlobal axtarış»"),
         ("Dili dəyişmək", "«AZ» → EN / RU / KY"),
         ("Şəkli görmək", "«Şəkli göstər», sonra şəklin üzərinə"),

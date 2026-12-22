@@ -974,6 +974,17 @@ body.book-reading .leaf__figure--wrap {
   box-shadow: none;
 }
 
+.leaf--cover .leaf__body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.leaf--cover .leaf__story--cover,
+.leaf--cover .leaf__figure {
+  margin: 0;
+}
+
 .leaf__text p {
   margin: 0 0 0.7rem;
   font: 400 1.02rem/1.5 var(--font-body);
@@ -1719,6 +1730,10 @@ body.audio-player-open .book {
   }
 }
 
+.book-bar__tools:not(:has(.book-bar__search)) .book-bar__fullscreen {
+  margin-left: auto;
+}
+
 .book-bar__fullscreen {
   display: inline-flex;
   align-items: center;
@@ -2202,5 +2217,169 @@ body.book-page:not(.book-reading):not(.book-spread) .book-nav {
 
   body.audio-player-open {
     padding-bottom: calc(var(--audio-player-h, 4.2rem) + 0.35rem);
+  }
+}
+
+.leaf--wide {
+  display: none;
+}
+
+body.book-pages-3 .book,
+body.book-pages-4 .book {
+  width: 100%;
+  max-width: none;
+}
+
+body.book-pages-3 .leaf,
+body.book-pages-4 .leaf,
+body.book-pages-3 .flip,
+body.book-pages-4 .flip {
+  right: auto;
+  padding-left: 1.05rem;
+  padding-right: 1.05rem;
+  border-radius: 0;
+}
+
+body.book-pages-3 .leaf,
+body.book-pages-3 .flip {
+  width: 33.3333%;
+}
+
+body.book-pages-4 .leaf,
+body.book-pages-4 .flip {
+  width: 25%;
+}
+
+body.book-pages-3 .leaf--left,
+body.book-pages-4 .leaf--left {
+  left: 0;
+  border-radius: 4px 0 0 6px;
+}
+
+body.book-pages-3 .leaf--right {
+  left: 33.3333%;
+}
+
+body.book-pages-4 .leaf--right {
+  left: 25%;
+}
+
+body.book-pages-3 #page-wide-3 {
+  display: flex;
+  left: 66.6666%;
+  border-radius: 0 4px 6px 0;
+}
+
+body.book-pages-4 #page-wide-3 {
+  display: flex;
+  left: 50%;
+}
+
+body.book-pages-4 #page-wide-4 {
+  display: flex;
+  left: 75%;
+  border-radius: 0 4px 6px 0;
+}
+
+body.book-pages-3 .leaf--right,
+body.book-pages-4 .leaf--right,
+body.book-pages-3 #page-wide-3,
+body.book-pages-4 #page-wide-3,
+body.book-pages-4 #page-wide-4 {
+  box-shadow:
+    inset 1px 0 0 rgba(120, 84, 42, 0.2),
+    0 18px 28px rgba(0, 0, 0, 0.18);
+}
+
+body.book-pages-3 .book__spine,
+body.book-pages-4 .book__spine,
+body.book-pages-3 .book__edge,
+body.book-pages-4 .book__edge {
+  display: none;
+}
+
+/* Novel book: no toolbar panel. Fullscreen sits on the page-navigation row. */
+body.book-page--novel .book-nav .book-bar__fullscreen {
+  position: absolute;
+  right: 6.35rem;
+  top: 50%;
+  z-index: 2;
+  width: 2.55rem;
+  height: 2.55rem;
+  min-width: 2.55rem;
+  min-height: 2.55rem;
+  padding: 0;
+  transform: translateY(-50%);
+  font-size: 1rem;
+  box-shadow: none;
+}
+
+body.book-page--novel:not(.book-reading) .book-nav,
+body.book-page--novel:not(.book-reading):not(.book-spread) .book-nav {
+  padding-right: 9.2rem;
+}
+
+body.book-page--novel.book-reading .book-nav .book-bar__fullscreen {
+  right: 0.55rem;
+  width: 2.15rem;
+  height: 2.15rem;
+  min-width: 2.15rem;
+  min-height: 2.15rem;
+}
+
+body.book-page--novel.book-reading .book-nav,
+body.book-page--novel.book-reading:not(.book-spread) .book-nav {
+  padding-right: 3.1rem;
+}
+
+@media (max-width: 700px) {
+  body.book-page--novel .book-nav,
+  body.book-page--novel:not(.book-spread) .book-nav {
+    flex-wrap: nowrap;
+    gap: 0.18rem;
+  }
+
+  body.book-page--novel .book-nav > button:not(.book-bar__fullscreen) {
+    min-width: 2.05rem;
+    min-height: 2.05rem;
+    padding: 0.2rem 0.4rem;
+  }
+
+  body.book-page--novel .book-nav__count {
+    min-width: 0;
+    margin: 0;
+    font-size: 0.74rem;
+  }
+
+  body.book-page--novel .book-nav .book-bar__fullscreen {
+    right: 5.7rem;
+    width: 2.05rem;
+    height: 2.05rem;
+    min-width: 2.05rem;
+    min-height: 2.05rem;
+  }
+
+  body.book-page--novel:not(.book-reading) .book-nav,
+  body.book-page--novel:not(.book-reading):not(.book-spread) .book-nav {
+    padding-left: 2.7rem;
+    padding-right: 8rem;
+  }
+
+  body.book-page--novel.book-reading .book-nav .book-bar__fullscreen {
+    right: 0.4rem;
+  }
+
+  body.book-page--novel.book-reading .book-nav,
+  body.book-page--novel.book-reading:not(.book-spread) .book-nav {
+    padding-right: 2.7rem;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 520px) {
+  body.book-page--novel:not(.book-reading) .book-nav .book-bar__fullscreen {
+    width: 1.9rem;
+    height: 1.9rem;
+    min-width: 1.9rem;
+    min-height: 1.9rem;
   }
 }

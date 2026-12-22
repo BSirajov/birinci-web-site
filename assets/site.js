@@ -3902,6 +3902,25 @@ window.__BIRINCI_STORY_ICONS__ = {"text": "<svg class=\"tools-bar__glyph\" viewB
 
   window.__birinciSyncToolsBarTooltips = syncToolsBarTooltips;
 
+  const MUSICIANS_PROD_HREF = "https://mircavad.birinci.cloud/";
+  const MUSICIANS_DEV_HREF = "http://127.0.0.1:8877/";
+  const musiciansHrefForEnv = () => {
+    const host = String(location.hostname || "").toLowerCase();
+    const local =
+      host === "localhost" ||
+      host === "127.0.0.1" ||
+      host === "[::1]" ||
+      host === "::1";
+    return local ? MUSICIANS_DEV_HREF : MUSICIANS_PROD_HREF;
+  };
+  const syncMusiciansHref = () => {
+    const href = musiciansHrefForEnv();
+    document.querySelectorAll("[data-nav-musicians]").forEach((link) => {
+      link.setAttribute("href", href);
+    });
+  };
+  syncMusiciansHref();
+
   const applyFetchedChrome = (doc) => {
     if (!doc) return;
     if (doc.title) document.title = doc.title;
@@ -3919,6 +3938,25 @@ window.__BIRINCI_STORY_ICONS__ = {"text": "<svg class=\"tools-bar__glyph\" viewB
         if (fromLabel && toLabel) toLabel.textContent = fromLabel.textContent;
       };
       copyLink("[data-nav-stories-all]", "[data-nav-stories-all]");
+      copyLink("[data-nav-novels]", "[data-nav-novels]");
+      copyLink("[data-nav-musicians]", "[data-nav-musicians]");
+      const fromLit = fromNav.querySelector(".nav-dropdown--literature");
+      const toLit = toNav.querySelector(".nav-dropdown--literature");
+      if (fromLit && toLit) {
+        const fromSum = fromLit.querySelector(".nav-dropdown__summary > span:not(.menu-icon)");
+        const toSum = toLit.querySelector(".nav-dropdown__summary > span:not(.menu-icon)");
+        if (fromSum && toSum) toSum.textContent = fromSum.textContent;
+        ["[data-nav-stories-all]", "[data-nav-novels]", "[data-nav-musicians]"].forEach((sel) => {
+          const from = fromLit.querySelector(sel);
+          const to = toLit.querySelector(sel);
+          if (!from || !to) return;
+          const href = from.getAttribute("href");
+          if (href) to.setAttribute("href", href);
+          const fromTitle = from.querySelector(".nav-dropdown-link-title");
+          const toTitle = to.querySelector(".nav-dropdown-link-title");
+          if (fromTitle && toTitle) toTitle.textContent = fromTitle.textContent;
+        });
+      }
       copyLink('a[href*="discoveries-and-inventions"]', 'a[href*="discoveries-and-inventions"]');
       copyLink("[data-nav-sitemap]", "[data-nav-sitemap]");
       copyLink("[data-nav-feedback]", "[data-nav-feedback]");
@@ -4086,6 +4124,7 @@ window.__BIRINCI_STORY_ICONS__ = {"text": "<svg class=\"tools-bar__glyph\" viewB
     if (typeof window.__birinciRenderFooterBuild === "function") {
       window.__birinciRenderFooterBuild();
     }
+    syncMusiciansHref();
   };
 
   const homeCategoryCardSlug = (card) =>
@@ -5034,10 +5073,12 @@ window.__BIRINCI_STORY_ICONS__ = {"text": "<svg class=\"tools-bar__glyph\" viewB
     };
 
     const storiesSectionLabel = () => {
-      const navLabel = document.querySelector(
-        "[data-nav-stories-all] span:not(.menu-icon), .nav-dropdown--literature .nav-dropdown__summary > span:not(.menu-icon)"
+      const existingCrumb = list.querySelector(
+        '.breadcrumbs__item a[href*="#kateqoriyalar"], .breadcrumbs__item a[href*="view=list"], .breadcrumbs__item a[href*="view=cards"]'
       );
-      if (navLabel && navLabel.textContent.trim()) return navLabel.textContent.trim();
+      if (existingCrumb && existingCrumb.textContent.trim()) {
+        return existingCrumb.textContent.trim();
+      }
       const lang =
         (document.body && document.body.getAttribute("data-lang")) ||
         document.documentElement.lang ||
@@ -5047,8 +5088,14 @@ window.__BIRINCI_STORY_ICONS__ = {"text": "<svg class=\"tools-bar__glyph\" viewB
         en: "Wisdom stories",
         ru: "Нравоучительные рассказы",
         ky: "Үлгүлүү аңгемелер",
+        de: "Weisheitsgeschichten",
       };
-      return labels[lang] || labels.en;
+      if (labels[lang]) return labels[lang];
+      const navLabel = document.querySelector("[data-nav-stories-all] span:not(.menu-icon)");
+      if (navLabel && navLabel.textContent.trim() && !navLabel.closest(".nav-dropdown--literature")) {
+        return navLabel.textContent.trim();
+      }
+      return labels.en;
     };
 
     const storiesSectionHref = () => {
@@ -5501,7 +5548,9 @@ window.__BIRINCI_STORY_ICONS__ = {"text": "<svg class=\"tools-bar__glyph\" viewB
         body.classList.contains("page-category") ||
         pageHint.startsWith("categories/") ||
         /\/categories\//.test(path) ||
-        /\/(az|en|ru|ky|de)\/(index\.html)?$/.test(path));
+        /\/(az|en|ru|ky|de)\/(index\.html)?$/.test(path) ||
+        /\/stories\/book\.html(?:$|[?#])/.test(path));
+    const isNovels = /\/atamin-sesi\//.test(path);
 
     nav.querySelectorAll(".primary-nav__link").forEach((link) => {
       link.classList.remove("is-active", "is-current");
@@ -5549,8 +5598,26 @@ window.__BIRINCI_STORY_ICONS__ = {"text": "<svg class=\"tools-bar__glyph\" viewB
       }
       return;
     }
+    if (isNovels) {
+      const literature = nav.querySelector(".nav-dropdown--literature");
+      if (literature) literature.classList.add("is-current");
+      const novelLink = nav.querySelector("[data-nav-novels]");
+      if (novelLink) {
+        novelLink.classList.add("is-active");
+        novelLink.setAttribute("aria-current", "page");
+      }
+      return;
+    }
     if (isStories) {
-      setLinkCurrent(nav.querySelector("[data-nav-stories-all]"));
+      const literature = nav.querySelector(".nav-dropdown--literature");
+      if (literature) literature.classList.add("is-current");
+      const storiesLink = nav.querySelector("[data-nav-stories-all]");
+      if (storiesLink && storiesLink.classList.contains("nav-dropdown-link")) {
+        storiesLink.classList.add("is-active");
+        storiesLink.setAttribute("aria-current", "page");
+      } else {
+        setLinkCurrent(storiesLink);
+      }
     }
   };
   markCurrentPrimaryNav();

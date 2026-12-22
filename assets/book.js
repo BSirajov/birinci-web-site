@@ -269,15 +269,65 @@
   const LANDSCAPE_SPREAD_QUERY = "(orientation: landscape) and (min-width: 1024px)";
   const narrowBook = () => window.matchMedia(NARROW_BOOK_QUERY).matches;
   const landscapeSpread = () => window.matchMedia(LANDSCAPE_SPREAD_QUERY).matches;
+  const readingSpread = () => {
+    const stage = document.getElementById("book-stage");
+    if (!stage) return false;
+    return stage.clientWidth >= 900 && stage.clientHeight >= 520;
+  };
+  const widePagesEnabled = () => document.body.dataset.bookWidePages === "true";
+  const widePageCount = () => {
+    if (!state.reading || !widePagesEnabled()) return 0;
+    const stage = document.getElementById("book-stage");
+    if (!stage || stage.clientHeight < 520) return 1;
+    if (stage.clientWidth >= 1680) return 4;
+    if (stage.clientWidth >= 1200) return 3;
+    if (stage.clientWidth >= 900) return 2;
+    return 1;
+  };
+  const ensureWideLeaves = () => {
+    if (!els.book || !widePagesEnabled()) return;
+    ["page-wide-3", "page-wide-4"].forEach((id) => {
+      if (document.getElementById(id)) return;
+      const leaf = document.createElement("article");
+      leaf.className = "leaf leaf--wide";
+      leaf.id = id;
+      leaf.tabIndex = 0;
+      leaf.hidden = true;
+      els.book.insertBefore(leaf, els.flip || null);
+    });
+  };
   const syncSpreadClass = () => {
+    ensureWideLeaves();
     const stage = document.getElementById("book-stage");
     const roomForSpread = !!(stage && stage.clientWidth >= 740);
-    const spread = roomForSpread && (!narrowBook() || landscapeSpread());
+    const wide = widePageCount();
+    const spread = wide
+      ? wide >= 2
+      : state.reading
+        ? readingSpread()
+        : roomForSpread && (!narrowBook() || landscapeSpread());
     document.body.classList.toggle("book-spread", spread);
+    document.body.classList.toggle("book-pages-3", wide === 3);
+    document.body.classList.toggle("book-pages-4", wide === 4);
+    ["page-wide-3", "page-wide-4"].forEach((id, index) => {
+      const leaf = document.getElementById(id);
+      if (leaf) leaf.hidden = wide < index + 3;
+    });
     return spread;
   };
   const spreadMode = () => document.body.classList.contains("book-spread");
-  const pageStep = () => (spreadMode() ? 2 : 1);
+  const pageStep = () => {
+    if (document.body.classList.contains("book-pages-4")) return 4;
+    if (document.body.classList.contains("book-pages-3")) return 3;
+    return spreadMode() ? 2 : 1;
+  };
+  const visibleLeaves = () => {
+    const leaves = [els.left];
+    if (pageStep() >= 2 && els.right) leaves.push(els.right);
+    if (pageStep() >= 3) leaves.push(document.getElementById("page-wide-3"));
+    if (pageStep() >= 4) leaves.push(document.getElementById("page-wide-4"));
+    return leaves.filter(Boolean);
+  };
   const spreadStart = (index) => {
     const step = pageStep();
     const last = Math.max(0, state.pages.length - 1);
@@ -399,8 +449,7 @@
   };
 
   const paintBookHighlights = () => {
-    paintSearchHits(els.left);
-    paintSearchHits(els.right);
+    visibleLeaves().forEach((leaf) => paintSearchHits(leaf));
     if (els.flip && !els.flip.hidden) {
       paintSearchHits(els.flipFront);
       paintSearchHits(els.flipBack);
@@ -523,6 +572,11 @@
   const blockHtml = (block, measureOnly = false) => {
     const story = state.stories[block.storyIndex];
     if (!story) return "";
+    if (coverOnlyBlock(block)) {
+      return `<section class="leaf__story leaf__story--cover" data-story-index="${block.storyIndex}" data-stem="${escapeHtml(story.stem)}">
+        ${figureHtml(story, block.image, measureOnly, false)}
+      </section>`;
+    }
     const text = (block.paragraphs || []).map(paragraphHtml).join("");
     return `<section class="leaf__story" data-story-index="${block.storyIndex}" data-stem="${escapeHtml(story.stem)}">
         ${headHtml(story, Number.isInteger(block.titleCueStart) ? block.titleCueStart : -1)}
@@ -552,10 +606,13 @@
 
   const renderLeaf = (node, page, pageNumber) => {
     node.innerHTML = pageHtml(page, pageNumber);
+    const blocks = page ? pageBlocks(page) : [];
+    node.classList.toggle("leaf--cover", blocks.length === 1 && coverOnlyBlock(blocks[0]));
     node.dataset.stem = page ? page.stem : "";
     node.dataset.storyIndex = page ? String(page.storyIndex) : "";
     node.scrollTop = 0;
-    node.hidden = !spreadMode() && node === els.right;
+    if (node === els.right) node.hidden = pageStep() < 2;
+    if (node && node.classList.contains("leaf--wide")) node.hidden = pageStep() < (node.id === "page-wide-4" ? 4 : 3);
     markPlayingStories(node);
     paintSearchHits(node);
   };
@@ -569,7 +626,10 @@
     };
   };
 
-  const pageSide = (pageIndex) => (!spreadMode() || pageIndex % 2 === 0 ? "left" : "right");
+  const pageSide = (pageIndex) => {
+    if (pageStep() > 2) return "left";
+    return !spreadMode() || pageIndex % 2 === 0 ? "left" : "right";
+  };
 
   const contentMetrics = (side = "left") => {
     const leaf = side === "right" && spreadMode() && els.right ? els.right : els.left;
@@ -579,7 +639,60 @@
     return { width, height };
   };
 
+  let fitMemo = null;
+
+  const invalidateFitMemo = () => {
+    fitMemo = null;
+  };
+
+  const paragraphMemo = (paragraph) => `${paragraph && paragraph.moral ? 1 : 0}:${paragraph && paragraph.text ? paragraph.text : ""}`;
+
+  const blockMemo = (block) => ({
+    storyIndex: block.storyIndex,
+    image: block.image ? `${block.image.width}x${block.image.height}` : "",
+    wrap: block.wrap ? 1 : 0,
+    texts: (block.paragraphs || []).map(paragraphMemo),
+  });
+
+  const sameMemoPrefix = (left, right) =>
+    left.storyIndex === right.storyIndex &&
+    left.image === right.image &&
+    left.wrap === right.wrap &&
+    left.texts.length === right.texts.length &&
+    left.texts.every((text, index) => text === right.texts[index]);
+
+  const rebuildMeasure = (page, side, metrics) => {
+    els.measure.style.width = `${metrics.width}px`;
+    els.measure.innerHTML = pageBodyHtml(page);
+    const body = els.measure.firstElementChild;
+    const bottom = body ? pageContentBottom(body) : 0;
+    fitMemo = {
+      side,
+      width: metrics.width,
+      blocks: pageBlocks(page).map(blockMemo),
+      bottom,
+    };
+    return bottom;
+  };
+
+  const appendedParagraph = (page, side, metrics) => {
+    if (!fitMemo || fitMemo.side !== side || Math.abs(fitMemo.width - metrics.width) > 0.5) return null;
+    const blocks = pageBlocks(page);
+    if (!blocks.length || blocks.length !== fitMemo.blocks.length) return null;
+    for (let index = 0; index < blocks.length - 1; index += 1) {
+      if (!sameMemoPrefix(fitMemo.blocks[index], blockMemo(blocks[index]))) return null;
+    }
+    const last = blocks[blocks.length - 1];
+    const previous = fitMemo.blocks[blocks.length - 1];
+    const current = blockMemo(last);
+    if (previous.storyIndex !== current.storyIndex || previous.image !== current.image || previous.wrap !== current.wrap) return null;
+    if (current.texts.length !== previous.texts.length + 1) return null;
+    if (!previous.texts.every((text, index) => text === current.texts[index])) return null;
+    return (last.paragraphs || [])[last.paragraphs.length - 1] || null;
+  };
+
   const measureBlock = (html, side = "left") => {
+    invalidateFitMemo();
     const metrics = contentMetrics(side);
     els.measure.style.width = `${metrics.width}px`;
     els.measure.innerHTML = html;
@@ -606,15 +719,27 @@
 
   const pageFits = (page, side) => {
     const metrics = contentMetrics(side);
-    els.measure.style.width = `${metrics.width}px`;
-    els.measure.innerHTML = pageBodyHtml(page);
-    const body = els.measure.firstElementChild;
-    if (!body) return true;
-    return pageContentBottom(body) <= metrics.height + 0.5;
+    const extra = appendedParagraph(page, side, metrics);
+    if (extra) {
+      const body = els.measure.firstElementChild;
+      const text = body && body.querySelector(".leaf__story:last-child .leaf__text");
+      if (text) {
+        text.insertAdjacentHTML("beforeend", paragraphHtml(extra));
+        const bottom = pageContentBottom(body);
+        fitMemo.bottom = bottom;
+        fitMemo.blocks = pageBlocks(page).map(blockMemo);
+        return bottom <= metrics.height + 0.5;
+      }
+    }
+    const body = els.measure;
+    const bottom = rebuildMeasure(page, side, metrics);
+    if (!body.firstElementChild) return true;
+    return bottom <= metrics.height + 0.5;
   };
 
   const pageUsedHeight = (page, side) => {
     if (!pageBlocks(page).length) return 0;
+    invalidateFitMemo();
     const metrics = contentMetrics(side);
     els.measure.style.width = `${metrics.width}px`;
     els.measure.innerHTML = pageBodyHtml(page);
@@ -726,7 +851,18 @@
     return chosen;
   };
 
+  const coverStory = (story) => !!(story && story.cover);
+  const coverOnlyBlock = (block) => {
+    const story = block ? state.stories[block.storyIndex] : null;
+    return coverStory(story) && !!block.image && !(block.paragraphs || []).length;
+  };
+
   const fitStoryImage = (story, side, roomHeight, figureGapFor) => {
+    if (coverStory(story)) {
+      const metrics = contentMetrics(side);
+      const fitted = fitImage(state.imageSizes[story.stem], metrics.width, Math.max(0, metrics.height - 2));
+      return { fitted, budget: { maxWidth: metrics.width, maxHeight: metrics.height, wrap: false } };
+    }
     const metrics = contentMetrics(side);
     const room = { width: metrics.width, height: Math.max(0, roomHeight) };
     const headHeight = measureBlock(headHtml(story), side);
@@ -778,7 +914,8 @@
         if (!page) startPage();
         const side = pageSide(pages.length - 1);
         if (!opened && page.blocks.length) {
-          if (!state.reading || !storyOpeningFits(page, story, storyIndex, side, imagePending, queue, figureGapFor)) {
+          const pageHasCover = page.blocks.some((block) => coverStory(state.stories[block.storyIndex]));
+          if (coverStory(story) || pageHasCover || !state.reading || !storyOpeningFits(page, story, storyIndex, side, imagePending, queue, figureGapFor)) {
             startPage();
           }
         }
@@ -834,7 +971,7 @@
         }
         mirrorPage(page);
         if (!imagePending && !queue.length) {
-          if (!state.reading) page = null;
+          if (!state.reading || coverStory(story)) page = null;
           break;
         }
         page = null;
@@ -920,7 +1057,7 @@
   const layoutSignature = () => {
     const left = contentMetrics("left");
     const right = contentMetrics("right");
-    return [Math.round(left.width), Math.round(left.height), Math.round(right.width), Math.round(right.height), spreadMode() ? 2 : 1, state.stories.length, state.showImages ? 1 : 0, state.reading ? 1 : 0, state.author, state.category].join(":");
+    return [Math.round(left.width), Math.round(left.height), Math.round(right.width), Math.round(right.height), pageStep(), state.stories.length, state.showImages ? 1 : 0, state.reading ? 1 : 0, state.author, state.category].join(":");
   };
 
   const detectPanelCrop = (img) => {
@@ -1103,7 +1240,8 @@
           new Promise((resolve) => {
             const img = new Image();
             img.onload = () => {
-              rememberImageSize(story, img.naturalWidth, img.naturalHeight, detectPanelCrop(img));
+              const crop = story.crop === false ? { left: 0, right: 0, top: 0, bottom: 0 } : detectPanelCrop(img);
+              rememberImageSize(story, img.naturalWidth, img.naturalHeight, crop);
               resolve();
             };
             img.onerror = () => resolve();
@@ -1518,8 +1656,8 @@
     const start = state.index;
     const end = Math.min(total, start + pageStep());
     document.documentElement.lang = state.lang;
-    els.search.placeholder = `${copy.search}…`;
-    els.searchLabel.textContent = copy.search;
+    if (els.search) els.search.placeholder = `${copy.search}…`;
+    if (els.searchLabel) els.searchLabel.textContent = copy.search;
     syncFilterChrome();
     setNavButton(els.first, "«", copy.first);
     setNavButton(els.prev, "‹", copy.prev);
@@ -1533,14 +1671,12 @@
     const focused = state.stories[state.focus];
     if (focused && focused.stem) rememberStem(focused.stem);
     syncLangLinks();
-    const leftPage = pageAt(start);
-    const rightPage = spreadMode() ? pageAt(start + 1) : null;
-    els.left.classList.toggle("is-focused", !!(leftPage && pageHasStory(leftPage, state.focus)));
-    els.right.classList.toggle("is-focused", !!(rightPage && pageHasStory(rightPage, state.focus)));
-    els.left.classList.toggle("is-playing", !!(audioActive() && leftPage && pageBlocks(leftPage).some((block) => block.stem === state.playingStem)));
-    els.right.classList.toggle("is-playing", !!(audioActive() && rightPage && pageBlocks(rightPage).some((block) => block.stem === state.playingStem)));
-    markPlayingStories(els.left);
-    markPlayingStories(els.right);
+    visibleLeaves().forEach((leaf, slot) => {
+      const page = pageAt(start + slot);
+      leaf.classList.toggle("is-focused", !!(page && pageHasStory(page, state.focus)));
+      leaf.classList.toggle("is-playing", !!(audioActive() && page && pageBlocks(page).some((block) => block.stem === state.playingStem)));
+      markPlayingStories(leaf);
+    });
     document.querySelectorAll("[data-story-tts]").forEach((button) => {
       const active = audioActive() && button.getAttribute("data-stem") === state.playingStem;
       if (button.getAttribute("data-tts-mode") === "listen") {
@@ -1550,7 +1686,7 @@
       }
     });
     document.body.toggleAttribute("data-audio-playing", audioActive());
-    els.status.textContent = "";
+    if (els.status) els.status.textContent = "";
     syncContentsChrome();
     syncReadingButton();
     syncPlayer();
@@ -1642,6 +1778,15 @@
     const nextFocus = state.stories.findIndex((story) => story.stem === stem);
     state.focus = nextFocus >= 0 ? nextFocus : 0;
     cancelLayoutJob();
+    if (document.body.dataset.bookPaginate === "defer") {
+      state.pages = [];
+      state.layoutKey = "";
+      renderContents();
+      revealCurrentContents();
+      placeContents();
+      relayout({ defer: true });
+      return;
+    }
     paginate();
     state.layoutKey = layoutSignature();
     state.index = state.pages.length ? spreadStart(storyFirstPage(state.focus)) : 0;
@@ -1711,7 +1856,9 @@
 
   const contentsDrawerMode = () => narrowBook() || state.reading;
   const contentsDrawerOpen = () => document.body.classList.contains("book-contents-open");
-  const READING_KEY = "birinci-book-reading";
+  const READING_KEY = document.body.dataset.bookStorage
+    ? `${document.body.dataset.bookStorage}-reading`
+    : "birinci-book-reading";
 
   const fullscreenElement = () => document.fullscreenElement || document.webkitFullscreenElement || null;
 
@@ -1756,6 +1903,8 @@
 
   const refreshReadingLayout = () => {
     placeContents();
+    syncSpreadClass();
+    if (state.pages.length) renderSpread();
     state.layoutKey = "";
     if (state.stories.length) relayout({ defer: true });
     else syncSpreadClass();
@@ -1803,6 +1952,8 @@
     if (next) window.scrollTo(0, 0);
     setContentsDrawer(false);
     syncReadingButton();
+    syncSpreadClass();
+    if (state.pages.length) renderSpread();
     scheduleReadingLayout();
   };
 
@@ -1940,13 +2091,17 @@
   };
 
   const renderSpread = () => {
-    const view = visiblePages();
-    renderLeaf(els.left, view.left, view.start + 1);
-    renderLeaf(els.right, view.right, view.start + 2);
-    if (els.left) els.left.dataset.storyIndex = view.left ? String(view.left.storyIndex) : "";
-    if (els.right) els.right.dataset.storyIndex = view.right ? String(view.right.storyIndex) : "";
+    const start = state.index;
+    const leaves = visibleLeaves();
+    const visible = [];
+    leaves.forEach((leaf, slot) => {
+      const page = pageStep() === 1 && slot > 0 ? null : pageAt(start + slot);
+      renderLeaf(leaf, page, start + slot + 1);
+      if (leaf) leaf.dataset.storyIndex = page ? String(page.storyIndex) : "";
+      if (page) visible.push(page);
+    });
+    if (els.right && pageStep() < 2) renderLeaf(els.right, null, start + 2);
     paintSpokenWord();
-    const visible = [view.left, view.right].filter(Boolean);
     if (!visible.some((page) => pageHasStory(page, state.focus)) && visible[0]) {
       state.focus = visible[0].storyIndex;
     }
@@ -1954,17 +2109,22 @@
   };
 
   const visibleFocusPage = () => {
-    const view = visiblePages();
-    const pages = [view.left, view.right].filter(Boolean);
+    const pages = [];
+    for (let slot = 0; slot < pageStep(); slot += 1) {
+      const page = pageAt(state.index + slot);
+      if (page) pages.push(page);
+    }
     return pages.find((page) => pageHasStory(page, state.focus)) || pages[0] || pageAt(state.index);
   };
 
   let layoutJobToken = 0;
   let deferredRelayoutTimer = 0;
+  let activeLayoutKey = "";
 
   const cancelLayoutJob = () => {
     layoutJobToken += 1;
     state.paginating = false;
+    activeLayoutKey = "";
   };
 
   const applyRelayout = (key, anchor, focusIndex) => {
@@ -1988,13 +2148,12 @@
     state.pages = previewPages;
     assignSpeechCues();
     const previewIndex = spreadStart(pageForAnchor(anchor));
-    const left = previewPages[previewIndex] || previewPages[0] || null;
-    const right = spreadMode() ? previewPages[previewIndex + 1] || null : null;
     state.pages = savedPages;
-    renderLeaf(els.left, left, state.index + 1);
-    renderLeaf(els.right, right, state.index + 2);
-    if (els.left) els.left.dataset.storyIndex = left ? String(left.storyIndex) : "";
-    if (els.right) els.right.dataset.storyIndex = right ? String(right.storyIndex) : "";
+    visibleLeaves().forEach((leaf, slot) => {
+      const page = previewPages[previewIndex + slot] || (slot === 0 ? previewPages[0] : null) || null;
+      renderLeaf(leaf, pageStep() === 1 && slot > 0 ? null : page, state.index + slot + 1);
+      if (leaf) leaf.dataset.storyIndex = page ? String(page.storyIndex) : "";
+    });
     paintSpokenWord();
   };
 
@@ -2002,9 +2161,27 @@
     const token = ++layoutJobToken;
     state.paginating = true;
     state.layoutKey = "";
+    activeLayoutKey = key;
     showStoryPreview(anchor);
     const paginator = createPaginator();
     let storyIndex = 0;
+    let revealed = false;
+    const revealReadyPages = () => {
+      const pages = paginator.finish();
+      if (!pages.some((page) => pageHasStory(page, anchor.storyIndex))) return;
+      const saved = state.pages;
+      state.pages = pages;
+      const nextIndex = spreadStart(pageForAnchor(anchor));
+      state.pages = saved;
+      if (revealed && state.index === nextIndex) return;
+      revealed = true;
+      state.pages = pages;
+      state.index = nextIndex;
+      state.focus = focusIndex;
+      renderSpread();
+      state.pages = saved;
+      state.index = nextIndex;
+    };
     const step = () => {
       if (token !== layoutJobToken) return;
       const deadline = performance.now() + 12;
@@ -2013,16 +2190,19 @@
         storyIndex += 1;
       } while (storyIndex < state.stories.length && performance.now() < deadline);
       if (storyIndex < state.stories.length) {
+        revealReadyPages();
         window.setTimeout(step, 0);
         return;
       }
       if (token !== layoutJobToken) return;
       if (layoutSignature() !== key) {
+        activeLayoutKey = "";
         relayout({ defer: true });
         return;
       }
       state.pages = paginator.finish();
       assignSpeechCues();
+      activeLayoutKey = "";
       applyRelayout(key, anchor, focusIndex);
     };
     window.requestAnimationFrame(() => {
@@ -2035,6 +2215,7 @@
     deferredRelayoutTimer = window.setTimeout(() => {
       deferredRelayoutTimer = 0;
       if (!state.stories.length || readingLayoutQueued) return;
+      if (state.paginating && activeLayoutKey && layoutSignature() === activeLayoutKey) return;
       relayout({ defer: true });
     }, 80);
   };
@@ -2050,13 +2231,14 @@
     syncChrome();
     void els.left.offsetHeight;
     const key = layoutSignature();
+    if (state.paginating && activeLayoutKey === key) return;
     if (key === state.layoutKey && state.pages.length && !state.paginating) {
       renderSpread();
       return;
     }
     const focusIndex = state.focus;
     const anchor = pageAnchor(visibleFocusPage()) || { storyIndex: focusIndex, image: false, text: "" };
-    if (options.defer) {
+    if (options.defer || document.body.dataset.bookPaginate === "defer") {
       startDeferredRelayout(key, anchor, focusIndex);
       return;
     }
@@ -2074,7 +2256,7 @@
       renderSpread();
       return;
     }
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches || pageStep() > 2;
     if (reduce) {
       state.index = target;
       renderSpread();
@@ -2158,7 +2340,7 @@
       return turnTo(targetPage, targetPage > state.index ? "next" : "prev");
     }
     syncChrome();
-    const leaf = spreadMode() && targetPage === state.index + 1 ? els.right : els.left;
+    const leaf = visibleLeaves()[Math.max(0, targetPage - state.index)] || els.left;
     leaf.focus({ preventScroll: true });
     return Promise.resolve();
   };
@@ -2255,6 +2437,7 @@
   };
 
   const renderResults = () => {
+    if (!els.search || !els.results) return;
     const query = fold(els.search.value.trim());
     if (!query) {
       els.results.hidden = true;
@@ -2281,8 +2464,9 @@
   const loadCatalog = (lang) =>
     new Promise((resolve, reject) => {
       const script = document.createElement("script");
-      script.src = "../assets/stories-data.js";
-      script.onload = () => resolve(window.__BIRINCI_STORIES__);
+      script.src = document.body.dataset.bookCatalog || "../assets/stories-data.js";
+      const globalName = document.body.dataset.bookGlobal || "__BIRINCI_STORIES__";
+      script.onload = () => resolve(window[globalName]);
       script.onerror = () => reject(new Error("catalog"));
       document.head.appendChild(script);
     });
@@ -2295,7 +2479,7 @@
     return "az";
   };
 
-  const storageKey = () => `birinci-book-stem-${state.lang}`;
+  const storageKey = () => document.body.dataset.bookStorage || `birinci-book-stem-${state.lang}`;
 
   const rememberedStem = () => {
     const query = new URLSearchParams(window.location.search).get("story");
@@ -2320,6 +2504,7 @@
   };
 
   const syncLangLinks = () => {
+    if (document.body.dataset.bookLangMode === "site") return;
     const stem = state.stories[state.focus] && state.stories[state.focus].stem;
     document.querySelectorAll("[data-book-lang]").forEach((link) => {
       const lang = link.getAttribute("data-book-lang");
@@ -2428,11 +2613,9 @@
       const leaf = event.target.closest(".leaf");
       const storyNode = event.target.closest(".leaf__story");
       const clickedStory = storyNode ? Number(storyNode.dataset.storyIndex) : NaN;
-      if (leaf === els.left && pageAt(state.index)) {
-        focusStory(Number.isInteger(clickedStory) ? clickedStory : pageAt(state.index).storyIndex);
-      }
-      if (leaf === els.right && spreadMode() && pageAt(state.index + 1)) {
-        focusStory(Number.isInteger(clickedStory) ? clickedStory : pageAt(state.index + 1).storyIndex);
+      const slot = visibleLeaves().indexOf(leaf);
+      if (slot >= 0 && pageAt(state.index + slot)) {
+        focusStory(Number.isInteger(clickedStory) ? clickedStory : pageAt(state.index + slot).storyIndex);
       }
     });
     if (els.contentsToggle) {
@@ -2457,10 +2640,12 @@
         if (contentsDrawerMode()) setContentsDrawer(false);
       });
     }
-    els.search.addEventListener("input", () => {
-      renderResults();
-      paintBookHighlights();
-    });
+    if (els.search) {
+      els.search.addEventListener("input", () => {
+        renderResults();
+        paintBookHighlights();
+      });
+    }
     if (els.author) {
       els.author.addEventListener("change", () => {
         state.author = els.author.value === "bakhtiyar" || els.author.value === "etibar" ? els.author.value : "";
@@ -2498,20 +2683,24 @@
     if (els.fullscreen) els.fullscreen.addEventListener("click", toggleReadingMode);
     document.addEventListener("fullscreenchange", onFullscreenChange);
     document.addEventListener("webkitfullscreenchange", onFullscreenChange);
-    els.search.addEventListener("keydown", (event) => {
-      if (event.key === "Enter") {
-        const first = els.results.querySelector("[data-index]");
-        if (first) first.click();
-      }
-      if (event.key === "Escape") els.results.hidden = true;
-    });
-    els.results.addEventListener("click", (event) => {
-      const button = event.target.closest("[data-index]");
-      if (!button) return;
-      els.results.hidden = true;
-      const index = Number(button.dataset.index);
-      focusStory(index, searchPageForStory(index));
-    });
+    if (els.search) {
+      els.search.addEventListener("keydown", (event) => {
+        if (event.key === "Enter") {
+          const first = els.results && els.results.querySelector("[data-index]");
+          if (first) first.click();
+        }
+        if (event.key === "Escape" && els.results) els.results.hidden = true;
+      });
+    }
+    if (els.results) {
+      els.results.addEventListener("click", (event) => {
+        const button = event.target.closest("[data-index]");
+        if (!button) return;
+        els.results.hidden = true;
+        const index = Number(button.dataset.index);
+        focusStory(index, searchPageForStory(index));
+      });
+    }
     bindBookSwipe();
     document.addEventListener("keydown", (event) => {
       if (event.key === "Escape" && document.getElementById("story-compare-overlay")) {
@@ -2640,11 +2829,13 @@
           ...story,
           category: category.title || "",
           categorySlug: category.slug || "",
-          author: storyAuthorKey(story),
+          author: story.authorKey || storyAuthorKey(story),
         });
       });
     });
-    stories.sort((a, b) => compareTitles(a.title || "", b.title || ""));
+    if (document.body.dataset.bookOrder !== "source") {
+      stories.sort((a, b) => compareTitles(a.title || "", b.title || ""));
+    }
     state.allStories = stories;
     state.stories = stories;
     fillCategorySelect();
@@ -2657,6 +2848,13 @@
     await loadSpeechCues();
     syncSpreadClass();
     cancelLayoutJob();
+    if (document.body.dataset.bookPaginate === "defer") {
+      renderContents();
+      revealCurrentContents();
+      placeContents();
+      relayout({ defer: true });
+      return;
+    }
     paginate();
     state.layoutKey = layoutSignature();
     state.index = spreadStart(storyFirstPage(state.focus));
@@ -2667,6 +2865,6 @@
   };
 
   start().catch(() => {
-    els.status.textContent = "Stories could not be loaded.";
+    if (els.status) els.status.textContent = "Stories could not be loaded.";
   });
 })();

@@ -525,6 +525,15 @@ def build_sitemap_inner_html(lang: str) -> str:
                 "title": _fallback_label(lang, href, copy.get("stories_book_title") or "Book"),
             }
         )
+    novel_page = "atamin-sesi/index.html"
+    if lang == "az" and _page_exists(lang, novel_page):
+        href = _local_href(lang, novel_page)
+        tool_items.append(
+            {
+                "href": href,
+                "title": _fallback_label(lang, href, "Atamın səsi"),
+            }
+        )
     stories_compare = "stories/compare.html"
     if _page_exists(lang, stories_compare) or lang == "de":
         href = _local_href(lang, stories_compare)
