@@ -138,9 +138,9 @@ LANG_TITLES = {
 }
 VERSION = "20261222novel"
 BOOK_JS_VERSION = "20261222novel"
-FONT_VERSION = "20261221ipad2"
-SITE_CSS_VERSION = "20261221ipad2"
-SITE_JS_VERSION = "20261221ipad2"
+FONT_VERSION = "20261222mircadev"
+SITE_CSS_VERSION = "20261222mircadev"
+SITE_JS_VERSION = "20261222mircadev"
 
 
 def site_chrome(lang: str) -> tuple[str, str]:
