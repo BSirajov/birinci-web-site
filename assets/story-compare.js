@@ -1089,29 +1089,31 @@
     if (closeBtn) closeBtn.focus({ preventScroll: true });
   };
 
-  document.addEventListener(
-    "click",
-    (event) => {
-      const videoButton = event.target.closest("[data-story-video]");
-      if (videoButton) {
-        event.preventDefault();
-        event.stopPropagation();
-        openStoryVideo(videoButton);
-        return;
-      }
-      if (event.target.closest("[data-sc-tts]") && storyVideoModal && !storyVideoModal.hidden) {
-        closeStoryVideo();
-      }
-    },
-    true
-  );
+  if (typeof document !== "undefined" && typeof document.addEventListener === "function") {
+    document.addEventListener(
+      "click",
+      (event) => {
+        const videoButton = event.target.closest("[data-story-video]");
+        if (videoButton) {
+          event.preventDefault();
+          event.stopPropagation();
+          openStoryVideo(videoButton);
+          return;
+        }
+        if (event.target.closest("[data-sc-tts]") && storyVideoModal && !storyVideoModal.hidden) {
+          closeStoryVideo();
+        }
+      },
+      true
+    );
 
-  document.addEventListener("keydown", (event) => {
-    if (event.key !== "Escape" || !storyVideoModal || storyVideoModal.hidden) return;
-    event.preventDefault();
-    event.stopPropagation();
-    closeStoryVideo();
-  });
+    document.addEventListener("keydown", (event) => {
+      if (event.key !== "Escape" || !storyVideoModal || storyVideoModal.hidden) return;
+      event.preventDefault();
+      event.stopPropagation();
+      closeStoryVideo();
+    });
+  }
 
   window.__birinciBootCompareWindow({
     scriptName: "story-compare.js",

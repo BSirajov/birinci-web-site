@@ -132,7 +132,7 @@ INVENTIONS_BRIDGE_ASSET_VERSION = "20260924bg"
 # Discoveries catalog JS (view=list URL cache-bust). Independent of site chrome.
 KT_INVENTIONS_JS_VERSION = "20261004qa1"
 STORY_COMPARE_CSS_VERSION = "20261223cmpcss"
-STORY_COMPARE_JS_VERSION = "20261223cmpjs"
+STORY_COMPARE_JS_VERSION = "20261224cmpjs"
 # EN/DE/RU/KY i18n.js carries the updated Audio button labels.
 I18N_JS_VERSION = "20261219audiolabel"
 FEEDBACK_FORM_JS_VERSION = "20261216toofast"
