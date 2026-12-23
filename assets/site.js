@@ -1987,11 +1987,202 @@ window.__BIRINCI_STORY_ICONS__ = {"text": "<svg class=\"tools-bar__glyph\" viewB
     });
     normalizeStoryAudioChrome(document);
     hideAudioChrome(document);
+    mountStoryVideo(document);
     if (typeof window.__birinciSyncPlayVisibleUi === "function") {
       window.__birinciSyncPlayVisibleUi();
     }
   };
   window.__birinciMountStoryTts = mountStoryTts;
+
+  const STORY_VIDEO_STEM = "stay-calm-arif";
+  const STORY_VIDEO_ICON =
+    '<svg class="tools-bar__glyph" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="13" height="12" rx="2"></rect><path d="m16 10 5-3v10l-5-3z"></path></svg>';
+  let storyVideoModal = null;
+  let storyVideoOpener = null;
+  let storyVideoBound = false;
+
+  const storyVideoUrl = () => {
+    try {
+      const tag = document.querySelector('script[src*="site.js"]');
+      const siteRoot =
+        tag && tag.src ? new URL("../", new URL(tag.src, location.href)) : new URL("/", location.href);
+      return new URL("az/wisdom-stories/video/stay-calm-arif.mp4?v=20261223video", siteRoot).href;
+    } catch (_) {
+      return "/az/wisdom-stories/video/stay-calm-arif.mp4?v=20261223video";
+    }
+  };
+
+  const storyVideoGroupHtml = () => {
+    const label = escListen(tUi("story_video_label", "Video"));
+    const watch = escListen(tUi("watch_video", "Videonu izlə"));
+    return (
+      '<div class="story__action-group story__action-group--video">' +
+      '<span class="tools-bar__label">' +
+      label +
+      "</span>" +
+      '<div class="tools-bar__views" role="group" aria-label="' +
+      label +
+      '">' +
+      '<button type="button" class="story-video tools-bar__view-btn tools-bar__view-btn--icon" data-story-video data-story-stem="' +
+      STORY_VIDEO_STEM +
+      '" aria-pressed="false" title="' +
+      watch +
+      '" aria-label="' +
+      watch +
+      '">' +
+      STORY_VIDEO_ICON +
+      "</button></div></div>"
+    );
+  };
+
+  const insertStoryVideoGroup = (host, before) => {
+    if (!host || host.querySelector("[data-story-video]")) return;
+    const wrap = document.createElement("div");
+    wrap.innerHTML = storyVideoGroupHtml();
+    const group = wrap.firstElementChild;
+    if (!group) return;
+    host.insertBefore(group, before || host.firstChild);
+  };
+
+  const removeStoryVideoGroup = (host) => {
+    if (!host) return;
+    host.querySelectorAll(".story__action-group--video").forEach((group) => group.remove());
+  };
+
+  const closeStoryVideo = () => {
+    const player = storyVideoModal && storyVideoModal.querySelector("video");
+    if (player) {
+      player.pause();
+      player.removeAttribute("src");
+      player.load();
+    }
+    if (storyVideoModal) storyVideoModal.hidden = true;
+    document.body.classList.remove("story-video-open");
+    document.querySelectorAll("[data-story-video]").forEach((button) => {
+      button.setAttribute("aria-pressed", "false");
+    });
+    const opener = storyVideoOpener;
+    storyVideoOpener = null;
+    if (opener && typeof opener.focus === "function") opener.focus({ preventScroll: true });
+  };
+
+  const ensureStoryVideoModal = () => {
+    if (storyVideoModal) return storyVideoModal;
+    const modal = document.createElement("div");
+    modal.className = "story-video-modal";
+    modal.hidden = true;
+    modal.innerHTML =
+      '<div class="story-video-modal__backdrop" data-story-video-close></div>' +
+      '<div class="story-video-modal__dialog" role="dialog" aria-modal="true" aria-labelledby="story-video-title">' +
+      '<div class="story-video-modal__bar">' +
+      '<p class="story-video-modal__title" id="story-video-title"></p>' +
+      '<button type="button" class="story-video-modal__close" data-story-video-close aria-label="' +
+      escListen(tUi("close_video", "Videonu bağla")) +
+      '">×</button>' +
+      "</div>" +
+      '<video class="story-video-modal__player" controls playsinline preload="metadata"></video>' +
+      "</div>";
+    modal.addEventListener("click", (event) => {
+      if (event.target.closest("[data-story-video-close]")) closeStoryVideo();
+    });
+    document.body.appendChild(modal);
+    storyVideoModal = modal;
+    return modal;
+  };
+
+  const openStoryVideo = (button) => {
+    if (PAGE_LANG !== "az") return;
+    if (typeof window.__birinciStopStoryTts === "function") {
+      try {
+        window.__birinciStopStoryTts();
+      } catch (_) {}
+    }
+    const story = button.closest("article.story");
+    const titleNode =
+      (story && story.querySelector(".story__title, .card-title")) ||
+      document.querySelector(".text-lightbox__title");
+    const modal = ensureStoryVideoModal();
+    const title = modal.querySelector("#story-video-title");
+    const player = modal.querySelector("video");
+    if (title) {
+      title.textContent =
+        (titleNode && titleNode.textContent.trim()) || "Baba və nəvəsi bazarlıqda";
+    }
+    storyVideoOpener = button;
+    modal.hidden = false;
+    document.body.classList.add("story-video-open");
+    button.setAttribute("aria-pressed", "true");
+    if (player) {
+      player.src = storyVideoUrl();
+      const start = player.play();
+      if (start && typeof start.catch === "function") start.catch(() => {});
+    }
+    const closeBtn = modal.querySelector(".story-video-modal__close");
+    if (closeBtn) closeBtn.focus({ preventScroll: true });
+  };
+
+  const bindStoryVideo = () => {
+    if (storyVideoBound) return;
+    storyVideoBound = true;
+    document.addEventListener(
+      "click",
+      (event) => {
+        const videoButton = event.target.closest("[data-story-video]");
+        if (videoButton) {
+          event.preventDefault();
+          event.stopPropagation();
+          openStoryVideo(videoButton);
+          return;
+        }
+        if (
+          storyVideoModal &&
+          !storyVideoModal.hidden &&
+          event.target.closest("[data-story-tts], [data-lightbox-tts], .cat-card__listen")
+        ) {
+          closeStoryVideo();
+        }
+      },
+      true
+    );
+    document.addEventListener(
+      "keydown",
+      (event) => {
+        if (event.key !== "Escape" || !storyVideoModal || storyVideoModal.hidden) return;
+        event.preventDefault();
+        event.stopPropagation();
+        event.stopImmediatePropagation();
+        closeStoryVideo();
+      },
+      true
+    );
+  };
+
+  const mountStoryVideo = (root = document) => {
+    if (PAGE_LANG !== "az") return;
+    bindStoryVideo();
+    const scope = root && root.querySelectorAll ? root : document;
+    scope.querySelectorAll("article.story").forEach((story) => {
+      const stem = String(story.getAttribute("data-stem") || story.id || "").trim();
+      const actions = story.querySelector(".story__actions");
+      if (!actions) return;
+      if (stem !== STORY_VIDEO_STEM) {
+        removeStoryVideoGroup(actions);
+        return;
+      }
+      const audio = actions.querySelector(".story__action-group--audio");
+      insertStoryVideoGroup(actions, audio || actions.firstChild);
+    });
+    const lightbox = document.querySelector(".text-lightbox");
+    const tts = lightbox && lightbox.querySelector(".text-lightbox__tts");
+    if (!tts) return;
+    const stem = String((lightbox && lightbox.dataset.storyStem) || "").trim();
+    if (stem !== STORY_VIDEO_STEM) {
+      removeStoryVideoGroup(tts);
+      return;
+    }
+    const audio = tts.querySelector(".story__action-group--audio");
+    insertStoryVideoGroup(tts, audio || tts.firstChild);
+  };
   const ensureStoryListenButtons = (root) => {
     mountStoryTts();
     return root;
@@ -10879,11 +11070,17 @@ window.__BIRINCI_STORY_ICONS__ = {"text": "<svg class=\"tools-bar__glyph\" viewB
           ttsWrap.setAttribute("hidden", "");
           ttsWrap.setAttribute("aria-hidden", "true");
         }
-        const label = ttsWrap.querySelector(".tools-bar__label");
-        const views = ttsWrap.querySelector(".tools-bar__views");
+        const audioGroup = ttsWrap.querySelector(".story__action-group--audio") || ttsWrap;
+        const label = audioGroup.querySelector(".tools-bar__label");
+        const views = audioGroup.querySelector(".tools-bar__views");
         const audio = tUi("story_audio_label", "Audio");
         if (label) label.textContent = audio;
         if (views) views.setAttribute("aria-label", audio);
+        const videoLabel = ttsWrap.querySelector(".story__action-group--video .tools-bar__label");
+        const videoViews = ttsWrap.querySelector(".story__action-group--video .tools-bar__views");
+        const video = tUi("story_video_label", "Video");
+        if (videoLabel) videoLabel.textContent = video;
+        if (videoViews) videoViews.setAttribute("aria-label", video);
         ttsWrap.querySelectorAll("[data-story-tts], [data-lightbox-tts]").forEach((el) => {
           setStoryAudioControl(el, SHOW_AUDIO_CONTROLS && storyStemHasMp3(activeStem));
         });
@@ -10963,6 +11160,7 @@ window.__BIRINCI_STORY_ICONS__ = {"text": "<svg class=\"tools-bar__glyph\" viewB
         ttsNote.hidden = true;
         ttsNote.textContent = "";
       }
+      mountStoryVideo(overlay);
       refreshAzLexicon(copy);
     };
 

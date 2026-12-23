@@ -5,8 +5,8 @@ SSH_ORIGINAL_COMMAND is limited to 'deploy RUN_ID' or 'status'.
 
 Keep this file and runtime_bundle.py in sync on the host under
 DOMAIN/.safe-deploy/bin/ (manual install; CI deploy keys cannot replace them).
-runtime_bundle.EXTENSIONS must include .mp3 so Listen audio in audited
-online.tar is accepted.
+runtime_bundle.EXTENSIONS must include .mp3 and .mp4 so Listen audio and
+the story video in audited online.tar are accepted.
 """
 import json
 import os

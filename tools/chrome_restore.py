@@ -112,20 +112,31 @@ SITE_ASSET_VERSION = "20261216denav"
 # Help guide script and stylesheet. Bumped when the guide's language switch must reload.
 USER_MANUAL_ASSET_VERSION = "20261220help"
 # Full-screen story book stylesheet and script.
-BOOK_ASSET_VERSION = "20261222novel"
+BOOK_ASSET_VERSION = "20261223count"
 # All active story illustration text panels synchronized with their Word sources.
 ILLUSTRATION_ASSET_VERSION = "20261109panels1530"
+# Newer story illustration / preview files keep their own cache stamps on rebuild.
+PRESERVED_STORY_IMAGE_STAMPS = frozenset(
+    {
+        "20261220newstories",
+        "20261221ownworth",
+        "20261221pencileraser",
+        ILLUSTRATION_ASSET_VERSION,
+    }
+)
+# Root gateway script. Independent of SITE_ASSET_VERSION so a chrome pin cannot roll it back.
+ROOT_HOME_JS_ASSET_VERSION = "20261222mircadev"
 # Shared site.css / site.js (phone illustration-control chrome).
-SITE_CHROME_ASSET_VERSION = "20261222mircadev"
+SITE_CHROME_ASSET_VERSION = "20261223chrome"
 INVENTIONS_BRIDGE_ASSET_VERSION = "20260924bg"
 # Discoveries catalog JS (view=list URL cache-bust). Independent of site chrome.
 KT_INVENTIONS_JS_VERSION = "20261004qa1"
-STORY_COMPARE_CSS_VERSION = "20261220radius1"
-STORY_COMPARE_JS_VERSION = "20261221noaudio1"
+STORY_COMPARE_CSS_VERSION = "20261223cmpcss"
+STORY_COMPARE_JS_VERSION = "20261223cmpjs"
 # EN/DE/RU/KY i18n.js carries the updated Audio button labels.
 I18N_JS_VERSION = "20261219audiolabel"
 FEEDBACK_FORM_JS_VERSION = "20261216toofast"
-COMPARE_WINDOW_JS_VERSION = "20261219caption"
+COMPARE_WINDOW_JS_VERSION = "20261223cmpwin"
 DISCOVERY_COMPARE_ASSET_VERSION = "20261006noaud"
 ILLUSTRATION_STAMPS = frozenset(
     {
@@ -183,8 +194,10 @@ KNOWN_ASSET_STAMPS = frozenset(
         DISCOVERY_COMPARE_ASSET_VERSION,
         USER_MANUAL_ASSET_VERSION,
         BOOK_ASSET_VERSION,
+        ROOT_HOME_JS_ASSET_VERSION,
+        ILLUSTRATION_ASSET_VERSION,
     }
-) | ILLUSTRATION_STAMPS
+) | ILLUSTRATION_STAMPS | PRESERVED_STORY_IMAGE_STAMPS
 # Keep in sync with assets/site.js AUDIO_CONTROLS_ENABLED.
 # False = bake Listen/Stop as visible + disabled until suitable voices are ready.
 AUDIO_CONTROLS_ENABLED = True
@@ -1808,10 +1821,18 @@ def pin_asset_versions(html: str) -> str:
             return match.group(1) + USER_MANUAL_ASSET_VERSION
         if window.endswith("book.css") or window.endswith("book.js"):
             return match.group(1) + BOOK_ASSET_VERSION
+        if window.endswith("root-home.js"):
+            return match.group(1) + ROOT_HOME_JS_ASSET_VERSION
         # Story illustrations have their own cache version, independent of page chrome.
         lookback = html[max(0, match.start() - 220) : match.start()]
-        if "/illustrations/" in lookback.lower() and lookback.rstrip().endswith((".webp", ".png")):
-            return match.group(1) + ILLUSTRATION_ASSET_VERSION
+        lookback_l = lookback.lower()
+        if lookback.rstrip().endswith((".webp", ".png")) and (
+            "/illustrations/" in lookback_l or "story-previews/" in lookback_l
+        ):
+            if stamp in PRESERVED_STORY_IMAGE_STAMPS:
+                return match.group(0)
+            if "/illustrations/" in lookback_l:
+                return match.group(1) + ILLUSTRATION_ASSET_VERSION
         # Kyrgyz illustration scripts use their own stamp. The background
         # stylesheets use 20260924bg so a cached copy cannot keep the old .png URL.
         if stamp in ("20260924kyill", "20260925azill"):
@@ -3328,10 +3349,6 @@ def build_root_intro_hero_html() -> str:
         f'        <img src="../assets/pearl-hero.webp?v={ROOT_HOME_ASSET_VERSION}" '
         'alt="Birİnci" width="1536" height="1024" decoding="async" />\n'
         "      </div>\n"
-        '      <a class="intro__novel-book" href="az/atamin-sesi/book.html">\n'
-        '        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg>\n'
-        "        <span>Atamın səsi</span>\n"
-        "      </a>\n"
         "    </div>\n"
         "  </section>"
     )
@@ -5870,7 +5887,7 @@ def build_root_entry_section() -> str:
         f"    </div>\n"
         f"  </section>\n"
         f'  <script type="application/json" id="root-entry-i18n">{i18n_json}</script>\n'
-        f'  <script src="assets/root-home.js?v=20261021footersitemap" defer></script>'
+        f'  <script src="assets/root-home.js?v={ROOT_HOME_JS_ASSET_VERSION}" defer></script>'
     )
 
 

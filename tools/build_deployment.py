@@ -91,6 +91,23 @@ IGNORE_PUBLISH = shutil.ignore_patterns(*_IGNORE_PUBLISH_PATTERNS)
 AUDIO_MEDIA_SUFFIXES = frozenset(
     {".mp3", ".ogg", ".wav", ".m4a", ".aac", ".flac"}
 )
+# Production story video. Authoring leftovers in the same folder stay local.
+STORY_VIDEO_NAME = "stay-calm-arif.mp4"
+
+
+def ignore_publish(directory: str, names: list[str]) -> set[str]:
+    """Skip authoring junk, Archive clips, and non-production story-video files."""
+    ignored = set(IGNORE_PUBLISH(directory, names))
+    ignored.update(name for name in names if name.lower() in {"archive"})
+    ignored.update(name for name in names if Path(name).suffix.lower() == ".xlsx")
+    folder = Path(directory)
+    if folder.name.lower() == "video" and folder.parent.name == "wisdom-stories":
+        ignored.update(
+            name
+            for name in names
+            if name not in ignored and name != STORY_VIDEO_NAME
+        )
+    return ignored
 
 
 def copy_private() -> None:
@@ -120,14 +137,14 @@ def copy_locale(lang: str, *, publish_discoveries: bool) -> None:
         src = src_root / name
         if not src.is_dir():
             raise SystemExit(f"Missing required folder: {src}")
-        shutil.copytree(src, dst / name, ignore=IGNORE_PUBLISH)
+        shutil.copytree(src, dst / name, ignore=ignore_publish)
     for group in (CONTENT_DIRS, OPTIONAL_PAGE_DIRS, OPTIONAL_DIRS):
         for name in group:
             if not publish_discoveries and name in DISCOVERY_LOCALE_DIRS:
                 continue
             src = src_root / name
             if src.is_dir():
-                shutil.copytree(src, dst / name, ignore=IGNORE_PUBLISH)
+                shutil.copytree(src, dst / name, ignore=ignore_publish)
 
 
 _NAV_LINK_RE = re.compile(
@@ -506,7 +523,7 @@ def main() -> None:
         shutil.copytree(flags_dir, DEPLOY / "flags")
     shared_assets = ROOT / "assets"
     if shared_assets.is_dir():
-        shutil.copytree(shared_assets, DEPLOY / "assets", ignore=IGNORE_PUBLISH)
+        shutil.copytree(shared_assets, DEPLOY / "assets", ignore=ignore_publish)
     scrub_dev_story_edit(DEPLOY / "assets" / "site.js")
     copy_private()
 

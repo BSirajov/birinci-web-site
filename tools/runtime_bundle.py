@@ -7,15 +7,16 @@ import re
 import tarfile
 
 LANGS = {'az', 'de', 'en', 'ky', 'ru'}
-# .mp3 is always allowlisted for path-safe runtime members. Whether MP3s are
-# *included* in a release is decided at build time by publish_policy /
+# .mp3 and .mp4 are always allowlisted for path-safe runtime members. Whether
+# MP3s are *included* in a release is decided at build time by publish_policy /
 # build_deployment (OMIT_AUDIO_FROM_PUBLISH / AUDIO_CONTROLS_ENABLED). The
 # Hostinger receiver must stay in sync with this file (manual .safe-deploy/bin
 # copy) so audited online.tar members are not rejected as forbidden.
 EXTENSIONS = {'.html', '.css', '.js', '.json', '.webp', '.png', '.jpg', '.jpeg',
-              '.svg', '.ico', '.woff', '.woff2', '.ttf', '.otf', '.mp3'}
+              '.svg', '.ico', '.woff', '.woff2', '.ttf', '.otf', '.mp3', '.mp4'}
 FORBIDDEN = {'docs', 'tools', 'tests', 'api', 'tmp', 'backup', 'backups',
-             '_backups', '_reviews', 'releases', 'staging', 'node_modules'}
+             '_backups', '_reviews', 'releases', 'staging', 'node_modules',
+             'archive'}
 SECRET = re.compile(rb'-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----|\bghp_[A-Za-z0-9]{36}\b|\bgithub_pat_[A-Za-z0-9_]{60,}\b')
 
 

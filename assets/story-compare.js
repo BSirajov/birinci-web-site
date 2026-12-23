@@ -232,6 +232,31 @@
     return !!(story && story.stem && story.hasAudio);
   };
 
+  const STORY_VIDEO_STEM = "stay-calm-arif";
+  const VIDEO_ICON =
+    '<svg class="tools-bar__glyph" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="13" height="12" rx="2"></rect><path d="m16 10 5-3v10l-5-3z"></path></svg>';
+
+  const columnHasVideo = (code, story, ctx) => {
+    const stem = (story && story.stem) || (ctx && ctx.state && ctx.state.stem) || "";
+    return code === "az" && stem === STORY_VIDEO_STEM;
+  };
+
+  const columnVideoHtml = (code, story, ctx) => {
+    if (!columnHasVideo(code, story, ctx)) return "";
+    const stem = (story && story.stem) || (ctx && ctx.state && ctx.state.stem) || "";
+    return (
+      '<div class="sc-col__video story__action-group story__action-group--video" data-sc-video-slot>' +
+      '<span class="tools-bar__label">Video</span>' +
+      '<div class="tools-bar__views" role="group" aria-label="Video">' +
+      '<button type="button" class="story-video tools-bar__view-btn tools-bar__view-btn--icon" data-story-video data-lang="az" data-story-stem="' +
+      escapeHtml(stem) +
+      '" aria-pressed="false" title="Videonu izlə" aria-label="Videonu izlə">' +
+      VIDEO_ICON +
+      "</button>" +
+      "</div></div>"
+    );
+  };
+
   const columnAudioHtml = (code, story, ctx) => {
     const ui = AUDIO_UI[code];
     const icons = (ctx && ctx.VIEW_ICONS) || {};
@@ -539,6 +564,7 @@
         "</p>"
       : "";
     const title = (story && story.title) || "";
+    const videoHtml = columnVideoHtml(code, story, ctx);
     const audioHtml = columnAudioHtml(code, story, ctx);
     const showImage = !!(story && story.stem && story.hasImage !== false);
     const alt = (code === "de" ? "Illustration zu „{title}“" : tUi("illustration_alt", "{title} illustration")).replace(
@@ -583,6 +609,7 @@
       '<h2 class="sc-col__title">' +
       escapeHtml(title || "—") +
       "</h2>" +
+      videoHtml +
       audioHtml +
       "</div>" +
       '<div class="sc-col__panel-scroll">' +
@@ -973,6 +1000,118 @@
       loadCropMap(lang);
     });
   }
+
+  let storyVideoModal = null;
+  let storyVideoOpener = null;
+
+  const storyVideoUrl = () =>
+    new URL("../../az/wisdom-stories/video/stay-calm-arif.mp4?v=20261223video", window.location.href).href;
+
+  const stopPageAudio = () => {
+    document.querySelectorAll("audio, video").forEach((media) => {
+      if (storyVideoModal && storyVideoModal.contains(media)) return;
+      try {
+        media.pause();
+      } catch (_) {}
+    });
+    try {
+      if (window.speechSynthesis) window.speechSynthesis.cancel();
+    } catch (_) {}
+    try {
+      if (typeof window.__birinciStopCompareAudio === "function") window.__birinciStopCompareAudio();
+    } catch (_) {}
+    const host = window.parent && window.parent !== window ? window.parent : null;
+    if (!host) return;
+    try {
+      if (typeof host.__birinciStopBookAudio === "function") host.__birinciStopBookAudio();
+    } catch (_) {}
+    try {
+      if (typeof host.__birinciStopStoryTts === "function") host.__birinciStopStoryTts();
+    } catch (_) {}
+  };
+
+  const closeStoryVideo = () => {
+    const player = storyVideoModal && storyVideoModal.querySelector("video");
+    if (player) {
+      player.pause();
+      player.removeAttribute("src");
+      player.load();
+    }
+    if (storyVideoModal) storyVideoModal.hidden = true;
+    document.body.classList.remove("story-video-open");
+    document.querySelectorAll("[data-story-video]").forEach((button) => {
+      button.setAttribute("aria-pressed", "false");
+    });
+    const opener = storyVideoOpener;
+    storyVideoOpener = null;
+    if (opener && typeof opener.focus === "function") opener.focus({ preventScroll: true });
+  };
+
+  const ensureStoryVideoModal = () => {
+    if (storyVideoModal) return storyVideoModal;
+    const modal = document.createElement("div");
+    modal.className = "story-video-modal";
+    modal.hidden = true;
+    modal.innerHTML =
+      '<div class="story-video-modal__backdrop" data-story-video-close></div>' +
+      '<div class="story-video-modal__dialog" role="dialog" aria-modal="true" aria-labelledby="story-video-title">' +
+      '<div class="story-video-modal__bar">' +
+      '<p class="story-video-modal__title" id="story-video-title">Baba və nəvəsi bazarlıqda</p>' +
+      '<button type="button" class="story-video-modal__close" data-story-video-close aria-label="Videonu bağla">×</button>' +
+      "</div>" +
+      '<video class="story-video-modal__player" controls playsinline preload="metadata"></video>' +
+      "</div>";
+    modal.addEventListener("click", (event) => {
+      if (event.target.closest("[data-story-video-close]")) closeStoryVideo();
+    });
+    document.body.appendChild(modal);
+    storyVideoModal = modal;
+    return modal;
+  };
+
+  const openStoryVideo = (button) => {
+    stopPageAudio();
+    const modal = ensureStoryVideoModal();
+    const player = modal.querySelector("video");
+    const title = button.closest(".sc-col") && button.closest(".sc-col").querySelector(".sc-col__title");
+    const titleNode = modal.querySelector("#story-video-title");
+    if (titleNode) titleNode.textContent = (title && title.textContent.trim()) || "Baba və nəvəsi bazarlıqda";
+    storyVideoOpener = button;
+    modal.hidden = false;
+    document.body.classList.add("story-video-open");
+    button.setAttribute("aria-pressed", "true");
+    if (player) {
+      player.src = storyVideoUrl();
+      const start = player.play();
+      if (start && typeof start.catch === "function") start.catch(() => {});
+    }
+    const closeBtn = modal.querySelector(".story-video-modal__close");
+    if (closeBtn) closeBtn.focus({ preventScroll: true });
+  };
+
+  document.addEventListener(
+    "click",
+    (event) => {
+      const videoButton = event.target.closest("[data-story-video]");
+      if (videoButton) {
+        event.preventDefault();
+        event.stopPropagation();
+        openStoryVideo(videoButton);
+        return;
+      }
+      if (event.target.closest("[data-sc-tts]") && storyVideoModal && !storyVideoModal.hidden) {
+        closeStoryVideo();
+      }
+    },
+    true
+  );
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape" || !storyVideoModal || storyVideoModal.hidden) return;
+    event.preventDefault();
+    event.stopPropagation();
+    closeStoryVideo();
+  });
 
   window.__birinciBootCompareWindow({
     scriptName: "story-compare.js",

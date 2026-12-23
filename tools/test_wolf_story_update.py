@@ -34,3 +34,28 @@ def test_uppercase_poem_illustration_folder_gets_current_cache_version():
     assert f'my-lifes-journey.webp?v={ILLUSTRATION_ASSET_VERSION}' in result
     assert pin_asset_versions(result)==result
 
+
+def test_newer_story_image_and_root_home_stamps_survive_pin():
+    markup = (
+        '<img data-src="../wisdom-stories/illustrations/helping-a-butterfly.webp?v=20261220newstories" '
+        'data-preview="../assets/story-previews/helping-a-butterfly.webp?v=20261220newstories">'
+        '<img data-src="../wisdom-stories/illustrations/knowing-your-own-worth.webp?v=20261221ownworth" '
+        'data-preview="../assets/story-previews/knowing-your-own-worth.webp?v=20261221ownworth">'
+        '<img data-src="../wisdom-stories/illustrations/pencil-and-eraser.webp?v=20261221pencileraser" '
+        'data-preview="../assets/story-previews/pencil-and-eraser.webp?v=20261221pencileraser">'
+        '<img data-src="../wisdom-stories/illustrations/fathers-footsteps.webp?v=20261109panels1530" '
+        'data-preview="../assets/story-previews/fathers-footsteps.webp?v=20261109panels1530">'
+        '<script src="assets/root-home.js?v=20261222mircadev" defer></script>'
+    )
+    result = pin_asset_versions(markup)
+    assert 'helping-a-butterfly.webp?v=20261220newstories' in result
+    assert result.count('helping-a-butterfly.webp?v=20261220newstories') == 2
+    assert 'knowing-your-own-worth.webp?v=20261221ownworth' in result
+    assert result.count('knowing-your-own-worth.webp?v=20261221ownworth') == 2
+    assert 'pencil-and-eraser.webp?v=20261221pencileraser' in result
+    assert result.count('pencil-and-eraser.webp?v=20261221pencileraser') == 2
+    assert f'fathers-footsteps.webp?v={ILLUSTRATION_ASSET_VERSION}' in result
+    assert result.count(f'fathers-footsteps.webp?v={ILLUSTRATION_ASSET_VERSION}') == 2
+    assert 'root-home.js?v=20261222mircadev' in result
+    assert pin_asset_versions(result) == result
+

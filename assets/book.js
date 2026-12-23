@@ -7,10 +7,17 @@
     '<svg class="tools-bar__glyph" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>';
   const STOP_ICON =
     '<svg class="tools-bar__glyph" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path><path d="M3 3l18 18"></path></svg>';
+  const VIDEO_ICON =
+    '<svg class="tools-bar__glyph" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="13" height="12" rx="2"></rect><path d="m16 10 5-3v10l-5-3z"></path></svg>';
+  const STORY_VIDEO_STEM = "stay-calm-arif";
+  const STORY_VIDEO_SRC = "../../az/wisdom-stories/video/stay-calm-arif.mp4?v=20261223video";
   const UI = {
     az: {
       search: "Axtar",
       audio: "Audio",
+      video: "Video",
+      watch: "Videonu izlə",
+      closeVideo: "Videonu bağla",
       listen: "Mətni dinlə",
       stop: "Dayandır",
       first: "Birinci",
@@ -477,6 +484,7 @@
   };
 
   const storyHasAudio = (story) => !!(story && story.hasAudio && AUDIO_LANGS[state.lang]);
+  const storyHasVideo = (story) => state.lang === "az" && !!(story && story.stem === STORY_VIDEO_STEM);
 
   const formatTime = (seconds) => {
     const total = Math.max(0, Math.floor(Number(seconds) || 0));
@@ -487,19 +495,35 @@
 
   const audioGroupHtml = (story) => {
     const copy = ui();
-    if (!storyHasAudio(story)) return "";
+    const hasAudio = storyHasAudio(story);
+    const hasVideo = storyHasVideo(story);
+    if (!hasAudio && !hasVideo) return "";
     const active = audioActive() && story && story.stem === state.playingStem;
     const disabledAttrs = "";
     const missingAttr = "";
-    return `
-      <div class="story__actions">
+    const videoGroup = hasVideo
+      ? `
+        <div class="story__action-group story__action-group--video">
+          <span class="tools-bar__label">${escapeHtml(copy.video || "Video")}</span>
+          <div class="tools-bar__views" role="group" aria-label="${escapeHtml(copy.video || "Video")}">
+            <button type="button" class="story-video tools-bar__view-btn tools-bar__view-btn--icon" data-story-video data-stem="${escapeHtml(story.stem)}" aria-pressed="false" title="${escapeHtml(copy.watch || "Videonu izlə")}" aria-label="${escapeHtml(copy.watch || "Videonu izlə")}">${VIDEO_ICON}</button>
+          </div>
+        </div>`
+      : "";
+    const audioGroup = hasAudio
+      ? `
         <div class="story__action-group story__action-group--audio">
           <span class="tools-bar__label">${escapeHtml(copy.audio)}</span>
           <div class="tools-bar__views" role="group" aria-label="${escapeHtml(copy.audio)}">
             <button type="button" class="story-tts tools-bar__view-btn tools-bar__view-btn--icon" data-story-tts data-tts-mode="listen" data-stem="${escapeHtml(story.stem)}" aria-pressed="${active && !audio.paused ? "true" : "false"}" title="${escapeHtml(copy.listen)}" aria-label="${escapeHtml(copy.listen)}"${disabledAttrs}${missingAttr}>${LISTEN_ICON}</button>
             <button type="button" class="story-tts tools-bar__view-btn tools-bar__view-btn--icon" data-story-tts data-tts-mode="stop" data-stem="${escapeHtml(story.stem)}" aria-pressed="${active ? "false" : "true"}" title="${escapeHtml(copy.stop)}" aria-label="${escapeHtml(copy.stop)}"${disabledAttrs}${missingAttr}>${STOP_ICON}</button>
           </div>
-        </div>
+        </div>`
+      : "";
+    return `
+      <div class="story__actions">
+        ${videoGroup}
+        ${audioGroup}
       </div>
     `;
   };
@@ -1367,7 +1391,7 @@
   const paintSpokenWord = () => {
     document.querySelectorAll(".cue-word.is-spoken").forEach((node) => node.classList.remove("is-spoken"));
     if (!audioActive() || state.spokenCue < 0 || !state.playingStem) return;
-    const scope = `.leaf .leaf__story[data-stem="${CSS.escape(state.playingStem)}"], .flip__face .leaf__story[data-stem="${CSS.escape(state.playingStem)}"]`;
+    const scope = `.leaf .leaf__story[data-stem="${CSS.escape(state.playingStem)}"], .flip__face .leaf__story[data-stem="${CSS.escape(state.playingStem)}"], .flip__slice .leaf__story[data-stem="${CSS.escape(state.playingStem)}"]`;
     document.querySelectorAll(scope).forEach((root) => {
       root.querySelectorAll(`.cue-word[data-cue="${state.spokenCue}"]`).forEach((node) => node.classList.add("is-spoken"));
     });
@@ -1663,7 +1687,13 @@
     setNavButton(els.prev, "‹", copy.prev);
     setNavButton(els.next, "›", copy.next);
     setNavButton(els.last, "»", copy.last);
-    els.count.textContent = total ? `${start + 1}–${end} / ${total}` : "0 / 0";
+    els.count.textContent = total
+      ? (start + 1 === end ? `${end} / ${total}` : `${start + 1}–${end} / ${total}`)
+      : "0 / 0";
+    if (!els.count.getAttribute("aria-live")) {
+      els.count.setAttribute("aria-live", "polite");
+      els.count.setAttribute("aria-atomic", "true");
+    }
     els.first.disabled = start <= 0 || state.turning;
     els.prev.disabled = start <= 0 || state.turning;
     els.next.disabled = end >= total || state.turning;
@@ -2236,6 +2266,12 @@
       renderSpread();
       return;
     }
+    const leftMetrics = contentMetrics("left");
+    const rightMetrics = spreadMode() ? contentMetrics("right") : leftMetrics;
+    if (leftMetrics.width < 80 || leftMetrics.height < 64 || rightMetrics.width < 80 || rightMetrics.height < 64) {
+      window.setTimeout(() => relayout({ defer: true }), 120);
+      return;
+    }
     const focusIndex = state.focus;
     const anchor = pageAnchor(visibleFocusPage()) || { storyIndex: focusIndex, image: false, text: "" };
     if (options.defer || document.body.dataset.bookPaginate === "defer") {
@@ -2248,42 +2284,85 @@
 
   const wait = (ms) => new Promise((resolve) => window.setTimeout(resolve, ms));
 
-  const turnTo = async (nextIndex, direction) => {
-    if (state.paginating) return Promise.resolve();
-    const total = state.pages.length;
-    const target = spreadStart(Math.max(0, Math.min(nextIndex, Math.max(0, total - 1))));
-    if (target === state.index || state.turning) {
-      renderSpread();
-      return;
+  const TURN_MS = 620;
+  const reduceMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const lightFlip = () =>
+    document.documentElement.classList.contains("is-phone") ||
+    window.innerWidth < 744 ||
+    (window.matchMedia("(pointer: coarse)").matches && window.innerWidth < 900);
+  const pageZoomed = () => !!(window.visualViewport && window.visualViewport.scale > 1.02);
+  const easeInOut = (t) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
+
+  let turnSession = null;
+
+  const finishTurnChrome = () => {
+    state.turning = false;
+    turnSession = null;
+    if (els.flip) {
+      els.flip.hidden = true;
+      els.flip.className = "flip";
+      els.flip.style.transform = "";
+      els.flip.classList.remove("is-turning", "is-dragging", "flip--curl");
+      els.flip.querySelectorAll(".flip__seg").forEach((node) => node.remove());
+      if (els.flipFront) els.flipFront.style.visibility = "";
+      if (els.flipBack) els.flipBack.style.visibility = "";
     }
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches || pageStep() > 2;
-    if (reduce) {
-      state.index = target;
-      renderSpread();
-      if (state.relayoutQueued) {
-        state.relayoutQueued = false;
-        relayout({ defer: true });
-      }
-      return;
+    if (state.relayoutQueued) {
+      state.relayoutQueued = false;
+      relayout({ defer: true });
     }
-    state.turning = true;
-    syncChrome();
-    const goingNext = direction !== "prev" && target > state.index;
+    if (audioActive() && !audio.paused) followSpokenPage();
+  };
+
+  const paintFlipChrome = (sourceLeaf) => {
+    if (!els.flip) return;
+    if (!els.flip.querySelector(":scope > .flip__shade")) {
+      const shade = document.createElement("div");
+      shade.className = "flip__shade";
+      const gloss = document.createElement("div");
+      gloss.className = "flip__gloss";
+      els.flip.append(shade, gloss);
+    }
+    if (!sourceLeaf) return;
+    const style = getComputedStyle(sourceLeaf);
+    const faces = [els.flipFront, els.flipBack, ...els.flip.querySelectorAll(".flip__slice")];
+    faces.forEach((node) => {
+      if (!node) return;
+      node.style.padding = style.padding;
+      node.style.background = style.background;
+    });
+  };
+
+  const fillFlipFaces = (goingNext, target) => {
     const current = visiblePages();
-    const upcomingStart = target;
-    const frontPage = goingNext ? (spreadMode() ? current.right : current.left) : current.left;
-    const backPage = goingNext
-      ? pageAt(upcomingStart)
-      : spreadMode()
-        ? pageAt(upcomingStart + 1) || pageAt(upcomingStart)
-        : pageAt(upcomingStart);
-    els.flip.hidden = false;
-    els.flip.className = "flip " + (goingNext ? "flip--next" : "flip--prev");
-    els.flipFront.innerHTML = pageHtml(frontPage, goingNext ? (spreadMode() ? state.index + 2 : state.index + 1) : state.index + 1);
-    els.flipBack.innerHTML = pageHtml(
-      backPage,
-      goingNext ? upcomingStart + 1 : spreadMode() ? upcomingStart + 2 : upcomingStart + 1
-    );
+    const step = pageStep();
+    const wide = step > 2;
+    const frontPage = wide
+      ? pageAt(goingNext ? state.index + step - 1 : state.index)
+      : goingNext
+        ? (spreadMode() ? current.right : current.left)
+        : current.left;
+    const backPage = wide
+      ? pageAt(goingNext ? target : Math.min(target + step - 1, state.pages.length - 1))
+      : goingNext
+        ? pageAt(target)
+        : spreadMode()
+          ? pageAt(target + 1) || pageAt(target)
+          : pageAt(target);
+    const frontNumber = wide
+      ? (goingNext ? state.index + step : state.index + 1)
+      : goingNext
+        ? (spreadMode() ? state.index + 2 : state.index + 1)
+        : state.index + 1;
+    const backNumber = wide
+      ? (goingNext ? target + 1 : Math.min(target + step, state.pages.length))
+      : goingNext
+        ? target + 1
+        : spreadMode()
+          ? target + 2
+          : target + 1;
+    els.flipFront.innerHTML = pageHtml(frontPage, frontNumber);
+    els.flipBack.innerHTML = pageHtml(backPage, backNumber);
     els.flipFront.dataset.storyIndex = frontPage ? String(frontPage.storyIndex) : "";
     els.flipBack.dataset.storyIndex = backPage ? String(backPage.storyIndex) : "";
     els.flipFront.dataset.stem = frontPage ? frontPage.stem : "";
@@ -2293,29 +2372,185 @@
     paintSearchHits(els.flipFront);
     paintSearchHits(els.flipBack);
     paintSpokenWord();
-    if (goingNext && spreadMode()) {
-      renderLeaf(els.right, pageAt(upcomingStart + 1), upcomingStart + 2);
-    } else if (!goingNext && spreadMode()) {
-      renderLeaf(els.left, pageAt(upcomingStart), upcomingStart + 1);
+    if (!wide && goingNext && spreadMode()) {
+      renderLeaf(els.right, pageAt(target + 1), target + 2);
+    } else if (!wide && !goingNext && spreadMode()) {
+      renderLeaf(els.left, pageAt(target), target + 1);
     }
+    return { frontPage, backPage, frontNumber, backNumber };
+  };
+
+  const buildCurl = (goingNext) => {
+    const pageWidth = els.flip.clientWidth || (spreadMode() ? els.book.clientWidth / 2 : els.book.clientWidth);
+    const count = 6;
+    const segW = pageWidth / count;
+    els.flip.classList.add("flip--curl");
+    els.flipFront.style.visibility = "hidden";
+    els.flipBack.style.visibility = "hidden";
+    let parent = els.flip;
+    for (let index = 0; index < count; index += 1) {
+      const seg = document.createElement("div");
+      seg.className = "flip__seg";
+      seg.style.left = goingNext ? (index === 0 ? "0" : `${segW}px`) : "auto";
+      seg.style.right = goingNext ? "auto" : index === 0 ? "0" : `${segW}px`;
+      seg.style.width = `${pageWidth - index * segW}px`;
+      const front = document.createElement("div");
+      front.className = "flip__seg-clip";
+      front.style.width = `${segW + 0.6}px`;
+      front.style.left = goingNext ? "0" : "auto";
+      front.style.right = goingNext ? "auto" : "0";
+      const back = document.createElement("div");
+      back.className = "flip__seg-clip flip__seg-clip--back";
+      back.style.width = `${segW + 0.6}px`;
+      back.style.left = goingNext ? "0" : "auto";
+      back.style.right = goingNext ? "auto" : "0";
+      const frontSlice = document.createElement("div");
+      frontSlice.className = "flip__slice";
+      frontSlice.style.width = `${pageWidth}px`;
+      frontSlice.style.left = `${-index * segW}px`;
+      frontSlice.innerHTML = els.flipFront.innerHTML;
+      const backSlice = document.createElement("div");
+      backSlice.className = "flip__slice";
+      backSlice.style.width = `${pageWidth}px`;
+      backSlice.style.left = `${-index * segW}px`;
+      backSlice.innerHTML = els.flipBack.innerHTML;
+      front.append(frontSlice);
+      back.append(backSlice);
+      seg.append(front, back);
+      parent.append(seg);
+      parent = seg;
+    }
+  };
+
+  const setTurnProgress = (progress, goingNext, curl) => {
+    const p = Math.max(0, Math.min(1, progress));
+    const shade = els.flip.querySelector(":scope > .flip__shade");
+    const gloss = els.flip.querySelector(":scope > .flip__gloss");
+    const lift = Math.sin(p * Math.PI);
+    if (shade) shade.style.opacity = String(p < 0.55 ? 0.08 + lift * 0.35 : (1 - p) * 0.4);
+    if (gloss) {
+      gloss.style.opacity = String(lift * 0.85);
+      gloss.style.transform = `translateX(${(goingNext ? 1 - p : p - 1) * 28}%)`;
+    }
+    if (!curl) {
+      const angle = (goingNext ? -180 : 180) * p;
+      els.flip.style.transform = `rotateY(${angle}deg) translateZ(${lift * (lightFlip() ? 12 : 20)}px)`;
+      return;
+    }
+    const segs = [];
+    let node = els.flip.querySelector(":scope > .flip__seg");
+    while (node) {
+      segs.push(node);
+      node = node.querySelector(":scope > .flip__seg");
+    }
+    const curlAmp = Math.sin(p * Math.PI) * 22;
+    const sign = goingNext ? -1 : 1;
+    const world = segs.map((_, index) => {
+      const lead = segs.length < 2 ? 0 : index / (segs.length - 1);
+      return sign * (180 * p + curlAmp * lead);
+    });
+    segs.forEach((seg, index) => {
+      const local = index === 0 ? world[0] : world[index] - world[index - 1];
+      seg.style.transform = `translateZ(${2 + index}px) rotateY(${local}deg)`;
+    });
+  };
+
+  const animateProgress = (from, to, duration, goingNext, curl) =>
+    new Promise((resolve) => {
+      const started = performance.now();
+      const step = (now) => {
+        const t = duration <= 0 ? 1 : Math.min(1, (now - started) / duration);
+        const value = from + (to - from) * easeInOut(t);
+        setTurnProgress(value, goingNext, curl);
+        if (t < 1) window.requestAnimationFrame(step);
+        else resolve();
+      };
+      window.requestAnimationFrame(step);
+    });
+
+  const prepareTurn = (target, goingNext) => {
+    const outerLeaf = goingNext && pageStep() > 2
+      ? visibleLeaves()[pageStep() - 1]
+      : goingNext && spreadMode() && els.right && !els.right.hidden
+        ? els.right
+        : els.left;
+    const sourceLeaf = outerLeaf || els.left;
+    els.flip.hidden = false;
+    els.flip.className = "flip " + (goingNext ? "flip--next" : "flip--prev");
+    els.flip.style.transform = "";
+    els.flip.querySelectorAll(".flip__seg").forEach((node) => node.remove());
+    fillFlipFaces(goingNext, target);
+    paintFlipChrome(sourceLeaf);
+    const curl = false;
+    if (curl) buildCurl(goingNext);
+    paintFlipChrome(sourceLeaf);
+    turnSession = { target, goingNext, curl, progress: 0 };
+    setTurnProgress(0, goingNext, curl);
+    return turnSession;
+  };
+
+  const completePreparedTurn = async (fromProgress) => {
+    if (!turnSession) return;
+    const { target, goingNext, curl } = turnSession;
+    const remain = Math.max(180, Math.round(TURN_MS * (1 - fromProgress)));
     els.flip.classList.add("is-turning");
-    await wait(740);
-    els.flip.classList.remove("is-turning");
-    els.flip.hidden = true;
+    els.flip.classList.remove("is-dragging");
+    await animateProgress(fromProgress, 1, reduceMotion() ? 0 : remain, goingNext, curl);
     state.index = target;
-    state.turning = false;
+    finishTurnChrome();
     renderSpread();
+  };
+
+  const cancelPreparedTurn = async (fromProgress) => {
+    if (!turnSession) return;
+    const { goingNext, curl } = turnSession;
+    await animateProgress(fromProgress, 0, 220, goingNext, curl);
+    finishTurnChrome();
+    renderSpread();
+  };
+
+  const fadeTo = async (target) => {
+    state.turning = true;
+    syncChrome();
+    els.book.classList.add("is-fading");
+    state.index = target;
+    renderSpread();
+    await wait(reduceMotion() ? 0 : 180);
+    els.book.classList.remove("is-fading");
+    state.turning = false;
+    syncChrome();
     if (state.relayoutQueued) {
       state.relayoutQueued = false;
       relayout({ defer: true });
     }
+    if (audioActive() && !audio.paused) followSpokenPage();
   };
 
-  const go = (index, direction) => {
+  const turnTo = async (nextIndex, direction, options = {}) => {
+    if (state.paginating) return Promise.resolve();
+    const total = state.pages.length;
+    const target = spreadStart(Math.max(0, Math.min(nextIndex, Math.max(0, total - 1))));
+    if (target === state.index || state.turning) {
+      renderSpread();
+      return Promise.resolve();
+    }
+    const goingNext = direction !== "prev" && target > state.index;
+    const jump = Math.abs(target - state.index) > pageStep() || pageStep() > 2;
+    if (reduceMotion() || (jump && !options.flip)) {
+      await fadeTo(target);
+      return;
+    }
+    state.turning = true;
+    syncChrome();
+    prepareTurn(target, goingNext);
+    await completePreparedTurn(0);
+  };
+
+  const go = (index, direction, options) => {
     const pageIndex = Math.max(0, Math.min(index, Math.max(0, state.pages.length - 1)));
     const page = pageAt(spreadStart(pageIndex));
     if (page) state.focus = page.storyIndex;
-    return turnTo(pageIndex, direction);
+    return turnTo(pageIndex, direction, options);
   };
 
   const searchPageForStory = (storyIndex) => {
@@ -2361,6 +2596,85 @@
     if (shouldRelayout) relayout();
   };
 
+  window.__birinciStopBookAudio = () => {
+    if (audioActive()) stopAudio();
+  };
+
+  let storyVideoModal = null;
+  let storyVideoOpener = null;
+
+  const storyVideoPlayer = () => storyVideoModal && storyVideoModal.querySelector("video");
+
+  const closeStoryVideo = () => {
+    const player = storyVideoPlayer();
+    if (player) {
+      player.pause();
+      player.removeAttribute("src");
+      player.load();
+    }
+    if (storyVideoModal) storyVideoModal.hidden = true;
+    document.body.classList.remove("story-video-open");
+    document.querySelectorAll("[data-story-video]").forEach((button) => {
+      button.setAttribute("aria-pressed", "false");
+    });
+    const opener = storyVideoOpener;
+    storyVideoOpener = null;
+    if (opener && typeof opener.focus === "function") opener.focus({ preventScroll: true });
+  };
+
+  const ensureStoryVideoModal = () => {
+    if (storyVideoModal) return storyVideoModal;
+    const copy = ui();
+    const modal = document.createElement("div");
+    modal.className = "story-video-modal";
+    modal.hidden = true;
+    modal.innerHTML =
+      '<div class="story-video-modal__backdrop" data-story-video-close></div>' +
+      '<div class="story-video-modal__dialog" role="dialog" aria-modal="true" aria-labelledby="story-video-title">' +
+      '<div class="story-video-modal__bar">' +
+      '<p class="story-video-modal__title" id="story-video-title"></p>' +
+      '<button type="button" class="story-video-modal__close" data-story-video-close aria-label="' +
+      escapeHtml(copy.closeVideo || "Videonu bağla") +
+      '">×</button>' +
+      "</div>" +
+      '<video class="story-video-modal__player" controls playsinline preload="metadata"></video>' +
+      "</div>";
+    modal.addEventListener("click", (event) => {
+      if (event.target.closest("[data-story-video-close]")) closeStoryVideo();
+    });
+    document.body.appendChild(modal);
+    storyVideoModal = modal;
+    return modal;
+  };
+
+  const openStoryVideo = (button) => {
+    const story = state.stories.find((item) => item && item.stem === STORY_VIDEO_STEM);
+    if (!storyHasVideo(story)) return;
+    if (audioActive()) stopAudio();
+    if (typeof window.__birinciStopStoryTts === "function") {
+      try {
+        window.__birinciStopStoryTts();
+      } catch (_) {}
+    }
+    const modal = ensureStoryVideoModal();
+    const player = storyVideoPlayer();
+    const title = modal.querySelector("#story-video-title");
+    if (title) title.textContent = story.title || "";
+    storyVideoOpener = button || null;
+    modal.hidden = false;
+    document.body.classList.add("story-video-open");
+    document.querySelectorAll("[data-story-video]").forEach((item) => {
+      item.setAttribute("aria-pressed", "true");
+    });
+    if (player) {
+      player.src = STORY_VIDEO_SRC;
+      const start = player.play();
+      if (start && typeof start.catch === "function") start.catch(() => {});
+    }
+    const closeBtn = modal.querySelector(".story-video-modal__close");
+    if (closeBtn) closeBtn.focus({ preventScroll: true });
+  };
+
   const pauseOrResumeCurrent = () => {
     if (!audioActive()) return;
     if (audio.paused) {
@@ -2377,6 +2691,7 @@
   const playIndex = async (index, { follow = true } = {}) => {
     const story = state.stories[index];
     if (!storyHasAudio(story)) return;
+    closeStoryVideo();
     const token = ++playToken;
     audio.pause();
     state.queue = true;
@@ -2384,8 +2699,6 @@
     state.playerOpen = true;
     state.focus = index;
     syncChrome();
-    if (follow) await focusStory(index);
-    if (token !== playToken) return;
     relayout();
     if (token !== playToken) return;
     audio.src = `../wisdom-stories/audio/${encodeURIComponent(story.stem)}.mp3`;
@@ -2401,6 +2714,7 @@
     if (token !== playToken) return;
     syncChrome();
     startSpeechClock();
+    if (follow) focusStory(index);
   };
 
   const nextAudioIndex = (fromIndex) => {
@@ -2521,17 +2835,60 @@
     const stage = document.getElementById("book-stage");
     if (!stage) return;
     let gesture = null;
+    const pointers = new Set();
 
     const swipeBlocked = (target) => {
       if (document.getElementById("story-compare-overlay")) return true;
+      if (document.body.classList.contains("story-video-open")) return true;
       if (contentsDrawerOpen()) return true;
+      if (pageZoomed()) return true;
       if (!target || !target.closest) return true;
-      return !!target.closest("button, a, input, select, textarea, .book-contents, .book-bar, .book-nav, .audio-player, .site-header, .breadcrumbs");
+      return !!target.closest("button, a, input, select, textarea, .book-contents, .book-bar, .book-nav, .audio-player, .site-header, .breadcrumbs, .story-video-modal");
+    };
+
+    const pageWidth = () => {
+      const leaf = spreadMode() && els.right && !els.right.hidden ? els.right : els.left;
+      return Math.max(1, leaf.getBoundingClientRect().width);
+    };
+
+    const edgeBounce = (dx) => {
+      const shift = Math.max(-18, Math.min(18, dx * 0.18));
+      els.book.classList.remove("is-edge-bounce");
+      els.book.style.transform = `translateX(${shift}px)`;
+      window.requestAnimationFrame(() => {
+        els.book.classList.add("is-edge-bounce");
+        els.book.style.transform = "";
+        window.setTimeout(() => els.book.classList.remove("is-edge-bounce"), 200);
+      });
+    };
+
+    const cornerDrag = (event) => {
+      if (event.pointerType !== "mouse") return true;
+      const leaf = event.target.closest(".leaf");
+      if (!leaf) return false;
+      const rect = leaf.getBoundingClientRect();
+      const x = event.clientX - rect.left;
+      const y = event.clientY - rect.top;
+      const nearOuter = leaf.classList.contains("leaf--right") || !spreadMode() ? x > rect.width * 0.78 : x < rect.width * 0.22;
+      const nearCorner = y < rect.height * 0.28 || y > rect.height * 0.72;
+      return nearOuter && nearCorner;
     };
 
     stage.addEventListener("pointerdown", (event) => {
-      if (event.pointerType !== "touch" && event.pointerType !== "pen") return;
-      if (!event.isPrimary || swipeBlocked(event.target) || !els.book.contains(event.target)) {
+      pointers.add(event.pointerId);
+      if (pointers.size > 1) {
+        gesture = null;
+        return;
+      }
+      if (!event.isPrimary || state.turning || state.paginating || swipeBlocked(event.target) || !els.book.contains(event.target)) {
+        gesture = null;
+        return;
+      }
+      if (event.pointerType === "mouse" && !cornerDrag(event)) {
+        gesture = null;
+        return;
+      }
+      if (event.clientX < 24 || event.clientX > window.innerWidth - 24) {
         gesture = null;
         return;
       }
@@ -2539,62 +2896,133 @@
         id: event.pointerId,
         x: event.clientX,
         y: event.clientY,
-        t: Date.now(),
+        t: performance.now(),
+        locked: false,
         vertical: false,
+        goingNext: false,
+        target: state.index,
       };
-      try {
-        stage.setPointerCapture(event.pointerId);
-      } catch (error) {
-        /* Pointer capture is optional; the swipe still finishes on pointerup. */
-      }
     });
 
     stage.addEventListener("pointermove", (event) => {
-      if (!gesture || event.pointerId !== gesture.id) return;
+      if (!gesture || event.pointerId !== gesture.id || pointers.size > 1 || pageZoomed()) return;
       const dx = event.clientX - gesture.x;
       const dy = event.clientY - gesture.y;
-      if (Math.abs(dy) > 24 && Math.abs(dy) > Math.abs(dx)) gesture.vertical = true;
+      if (!gesture.locked) {
+        if (Math.abs(dy) > 12 && Math.abs(dy) > Math.abs(dx)) {
+          gesture.vertical = true;
+          return;
+        }
+        if (gesture.vertical || Math.abs(dx) < 10 || Math.abs(dx) < Math.abs(dy) * 1.35) return;
+        const goingNext = dx < 0;
+        const atStart = state.index <= 0;
+        const atEnd = state.index + pageStep() >= state.pages.length;
+        if ((goingNext && atEnd) || (!goingNext && atStart) || reduceMotion() || pageStep() > 2) {
+          gesture.locked = true;
+          gesture.edge = (goingNext && atEnd) || (!goingNext && atStart);
+          gesture.goingNext = goingNext;
+          return;
+        }
+        const target = spreadStart(goingNext ? state.index + pageStep() : state.index - pageStep());
+        if (target === state.index) {
+          gesture.locked = true;
+          gesture.edge = true;
+          gesture.goingNext = goingNext;
+          return;
+        }
+        gesture.locked = true;
+        gesture.goingNext = goingNext;
+        gesture.target = target;
+        const page = pageAt(target);
+        if (page) state.focus = page.storyIndex;
+        state.turning = true;
+        syncChrome();
+        prepareTurn(target, goingNext);
+        els.flip.classList.add("is-dragging");
+        try {
+          stage.setPointerCapture(event.pointerId);
+        } catch (_) {}
+      }
+      if (gesture.edge) {
+        if (!gesture.bounced) {
+          gesture.bounced = true;
+          edgeBounce(dx);
+        }
+        return;
+      }
+      if (!turnSession) return;
+      if (event.cancelable) event.preventDefault();
+      const width = pageWidth();
+      const raw = gesture.goingNext ? -dx / width : dx / width;
+      turnSession.progress = Math.max(0, Math.min(1, raw));
+      setTurnProgress(turnSession.progress, gesture.goingNext, turnSession.curl);
     });
 
     const finishSwipe = (event) => {
+      pointers.delete(event.pointerId);
       if (!gesture || event.pointerId !== gesture.id) return;
-      const dx = event.clientX - gesture.x;
-      const dy = event.clientY - gesture.y;
-      const elapsed = Date.now() - gesture.t;
-      const vertical = gesture.vertical;
+      const current = gesture;
       gesture = null;
-      if (vertical || elapsed > 900) return;
-      if (Math.abs(dx) < 56 || Math.abs(dx) < Math.abs(dy) * 1.35) return;
-      if (state.turning || contentsDrawerOpen() || document.getElementById("story-compare-overlay")) return;
+      const dx = event.clientX - current.x;
+      const dy = event.clientY - current.y;
+      const elapsed = Math.max(1, performance.now() - current.t);
+      if (!current.locked || current.vertical) return;
       state.swipeClick = true;
       window.setTimeout(() => {
         state.swipeClick = false;
       }, 450);
-      if (dx < 0) go(state.index + pageStep(), "next");
-      else go(state.index - pageStep(), "prev");
+      if (current.edge) {
+        edgeBounce(dx);
+        return;
+      }
+      if (!turnSession) {
+        if (Math.abs(dx) > Math.abs(dy) * 1.35 && (Math.abs(dx) > pageWidth() * 0.25 || Math.abs(dx) / elapsed > 0.45)) {
+          go(current.goingNext ? state.index + pageStep() : state.index - pageStep(), current.goingNext ? "next" : "prev");
+        }
+        return;
+      }
+      const progress = turnSession.progress || 0;
+      const flick = Math.abs(dx) / elapsed > 0.45 && progress > 0.08;
+      if (progress >= 0.25 || flick) completePreparedTurn(progress);
+      else cancelPreparedTurn(progress);
     };
 
     stage.addEventListener("pointerup", finishSwipe);
     stage.addEventListener("pointercancel", (event) => {
-      if (gesture && event.pointerId === gesture.id) gesture = null;
+      pointers.delete(event.pointerId);
+      if (!gesture || event.pointerId !== gesture.id) return;
+      const progress = turnSession ? turnSession.progress || 0 : 0;
+      gesture = null;
+      if (turnSession) cancelPreparedTurn(progress);
     });
+    stage.addEventListener("touchmove", (event) => {
+      if (gesture && gesture.locked && !gesture.edge && !gesture.vertical) event.preventDefault();
+    }, { passive: false });
   };
 
   const bind = () => {
-    els.first.addEventListener("click", () => go(0, "prev"));
-    els.prev.addEventListener("click", () => go(state.index - pageStep(), "prev"));
-    els.next.addEventListener("click", () => go(state.index + pageStep(), "next"));
-    els.last.addEventListener("click", () => go(state.pages.length - 1, "next"));
+    els.first.addEventListener("click", () => go(0, "prev", { flip: true }));
+    els.prev.addEventListener("click", () => go(state.index - pageStep(), "prev", { flip: true }));
+    els.next.addEventListener("click", () => go(state.index + pageStep(), "next", { flip: true }));
+    els.last.addEventListener("click", () => go(state.pages.length - 1, "next", { flip: true }));
     els.book.addEventListener("click", (event) => {
       if (state.swipeClick) {
         event.preventDefault();
         event.stopPropagation();
         return;
       }
+      const videoButton = event.target.closest("[data-story-video]");
+      if (videoButton) {
+        event.preventDefault();
+        event.stopPropagation();
+        openStoryVideo(videoButton);
+        return;
+      }
       const button = event.target.closest("[data-story-tts]");
       if (button) {
         event.preventDefault();
         event.stopPropagation();
+        closeStoryVideo();
         if (button.disabled || button.getAttribute("data-audio-missing") === "1") return;
         const stem = button.getAttribute("data-stem");
         const index = state.stories.findIndex((story) => story.stem === stem);
@@ -2617,6 +3045,11 @@
       if (slot >= 0 && pageAt(state.index + slot)) {
         focusStory(Number.isInteger(clickedStory) ? clickedStory : pageAt(state.index + slot).storyIndex);
       }
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key !== "Escape" || !storyVideoModal || storyVideoModal.hidden) return;
+      event.preventDefault();
+      closeStoryVideo();
     });
     if (els.contentsToggle) {
       els.contentsToggle.addEventListener("click", () => setContentsDrawer(!contentsDrawerOpen()));

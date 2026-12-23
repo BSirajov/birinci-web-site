@@ -601,6 +601,39 @@ body.sc-page[data-sc-show-text="false"][data-sc-show-illus="false"] .sc-col--ali
     "title buttons";
 }
 
+.sc-col__title-row:has(.sc-col__video):has(.sc-col__audio) {
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  grid-template-areas:
+    "title title title"
+    ". video-label label"
+    ". video-buttons buttons";
+}
+
+.sc-col__title-row:has(.sc-col__video) > .sc-col__title {
+  grid-area: title;
+}
+
+.sc-col__title-row:has(.sc-col__video):not(:has(.sc-col__audio)) {
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    ". video-label"
+    "title video-buttons";
+}
+
+.sc-col__title-row > .sc-col__video {
+  display: contents;
+}
+
+.sc-col__title-row .sc-col__video .tools-bar__label {
+  grid-area: video-label;
+}
+
+.sc-col__title-row .sc-col__video .tools-bar__views {
+  grid-area: video-buttons;
+  justify-self: end;
+  align-self: start;
+}
+
 .sc-col__title-row:has(.sc-col__audio) > .sc-col__title {
   grid-area: title;
   align-self: start;
@@ -682,6 +715,143 @@ body.sc-page[data-sc-show-text="false"][data-sc-show-illus="false"] .sc-col--ali
 
 .sc-col__audio .tools-bar__glyph {
   display: block;
+}
+
+.sc-col__video .tools-bar__label {
+  display: block;
+  width: 100%;
+  margin: 0;
+  text-align: center;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--sc-ink-soft);
+}
+
+.sc-col__video .tools-bar__views {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
+  padding: 0.12rem;
+  border-radius: 999px;
+  background: rgba(243, 248, 252, 0.94);
+  box-shadow: 0 0 0 1px rgba(0, 78, 140, 0.1);
+}
+
+.sc-col__video .tools-bar__view-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.05rem;
+  min-width: 2.05rem;
+  min-height: 2.05rem;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--sc-ink-soft);
+  cursor: pointer;
+}
+
+.sc-col__video .tools-bar__view-btn[aria-pressed="true"] {
+  background: linear-gradient(135deg, var(--sc-blue) 0%, #2e9fd4 100%);
+  color: #fff;
+}
+
+.sc-col__video .tools-bar__glyph {
+  display: block;
+}
+
+.story-video-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 30000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: max(0.7rem, env(safe-area-inset-top)) max(0.7rem, env(safe-area-inset-right))
+    max(0.7rem, env(safe-area-inset-bottom)) max(0.7rem, env(safe-area-inset-left));
+}
+
+.story-video-modal[hidden] {
+  display: none;
+}
+
+.story-video-modal__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(8, 28, 48, 0.72);
+}
+
+.story-video-modal__dialog {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  width: min(960px, 100%);
+  max-height: 100%;
+  overflow: hidden;
+  border-radius: 16px;
+  background: #071824;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.38);
+}
+
+.story-video-modal__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: 2.7rem;
+  padding: 0.4rem 0.5rem 0.4rem 0.9rem;
+  background: linear-gradient(180deg, #0a3554 0%, #0069b4 100%);
+  color: #fff;
+}
+
+.story-video-modal__title {
+  margin: 0;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font: 800 1rem/1.2 var(--sc-font-display);
+}
+
+.story-video-modal__close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  font-size: 1.45rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.story-video-modal__player {
+  display: block;
+  width: 100%;
+  max-height: min(78vh, calc(100vh - 5.5rem));
+  background: #000;
+}
+
+body.story-video-open {
+  overflow: hidden;
+}
+
+@media (max-width: 700px) {
+  .story-video-modal__dialog {
+    border-radius: 12px;
+  }
+
+  .story-video-modal__player {
+    max-height: min(70vh, calc(100vh - 6.5rem));
+  }
 }
 
 .sc-col--align > .sc-col__title-row {

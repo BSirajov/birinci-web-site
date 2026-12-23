@@ -656,6 +656,8 @@
       if (typeof btn.blur === "function") btn.blur();
     };
 
+    global.__birinciStopCompareAudio = stopColumnAudio;
+
     global.__birinciApplyCompareAudioState = (session) => {
       if (!els.grid) return;
       const info = session || {};

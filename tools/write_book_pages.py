@@ -3,9 +3,13 @@
 from __future__ import annotations
 
 import re
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from chrome_restore import BOOK_ASSET_VERSION, SITE_CHROME_ASSET_VERSION  # noqa: E402
+
 LANGS = {
     "az": {
         "title": "Kitab · Birİnci",
@@ -136,11 +140,11 @@ LANG_TITLES = {
     "ky": "Кыргызча",
     "de": "Deutsch",
 }
-VERSION = "20261222novel"
-BOOK_JS_VERSION = "20261222novel"
-FONT_VERSION = "20261222mircadev"
-SITE_CSS_VERSION = "20261222mircadev"
-SITE_JS_VERSION = "20261222mircadev"
+VERSION = BOOK_ASSET_VERSION
+BOOK_JS_VERSION = BOOK_ASSET_VERSION
+FONT_VERSION = SITE_CHROME_ASSET_VERSION
+SITE_CSS_VERSION = SITE_CHROME_ASSET_VERSION
+SITE_JS_VERSION = SITE_CHROME_ASSET_VERSION
 
 
 def site_chrome(lang: str) -> tuple[str, str]:
@@ -222,7 +226,7 @@ def page_html(lang: str) -> str:
   <link rel="stylesheet" href="../../assets/site.css?v={SITE_CSS_VERSION}" />
   <link rel="stylesheet" href="../../assets/book.css?v={VERSION}" />
 </head>
-<body id="top" class="book-page" data-lang="{lang}" data-wisdom-static-breadcrumbs="true">
+<body id="top" class="book-page" data-lang="{lang}" data-wisdom-static-breadcrumbs="true" data-book-wide-pages="true">
   <div class="book-viewport">
   <div class="book-chrome">
     {chrome}

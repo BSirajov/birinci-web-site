@@ -29,3 +29,15 @@ def test_story_mp3_allowed_on_runtime_paths():
     # must use this same runtime_bundle.py or online deploy rejects AZ audio.
     assert allowed('az/wisdom-stories/audio/being-human.mp3', 'online')
     assert not allowed('docs/secret.mp3', 'online')
+
+
+def test_story_mp4_allowed_on_runtime_paths():
+    # Allowlist always accepts path-safe MP4s; build_deployment decides whether
+    # they enter the publish tree. Hostinger .safe-deploy/bin must use this
+    # same runtime_bundle.py or online deploy rejects the story video.
+    assert allowed('az/wisdom-stories/video/stay-calm-arif.mp4', 'online')
+    assert not allowed('docs/secret.mp4', 'online')
+    assert not allowed(
+        'az/wisdom-stories/video/Archive/stay-calm-arif-clips/clip.mp4',
+        'online',
+    )
