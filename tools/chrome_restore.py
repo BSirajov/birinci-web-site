@@ -133,6 +133,9 @@ INVENTIONS_BRIDGE_ASSET_VERSION = "20260924bg"
 KT_INVENTIONS_JS_VERSION = "20261004qa1"
 STORY_COMPARE_CSS_VERSION = "20261223cmpcss"
 STORY_COMPARE_JS_VERSION = "20261224cmpjs"
+# Story MP4 cache-bust. Independent of SITE_ASSET_VERSION so deploy restamping
+# cannot rewrite the query string inside site.js / book.js / story-compare.js.
+STORY_VIDEO_ASSET_VERSION = "20261223video"
 # EN/DE/RU/KY i18n.js carries the updated Audio button labels.
 I18N_JS_VERSION = "20261219audiolabel"
 FEEDBACK_FORM_JS_VERSION = "20261216toofast"
@@ -1836,6 +1839,8 @@ def pin_asset_versions(html: str) -> str:
         # Kyrgyz illustration scripts use their own stamp. The background
         # stylesheets use 20260924bg so a cached copy cannot keep the old .png URL.
         if stamp in ("20260924kyill", "20260925azill"):
+            return match.group(0)
+        if stamp == STORY_VIDEO_ASSET_VERSION:
             return match.group(0)
         if window.endswith("inventions-bridge.css"):
             return match.group(1) + INVENTIONS_BRIDGE_ASSET_VERSION
