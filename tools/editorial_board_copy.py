@@ -11,11 +11,11 @@ EDITORIAL_BOARD_UI: dict[str, dict[str, str]] = {
         "page_title": "Redaksiya heyəti",
         "page_description": "Birİnci saytının hər dil nəşri üçün məsul redaktorlar.",
         "lead": "Hər dil nəşrinin məsul redaktoru aşağıda göstərilir.",
-        # Panel facts from the list only: five editions; each has an editor; EN is “…”.
+        # Panel facts from the list only: five editions; each has an editor; EN is named.
         "panel_title": "Qısa baxış",
         "panel_body": (
             "Siyahıda beş dil nəşri var; hər birinin məsul redaktoru göstərilir. "
-            "İngilis dili redaktoru hələ adlandırılmayıb (…)."
+            "İngilis dili redaktoru Brian Tomlinsondur."
         ),
         # First column = localized “Code”; cells still show flag + AZ/DE/… like the navbar.
         "code_column": "Kod",
@@ -26,11 +26,11 @@ EDITORIAL_BOARD_UI: dict[str, dict[str, str]] = {
         "nav_item": "Redaktionsteam",
         "page_title": "Redaktionsteam",
         "page_description": "Verantwortliche Redakteure für jede Sprachausgabe von Birİnci.",
-        "lead": "Für vier Sprachfassungen ist bereits eine verantwortliche Redaktion angegeben.",
+        "lead": "Für jede Sprachfassung ist die verantwortliche Redaktion unten angegeben.",
         "panel_title": "Kurzüberblick",
         "panel_body": (
-            "Für vier Sprachfassungen ist bereits eine verantwortliche Redaktion angegeben. "
-            "Für Englisch steht noch kein Name (…)."
+            "Die Liste umfasst fünf Sprachfassungen; für jede ist eine verantwortliche Redaktion angegeben. "
+            "Für Englisch ist Brian Tomlinson genannt."
         ),
         "code_column": "Code",
         "lang_column": "Sprache",
@@ -44,7 +44,7 @@ EDITORIAL_BOARD_UI: dict[str, dict[str, str]] = {
         "panel_title": "At a glance",
         "panel_body": (
             "The list covers five language editions; each has a responsible editor. "
-            "The English edition editor is not yet named (…)."
+            "The English edition editor is Brian Tomlinson."
         ),
         "code_column": "Code",
         "lang_column": "Language",
@@ -58,7 +58,7 @@ EDITORIAL_BOARD_UI: dict[str, dict[str, str]] = {
         "panel_title": "Кыскача сереп",
         "panel_body": (
             "Тизмеде беш тил басылышы бар; ар биринин жооптуу редактору көрсөтүлгөн. "
-            "Англис тилинин редактору азырынча аталган эмес (…)."
+            "Англис тилинин редактору — Брайан Томлинсон."
         ),
         "code_column": "Код",
         "lang_column": "Тил",
@@ -72,7 +72,7 @@ EDITORIAL_BOARD_UI: dict[str, dict[str, str]] = {
         "panel_title": "Кратко",
         "panel_body": (
             "В списке пять языковых версий; у каждой указан ответственный редактор. "
-            "Редактор английской версии пока не назван (…)."
+            "Редактор английской версии — Брайан Томлинсон."
         ),
         "code_column": "Код",
         "lang_column": "Язык",
@@ -86,35 +86,35 @@ EDITORIAL_BOARD_EDITORS: dict[str, list[dict[str, str]]] = {
     "az": [
         {"code": "az", "language": "Azərbaycan dili", "name": "Etibar Siracsoy"},
         {"code": "de", "language": "Alman dili", "name": "Franz Qruber"},
-        {"code": "en", "language": "İngilis dili", "name": "…"},
+        {"code": "en", "language": "İngilis dili", "name": "Brian Tomlinson"},
         {"code": "ky", "language": "Qırğız dili", "name": "Mira Turdaliyeva"},
         {"code": "ru", "language": "Rus dili", "name": "Eldar Əhədov"},
     ],
     "de": [
         {"code": "az", "language": "Aserbaidschanisch", "name": "Etibar Siracsoy"},
         {"code": "de", "language": "Deutsch", "name": "Franz Gruber"},
-        {"code": "en", "language": "Englisch", "name": "…"},
+        {"code": "en", "language": "Englisch", "name": "Brian Tomlinson"},
         {"code": "ky", "language": "Kirgisisch", "name": "Mira Turdaliyeva"},
         {"code": "ru", "language": "Russisch", "name": "Eldar Ahadov"},
     ],
     "en": [
         {"code": "az", "language": "Azerbaijani", "name": "Etibar Siracsoy"},
         {"code": "de", "language": "German", "name": "Franz Gruber"},
-        {"code": "en", "language": "English", "name": "…"},
+        {"code": "en", "language": "English", "name": "Brian Tomlinson"},
         {"code": "ky", "language": "Kyrgyz", "name": "Mira Turdaliyeva"},
         {"code": "ru", "language": "Russian", "name": "Eldar Ahadov"},
     ],
     "ky": [
         {"code": "az", "language": "Азербайжан тили", "name": "Этибар Сиражсой"},
         {"code": "de", "language": "Немис тили", "name": "Франц Грубер"},
-        {"code": "en", "language": "Англис тили", "name": "…"},
+        {"code": "en", "language": "Англис тили", "name": "Брайан Томлинсон"},
         {"code": "ky", "language": "Кыргыз тили", "name": "Мира Турдалиева"},
         {"code": "ru", "language": "Орус тили", "name": "Элдар Ахадов"},
     ],
     "ru": [
         {"code": "az", "language": "Азербайджанский язык", "name": "Этибар Сираджсой"},
         {"code": "de", "language": "Немецкий язык", "name": "Франц Грубер"},
-        {"code": "en", "language": "Английский язык", "name": "…"},
+        {"code": "en", "language": "Английский язык", "name": "Брайан Томлинсон"},
         {"code": "ky", "language": "Киргизский язык", "name": "Мира Турдалиева"},
         {"code": "ru", "language": "Русский язык", "name": "Эльдар Ахадов"},
     ],

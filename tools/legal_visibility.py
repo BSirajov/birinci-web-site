@@ -726,11 +726,24 @@ def hide_legal_search_index(js: str) -> str:
     return f"{_SEARCH_PREFIX}{payload};\n"
 
 
-def hide_legal_site_js(js: str) -> str:
+def hide_legal_js(js: str) -> str:
+    """Neutralize legal page filenames in a published JS copy.
+
+    Source files used for local development keep the real filenames. Production
+    hide must rewrite every published script the leak check can flag, including
+    the root language switcher in assets/root-home.js.
+    """
     for name in LEGAL_PAGE_FILES:
         js = js.replace(f'"{name}"', '"#"')
         js = js.replace(f"'{name}'", "'#'")
+        # The leak check searches for the filename anywhere in the published
+        # copy, not only as a quoted literal.
+        js = js.replace(name, "#")
     return js
+
+
+def hide_legal_site_js(js: str) -> str:
+    return hide_legal_js(js)
 
 
 def hide_legal_feedback_js(js: str) -> str:
@@ -801,12 +814,14 @@ def hide_legal(tree: Path) -> int:
         if updated != text:
             path.write_text(updated, encoding="utf-8", newline="\n")
             edited += 1
-    site_js = tree / "assets" / "site.js"
-    if site_js.is_file():
-        text = site_js.read_text(encoding="utf-8")
-        updated = hide_legal_site_js(text)
+    # Published JS (site.js, root-home.js, and any later copy of the root
+    # language switcher) must not keep hidden legal filenames. Source trees
+    # stay unchanged; only the publish tree is rewritten.
+    for path in sorted(tree.rglob("*.js")):
+        text = path.read_text(encoding="utf-8")
+        updated = hide_legal_js(text)
         if updated != text:
-            site_js.write_text(updated, encoding="utf-8", newline="\n")
+            path.write_text(updated, encoding="utf-8", newline="\n")
             edited += 1
     feedback_js = tree / "assets" / "feedback-form.js"
     if feedback_js.is_file():

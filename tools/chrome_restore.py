@@ -129,7 +129,7 @@ PRESERVED_STORY_IMAGE_STAMPS = frozenset(
     }
 )
 # Root gateway script. Independent of SITE_ASSET_VERSION so a chrome pin cannot roll it back.
-ROOT_HOME_JS_ASSET_VERSION = "20261222mircadev"
+ROOT_HOME_JS_ASSET_VERSION = "20261224rootlang"
 # Shared site.css / site.js (phone illustration-control chrome).
 SITE_CHROME_ASSET_VERSION = "20261223chrome"
 INVENTIONS_BRIDGE_ASSET_VERSION = "20260924bg"
@@ -5505,6 +5505,9 @@ _ROOT_ENTRY_SCRIPT = """\
         source.appendChild(row);
       });
     }
+    var crumb = document.querySelector(".breadcrumbs [aria-current='page'] span")
+      || document.querySelector(".breadcrumbs__item span");
+    if (crumb && L.home_crumb) crumb.textContent = L.home_crumb;
     var footerAbout = document.querySelector(".footer-about");
     if (footerAbout && L.footer_about) footerAbout.textContent = L.footer_about;
     var footerCreator = document.querySelector(".footer-creator");
@@ -5512,6 +5515,8 @@ _ROOT_ENTRY_SCRIPT = """\
       footerCreator.textContent = L.footer_creator_credit;
       footerCreator.setAttribute("lang", code);
     }
+    var qrImg = document.querySelector(".footer-qr__img");
+    if (qrImg && L.qr_label) qrImg.setAttribute("alt", L.qr_label);
     var litDrop = document.querySelector(".nav-dropdown--literature");
     var litSummary = litDrop && litDrop.querySelector(".nav-dropdown__summary > span:not(.menu-icon)");
     if (litSummary && L.nav_label) litSummary.textContent = L.nav_label;
@@ -5559,6 +5564,35 @@ _ROOT_ENTRY_SCRIPT = """\
     function setAttr(el, name, value) {
       if (el && value) el.setAttribute(name, value);
     }
+    function aboutMenuItem(id) {
+      var items = L.about_menu || [];
+      for (var i = 0; i < items.length; i += 1) {
+        if (items[i] && items[i].id === id) return items[i];
+      }
+      return null;
+    }
+    function setNavTitle(titleEl, text) {
+      if (!titleEl || !text) return;
+      var badge = titleEl.querySelector(".dev-prod-hidden");
+      titleEl.textContent = text;
+      if (badge) {
+        titleEl.appendChild(document.createTextNode(" "));
+        titleEl.appendChild(badge);
+      }
+    }
+    function hrefFile(href) {
+      var path = String(href || "").split("?")[0].replace(/\\\\/g, "/");
+      var parts = path.split("/");
+      return parts[parts.length - 1] || "";
+    }
+    function rewriteFooterLink(fileName, href, label) {
+      if (!fileName) return;
+      document.querySelectorAll(".footer-legal a").forEach(function (link) {
+        if (hrefFile(link.getAttribute("href")) !== fileName) return;
+        if (href) link.setAttribute("href", href);
+        if (label) link.textContent = label;
+      });
+    }
     setText(document.querySelector(".skip-link"), ui.skip_to_content);
     setAttr(document.getElementById("nav-toggle"), "aria-label", ui.open_menu);
     setAttr(document.getElementById("primaryNav"), "aria-label", ui.main_menu);
@@ -5573,10 +5607,23 @@ _ROOT_ENTRY_SCRIPT = """\
       sitemap.setAttribute("href", L.sitemap.href);
       setText(sitemap.querySelector("span:not(.menu-icon)"), L.sitemap.label);
     }
-    var footerSitemap = document.querySelector('.footer-legal a[href$="sitemap.html"]');
-    if (footerSitemap && L.sitemap) {
-      footerSitemap.setAttribute("href", L.sitemap.href);
-      setText(footerSitemap, L.sitemap.label);
+    var feedbackItem = aboutMenuItem("feedback");
+    var feedbackHref = (feedbackItem && feedbackItem.href) || L.footer_feedback_href || "";
+    var feedbackLabel = (feedbackItem && feedbackItem.title) || L.footer_feedback || "";
+    var feedbackNav = document.querySelector("[data-nav-feedback]");
+    if (feedbackNav) {
+      if (feedbackHref) feedbackNav.setAttribute("href", feedbackHref);
+      setText(feedbackNav.querySelector("span:not(.menu-icon)"), feedbackLabel);
+    }
+    rewriteFooterLink("feedback.html", feedbackHref, feedbackLabel);
+    rewriteFooterLink("privacy-notice.html", (aboutMenuItem("privacy") || {}).href, (aboutMenuItem("privacy") || {}).title);
+    rewriteFooterLink("terms-of-use.html", (aboutMenuItem("terms") || {}).href, (aboutMenuItem("terms") || {}).title);
+    rewriteFooterLink("cookie-policy.html", (aboutMenuItem("cookies") || {}).href, (aboutMenuItem("cookies") || {}).title);
+    rewriteFooterLink("legal-notice.html", (aboutMenuItem("imprint") || {}).href, (aboutMenuItem("imprint") || {}).title);
+    if (L.sitemap) rewriteFooterLink("sitemap.html", L.sitemap.href, L.sitemap.label);
+    var footerLegal = document.querySelector(".footer-legal");
+    if (footerLegal && L.footer_legal_label) {
+      footerLegal.setAttribute("aria-label", L.footer_legal_label);
     }
     var disc = document.querySelector('.primary-nav a[href*="discoveries"]');
     if (disc) {
@@ -5592,13 +5639,20 @@ _ROOT_ENTRY_SCRIPT = """\
       var el = document.querySelector('.nav-dropdown--about [data-nav-id="' + item.id + '"]');
       if (!el) return;
       if (item.href) el.setAttribute("href", item.href);
-      setText(el.querySelector(".nav-dropdown-link-title"), item.title);
+      setNavTitle(el.querySelector(".nav-dropdown-link-title"), item.title);
+      setText(el.querySelector(".nav-dropdown-link-desc"), item.desc);
     });
     var legalTitle = document.querySelector(
       ".nav-dropdown--about [data-nav-legal-group] .nav-dropdown-link-title"
     );
     if (legalTitle && L.about_legal && L.about_legal.title) {
       legalTitle.textContent = L.about_legal.title;
+    }
+    var legalDesc = document.querySelector(
+      ".nav-dropdown--about [data-nav-legal-group] .nav-dropdown-link-desc"
+    );
+    if (legalDesc && L.about_legal && L.about_legal.desc) {
+      legalDesc.textContent = L.about_legal.desc;
     }
     var searchToggle = document.getElementById("global-search-toggle");
     setAttr(searchToggle, "title", ui.global_search_title_attr);
@@ -5757,6 +5811,7 @@ def _root_entry_locale_pack(lang: str) -> dict:
     ui = data.get("ui", {})
     about = ui.get("about", {})
     inv = ui.get("inventions", {})
+    about_copy = _about_nav_copy(lang)
     pack = {
         "sitemap": {"label": _sitemap_nav_label(lang), "href": f"{lang}/sitemap.html"},
         "help": {"label": HELP_NAV_LABELS[lang], "href": f"{lang}/user-manual.html"},
@@ -5810,40 +5865,59 @@ def _root_entry_locale_pack(lang: str) -> dict:
         "about_label": about.get("kicker", ""),
         "about_item": about.get("nav_item") or about.get("page_title", ""),
         "about_href": f"{lang}/about/mission-vision-values.html",
+        "footer_feedback": ui.get("footer_feedback") or "",
+        "footer_feedback_href": f"{lang}/feedback.html",
         "about_menu": [
             {
                 "id": "mission",
                 "href": f"{lang}/about/mission-vision-values.html",
-                "title": about.get("nav_item") or about.get("page_title", ""),
+                "title": about_copy["mission_title"]
+                or about.get("nav_item")
+                or about.get("page_title", ""),
+                "desc": about_copy["mission_desc"],
+            },
+            {
+                "id": "editorial-board",
+                "href": f"{lang}/about/editorial-board.html",
+                "title": about_copy["editorial_title"],
+                "desc": about_copy["editorial_desc"],
             },
             {
                 "id": "feedback",
                 "href": f"{lang}/feedback.html",
-                "title": ui.get("footer_feedback") or "",
+                "title": about_copy["feedback_title"] or ui.get("footer_feedback") or "",
+                "desc": about_copy["feedback_desc"],
             },
             {
                 "id": "privacy",
                 "href": f"{lang}/privacy-notice.html",
-                "title": ui.get("footer_privacy") or "",
+                "title": about_copy["privacy_title"] or ui.get("footer_privacy") or "",
+                "desc": about_copy["privacy_desc"],
             },
             {
                 "id": "terms",
                 "href": f"{lang}/terms-of-use.html",
-                "title": ui.get("footer_terms") or "",
+                "title": about_copy["terms_title"] or ui.get("footer_terms") or "",
+                "desc": about_copy["terms_desc"],
             },
             {
                 "id": "cookies",
                 "href": f"{lang}/cookie-policy.html",
-                "title": ui.get("footer_cookies") or "",
+                "title": about_copy["cookies_title"] or ui.get("footer_cookies") or "",
+                "desc": about_copy["cookies_desc"],
             },
             {
                 "id": "imprint",
                 "href": f"{lang}/legal-notice.html",
-                "title": ui.get("footer_imprint") or "",
+                "title": about_copy["imprint_title"] or ui.get("footer_imprint") or "",
+                "desc": about_copy["imprint_desc"],
             },
         ],
         "about_legal": {
-            "title": ui.get("nav_legal_group") or ABOUT_LEGAL_GROUP_TITLE.get(lang, "Legal"),
+            "title": about_copy["legal_title"]
+            or ui.get("nav_legal_group")
+            or ABOUT_LEGAL_GROUP_TITLE.get(lang, "Legal"),
+            "desc": about_copy["legal_desc"],
         },
         "ui": {key: ui[key] for key in ROOT_CHROME_UI_KEYS if key in ui},
         "js": data.get("js") or {},

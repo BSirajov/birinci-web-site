@@ -45,7 +45,7 @@ def test_newer_story_image_and_root_home_stamps_survive_pin():
         'data-preview="../assets/story-previews/pencil-and-eraser.webp?v=20261221pencileraser">'
         '<img data-src="../wisdom-stories/illustrations/fathers-footsteps.webp?v=20261109panels1530" '
         'data-preview="../assets/story-previews/fathers-footsteps.webp?v=20261109panels1530">'
-        '<script src="assets/root-home.js?v=20261222mircadev" defer></script>'
+        '<script src="assets/root-home.js?v=20261224rootlang" defer></script>'
     )
     result = pin_asset_versions(markup)
     assert 'helping-a-butterfly.webp?v=20261220newstories' in result
@@ -56,6 +56,6 @@ def test_newer_story_image_and_root_home_stamps_survive_pin():
     assert result.count('pencil-and-eraser.webp?v=20261221pencileraser') == 2
     assert f'fathers-footsteps.webp?v={ILLUSTRATION_ASSET_VERSION}' in result
     assert result.count(f'fathers-footsteps.webp?v={ILLUSTRATION_ASSET_VERSION}') == 2
-    assert 'root-home.js?v=20261222mircadev' in result
+    assert 'root-home.js?v=20261224rootlang' in result
     assert pin_asset_versions(result) == result
 

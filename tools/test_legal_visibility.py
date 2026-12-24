@@ -5,6 +5,7 @@ from legal_visibility import (
     hide_legal_css,
     hide_legal_html,
     hide_legal_i18n,
+    hide_legal_js,
     hide_legal_robots,
     hide_legal_site_js,
     hide_legal_sitemap_xml,
@@ -95,3 +96,21 @@ def test_hide_legal_keeps_shared_site_css_and_neutralizes_site_js():
     assert "cookie-policy.html" not in hidden
     assert "legal-notice.html" not in hidden
     assert "feedback.html" in hidden
+    root_home = (
+        '    rewriteFooterLink("privacy-notice.html", (aboutMenuItem("privacy") || {}).href, '
+        '(aboutMenuItem("privacy") || {}).title);\n'
+        '    rewriteFooterLink("terms-of-use.html", (aboutMenuItem("terms") || {}).href, '
+        '(aboutMenuItem("terms") || {}).title);\n'
+        '    rewriteFooterLink("cookie-policy.html", (aboutMenuItem("cookies") || {}).href, '
+        '(aboutMenuItem("cookies") || {}).title);\n'
+        '    rewriteFooterLink("legal-notice.html", (aboutMenuItem("imprint") || {}).href, '
+        '(aboutMenuItem("imprint") || {}).title);\n'
+        '    rewriteFooterLink("feedback.html", feedbackHref, feedbackLabel);\n'
+    )
+    hidden_root = hide_legal_js(root_home)
+    assert "privacy-notice.html" not in hidden_root
+    assert "terms-of-use.html" not in hidden_root
+    assert "cookie-policy.html" not in hidden_root
+    assert "legal-notice.html" not in hidden_root
+    assert "feedback.html" in hidden_root
+    assert 'rewriteFooterLink("#"' in hidden_root
