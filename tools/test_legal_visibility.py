@@ -2,9 +2,11 @@
 from publish_policy import show_legal_enabled
 from legal_visibility import (
     DEV_MARKER_TEXT,
+    hide_legal_css,
     hide_legal_html,
     hide_legal_i18n,
     hide_legal_robots,
+    hide_legal_site_js,
     hide_legal_sitemap_xml,
 )
 
@@ -73,3 +75,23 @@ def test_hide_legal_i18n_and_sitemap():
     robots = hide_legal_robots("User-agent: *\nAllow: /\nSitemap: https://birinci.cloud/sitemap.xml\n")
     assert "Disallow: /en/privacy-notice.html" in robots
     assert DEV_MARKER_TEXT == "hidden in production"
+
+
+def test_hide_legal_keeps_shared_site_css_and_neutralizes_site_js():
+    site_css = (
+        "/* Development-only note: legal items stay in locale trees, hidden in production. */\n"
+        ".dev-prod-hidden { display: inline-block; }\n"
+    )
+    assert hide_legal_css(site_css) == site_css
+    legal_css = "/* Shared intro-style hero for Feedback + Legal Information pages. */\n"
+    assert "Legal Information" not in hide_legal_css(legal_css)
+    js = (
+        'const legalFiles = new Set(["feedback.html", "privacy-notice.html", '
+        '"terms-of-use.html", "cookie-policy.html", "legal-notice.html"]);\n'
+    )
+    hidden = hide_legal_site_js(js)
+    assert "privacy-notice.html" not in hidden
+    assert "terms-of-use.html" not in hidden
+    assert "cookie-policy.html" not in hidden
+    assert "legal-notice.html" not in hidden
+    assert "feedback.html" in hidden

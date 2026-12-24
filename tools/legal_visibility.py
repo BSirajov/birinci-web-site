@@ -839,8 +839,9 @@ def hide_legal(tree: Path) -> int:
 
 
 def hide_legal_css(css: str) -> str:
+    # Shared assets/site.css stays byte-stable for Site QA. Legal UI is omitted
+    # from production HTML; unused .dev-prod-hidden rules are layout, not pages.
     replacements = {
-        "/* Development-only note: legal items stay in locale trees, hidden in production. */\n": "",
         "/* Shared intro-style hero for Feedback + Legal Information pages. */":
             "/* Shared intro-style hero for the feedback page. */",
         "/* Scoped DAAB-like legal article chrome. Does not restyle site header/nav/footer. */":

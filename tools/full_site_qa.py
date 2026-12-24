@@ -66,9 +66,9 @@ _DEV_EDIT_FLAG_RE = re.compile(
 def asset_fingerprint(path: Path) -> str:
     """Hash shared assets, ignoring publish-time CSS image ?v= restamps and newlines.
 
-    For site.js, also normalize DEV_STORY_EDIT_BUILD_FLAG to false and Discoveries
-    compare route literals so the source tree matches deployment/ after
-    build_deployment scrubs both.
+    For site.js, also normalize DEV_STORY_EDIT_BUILD_FLAG to false, Discoveries
+    compare route literals, and hidden legal page filenames so the source tree
+    matches deployment/ after build_deployment scrubs those.
     """
     data = path.read_bytes()
     if path.suffix.lower() in {".css", ".js"}:
@@ -81,6 +81,14 @@ def asset_fingerprint(path: Path) -> str:
             text = text.replace("discoveries/compare.html", "#").replace(
                 "discoveries/compare", "#"
             )
+            # Same neutralization as tools/legal_visibility.hide_legal_site_js.
+            for name in (
+                "privacy-notice.html",
+                "terms-of-use.html",
+                "cookie-policy.html",
+                "legal-notice.html",
+            ):
+                text = text.replace(f'"{name}"', '"#"').replace(f"'{name}'", "'#'")
         data = text.encode("utf-8")
     return hashlib.sha256(data).hexdigest()[:16]
 
