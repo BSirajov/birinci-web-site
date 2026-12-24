@@ -414,9 +414,9 @@ NAV_MUSICIANS_ITEM_LABEL = {
 }
 NOVEL_LANDING_REL = "atamin-sesi/index.html"
 MUSICIANS_HREF = "https://mircavad.birinci.cloud/"
-# Local Mircavad preview: python -m http.server 8877 in C:\dev\Mircavad-web-site.
+# Local Mircavad preview: python -m http.server 8879 in C:\dev\Mircavad-web-site.
 # Runtime JS uses this only on localhost / 127.0.0.1; published HTML keeps MUSICIANS_HREF.
-MUSICIANS_DEV_HREF = "http://127.0.0.1:8877/"
+MUSICIANS_DEV_HREF = "http://127.0.0.1:8879/"
 _LIT_NAV_SPAN_RE = re.compile(
     r'(<details class="nav-dropdown nav-dropdown--literature">[\s\S]*?'
     r'<summary class="nav-dropdown__summary">[\s\S]*?</svg></span>\s*<span>)'
@@ -5451,7 +5451,7 @@ _ROOT_ENTRY_SCRIPT = """\
   function musiciansHrefForEnv(prodHref) {
     var host = String((typeof location !== "undefined" && location.hostname) || "").toLowerCase();
     var local = host === "localhost" || host === "127.0.0.1" || host === "[::1]" || host === "::1";
-    return local ? "http://127.0.0.1:8877/" : (prodHref || "https://mircavad.birinci.cloud/");
+    return local ? "http://127.0.0.1:8879/" : (prodHref || "https://mircavad.birinci.cloud/");
   }
   function normLang(code) {
     return langs.indexOf(code) >= 0 ? code : "az";

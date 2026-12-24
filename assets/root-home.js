@@ -13,7 +13,7 @@
   function musiciansHrefForEnv(prodHref) {
     var host = String((typeof location !== "undefined" && location.hostname) || "").toLowerCase();
     var local = host === "localhost" || host === "127.0.0.1" || host === "[::1]" || host === "::1";
-    return local ? "http://127.0.0.1:8877/" : (prodHref || "https://mircavad.birinci.cloud/");
+    return local ? "http://127.0.0.1:8879/" : (prodHref || "https://mircavad.birinci.cloud/");
   }
   function normLang(code) {
     return langs.indexOf(code) >= 0 ? code : "az";

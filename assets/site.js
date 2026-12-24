@@ -4094,7 +4094,7 @@ window.__BIRINCI_STORY_ICONS__ = {"text": "<svg class=\"tools-bar__glyph\" viewB
   window.__birinciSyncToolsBarTooltips = syncToolsBarTooltips;
 
   const MUSICIANS_PROD_HREF = "https://mircavad.birinci.cloud/";
-  const MUSICIANS_DEV_HREF = "http://127.0.0.1:8877/";
+  const MUSICIANS_DEV_HREF = "http://127.0.0.1:8879/";
   const musiciansHrefForEnv = () => {
     const host = String(location.hostname || "").toLowerCase();
     const local =
