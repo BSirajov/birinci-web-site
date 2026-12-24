@@ -8702,6 +8702,38 @@ body.dev-story-edit .dev-page-edit-target[contenteditable="true"]:hover {
 .story-translation-notice a { display: inline-block; margin-inline: .35rem; font-weight: 700; }
 .poem-translation-notice { position: fixed; z-index: 2147483647; bottom: 1.25rem; left: 50%; transform: translateX(-50%); width: max-content; max-width: calc(100vw - 2rem); margin: 0; padding: .8rem 1rem; border: 1px solid var(--line-strong); border-radius: .6rem; background: var(--surface); color: var(--ink); font: 1rem/1.5 var(--font-ui); }
 
+/* Development-only note: legal items stay in locale trees, hidden in production. */
+.dev-prod-hidden {
+  display: inline-block;
+  margin-left: 0.35rem;
+  padding: 0.05rem 0.4rem;
+  border: 1px solid rgba(180, 83, 9, 0.45);
+  border-radius: 999px;
+  background: #fff7ed;
+  color: #9a3412;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  line-height: 1.3;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+.dev-prod-hidden-banner {
+  margin: 0.75rem auto 0;
+  max-width: 75rem;
+  padding: 0.55rem 0.9rem;
+  border: 1px solid rgba(180, 83, 9, 0.4);
+  border-radius: 0.55rem;
+  background: #fff7ed;
+  color: #9a3412;
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+.feedback-data-notice {
+  margin: 0 0 0.65rem;
+  line-height: 1.45;
+}
+
 /* Reserve the reading surface while the home catalog initializes. */
 .page-home main { min-height: 100vh; }
 .page-home .story-nav .widget-body { min-height: 320px; }

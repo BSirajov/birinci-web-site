@@ -36,7 +36,11 @@ from i18n_config import (  # noqa: E402
     story_audio_dir,
     story_illustrations_dir,
 )
-from publish_policy import OMIT_AUDIO_FROM_PUBLISH, publish_discoveries_enabled  # noqa: E402
+from publish_policy import (  # noqa: E402
+    OMIT_AUDIO_FROM_PUBLISH,
+    locale_shows_legal,
+    publish_discoveries_enabled,
+)
 
 
 def write_text_resilient(
@@ -4709,35 +4713,37 @@ def _build_about_nav_dropdown(markup: str, lang: str, rel_path: str = "") -> str
         "cookie-policy.html": ("cookies", "cookies_title", "cookies_desc"),
         "legal-notice.html": ("imprint", "imprint_title", "imprint_desc"),
     }
-    for filename in ABOUT_LEGAL_NESTED_FILES:
-        nav_id, title_key, desc_key = nested_ids[filename]
-        nested_links.append(
-            _about_nav_link(
-                (f"{_legal_href_prefix(rel_path, lang)}{filename}" if lang == "de" and (ROOT / lang / filename).is_file() else f"{prefix}{filename}"),
-                nav_id,
-                _ABOUT_NAV_ICONS[nested_icons[filename]],
-                copy[title_key],
-                copy[desc_key],
+    legal_block = ""
+    if locale_shows_legal():
+        for filename in ABOUT_LEGAL_NESTED_FILES:
+            nav_id, title_key, desc_key = nested_ids[filename]
+            nested_links.append(
+                _about_nav_link(
+                    (f"{_legal_href_prefix(rel_path, lang)}{filename}" if lang == "de" and (ROOT / lang / filename).is_file() else f"{prefix}{filename}"),
+                    nav_id,
+                    _ABOUT_NAV_ICONS[nested_icons[filename]],
+                    copy[title_key],
+                    copy[desc_key],
+                )
             )
+        legal_block = (
+            '<div class="nav-dropdown--nested nav-dropdown--has-mega" data-nav-legal-group '
+            'data-nav-branch="legal">\n'
+            '            <button type="button" class="nav-dropdown-toggle" aria-expanded="false" '
+            'aria-controls="about-legal-panel" data-nav-mega-toggle>\n'
+            f"              {_ABOUT_NAV_ICONS['scale']}\n"
+            '              <span class="nav-dropdown-toggle__copy">\n'
+            f'                <span class="nav-dropdown-link-title">{html.escape(copy["legal_title"])}</span>\n'
+            f'                <span class="nav-dropdown-link-desc">{html.escape(copy["legal_desc"])}</span>\n'
+            "              </span>\n"
+            '              <span class="nav-dropdown-caret" aria-hidden="true"></span>\n'
+            "            </button>\n"
+            '            <div class="nav-dropdown-panel nav-dropdown-panel--mega" id="about-legal-panel" '
+            'role="menu">\n'
+            f'              <div class="nav-mega-links">{"".join(nested_links)}</div>\n'
+            "            </div>\n"
+            "          </div>"
         )
-    legal_block = (
-        '<div class="nav-dropdown--nested nav-dropdown--has-mega" data-nav-legal-group '
-        'data-nav-branch="legal">\n'
-        '            <button type="button" class="nav-dropdown-toggle" aria-expanded="false" '
-        'aria-controls="about-legal-panel" data-nav-mega-toggle>\n'
-        f"              {_ABOUT_NAV_ICONS['scale']}\n"
-        '              <span class="nav-dropdown-toggle__copy">\n'
-        f'                <span class="nav-dropdown-link-title">{html.escape(copy["legal_title"])}</span>\n'
-        f'                <span class="nav-dropdown-link-desc">{html.escape(copy["legal_desc"])}</span>\n'
-        "              </span>\n"
-        '              <span class="nav-dropdown-caret" aria-hidden="true"></span>\n'
-        "            </button>\n"
-        '            <div class="nav-dropdown-panel nav-dropdown-panel--mega" id="about-legal-panel" '
-        'role="menu">\n'
-        f'              <div class="nav-mega-links">{"".join(nested_links)}</div>\n'
-        "            </div>\n"
-        "          </div>"
-    )
     editorial_href = f"{prefix}about/editorial-board.html"
     # Sitemap stays a top-nav item only (data-nav-sitemap); not duplicated here.
     links = (
@@ -4756,7 +4762,7 @@ def _build_about_nav_dropdown(markup: str, lang: str, rel_path: str = "") -> str
             copy["editorial_desc"],
         )
         + legal_block
-    )
+    )  # Legal group is omitted when locale_shows_legal() is false.
     return (
         '<details class="nav-dropdown nav-dropdown--about">'
         '<summary class="nav-dropdown__summary">'
@@ -5049,6 +5055,9 @@ def patch_emitted_html(
         html = strip_tools_bar_listen_page(html)
         html = strip_google_fonts(html)
         html = pin_asset_versions(html)
+        from legal_visibility import ensure_dev_legal_markers  # noqa: WPS433
+
+        html = ensure_dev_legal_markers(html)
         return html
     rel_path = rel_path or infer_html_rel_path(html, lang, inventions=inventions)
     html = hide_empty_top_nav(html)
@@ -5104,6 +5113,9 @@ def patch_emitted_html(
     html = dehydrate_story_illustrations(html)
     # Re-apply after later rewrites that may rebuild crumbs with bare index.html.
     html = ensure_breadcrumb_home_href(html)
+    from legal_visibility import ensure_dev_legal_markers  # noqa: WPS433
+
+    html = ensure_dev_legal_markers(html)
     return html
 
 
@@ -5981,6 +5993,9 @@ def write_root_home() -> None:
     html = ensure_footer_creator_credit(html, "az")
     html = pin_asset_versions(html)
     html = ensure_seo_head(html, "az", "index.html")
+    from legal_visibility import ensure_dev_legal_markers  # noqa: WPS433
+
+    html = ensure_dev_legal_markers(html)
     (ROOT / "index.html").write_text(html, encoding="utf-8")
 
 
@@ -6052,6 +6067,8 @@ def write_public_seo_files(*, include_discoveries: bool | None = None) -> None:
         if manual.is_file():
             urls.append(_public_url(f"{lang}/user-manual.html"))
         for legal_name in LEGAL_HTML_FILES:
+            if legal_name != "feedback.html" and not locale_shows_legal():
+                continue
             legal = ROOT / lang / legal_name
             if legal.is_file():
                 urls.append(_public_url(f"{lang}/{legal_name}"))

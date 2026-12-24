@@ -15,11 +15,19 @@ sys.path.insert(0, str(ROOT / "tools"))
 from build_info import write_build_info  # noqa: E402
 from unpublished_stories import UNPUBLISHED_STEMS  # noqa: E402
 from i18n_config import SUPPORTED_LANGS  # noqa: E402
+from legal_visibility import (  # noqa: E402
+    LEGAL_PAGE_FILES,
+    find_legal_leaks,
+    hide_legal,
+    legal_htaccess_rules,
+)
 from publish_policy import (  # noqa: E402
     AUTHORING_JUNK_IGNORE_PATTERNS,
     OMIT_AUDIO_FROM_PUBLISH,
     PUBLISH_DISCOVERIES_ENV,
+    SHOW_LEGAL_ENV,
     publish_discoveries_enabled,
+    show_legal_enabled,
 )
 
 DEPLOY = ROOT / "deployment"
@@ -123,13 +131,15 @@ def copy_private() -> None:
         shutil.copy2(secret, dst / "turnstile.json")
 
 
-def copy_locale(lang: str, *, publish_discoveries: bool) -> None:
+def copy_locale(lang: str, *, publish_discoveries: bool, publish_legal: bool) -> None:
     src_root = ROOT / lang
     if not (src_root / "index.html").is_file():
         raise SystemExit(f"Missing {lang}/index.html — run tools/build_website.py first.")
     dst = DEPLOY / lang
     dst.mkdir(parents=True)
     for name in COPY_FILES:
+        if not publish_legal and name in LEGAL_PAGE_FILES:
+            continue
         src = src_root / name
         if src.is_file():
             shutil.copy2(src, dst / name)
@@ -470,7 +480,10 @@ def apply_deploy_cache_stamp(tree: Path, stamp: str) -> int:
     finally:
         chrome_restore.SITE_ASSET_VERSION = previous
         chrome_restore.SITE_CHROME_ASSET_VERSION = previous_chrome
-    (tree / ".htaccess").write_text(PRODUCTION_HTACCESS, encoding="utf-8", newline="\n")
+    htaccess = PRODUCTION_HTACCESS
+    if not show_legal_enabled():
+        htaccess = PRODUCTION_HTACCESS.rstrip() + "\n" + legal_htaccess_rules()
+    (tree / ".htaccess").write_text(htaccess, encoding="utf-8", newline="\n")
     return changed
 
 
@@ -508,6 +521,8 @@ def main() -> None:
     publish_discoveries = publish_discoveries_enabled(
         flag=True if args.with_discoveries else None
     )
+    # Missing/unreadable BIRINCI_SHOW_LEGAL keeps legal pages out of production.
+    publish_legal = show_legal_enabled()
 
     reset_deploy_dir(DEPLOY)
 
@@ -531,7 +546,11 @@ def main() -> None:
         if not (ROOT / lang / "index.html").is_file():
             print(f"skip {lang}: missing {lang}/index.html")
             continue
-        copy_locale(lang, publish_discoveries=publish_discoveries)
+        copy_locale(
+            lang,
+            publish_discoveries=publish_discoveries,
+            publish_legal=publish_legal,
+        )
 
     if publish_discoveries:
         print("discoveries: published")
@@ -544,6 +563,19 @@ def main() -> None:
             raise SystemExit(
                 "Publish tree still reaches Discoveries:\n  "
                 + "\n  ".join(f"{path}: {marker}" for path, marker in leaks[:10])
+            )
+
+    if publish_legal:
+        print(f"legal: published ({SHOW_LEGAL_ENV}=1)")
+    else:
+        edited = hide_legal(DEPLOY)
+        print(f"legal: hidden (pages dropped, {edited} files rewritten)")
+        print(f"            publish with {SHOW_LEGAL_ENV}=1")
+        leaks = find_legal_leaks(DEPLOY)
+        if leaks:
+            raise SystemExit(
+                "Publish tree still reaches legal pages:\n  "
+                + "\n  ".join(f"{path}: {marker}" for path, marker in leaks[:20])
             )
 
     from build_story_previews import build as build_previews

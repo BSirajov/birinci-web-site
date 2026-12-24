@@ -1,5 +1,5 @@
 """Publish policy helpers used by SEO + deployment."""
-from publish_policy import publish_discoveries_enabled
+from publish_policy import publish_discoveries_enabled, show_legal_enabled
 
 
 def test_retired_story_assets_are_excluded_from_publication():
@@ -25,3 +25,8 @@ def test_flag_overrides_env(monkeypatch):
     assert publish_discoveries_enabled(flag=False) is False
     monkeypatch.delenv("BIRINCI_PUBLISH_DISCOVERIES", raising=False)
     assert publish_discoveries_enabled(flag=True) is True
+
+
+def test_default_hides_legal(monkeypatch):
+    monkeypatch.delenv("BIRINCI_SHOW_LEGAL", raising=False)
+    assert show_legal_enabled() is False

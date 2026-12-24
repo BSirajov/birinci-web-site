@@ -790,6 +790,9 @@ def write_html_sitemaps(patch_html, langs=None) -> int:
             markup = ensure_seo_head(markup, lang, rel_path=f"{lang}/sitemap.html")
             markup = _LOOSE_ALTERNATE_RE.sub("", markup, count=1)
         markup = patch_html(markup, lang, rel_path=f"{lang}/sitemap.html")
+        from legal_visibility import ensure_dev_legal_markers  # noqa: WPS433
+
+        markup = ensure_dev_legal_markers(markup)
         dest = ROOT / lang / "sitemap.html"
         tmp = dest.with_suffix(".html.tmp")
         tmp.write_text(markup, encoding="utf-8", newline="\n")

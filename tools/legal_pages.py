@@ -427,6 +427,9 @@ def write_legal_pages(patch_html=None) -> int:
             markup = build_legal_page_html(raw, lang, filename)
             if patch_html:
                 markup = patch_html(markup, lang, rel_path=f"{lang}/{filename}")
+            from legal_visibility import ensure_dev_legal_markers  # noqa: WPS433
+
+            markup = ensure_dev_legal_markers(markup)
             dest = ROOT / lang / filename
             dest.write_text(markup, encoding="utf-8", newline="\n")
             n += 1
@@ -465,6 +468,9 @@ def _write_german_legal_page(filename):
     markup = ensure_seo_head(markup, "de", rel)
     markup = ensure_info_page_breadcrumbs(markup, "de", rel_path=rel)
     markup = ensure_breadcrumb_home_href(markup)
+    from legal_visibility import ensure_dev_legal_markers  # noqa: WPS433
+
+    markup = ensure_dev_legal_markers(markup)
     path.write_text(markup, encoding="utf-8", newline="\n")
 
 
