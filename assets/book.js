@@ -2286,7 +2286,7 @@
 
   const TURN_MS = 620;
   const reduceMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const curlReading = () => state.reading && !document.body.classList.contains("book-page--novel");
+  const peelReading = () => state.reading && !document.body.classList.contains("book-page--novel");
   const lightFlip = () =>
     document.documentElement.classList.contains("is-phone") ||
     window.innerWidth < 744 ||
@@ -2303,10 +2303,9 @@
       els.flip.hidden = true;
       els.flip.className = "flip";
       els.flip.style.transform = "";
-      els.flip.classList.remove("is-turning", "is-dragging", "flip--curl");
-      els.flip.querySelectorAll(".flip__seg").forEach((node) => node.remove());
-      if (els.flipFront) els.flipFront.style.visibility = "";
-      if (els.flipBack) els.flipBack.style.visibility = "";
+      els.flip.classList.remove("is-turning", "is-dragging", "flip--peel");
+      els.flip.querySelectorAll(".flip__fold").forEach((node) => node.remove());
+      els.flipFront?.style.removeProperty("clip-path");
     }
     if (state.relayoutQueued) {
       state.relayoutQueued = false;
@@ -2326,7 +2325,7 @@
     }
     if (!sourceLeaf) return;
     const style = getComputedStyle(sourceLeaf);
-    const faces = [els.flipFront, els.flipBack, ...els.flip.querySelectorAll(".flip__slice")];
+    const faces = [els.flipFront, els.flipBack];
     faces.forEach((node) => {
       if (!node) return;
       node.style.padding = style.padding;
@@ -2334,7 +2333,7 @@
     });
   };
 
-  const fillFlipFaces = (goingNext, target, curledLeaf) => {
+  const fillFlipFaces = (goingNext, target, peeledLeaf) => {
     const current = visiblePages();
     const step = pageStep();
     const wide = step > 2;
@@ -2373,9 +2372,9 @@
     paintSearchHits(els.flipFront);
     paintSearchHits(els.flipBack);
     paintSpokenWord();
-    if (curledLeaf) {
-      const revealIndex = target + visibleLeaves().indexOf(curledLeaf);
-      renderLeaf(curledLeaf, pageAt(revealIndex), revealIndex + 1);
+    if (peeledLeaf) {
+      const revealIndex = target + visibleLeaves().indexOf(peeledLeaf);
+      renderLeaf(peeledLeaf, pageAt(revealIndex), revealIndex + 1);
     } else if (!wide && goingNext && spreadMode()) {
       renderLeaf(els.right, pageAt(target + 1), target + 2);
     } else if (!wide && !goingNext && spreadMode()) {
@@ -2384,36 +2383,76 @@
     return { frontPage, backPage, frontNumber, backNumber };
   };
 
-  const buildCurl = (goingNext) => {
-    const count = 18;
-    const width = els.flip.getBoundingClientRect().width;
-    const stripWidth = width / count;
-    const edge = goingNext ? "left" : "right";
-    els.flip.classList.add("flip--curl");
-    const strips = Array.from({ length: count }, (_, band) => {
-      const strip = document.createElement("div");
-      strip.className = "flip__seg";
-      strip.style[edge] = "0";
-      strip.style.width = `${stripWidth + (band === count - 1 ? 0 : 0.6)}px`;
-      const front = document.createElement("div");
-      front.className = "flip__seg-clip";
-      const slice = document.createElement("div");
-      slice.className = "flip__slice";
-      slice.style.width = `${width}px`;
-      slice.style[edge] = `${-band * stripWidth}px`;
-      slice.innerHTML = els.flipFront.innerHTML;
-      front.append(slice);
-      const back = document.createElement("div");
-      back.className = "flip__seg-clip flip__seg-clip--back";
-      strip.append(front, back);
-      els.flip.append(strip);
-      return strip;
+  function drawCornerPeel({ front, fold, paper, width, height, goingNext }, progress) {
+    if (progress === 0) {
+      front.style.removeProperty("clip-path");
+      fold.hidden = true;
+      return;
+    }
+    const cornerX = goingNext ? width : 0;
+    const slant = 0.66 * (1 - progress) ** 1.3;
+    const nx = Math.cos(slant) * (goingNext ? -1 : 1);
+    const ny = -Math.sin(slant);
+    const reach = progress * (width * Math.abs(nx) - height * ny);
+    const points = [[0, 0], [width, 0], [width, height], [0, height]];
+    const face = [];
+    const flap = [];
+    const distance = ([x, y]) => (x - cornerX) * nx + (y - height) * ny - reach;
+    const reflect = ([x, y], d) => [x - 2 * d * nx, y - 2 * d * ny];
+
+    // Split the current sheet at the crease and reflect its lifted corner.
+    points.forEach((point, index) => {
+      const next = points[(index + 1) % points.length];
+      const a = distance(point);
+      const b = distance(next);
+      if (a >= 0) face.push(point);
+      else flap.push(reflect(point, a));
+      if ((a < 0) !== (b < 0)) {
+        const ratio = a / (a - b);
+        const crease = point.map((value, axis) => value + (next[axis] - value) * ratio);
+        face.push(crease);
+        flap.push(crease);
+      }
     });
-    return { strips, stripWidth, width };
+
+    const polygon = (vertices, left = 0, top = 0) => {
+      const verticesCss = vertices.map(([x, y]) => `${(x - left).toFixed(2)}px ${(y - top).toFixed(2)}px`);
+      return vertices.length >= 3 ? `polygon(${verticesCss.join(",")})` : "polygon(0 0, 0 0, 0 0)";
+    };
+    front.style.clipPath = polygon(face);
+    fold.hidden = flap.length < 3;
+    if (fold.hidden) return;
+    const left = Math.min(...flap.map(([x]) => x));
+    const top = Math.min(...flap.map(([, y]) => y));
+    Object.assign(fold.style, {
+      left: left + "px",
+      top: top + "px",
+      width: Math.max(...flap.map(([x]) => x)) - left + "px",
+      height: Math.max(...flap.map(([, y]) => y)) - top + "px",
+      opacity: Math.min(1, (1 - progress) / 0.16),
+    });
+    paper.style.clipPath = polygon(flap, left, top);
+    paper.style.setProperty("--peel-angle", Math.atan2(nx, -ny) + "rad");
+  }
+
+  const preparePeel = (goingNext) => {
+    const { width, height } = els.flip.getBoundingClientRect();
+    els.flip.classList.add("flip--peel");
+    const fold = document.createElement("div");
+    fold.className = "flip__fold";
+    const paper = document.createElement("div");
+    paper.className = "flip__paper";
+    fold.append(paper);
+    els.flip.append(fold);
+    return { front: els.flipFront, fold, paper, width, height, goingNext };
   };
 
-  const setTurnProgress = (progress, goingNext, curl) => {
+  const setTurnProgress = (progress, goingNext, peel) => {
     const p = Math.max(0, Math.min(1, progress));
+    if (peel) {
+      drawCornerPeel(peel, p);
+      return;
+    }
     const shade = els.flip.querySelector(":scope > .flip__shade");
     const gloss = els.flip.querySelector(":scope > .flip__gloss");
     const lift = Math.sin(p * Math.PI);
@@ -2422,50 +2461,20 @@
       gloss.style.opacity = String(lift * 0.85);
       gloss.style.transform = `translateX(${(goingNext ? 1 - p : p - 1) * 28}%)`;
     }
-    if (!curl) {
-      const angle = (goingNext ? -180 : 180) * p;
-      els.flip.style.transform = `rotateY(${angle}deg) translateZ(${lift * (lightFlip() ? 12 : 20)}px)`;
-      return;
-    }
-    // Place each strip on a shared cylinder as its crease moves toward the spine.
-    const { width, strips, stripWidth } = curl;
-    const direction = goingNext ? 1 : -1;
-    const radius = width * 0.18;
-    const crease = width * (1 - 1.6 * p);
-    const point = (distance) => {
-      const wrapped = Math.max(0, distance - crease);
-      if (!wrapped) return { x: distance, z: 0, angle: 0 };
-      const angle = Math.min(Math.PI, wrapped / radius);
-      return {
-        x: crease + radius * Math.sin(angle) - Math.max(0, wrapped - Math.PI * radius),
-        z: 0.62 * radius * (1 - Math.cos(angle)),
-        angle,
-      };
-    };
-    let start = point(0);
-    // Join the projected edges of adjacent strips on a shallow curve.
-    strips.forEach((strip, band) => {
-      const end = point((band + 1) * stripWidth);
-      const dx = end.x - start.x;
-      const dz = end.z - start.z;
-      const tilt = Math.atan2(dz, dx);
-      const scale = Math.hypot(dx, dz) / stripWidth;
-      strip.style.transform = `translate3d(${direction * start.x}px,0,${start.z}px) rotateY(${-direction * tilt}rad) scaleX(${scale})`;
-      strip.style.setProperty("--curl-shade", 0.13 * Math.sin((start.angle + end.angle) / 2));
-      start = end;
-    });
+    const angle = (goingNext ? -180 : 180) * p;
+    els.flip.style.transform = `rotateY(${angle}deg) translateZ(${lift * (lightFlip() ? 12 : 20)}px)`;
   };
 
-  const animateProgress = (from, to, duration, goingNext, curl) =>
+  const animateProgress = (from, to, duration, goingNext, peel) =>
     new Promise((resolve) => {
       const started = performance.now();
       const step = (now) => {
-        const t = duration <= 0 ? 1 : Math.min(1, (now - started) / duration);
-        const eased = curl
+        const t = duration <= 0 || (peel && reduceMotion()) ? 1 : Math.min(1, (now - started) / duration);
+        const eased = peel
           ? (from === 0 ? t * t * (3 - 2 * t) : 1 - (1 - t) ** 2)
           : easeInOut(t);
         const value = from + (to - from) * eased;
-        setTurnProgress(value, goingNext, curl);
+        setTurnProgress(value, goingNext, peel);
         if (t < 1) window.requestAnimationFrame(step);
         else resolve();
       };
@@ -2482,25 +2491,25 @@
     els.flip.hidden = false;
     els.flip.className = "flip " + (goingNext ? "flip--next" : "flip--prev");
     els.flip.style.transform = "";
-    els.flip.querySelectorAll(".flip__seg").forEach((node) => node.remove());
+    els.flip.querySelectorAll(".flip__fold").forEach((node) => node.remove());
     els.flip.inert = true;
-    const useCurl = curlReading();
-    fillFlipFaces(goingNext, target, useCurl ? sourceLeaf : null);
-    const curl = useCurl ? buildCurl(goingNext) : null;
+    const usePeel = peelReading();
+    fillFlipFaces(goingNext, target, usePeel ? sourceLeaf : null);
+    const peel = usePeel ? preparePeel(goingNext) : null;
     paintFlipChrome(sourceLeaf);
-    turnSession = { target, goingNext, curl, progress: 0 };
-    setTurnProgress(0, goingNext, curl);
+    turnSession = { target, goingNext, peel, progress: 0 };
+    setTurnProgress(0, goingNext, peel);
     return turnSession;
   };
 
   const completePreparedTurn = async (fromProgress) => {
     if (!turnSession) return;
-    const { target, goingNext, curl } = turnSession;
-    const duration = curl ? 540 : TURN_MS;
+    const { target, goingNext, peel } = turnSession;
+    const duration = peel ? 540 : TURN_MS;
     const remain = Math.max(180, Math.round(duration * (1 - fromProgress)));
     els.flip.classList.add("is-turning");
     els.flip.classList.remove("is-dragging");
-    await animateProgress(fromProgress, 1, reduceMotion() ? 0 : remain, goingNext, curl);
+    await animateProgress(fromProgress, 1, reduceMotion() ? 0 : remain, goingNext, peel);
     state.index = target;
     finishTurnChrome();
     renderSpread();
@@ -2508,8 +2517,8 @@
 
   const cancelPreparedTurn = async (fromProgress) => {
     if (!turnSession) return;
-    const { goingNext, curl } = turnSession;
-    await animateProgress(fromProgress, 0, curl ? 240 : 220, goingNext, curl);
+    const { goingNext, peel } = turnSession;
+    await animateProgress(fromProgress, 0, peel ? 240 : 220, goingNext, peel);
     finishTurnChrome();
     renderSpread();
   };
@@ -2541,7 +2550,7 @@
       return;
     }
     const goingNext = direction !== "prev" && target > state.index;
-    const jump = Math.abs(target - state.index) > pageStep() || (pageStep() > 2 && !curlReading());
+    const jump = Math.abs(target - state.index) > pageStep() || (pageStep() > 2 && !peelReading());
     if (reduceMotion() || (jump && !options.flip)) {
       await fadeTo(target);
       return;
@@ -2883,7 +2892,7 @@
     stage.addEventListener("pointerdown", (event) => {
       pointers.add(event.pointerId);
       if (pointers.size > 1) {
-        if (gesture && turnSession?.curl) cancelPreparedTurn(turnSession.progress);
+        if (gesture && turnSession?.peel) cancelPreparedTurn(turnSession.progress);
         gesture = null;
         return;
       }
@@ -2924,7 +2933,7 @@
         const goingNext = dx < 0;
         const atStart = state.index <= 0;
         const atEnd = state.index + pageStep() >= state.pages.length;
-        if ((goingNext && atEnd) || (!goingNext && atStart) || reduceMotion() || (pageStep() > 2 && !curlReading())) {
+        if ((goingNext && atEnd) || (!goingNext && atStart) || reduceMotion() || (pageStep() > 2 && !peelReading())) {
           gesture.locked = true;
           gesture.edge = (goingNext && atEnd) || (!goingNext && atStart);
           gesture.goingNext = goingNext;
@@ -2962,7 +2971,7 @@
       const width = pageWidth();
       const raw = gesture.goingNext ? -dx / width : dx / width;
       turnSession.progress = Math.max(0, Math.min(1, raw));
-      setTurnProgress(turnSession.progress, gesture.goingNext, turnSession.curl);
+      setTurnProgress(turnSession.progress, gesture.goingNext, turnSession.peel);
     });
 
     const finishSwipe = (event) => {
