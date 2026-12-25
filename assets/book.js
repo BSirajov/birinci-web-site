@@ -3541,15 +3541,32 @@
     nav.remove();
     document.body.classList.add("has-reader-toolbar");
 
-    const changeScale = (delta) => {
-      state.textScale = Math.min(140, Math.max(90, state.textScale + delta));
+    const textScaleKey = "birinci-book-text-scale-v1";
+    const minScale = 90;
+    const maxScale = 140;
+    const scaleStep = 10;
+    try {
+      const savedScale = Number(localStorage.getItem(textScaleKey));
+      if (savedScale >= minScale && savedScale <= maxScale && (savedScale - minScale) % scaleStep === 0) {
+        state.textScale = savedScale;
+      }
+    } catch (_) {}
+
+    const syncTextScale = () => {
       document.body.style.setProperty("--reader-text-scale", state.textScale / 100);
-      zoomOut.disabled = state.textScale === 90;
-      zoomIn.disabled = state.textScale === 140;
+      zoomOut.disabled = state.textScale === minScale;
+      zoomIn.disabled = state.textScale === maxScale;
+    };
+    syncTextScale();
+
+    const changeScale = (delta) => {
+      state.textScale = Math.min(maxScale, Math.max(minScale, state.textScale + delta));
+      syncTextScale();
+      try { localStorage.setItem(textScaleKey, String(state.textScale)); } catch (_) {}
       relayout();
     };
-    zoomOut.addEventListener("click", () => changeScale(-10));
-    zoomIn.addEventListener("click", () => changeScale(10));
+    zoomOut.addEventListener("click", () => changeScale(-scaleStep));
+    zoomIn.addEventListener("click", () => changeScale(scaleStep));
     single.addEventListener("click", () => {
       const anchor = anchorForSavedPassage() || pageAnchor(visibleFocusPage());
       state.singlePage = !state.singlePage;
