@@ -1074,6 +1074,14 @@ body.book-reading .leaf__figure--wrap {
   mix-blend-mode: screen;
 }
 
+.flip--curl {
+  transform: none;
+}
+
+.flip--curl > :is(.flip__gloss, .flip__shade) {
+  display: none;
+}
+
 .flip--curl .flip__face--front,
 .flip--curl .flip__face--back {
   visibility: hidden;
@@ -1093,15 +1101,22 @@ body.book-reading .leaf__figure--wrap {
 
 .flip__seg-clip {
   position: absolute;
-  top: 0;
-  bottom: 0;
+  inset: 0;
   overflow: hidden;
   backface-visibility: hidden;
   background: linear-gradient(180deg, #fbf6ec, var(--paper) 42%, var(--paper-deep));
 }
 
+.flip__seg-clip::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgb(70 47 24 / var(--curl-shade, 0));
+}
+
 .flip__seg-clip--back {
-  transform: rotateY(180deg) translateZ(1px);
+  background: linear-gradient(180deg, var(--paper), var(--paper-deep));
+  transform: rotateY(180deg);
 }
 
 .flip__slice {

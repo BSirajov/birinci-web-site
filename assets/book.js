@@ -2286,6 +2286,7 @@
 
   const TURN_MS = 620;
   const reduceMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const curlReading = () => state.reading && !document.body.classList.contains("book-page--novel");
   const lightFlip = () =>
     document.documentElement.classList.contains("is-phone") ||
     window.innerWidth < 744 ||
@@ -2333,7 +2334,7 @@
     });
   };
 
-  const fillFlipFaces = (goingNext, target) => {
+  const fillFlipFaces = (goingNext, target, curledLeaf) => {
     const current = visiblePages();
     const step = pageStep();
     const wide = step > 2;
@@ -2372,7 +2373,10 @@
     paintSearchHits(els.flipFront);
     paintSearchHits(els.flipBack);
     paintSpokenWord();
-    if (!wide && goingNext && spreadMode()) {
+    if (curledLeaf) {
+      const revealIndex = target + visibleLeaves().indexOf(curledLeaf);
+      renderLeaf(curledLeaf, pageAt(revealIndex), revealIndex + 1);
+    } else if (!wide && goingNext && spreadMode()) {
       renderLeaf(els.right, pageAt(target + 1), target + 2);
     } else if (!wide && !goingNext && spreadMode()) {
       renderLeaf(els.left, pageAt(target), target + 1);
@@ -2381,45 +2385,31 @@
   };
 
   const buildCurl = (goingNext) => {
-    const pageWidth = els.flip.clientWidth || (spreadMode() ? els.book.clientWidth / 2 : els.book.clientWidth);
-    const count = 6;
-    const segW = pageWidth / count;
+    const count = 18;
+    const width = els.flip.getBoundingClientRect().width;
+    const stripWidth = width / count;
+    const edge = goingNext ? "left" : "right";
     els.flip.classList.add("flip--curl");
-    els.flipFront.style.visibility = "hidden";
-    els.flipBack.style.visibility = "hidden";
-    let parent = els.flip;
-    for (let index = 0; index < count; index += 1) {
-      const seg = document.createElement("div");
-      seg.className = "flip__seg";
-      seg.style.left = goingNext ? (index === 0 ? "0" : `${segW}px`) : "auto";
-      seg.style.right = goingNext ? "auto" : index === 0 ? "0" : `${segW}px`;
-      seg.style.width = `${pageWidth - index * segW}px`;
+    const strips = Array.from({ length: count }, (_, band) => {
+      const strip = document.createElement("div");
+      strip.className = "flip__seg";
+      strip.style[edge] = "0";
+      strip.style.width = `${stripWidth + (band === count - 1 ? 0 : 0.6)}px`;
       const front = document.createElement("div");
       front.className = "flip__seg-clip";
-      front.style.width = `${segW + 0.6}px`;
-      front.style.left = goingNext ? "0" : "auto";
-      front.style.right = goingNext ? "auto" : "0";
+      const slice = document.createElement("div");
+      slice.className = "flip__slice";
+      slice.style.width = `${width}px`;
+      slice.style[edge] = `${-band * stripWidth}px`;
+      slice.innerHTML = els.flipFront.innerHTML;
+      front.append(slice);
       const back = document.createElement("div");
       back.className = "flip__seg-clip flip__seg-clip--back";
-      back.style.width = `${segW + 0.6}px`;
-      back.style.left = goingNext ? "0" : "auto";
-      back.style.right = goingNext ? "auto" : "0";
-      const frontSlice = document.createElement("div");
-      frontSlice.className = "flip__slice";
-      frontSlice.style.width = `${pageWidth}px`;
-      frontSlice.style.left = `${-index * segW}px`;
-      frontSlice.innerHTML = els.flipFront.innerHTML;
-      const backSlice = document.createElement("div");
-      backSlice.className = "flip__slice";
-      backSlice.style.width = `${pageWidth}px`;
-      backSlice.style.left = `${-index * segW}px`;
-      backSlice.innerHTML = els.flipBack.innerHTML;
-      front.append(frontSlice);
-      back.append(backSlice);
-      seg.append(front, back);
-      parent.append(seg);
-      parent = seg;
-    }
+      strip.append(front, back);
+      els.flip.append(strip);
+      return strip;
+    });
+    return { strips, stripWidth, width };
   };
 
   const setTurnProgress = (progress, goingNext, curl) => {
@@ -2437,21 +2427,21 @@
       els.flip.style.transform = `rotateY(${angle}deg) translateZ(${lift * (lightFlip() ? 12 : 20)}px)`;
       return;
     }
-    const segs = [];
-    let node = els.flip.querySelector(":scope > .flip__seg");
-    while (node) {
-      segs.push(node);
-      node = node.querySelector(":scope > .flip__seg");
-    }
-    const curlAmp = Math.sin(p * Math.PI) * 22;
-    const sign = goingNext ? -1 : 1;
-    const world = segs.map((_, index) => {
-      const lead = segs.length < 2 ? 0 : index / (segs.length - 1);
-      return sign * (180 * p + curlAmp * lead);
-    });
-    segs.forEach((seg, index) => {
-      const local = index === 0 ? world[0] : world[index] - world[index - 1];
-      seg.style.transform = `translateZ(${2 + index}px) rotateY(${local}deg)`;
+    // Place each strip on a shared cylinder as its crease moves toward the spine.
+    const { width, strips, stripWidth } = curl;
+    const radius = width * 0.16;
+    const crease = width * (1 - 1.57 * p);
+    const direction = goingNext ? 1 : -1;
+    strips.forEach((strip, band) => {
+      const distance = band * stripWidth;
+      const wrapped = Math.max(0, distance - crease);
+      const angle = Math.min(Math.PI, wrapped / radius);
+      const x = wrapped
+        ? crease + radius * Math.sin(angle) - Math.max(0, wrapped - Math.PI * radius)
+        : distance;
+      const z = radius * (1 - Math.cos(angle));
+      strip.style.transform = `translate3d(${direction * x}px,0,${z}px) rotateY(${-direction * angle}rad)`;
+      strip.style.setProperty("--curl-shade", 0.24 * Math.sin(angle));
     });
   };
 
@@ -2479,10 +2469,10 @@
     els.flip.className = "flip " + (goingNext ? "flip--next" : "flip--prev");
     els.flip.style.transform = "";
     els.flip.querySelectorAll(".flip__seg").forEach((node) => node.remove());
-    fillFlipFaces(goingNext, target);
-    paintFlipChrome(sourceLeaf);
-    const curl = false;
-    if (curl) buildCurl(goingNext);
+    els.flip.inert = true;
+    const useCurl = curlReading();
+    fillFlipFaces(goingNext, target, useCurl ? sourceLeaf : null);
+    const curl = useCurl ? buildCurl(goingNext) : null;
     paintFlipChrome(sourceLeaf);
     turnSession = { target, goingNext, curl, progress: 0 };
     setTurnProgress(0, goingNext, curl);
@@ -2492,7 +2482,8 @@
   const completePreparedTurn = async (fromProgress) => {
     if (!turnSession) return;
     const { target, goingNext, curl } = turnSession;
-    const remain = Math.max(180, Math.round(TURN_MS * (1 - fromProgress)));
+    const duration = curl ? 460 : TURN_MS;
+    const remain = Math.max(180, Math.round(duration * (1 - fromProgress)));
     els.flip.classList.add("is-turning");
     els.flip.classList.remove("is-dragging");
     await animateProgress(fromProgress, 1, reduceMotion() ? 0 : remain, goingNext, curl);
@@ -2530,12 +2521,13 @@
     if (state.paginating) return Promise.resolve();
     const total = state.pages.length;
     const target = spreadStart(Math.max(0, Math.min(nextIndex, Math.max(0, total - 1))));
-    if (target === state.index || state.turning) {
+    if (state.turning) return;
+    if (target === state.index) {
       renderSpread();
-      return Promise.resolve();
+      return;
     }
     const goingNext = direction !== "prev" && target > state.index;
-    const jump = Math.abs(target - state.index) > pageStep() || pageStep() > 2;
+    const jump = Math.abs(target - state.index) > pageStep() || (pageStep() > 2 && !curlReading());
     if (reduceMotion() || (jump && !options.flip)) {
       await fadeTo(target);
       return;
@@ -2877,6 +2869,7 @@
     stage.addEventListener("pointerdown", (event) => {
       pointers.add(event.pointerId);
       if (pointers.size > 1) {
+        if (gesture && turnSession?.curl) cancelPreparedTurn(turnSession.progress);
         gesture = null;
         return;
       }
@@ -2917,7 +2910,7 @@
         const goingNext = dx < 0;
         const atStart = state.index <= 0;
         const atEnd = state.index + pageStep() >= state.pages.length;
-        if ((goingNext && atEnd) || (!goingNext && atStart) || reduceMotion() || pageStep() > 2) {
+        if ((goingNext && atEnd) || (!goingNext && atStart) || reduceMotion() || (pageStep() > 2 && !curlReading())) {
           gesture.locked = true;
           gesture.edge = (goingNext && atEnd) || (!goingNext && atStart);
           gesture.goingNext = goingNext;
