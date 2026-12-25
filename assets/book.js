@@ -244,6 +244,8 @@
 
   const state = {
     lang: "az",
+    textScale: 100,
+    singlePage: false,
     stories: [],
     pages: [],
     imageSizes: {},
@@ -283,6 +285,7 @@
   };
   const widePagesEnabled = () => document.body.dataset.bookWidePages === "true";
   const widePageCount = () => {
+    if (state.singlePage) return 1;
     if (!state.reading || !widePagesEnabled()) return 0;
     const stage = document.getElementById("book-stage");
     if (!stage || stage.clientHeight < 520) return 1;
@@ -314,6 +317,7 @@
         ? readingSpread()
         : roomForSpread && (!narrowBook() || landscapeSpread());
     document.body.classList.toggle("book-spread", spread);
+    if (els.right && document.body.classList.contains("has-reader-toolbar")) els.right.hidden = !spread;
     document.body.classList.toggle("book-pages-3", wide === 3);
     document.body.classList.toggle("book-pages-4", wide === 4);
     ["page-wide-3", "page-wide-4"].forEach((id, index) => {
@@ -1081,7 +1085,7 @@
   const layoutSignature = () => {
     const left = contentMetrics("left");
     const right = contentMetrics("right");
-    return [Math.round(left.width), Math.round(left.height), Math.round(right.width), Math.round(right.height), pageStep(), state.stories.length, state.showImages ? 1 : 0, state.reading ? 1 : 0, state.author, state.category].join(":");
+    return [Math.round(left.width), Math.round(left.height), Math.round(right.width), Math.round(right.height), pageStep(), state.stories.length, state.showImages ? 1 : 0, state.reading ? 1 : 0, state.author, state.category, state.textScale].join(":");
   };
 
   const detectPanelCrop = (img) => {
@@ -1672,6 +1676,7 @@
       button.innerHTML = `<span class="book-nav__glyph" aria-hidden="true">${glyph}</span>`;
       button.setAttribute("aria-label", label);
     }
+    button.title = label;
   };
 
   const syncChrome = () => {
@@ -1698,6 +1703,8 @@
     els.prev.disabled = start <= 0 || state.turning;
     els.next.disabled = end >= total || state.turning;
     els.last.disabled = end >= total || state.turning;
+    const showCorners = peelReading();
+    cornerGrips?.show(showCorners && start > 0, showCorners && end < total);
     const focused = state.stories[state.focus];
     if (focused && focused.stem) rememberStem(focused.stem);
     syncLangLinks();
@@ -1881,10 +1888,10 @@
     const bar = document.querySelector(".book-chrome") || document.querySelector(".book-bar");
     const nav = document.querySelector(".book-nav");
     if (bar) document.body.style.setProperty("--book-bar-h", `${Math.ceil(bar.getBoundingClientRect().height)}px`);
-    if (nav) document.body.style.setProperty("--book-nav-h", `${Math.ceil(nav.getBoundingClientRect().height)}px`);
+    document.body.style.setProperty("--book-nav-h", nav ? `${Math.ceil(nav.getBoundingClientRect().height)}px` : "0px");
   };
 
-  const contentsDrawerMode = () => narrowBook() || state.reading;
+  const contentsDrawerMode = () => document.body.classList.contains("has-reader-toolbar") || narrowBook() || state.reading;
   const contentsDrawerOpen = () => document.body.classList.contains("book-contents-open");
   const READING_KEY = document.body.dataset.bookStorage
     ? `${document.body.dataset.bookStorage}-reading`
@@ -2273,7 +2280,7 @@
       return;
     }
     const focusIndex = state.focus;
-    const anchor = pageAnchor(visibleFocusPage()) || { storyIndex: focusIndex, image: false, text: "" };
+    const anchor = options.anchor || pageAnchor(visibleFocusPage()) || { storyIndex: focusIndex, image: false, text: "" };
     if (options.defer || document.body.dataset.bookPaginate === "defer") {
       startDeferredRelayout(key, anchor, focusIndex);
       return;
@@ -2295,6 +2302,7 @@
   const easeInOut = (t) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
 
   let turnSession = null;
+  let cornerGrips = null;
 
   const finishTurnChrome = () => {
     state.turning = false;
@@ -2383,16 +2391,95 @@
     return { frontPage, backPage, frontNumber, backNumber };
   };
 
-  function drawCornerPeel({ front, fold, paper, width, height, goingNext }, progress) {
+  function bindCornerGrips(book, { available, start, draw, finish }) {
+    let drag = null;
+
+    function clear() {
+      const current = drag;
+      drag = null;
+      book.classList.remove("is-corner-held");
+      if (current?.grip.hasPointerCapture(current.id)) current.grip.releasePointerCapture(current.id);
+      return current;
+    }
+
+    function cancel() {
+      const current = clear();
+      if (current?.effect) finish(current.effect, false);
+    }
+
+    function follow(event) {
+      const inward = Math.max(0, (drag.x - event.clientX) * drag.direction);
+      const lift = Math.max(0, drag.y - event.clientY);
+      const distance = Math.hypot(inward, lift);
+      if (!drag.effect && distance >= 6) drag.effect = start(drag.direction);
+      if (!drag.effect) return;
+      const { width, height } = drag.effect;
+      const angle = Math.atan2(lift, inward);
+      // The crease bisects the line from the original corner to the pointer.
+      const extent = width * Math.cos(angle) + height * Math.sin(angle);
+      const progress = Math.min(0.94, distance / (2 * extent));
+      const threshold = Math.max(52, Math.min(140, width * 0.29));
+      drag.ready = inward >= threshold;
+      draw(drag.effect, progress, angle);
+    }
+
+    const grips = [-1, 1].map((direction) => {
+      const grip = document.createElement("span");
+      grip.className = "page-corner-grip page-corner-grip--" + (direction > 0 ? "next" : "prev");
+      grip.hidden = true;
+      grip.setAttribute("aria-hidden", "true");
+      grip.addEventListener("pointerdown", (event) => {
+        if (drag || !event.isPrimary || event.button !== 0 || !available(direction)) return;
+        event.stopPropagation();
+        event.preventDefault();
+        drag = { grip, direction, id: event.pointerId, x: event.clientX, y: event.clientY, effect: null };
+        grip.setPointerCapture(event.pointerId);
+        book.classList.add("is-corner-held");
+      });
+      grip.addEventListener("pointermove", (event) => {
+        if (event.pointerId === drag?.id) follow(event);
+      });
+      grip.addEventListener("pointerup", (event) => {
+        if (event.pointerId !== drag?.id) return;
+        follow(event);
+        const current = clear();
+        if (current.effect) finish(current.effect, current.ready);
+      });
+      grip.addEventListener("pointercancel", (event) => {
+        if (event.pointerId === drag?.id) cancel();
+      });
+      grip.addEventListener("lostpointercapture", (event) => {
+        if (event.pointerId === drag?.id) cancel();
+      });
+      grip.addEventListener("click", (event) => event.stopPropagation());
+      book.append(grip);
+      return grip;
+    });
+    document.addEventListener("pointerdown", (event) => {
+      if (drag && event.pointerType === "touch" && event.pointerId !== drag.id) cancel();
+    }, true);
+
+    return {
+      get active() { return !!drag; },
+      clear,
+      show(previous, next) {
+        grips[0].hidden = !previous;
+        grips[1].hidden = !next;
+      },
+    };
+  }
+
+  const peelSlant = (progress) => 0.66 * (1 - progress) ** 1.3;
+
+  function drawCornerPeel({ front, fold, paper, width, height, goingNext }, progress, angle = peelSlant(progress)) {
     if (progress === 0) {
       front.style.removeProperty("clip-path");
       fold.hidden = true;
       return;
     }
     const cornerX = goingNext ? width : 0;
-    const slant = 0.66 * (1 - progress) ** 1.3;
-    const nx = Math.cos(slant) * (goingNext ? -1 : 1);
-    const ny = -Math.sin(slant);
+    const nx = Math.cos(angle) * (goingNext ? -1 : 1);
+    const ny = -Math.sin(angle);
     const reach = progress * (width * Math.abs(nx) - height * ny);
     const points = [[0, 0], [width, 0], [width, height], [0, height]];
     const face = [];
@@ -2447,10 +2534,10 @@
     return { front: els.flipFront, fold, paper, width, height, goingNext };
   };
 
-  const setTurnProgress = (progress, goingNext, peel) => {
+  const setTurnProgress = (progress, goingNext, peel, dragSlant) => {
     const p = Math.max(0, Math.min(1, progress));
     if (peel) {
-      drawCornerPeel(peel, p);
+      drawCornerPeel(peel, p, dragSlant);
       return;
     }
     const shade = els.flip.querySelector(":scope > .flip__shade");
@@ -2465,7 +2552,7 @@
     els.flip.style.transform = `rotateY(${angle}deg) translateZ(${lift * (lightFlip() ? 12 : 20)}px)`;
   };
 
-  const animateProgress = (from, to, duration, goingNext, peel) =>
+  const animateProgress = (from, to, duration, goingNext, peel, dragAngle) =>
     new Promise((resolve) => {
       const started = performance.now();
       const step = (now) => {
@@ -2474,7 +2561,8 @@
           ? (from === 0 ? t * t * (3 - 2 * t) : 1 - (1 - t) ** 2)
           : easeInOut(t);
         const value = from + (to - from) * eased;
-        setTurnProgress(value, goingNext, peel);
+        const angle = dragAngle == null ? undefined : dragAngle + (peelSlant(value) - dragAngle) * eased;
+        setTurnProgress(value, goingNext, peel, angle);
         if (t < 1) window.requestAnimationFrame(step);
         else resolve();
       };
@@ -2504,12 +2592,12 @@
 
   const completePreparedTurn = async (fromProgress) => {
     if (!turnSession) return;
-    const { target, goingNext, peel } = turnSession;
+    const { target, goingNext, peel, dragAngle } = turnSession;
     const duration = peel ? 540 : TURN_MS;
     const remain = Math.max(180, Math.round(duration * (1 - fromProgress)));
     els.flip.classList.add("is-turning");
     els.flip.classList.remove("is-dragging");
-    await animateProgress(fromProgress, 1, reduceMotion() ? 0 : remain, goingNext, peel);
+    await animateProgress(fromProgress, 1, reduceMotion() ? 0 : remain, goingNext, peel, dragAngle);
     state.index = target;
     finishTurnChrome();
     renderSpread();
@@ -2517,8 +2605,8 @@
 
   const cancelPreparedTurn = async (fromProgress) => {
     if (!turnSession) return;
-    const { goingNext, peel } = turnSession;
-    await animateProgress(fromProgress, 0, peel ? 240 : 220, goingNext, peel);
+    const { goingNext, peel, dragAngle } = turnSession;
+    await animateProgress(fromProgress, 0, peel ? 240 : 220, goingNext, peel, dragAngle);
     finishTurnChrome();
     renderSpread();
   };
@@ -2889,7 +2977,39 @@
       return nearOuter && nearCorner;
     };
 
+    cornerGrips = bindCornerGrips(els.book, {
+      available: (direction) => peelReading() && !reduceMotion() && !state.turning && !state.paginating &&
+        !swipeBlocked(els.book) && !(direction > 0 ? els.next : els.prev).disabled,
+      start: (direction) => {
+        if (!peelReading() || state.turning || state.paginating) return null;
+        const target = spreadStart(state.index + direction * pageStep());
+        if (target === state.index) return null;
+        state.turning = true;
+        syncChrome();
+        const session = prepareTurn(target, direction > 0);
+        els.flip.classList.add("is-dragging");
+        return { width: session.peel.width, height: session.peel.height, session };
+      },
+      draw: ({ session }, progress, angle) => {
+        if (session !== turnSession) return;
+        session.progress = progress;
+        session.dragAngle = angle;
+        setTurnProgress(progress, session.goingNext, session.peel, angle);
+      },
+      finish: ({ session }, ready) => {
+        if (session !== turnSession) return;
+        if (ready && peelReading()) {
+          const page = pageAt(session.target);
+          if (page) state.focus = page.storyIndex;
+          completePreparedTurn(session.progress);
+        } else {
+          cancelPreparedTurn(session.progress);
+        }
+      },
+    });
+
     stage.addEventListener("pointerdown", (event) => {
+      if (event.target.closest(".page-corner-grip")) return;
       pointers.add(event.pointerId);
       if (pointers.size > 1) {
         if (gesture && turnSession?.peel) cancelPreparedTurn(turnSession.progress);
@@ -3259,8 +3379,101 @@
     }
   };
 
+  function createReaderToolbar(anchor, controls, label) {
+    const toolbar = document.createElement("div");
+    toolbar.className = "reader-toolbar";
+    toolbar.setAttribute("role", "group");
+    toolbar.setAttribute("aria-label", label);
+
+    const appendGroup = (name, children) => {
+      const group = document.createElement("div");
+      group.className = `reader-toolbar__${name}`;
+      group.append(...children);
+      toolbar.append(group);
+    };
+    const { contents, search, pages, zoom, single, fullscreen } = controls;
+    contents.innerHTML = readerToolbarIcon("M9 6h12M9 12h12M9 18h12M3 6h.01M3 12h.01M3 18h.01");
+    search.className = "reader-toolbar__search";
+    single.innerHTML = readerToolbarIcon("M6 3h12v18H6zM9 8h6m-6 4h6m-6 4h6");
+    fullscreen.innerHTML =
+      readerToolbarIcon("M8 3H3v5m13-5h5v5M3 16v5h5m8 0h5v-5", "book-bar__fullscreen-expand") +
+      readerToolbarIcon("M3 8h5V3m8 0v5h5M8 21v-5H3m13 5v-5h5", "book-bar__fullscreen-collapse", true);
+    for (const button of [contents, ...pages.filter((el) => el.tagName === "BUTTON"), ...zoom, single, fullscreen]) {
+      button.classList.add("reader-toolbar__button");
+    }
+    appendGroup("find", [contents, search]);
+    appendGroup("pages", pages);
+    appendGroup("size", zoom);
+    toolbar.append(single, fullscreen);
+    anchor.before(toolbar);
+    return toolbar;
+  }
+
+  function readerToolbarIcon(path, className = "", hidden = false) {
+    return `<svg class="${className}" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"${hidden ? " hidden" : ""}><path d="${path}"/></svg>`;
+  }
+
+  function installReaderToolbar() {
+    const labels = {
+      az: ["Oxu idarəetməsi", "Mətni kiçilt", "Mətni böyüt", "Bir səhifə"],
+      en: ["Reading controls", "Decrease text size", "Increase text size", "Single page"],
+      de: ["Lesesteuerung", "Schrift verkleinern", "Schrift vergrößern", "Einzelseite"],
+      ru: ["Управление чтением", "Уменьшить шрифт", "Увеличить шрифт", "Одна страница"],
+      ky: ["Окуу башкаргычтары", "Текстти кичирейтүү", "Текстти чоңойтуу", "Бир бет"],
+    };
+    const [label, smaller, larger, singleLabel] = labels[state.lang] || labels.en;
+    const button = (id, name, text = "") => {
+      const el = document.createElement("button");
+      el.type = "button";
+      el.id = id;
+      el.title = name;
+      el.setAttribute("aria-label", name);
+      el.textContent = text;
+      return el;
+    };
+    const zoomOut = button("book-zoom-out", smaller, "A−");
+    const zoomIn = button("book-zoom-in", larger, "A+");
+    const single = button("book-single-page", singleLabel);
+    single.setAttribute("aria-pressed", "false");
+    const bar = document.querySelector(".book-bar");
+    const search = els.search.closest("label");
+    const nav = document.querySelector(".book-nav");
+    els.contentsToggle.classList.remove("book-bar__contents");
+    els.fullscreen.classList.remove("book-bar__fullscreen");
+    els.search.setAttribute("aria-controls", "book-results");
+    els.search.enterKeyHint = "search";
+    const toolbar = createReaderToolbar(bar, {
+      contents: els.contentsToggle,
+      search,
+      pages: [els.first, els.prev, els.count, els.next, els.last],
+      zoom: [zoomOut, zoomIn],
+      single,
+      fullscreen: els.fullscreen,
+    }, label);
+    toolbar.append(els.results);
+    nav.remove();
+    document.body.classList.add("has-reader-toolbar");
+
+    const changeScale = (delta) => {
+      state.textScale = Math.min(140, Math.max(90, state.textScale + delta));
+      document.body.style.setProperty("--reader-text-scale", state.textScale / 100);
+      zoomOut.disabled = state.textScale === 90;
+      zoomIn.disabled = state.textScale === 140;
+      relayout();
+    };
+    zoomOut.addEventListener("click", () => changeScale(-10));
+    zoomIn.addEventListener("click", () => changeScale(10));
+    single.addEventListener("click", () => {
+      const anchor = pageAnchor(visibleFocusPage());
+      state.singlePage = !state.singlePage;
+      single.setAttribute("aria-pressed", String(state.singlePage));
+      relayout({ anchor });
+    });
+  }
+
   const start = async () => {
     state.lang = chosenLang();
+    if (!document.body.classList.contains("book-page--novel")) installReaderToolbar();
     syncSpreadClass();
     placeContents();
     bind();
