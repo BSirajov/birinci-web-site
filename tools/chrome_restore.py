@@ -116,7 +116,7 @@ SITE_ASSET_VERSION = "20261216denav"
 # Help guide script and stylesheet. Bumped when the guide's language switch must reload.
 USER_MANUAL_ASSET_VERSION = "20261220help"
 # Full-screen story book stylesheet and script.
-BOOK_ASSET_VERSION = "20261225toolbar1"
+BOOK_ASSET_VERSION = "20261225oneclick1"
 # All active story illustration text panels synchronized with their Word sources.
 ILLUSTRATION_ASSET_VERSION = "20261109panels1530"
 # Newer story illustration / preview files keep their own cache stamps on rebuild.
@@ -2238,7 +2238,7 @@ def ensure_book_view_link(markup: str, lang: str, rel_path: str = "") -> str:
     )
     block = (
         f'\n  <span class="tools-bar__book-sep" aria-hidden="true"></span>\n'
-        f'  <a class="tools-bar__book" data-book-open href="{href}" '
+        f'  <a class="tools-bar__book" data-book-open href="{href}?reading=1" '
         f'aria-label="{label}">{_BOOK_ICON}</a>\n'
         f'  <a class="tools-bar__multilingual" data-toolbar-multilingual '
         f'data-story-multilingual href="{compare_href}" '

@@ -1898,6 +1898,22 @@
     : "birinci-book-reading";
 
   const fullscreenElement = () => document.fullscreenElement || document.webkitFullscreenElement || null;
+  const launch = new URLSearchParams(location.search);
+  const embeddedReading = window.parent !== window && launch.get("embedded") === "1";
+  let returnToStoryList = false;
+  let readingScroll = null;
+
+  const rememberBookLauncher = () => {
+    if (history.length < 2) return false;
+    if (history.state?.birinciBookFromList) return true;
+    if (!document.referrer) return false;
+    const previous = new URL(document.referrer);
+    const listPath = /^\/(az|en|de|ru|ky)\/(?:index\.html|categories\/[^/]+\.html)?$/i;
+    if (previous.origin !== location.origin || !listPath.test(previous.pathname)) return false;
+    // Keep the launcher associated with this history entry through reloads and story changes.
+    history.replaceState({ ...history.state, birinciBookFromList: true }, "");
+    return true;
+  };
 
   const rememberReading = (on) => {
     try {
@@ -2008,7 +2024,8 @@
       if (result && typeof result.then === "function") {
         result.then(() => {
           fullscreenPending = false;
-          state.readingUsedFullscreen = !!fullscreenElement();
+          if (state.reading) state.readingUsedFullscreen = !!fullscreenElement();
+          else leaveBookFullscreen();
         }).catch(() => {
           fullscreenPending = false;
           state.readingUsedFullscreen = false;
@@ -2028,21 +2045,42 @@
     const exit = document.exitFullscreen || document.webkitExitFullscreen;
     if (!exit) return;
     try {
-      const result = exit.call(document);
-      if (result && typeof result.catch === "function") result.catch(() => {});
+      return exit.call(document)?.catch?.(() => {});
     } catch (_) {}
   };
 
   const enterReadingMode = () => {
     if (state.reading) return;
+    readingScroll = { left: scrollX, top: scrollY };
     setReadingMode(true);
     requestBookFullscreen();
   };
 
   const exitReadingMode = () => {
     if (!state.reading && !fullscreenElement()) return;
+    if (embeddedReading) {
+      rememberReading(false);
+      window.parent.postMessage("birinci-book-exit", location.protocol === "file:" ? "*" : location.origin);
+      return;
+    }
     setReadingMode(false, { force: true });
-    leaveBookFullscreen();
+    const exit = leaveBookFullscreen();
+    if (returnToStoryList) {
+      history.back();
+      return;
+    }
+    const url = new URL(location.href);
+    if (url.searchParams.get("reading") === "1") {
+      url.searchParams.delete("reading");
+      history.replaceState(history.state, "", url);
+    }
+    const previousScroll = readingScroll;
+    readingScroll = null;
+    if (previousScroll) {
+      Promise.resolve(exit).then(() => requestAnimationFrame(() => {
+        if (!state.reading) window.scrollTo({ ...previousScroll, behavior: "instant" });
+      }));
+    }
   };
 
   const toggleReadingMode = () => {
@@ -2916,7 +2954,7 @@
     const url = new URL(window.location.href);
     if (url.searchParams.get("story") !== stem) {
       url.searchParams.set("story", stem);
-      window.history.replaceState(null, "", url);
+      window.history.replaceState(window.history.state, "", url);
     }
   };
 
@@ -2927,8 +2965,13 @@
       const lang = link.getAttribute("data-book-lang");
       const url = new URL(`../../${lang}/stories/book.html`, window.location.href);
       if (stem) url.searchParams.set("story", stem);
-      link.setAttribute("href", url.pathname + url.search);
-      if (link.hasAttribute("data-lang-target")) link.setAttribute("data-lang-target", url.pathname + url.search);
+      if (embeddedReading) {
+        url.searchParams.set("embedded", "1");
+        url.searchParams.set("reading", "1");
+      }
+      const target = location.protocol === "file:" ? url.href : url.pathname + url.search;
+      link.setAttribute("href", target);
+      if (link.hasAttribute("data-lang-target")) link.setAttribute("data-lang-target", target);
       if (lang === state.lang) link.setAttribute("aria-current", "page");
       else link.removeAttribute("aria-current");
     });
@@ -3471,13 +3514,30 @@
     });
   }
 
+  if (embeddedReading) {
+    document.addEventListener("click", (event) => {
+      const link = event.target.closest("a[data-book-lang]");
+      if (!link || event.defaultPrevented || event.button !== 0 ||
+          event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      const target = new URL(link.href, location.href);
+      target.searchParams.set("embedded", "1");
+      target.searchParams.set("reading", "1");
+      // Replacing the iframe navigation leaves Back available to dismiss the reader.
+      location.replace(target.href);
+    }, true);
+  }
+
   const start = async () => {
     state.lang = chosenLang();
-    if (!document.body.classList.contains("book-page--novel")) installReaderToolbar();
+    if (!document.body.classList.contains("book-page--novel")) {
+      returnToStoryList = !embeddedReading && rememberBookLauncher();
+      installReaderToolbar();
+    }
     syncSpreadClass();
     placeContents();
     bind();
-    if (readingRemembered()) setReadingMode(true, { force: true });
+    if (launch.get("reading") === "1" || readingRemembered()) setReadingMode(true, { force: true });
     if (contentsDrawerMode()) setContentsDrawer(false);
     const catalog = await loadCatalog(state.lang);
     const stories = [];

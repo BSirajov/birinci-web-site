@@ -1292,7 +1292,7 @@ window.__BIRINCI_STORY_ICONS__ = {"text": "<svg class=\"tools-bar__glyph\" viewB
     bar.querySelectorAll('[data-home-view="book"]').forEach((el) => el.remove());
     const lang = (document.documentElement.lang || "en").slice(0, 2).toLowerCase();
     const label = BOOK_OPEN_LABELS[lang] || BOOK_OPEN_LABELS.en;
-    const href = bar.getAttribute("data-tools") === "category" ? "../stories/book.html" : "stories/book.html";
+    const href = bar.getAttribute("data-tools") === "category" ? "../stories/book.html?reading=1" : "stories/book.html?reading=1";
     let sep = bar.querySelector(":scope > .tools-bar__book-sep");
     let link = bar.querySelector(":scope > [data-book-open]");
     if (!sep) {
@@ -1313,6 +1313,102 @@ window.__BIRINCI_STORY_ICONS__ = {"text": "<svg class=\"tools-bar__glyph\" viewB
     bar.appendChild(link);
     placeStoryMultilingualControl(bar);
   };
+
+  document.addEventListener("click", (event) => {
+    const link = event.target.closest("a[data-book-open]");
+    if (!link || event.defaultPrevented || event.button !== 0 ||
+        event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+
+    const book = new URL(link.href, location.href);
+    const localFile = location.protocol === "file:" && book.protocol === "file:";
+    if ((!localFile && book.origin !== location.origin) || !/\/stories\/book\.html$/i.test(book.pathname)) return;
+    book.searchParams.set("reading", "1");
+    const dialog = document.createElement("dialog");
+    event.preventDefault();
+    if (typeof dialog.showModal !== "function") {
+      location.assign(book.href);
+      return;
+    }
+
+    const label = link.getAttribute("aria-label") || BOOK_OPEN_LABELS.en;
+    dialog.setAttribute("aria-label", label);
+    dialog.style.cssText = "position:fixed;inset:0;width:100%;height:100%;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;overflow:hidden;background:#e7eef6";
+    const frame = document.createElement("iframe");
+    frame.title = label;
+    frame.style.cssText = "display:block;width:100%;height:100%;border:0";
+    book.searchParams.set("embedded", "1");
+    frame.src = book.href;
+
+    const previousRestoration = history.scrollRestoration;
+    const previousScroll = { left: scrollX, top: scrollY };
+    const fullscreenElement = () => document.fullscreenElement || document.webkitFullscreenElement;
+    let addedHistory = false;
+    let enteredFullscreen = false;
+    let closed = false;
+
+    function restorePage() {
+      requestAnimationFrame(() => {
+        history.scrollRestoration = previousRestoration;
+        const launcher = link.isConnected ? link : document.querySelector("a[data-book-open]");
+        launcher?.focus({ preventScroll: true });
+        window.scrollTo({ ...previousScroll, behavior: "instant" });
+      });
+    }
+
+    function closeReader(fromHistory = false) {
+      if (closed) return;
+      closed = true;
+      document.removeEventListener("fullscreenchange", onFullscreenChange);
+      document.removeEventListener("webkitfullscreenchange", onFullscreenChange);
+      window.removeEventListener("popstate", onBack);
+      window.removeEventListener("message", onMessage);
+      try { sessionStorage.removeItem("birinci-book-reading"); } catch {}
+      dialog.close();
+      dialog.remove();
+      if (!fromHistory && addedHistory && history.state?.birinciReaderOpen) {
+        window.addEventListener("popstate", restorePage, { once: true });
+        history.back();
+      } else restorePage();
+    }
+
+    function onBack() {
+      closeReader(true);
+    }
+
+    function onFullscreenChange() {
+      if (fullscreenElement() === frame) {
+        enteredFullscreen = true;
+        frame.focus({ preventScroll: true });
+      } else if (enteredFullscreen) closeReader();
+    }
+
+    function onMessage(message) {
+      if (message.origin === (localFile ? "null" : location.origin) && message.source === frame.contentWindow &&
+          message.data === "birinci-book-exit") closeReader();
+    }
+
+    dialog.addEventListener("cancel", (event) => {
+      event.preventDefault();
+      closeReader();
+    });
+    try {
+      history.scrollRestoration = "manual";
+      history.pushState({ ...history.state, birinciReaderOpen: true }, "");
+      addedHistory = true;
+    } catch {}
+    window.addEventListener("popstate", onBack);
+    window.addEventListener("message", onMessage);
+    document.addEventListener("fullscreenchange", onFullscreenChange);
+    document.addEventListener("webkitfullscreenchange", onFullscreenChange);
+    dialog.append(frame);
+    document.body.append(dialog);
+    dialog.showModal();
+    frame.focus({ preventScroll: true });
+
+    // Keep the fullscreen request in the initiating click, before the book loads.
+    const request = frame.requestFullscreen || frame.webkitRequestFullscreen;
+    try { request?.call(frame)?.catch?.(() => {}); } catch {}
+  });
 
   const MULTILINGUAL_VIEW_LABELS = {
     az: "Çoxdilli görünüş",
