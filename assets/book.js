@@ -2429,19 +2429,30 @@
     }
     // Place each strip on a shared cylinder as its crease moves toward the spine.
     const { width, strips, stripWidth } = curl;
-    const radius = width * 0.16;
-    const crease = width * (1 - 1.57 * p);
     const direction = goingNext ? 1 : -1;
-    strips.forEach((strip, band) => {
-      const distance = band * stripWidth;
+    const radius = width * 0.18;
+    const crease = width * (1 - 1.6 * p);
+    const point = (distance) => {
       const wrapped = Math.max(0, distance - crease);
+      if (!wrapped) return { x: distance, z: 0, angle: 0 };
       const angle = Math.min(Math.PI, wrapped / radius);
-      const x = wrapped
-        ? crease + radius * Math.sin(angle) - Math.max(0, wrapped - Math.PI * radius)
-        : distance;
-      const z = radius * (1 - Math.cos(angle));
-      strip.style.transform = `translate3d(${direction * x}px,0,${z}px) rotateY(${-direction * angle}rad)`;
-      strip.style.setProperty("--curl-shade", 0.24 * Math.sin(angle));
+      return {
+        x: crease + radius * Math.sin(angle) - Math.max(0, wrapped - Math.PI * radius),
+        z: 0.62 * radius * (1 - Math.cos(angle)),
+        angle,
+      };
+    };
+    let start = point(0);
+    // Join the projected edges of adjacent strips on a shallow curve.
+    strips.forEach((strip, band) => {
+      const end = point((band + 1) * stripWidth);
+      const dx = end.x - start.x;
+      const dz = end.z - start.z;
+      const tilt = Math.atan2(dz, dx);
+      const scale = Math.hypot(dx, dz) / stripWidth;
+      strip.style.transform = `translate3d(${direction * start.x}px,0,${start.z}px) rotateY(${-direction * tilt}rad) scaleX(${scale})`;
+      strip.style.setProperty("--curl-shade", 0.13 * Math.sin((start.angle + end.angle) / 2));
+      start = end;
     });
   };
 
@@ -2450,7 +2461,10 @@
       const started = performance.now();
       const step = (now) => {
         const t = duration <= 0 ? 1 : Math.min(1, (now - started) / duration);
-        const value = from + (to - from) * easeInOut(t);
+        const eased = curl
+          ? (from === 0 ? t * t * (3 - 2 * t) : 1 - (1 - t) ** 2)
+          : easeInOut(t);
+        const value = from + (to - from) * eased;
         setTurnProgress(value, goingNext, curl);
         if (t < 1) window.requestAnimationFrame(step);
         else resolve();
@@ -2482,7 +2496,7 @@
   const completePreparedTurn = async (fromProgress) => {
     if (!turnSession) return;
     const { target, goingNext, curl } = turnSession;
-    const duration = curl ? 460 : TURN_MS;
+    const duration = curl ? 540 : TURN_MS;
     const remain = Math.max(180, Math.round(duration * (1 - fromProgress)));
     els.flip.classList.add("is-turning");
     els.flip.classList.remove("is-dragging");
@@ -2495,7 +2509,7 @@
   const cancelPreparedTurn = async (fromProgress) => {
     if (!turnSession) return;
     const { goingNext, curl } = turnSession;
-    await animateProgress(fromProgress, 0, 220, goingNext, curl);
+    await animateProgress(fromProgress, 0, curl ? 240 : 220, goingNext, curl);
     finishTurnChrome();
     renderSpread();
   };

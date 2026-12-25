@@ -1115,7 +1115,7 @@ body.book-reading .leaf__figure--wrap {
 }
 
 .flip__seg-clip--back {
-  background: linear-gradient(180deg, var(--paper), var(--paper-deep));
+  background: linear-gradient(180deg, #fbf6eb, var(--paper));
   transform: rotateY(180deg);
 }
 
