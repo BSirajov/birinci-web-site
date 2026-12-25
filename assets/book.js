@@ -833,8 +833,8 @@
     const tailText = words.slice(best).join(" ");
     if (!tailText) return { head: paragraph, tail: null };
     return {
-      head: { text: headText, moral: paragraph.moral },
-      tail: { text: tailText, moral: paragraph.moral },
+      head: { ...paragraph, text: headText, wordCount: best },
+      tail: { ...paragraph, text: tailText, sourceWord: paragraph.sourceWord + best, wordCount: words.length - best },
     };
   };
 
@@ -845,10 +845,10 @@
       if (isMoralParagraph(paragraph)) moralIndex = i;
     });
     return paragraphs
-      .map((paragraph, i) => ({
-        text: String(paragraph || "").trim(),
-        moral: i === moralIndex,
-      }))
+      .map((paragraph, i) => {
+        const text = String(paragraph || "").trim();
+        return { text, moral: i === moralIndex, sourceParagraph: i, sourceWord: 0, wordCount: splitWords(text).length };
+      })
       .filter((paragraph) => paragraph.text);
   };
 
@@ -1050,11 +1050,14 @@
     const block = pageBlockFor(page, state.focus) || pageBlocks(page)[0];
     if (!block) return null;
     const first = storyFirstPage(block.storyIndex);
+    const paragraph = block.paragraphs?.[0];
     return {
       storyIndex: block.storyIndex,
-      offset: Math.max(0, state.index - first),
+      offset: Math.max(0, state.pages.indexOf(page) - first),
       image: !!block.image,
-      text: block.paragraphs && block.paragraphs[0] ? block.paragraphs[0].text : "",
+      sourceParagraph: paragraph?.sourceParagraph ?? -1,
+      sourceWord: paragraph?.sourceWord ?? 0,
+      text: paragraph?.text || "",
     };
   };
 
@@ -1066,6 +1069,13 @@
       if (block) matches.push({ page, block, index });
     });
     if (!matches.length) return 0;
+    // A paragraph can be split differently when the viewport or font size changes.
+    const passage = matches.find(({ block }) => block.paragraphs?.some((paragraph) =>
+      paragraph.sourceParagraph === anchor.sourceParagraph &&
+      paragraph.sourceWord <= anchor.sourceWord &&
+      anchor.sourceWord < paragraph.sourceWord + paragraph.wordCount
+    ));
+    if (passage) return passage.index;
     if (anchor.image) {
       const withImage = matches.find(({ block }) => block.image);
       if (withImage) return withImage.index;
@@ -1829,7 +1839,7 @@
     state.index = state.pages.length ? spreadStart(storyFirstPage(state.focus)) : 0;
     renderContents();
     revealCurrentContents();
-    renderSpread();
+    renderSpread(true);
     placeContents();
   };
 
@@ -2165,7 +2175,7 @@
     if (current) current.scrollIntoView({ block: "nearest" });
   };
 
-  const renderSpread = () => {
+  const renderSpread = (remember = false) => {
     const start = state.index;
     const leaves = visibleLeaves();
     const visible = [];
@@ -2181,6 +2191,7 @@
       state.focus = visible[0].storyIndex;
     }
     syncChrome();
+    if (remember) rememberPassage();
   };
 
   const visibleFocusPage = () => {
@@ -2209,7 +2220,7 @@
     state.paginating = false;
     renderContents();
     revealCurrentContents();
-    renderSpread();
+    renderSpread(!anchorForSavedPassage());
   };
 
   const showStoryPreview = (anchor) => {
@@ -2318,7 +2329,8 @@
       return;
     }
     const focusIndex = state.focus;
-    const anchor = options.anchor || pageAnchor(visibleFocusPage()) || { storyIndex: focusIndex, image: false, text: "" };
+    const anchor = options.anchor || anchorForSavedPassage() || pageAnchor(visibleFocusPage()) ||
+      { storyIndex: focusIndex, image: false, text: "" };
     if (options.defer || document.body.dataset.bookPaginate === "defer") {
       startDeferredRelayout(key, anchor, focusIndex);
       return;
@@ -2638,7 +2650,7 @@
     await animateProgress(fromProgress, 1, reduceMotion() ? 0 : remain, goingNext, peel, dragAngle);
     state.index = target;
     finishTurnChrome();
-    renderSpread();
+    renderSpread(true);
   };
 
   const cancelPreparedTurn = async (fromProgress) => {
@@ -2654,7 +2666,7 @@
     syncChrome();
     els.book.classList.add("is-fading");
     state.index = target;
-    renderSpread();
+    renderSpread(true);
     await wait(reduceMotion() ? 0 : 180);
     els.book.classList.remove("is-fading");
     state.turning = false;
@@ -2672,7 +2684,7 @@
     const target = spreadStart(Math.max(0, Math.min(nextIndex, Math.max(0, total - 1))));
     if (state.turning) return;
     if (target === state.index) {
-      renderSpread();
+      renderSpread(true);
       return;
     }
     const goingNext = direction !== "prev" && target > state.index;
@@ -2716,6 +2728,7 @@
       return turnTo(targetPage, targetPage > state.index ? "next" : "prev");
     }
     syncChrome();
+    rememberPassage();
     const leaf = visibleLeaves()[Math.max(0, targetPage - state.index)] || els.left;
     leaf.focus({ preventScroll: true });
     return Promise.resolve();
@@ -2936,9 +2949,40 @@
 
   const storageKey = () => document.body.dataset.bookStorage || `birinci-book-stem-${state.lang}`;
 
+  const passageKey = () => `${storageKey()}-passage-v1`;
+  let savedPassage = null;
+
+  const loadSavedPassage = () => {
+    if (!document.body.classList.contains("has-reader-toolbar")) return null;
+    try {
+      const saved = JSON.parse(localStorage.getItem(passageKey()));
+      if (typeof saved?.stem === "string" && Number.isInteger(saved.sourceParagraph) && saved.sourceParagraph >= -1 &&
+          Number.isInteger(saved.sourceWord) && saved.sourceWord >= 0 &&
+          Number.isInteger(saved.offset) && saved.offset >= 0 && typeof saved.image === "boolean") {
+        return saved;
+      }
+    } catch (_) {}
+    return null;
+  };
+
+  const anchorForSavedPassage = () => {
+    const story = state.stories[state.focus];
+    return savedPassage && story?.stem === savedPassage.stem
+      ? { ...savedPassage, storyIndex: state.focus }
+      : null;
+  };
+
+  const rememberPassage = () => {
+    if (!document.body.classList.contains("has-reader-toolbar") || state.paginating) return;
+    const anchor = pageAnchor(visibleFocusPage());
+    const stem = state.stories[state.focus]?.stem;
+    if (!stem || anchor?.storyIndex !== state.focus) return;
+    const { sourceParagraph, sourceWord, offset, image } = anchor;
+    savedPassage = { stem, sourceParagraph, sourceWord, offset, image };
+    try { localStorage.setItem(passageKey(), JSON.stringify(savedPassage)); } catch (_) {}
+  };
+
   const rememberedStem = () => {
-    const query = new URLSearchParams(window.location.search).get("story");
-    if (query) return query;
     try {
       return localStorage.getItem(storageKey()) || "";
     } catch (_) {
@@ -3507,7 +3551,7 @@
     zoomOut.addEventListener("click", () => changeScale(-10));
     zoomIn.addEventListener("click", () => changeScale(10));
     single.addEventListener("click", () => {
-      const anchor = pageAnchor(visibleFocusPage());
+      const anchor = anchorForSavedPassage() || pageAnchor(visibleFocusPage());
       state.singlePage = !state.singlePage;
       single.setAttribute("aria-pressed", String(state.singlePage));
       relayout({ anchor });
@@ -3561,9 +3605,14 @@
     state.allStories = stories;
     state.stories = stories;
     fillCategorySelect();
-    const wanted = rememberedStem();
+    const requestedStory = launch.get("story");
+    const saved = loadSavedPassage();
+    const wanted = requestedStory || saved?.stem || rememberedStem();
     const wantedIndex = stories.findIndex((story) => story.stem === wanted);
     state.focus = wantedIndex >= 0 ? wantedIndex : 0;
+    if (saved?.stem === stories[state.focus]?.stem && (!requestedStory || launch.get("reading") === "1")) {
+      savedPassage = saved;
+    }
     state.index = 0;
     await ensureBookFonts();
     await loadImageSizes();
@@ -3579,10 +3628,11 @@
     }
     paginate();
     state.layoutKey = layoutSignature();
-    state.index = spreadStart(storyFirstPage(state.focus));
+    const resume = anchorForSavedPassage();
+    state.index = spreadStart(resume ? pageForAnchor(resume) : storyFirstPage(state.focus));
     renderContents();
     revealCurrentContents();
-    renderSpread();
+    renderSpread(!resume);
     placeContents();
   };
 
