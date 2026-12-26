@@ -1290,8 +1290,14 @@ window.__BIRINCI_STORY_ICONS__ = {"text": "<svg class=\"tools-bar__glyph\" viewB
     }
     if (/\/stories\/book\.html$/i.test(window.location.pathname || "")) return;
     bar.querySelectorAll('[data-home-view="book"]').forEach((el) => el.remove());
+    if (document.querySelector(".story-read-actions [data-book-open]")) {
+      bar.querySelector(".tools-bar__book-sep")?.remove();
+      bar.querySelector("[data-book-open]")?.remove();
+      placeStoryMultilingualControl(bar);
+      return;
+    }
     const lang = (document.documentElement.lang || "en").slice(0, 2).toLowerCase();
-    const label = BOOK_OPEN_LABELS[lang] || BOOK_OPEN_LABELS.en;
+    const label = "Oxu: " + (BOOK_OPEN_LABELS[lang] || BOOK_OPEN_LABELS.en);
     const href = bar.getAttribute("data-tools") === "category" ? "../stories/book.html?reading=1" : "stories/book.html?reading=1";
     let sep = bar.querySelector(":scope > .tools-bar__book-sep");
     let link = bar.querySelector(":scope > [data-book-open]");
@@ -1304,7 +1310,7 @@ window.__BIRINCI_STORY_ICONS__ = {"text": "<svg class=\"tools-bar__glyph\" viewB
       link = document.createElement("a");
       link.className = "tools-bar__book";
       link.setAttribute("data-book-open", "");
-      link.innerHTML = BOOK_OPEN_ICON;
+      link.innerHTML = BOOK_OPEN_ICON + '<span class="tools-bar__book-label">Oxu</span>';
     }
     link.setAttribute("href", href);
     link.setAttribute("aria-label", label);

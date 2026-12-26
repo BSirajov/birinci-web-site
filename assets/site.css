@@ -216,9 +216,24 @@ a.tools-bar__view-btn {
   background: rgba(0, 78, 140, 0.28);
 }
 
+.story-read-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-block-end: 0.5rem;
+}
+
+@media (min-width: 744px) {
+  html:not(.is-phone) .story-read-actions .tools-bar__book {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+}
+
 .tools-bar__book {
   position: relative;
   display: inline-flex;
+  flex-direction: column;
+  gap: 1px;
   align-items: center;
   justify-content: center;
   flex: 0 0 auto;
@@ -240,6 +255,10 @@ a.tools-bar__view-btn {
 .tools-bar__book .tools-bar__glyph {
   width: 18px;
   height: 18px;
+}
+
+.tools-bar__book-label {
+  font: 700 11px/1 var(--font-ui);
 }
 
 .tools-bar__book:hover,
