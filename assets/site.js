@@ -3744,7 +3744,8 @@ window.__BIRINCI_STORY_ICONS__ = {"text": "<svg class=\"tools-bar__glyph\" viewB
     );
   };
 
-  const SHOW_STORY_CAPTION_MULTILINGUAL = false;
+  // The separately built offline edition keeps its per-story comparison entry point.
+  const SHOW_STORY_CAPTION_MULTILINGUAL = Boolean(window.__BIRINCI_OFFLINE_BASE__);
 
   const buildStoryMultilingualBtnHtml = (stem) => {
     const title = tUi("multilingual_view_title", "Open this story in Multilingual View");
