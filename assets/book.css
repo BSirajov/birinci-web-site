@@ -2793,3 +2793,37 @@ body.book-page--novel.book-reading .book--many-pages > :is(.book__spine, .book__
 @media (prefers-reduced-motion: reduce) {
   .reader-toolbar button.reader-toolbar__button { transition: none; }
 }
+
+/* Keep the phone controls together without shrinking their tap targets. */
+.reader-phone .reader-toolbar :is(#book-zoom-out, #book-zoom-in, #book-single-page) {
+  display: none;
+}
+
+.reader-phone .reader-toolbar__pages #book-count:not(.reader-toolbar__search-message) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+@media (max-width: 444px) {
+  .reader-phone .reader-toolbar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) max-content max-content minmax(0, 1fr);
+  }
+
+  .reader-phone .reader-toolbar__find {
+    grid-column: 1 / -1;
+    justify-self: center;
+  }
+
+  .reader-phone .reader-toolbar__pages {
+    grid-column: 2;
+  }
+
+  .reader-phone .reader-toolbar__view {
+    grid-column: 3;
+  }
+}

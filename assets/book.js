@@ -284,6 +284,12 @@
     return stage.clientWidth >= 900 && stage.clientHeight >= 520;
   };
   const novelReader = document.body.classList.contains("book-page--novel");
+  // Use the outer screen for the same-origin reader dialog.
+  let readerScreen = screen;
+  try { readerScreen = window.top.screen; } catch {}
+  const readerPhone = (navigator.maxTouchPoints > 0 || matchMedia("(any-pointer: coarse)").matches) &&
+    Math.min(readerScreen.width, readerScreen.height) < 500;
+  document.documentElement.classList.toggle("reader-phone", readerPhone);
   const novelLeaves = [els.left, els.right];
   let novelColumns = 1;
 
@@ -292,7 +298,7 @@
     const { clientWidth, clientHeight } = stage;
     const touchPhone = (navigator.maxTouchPoints > 0 || matchMedia("(any-pointer: coarse)").matches) &&
       Math.min(innerWidth, innerHeight) < 500;
-    if (state.singlePage || touchPhone) {
+    if (state.singlePage || readerPhone || touchPhone) {
       novelColumns = 1;
     } else if (state.reading) {
       const styles = getComputedStyle(stage);
@@ -321,7 +327,7 @@
 
   const widePagesEnabled = () => document.body.dataset.bookWidePages === "true";
   const widePageCount = () => {
-    if (state.singlePage) return 1;
+    if (state.singlePage || readerPhone) return 1;
     if (!state.reading || !widePagesEnabled()) return 0;
     const stage = document.getElementById("book-stage");
     if (!stage || stage.clientHeight < 520) return 1;
