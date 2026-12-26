@@ -12,6 +12,8 @@ from chrome_restore import BOOK_ASSET_VERSION, SITE_CHROME_ASSET_VERSION  # noqa
 
 LANGS = {
     "az": {
+        "playbackPosition": "Oxutma mövqeyi",
+        "volume": "Səs səviyyəsi",
         "title": "Kitab · Birİnci",
         "heading": "Kitab",
         "description": "İbrətamiz hekayələri kitab səhifələri kimi oxuyun.",
@@ -36,6 +38,8 @@ LANGS = {
         "crumbLabel": "Səhifə yolu",
     },
     "en": {
+        "playbackPosition": "Playback position",
+        "volume": "Volume",
         "title": "Book · Birİnci",
         "heading": "Book",
         "description": "Read the edifying stories as book pages.",
@@ -60,6 +64,8 @@ LANGS = {
         "crumbLabel": "Breadcrumb",
     },
     "de": {
+        "playbackPosition": "Wiedergabeposition",
+        "volume": "Lautstärke",
         "title": "Buch · Birİnci",
         "heading": "Buch",
         "description": "Die lehrreichen Geschichten als Buchseiten lesen.",
@@ -84,6 +90,8 @@ LANGS = {
         "crumbLabel": "Brotkrumennavigation",
     },
     "ru": {
+        "playbackPosition": "Позиция воспроизведения",
+        "volume": "Громкость",
         "title": "Книга · Birİnci",
         "heading": "Книга",
         "description": "Читайте поучительные рассказы как страницы книги.",
@@ -108,6 +116,8 @@ LANGS = {
         "crumbLabel": "Breadcrumb",
     },
     "ky": {
+        "playbackPosition": "Ойнотуу орду",
+        "volume": "Үн деңгээли",
         "title": "Китеп · Birİnci",
         "heading": "Китеп",
         "description": "Таалим-тарбиялык аңгемелерди китеп барактарындай окуңуз.",
@@ -326,7 +336,7 @@ def page_html(lang: str) -> str:
       </div>
       <div class="audio-player__progress">
         <span class="audio-player__time" id="book-player-current">0:00</span>
-        <input class="audio-player__seek" id="book-player-seek" type="range" min="0" max="0" value="0" step="0.1" />
+        <input class="audio-player__seek" id="book-player-seek" type="range" aria-label="{copy['playbackPosition']}" min="0" max="0" value="0" step="0.1" />
         <span class="audio-player__time audio-player__time--duration" id="book-player-duration">0:00</span>
       </div>
       <div class="audio-player__controls">
@@ -345,7 +355,7 @@ def page_html(lang: str) -> str:
         </div>
         <div class="audio-player__volume-wrap">
           <button type="button" class="audio-player__btn" id="book-player-mute" aria-pressed="false"></button>
-          <input class="audio-player__volume" id="book-player-volume" type="range" min="0" max="1" value="0.8" step="0.01" />
+          <input class="audio-player__volume" id="book-player-volume" type="range" aria-label="{copy['volume']}" min="0" max="1" value="0.8" step="0.01" />
         </div>
         <button type="button" class="audio-player__btn audio-player__btn--close" id="book-player-close">&times;</button>
       </div>

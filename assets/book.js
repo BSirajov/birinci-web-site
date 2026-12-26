@@ -1687,7 +1687,6 @@
     els.mute.setAttribute("aria-label", copy.mute);
     els.mute.textContent = copy.mute;
     els.close.setAttribute("aria-label", copy.close);
-    els.seek.setAttribute("aria-label", copy.play);
     const playing = active && !audio.paused && !audio.ended;
     els.play.setAttribute("aria-pressed", playing ? "true" : "false");
     els.play.setAttribute("aria-label", playing ? copy.stop : audio.paused && audio.currentTime ? copy.resume : copy.play);
