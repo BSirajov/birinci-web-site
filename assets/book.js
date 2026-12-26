@@ -3566,8 +3566,7 @@
     }
     appendGroup("find", [contents, search]);
     appendGroup("pages", pages, pagesLabel);
-    appendGroup("size", zoom);
-    toolbar.append(single, fullscreen);
+    appendGroup("view", [...zoom, single, fullscreen]);
     anchor.before(toolbar);
     return toolbar;
   }

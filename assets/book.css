@@ -2585,11 +2585,13 @@ body.story-video-open {
   position: relative;
   z-index: 5;
   box-sizing: border-box;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) max-content max-content 44px 44px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   align-items: center;
   gap: 6px;
-  width: min(100%, 1120px);
+  width: max-content;
+  max-width: 100%;
   margin-inline: auto;
   padding: 6px;
   border: 1px solid #c9d8e6;
@@ -2599,15 +2601,17 @@ body.story-video-open {
   font: 600 14px/1.2 system-ui, sans-serif;
 }
 
-.reader-toolbar :is(.reader-toolbar__find, .reader-toolbar__pages, .reader-toolbar__size) {
+.reader-toolbar :is(.reader-toolbar__find, .reader-toolbar__pages, .reader-toolbar__view) {
   display: flex;
+  flex: none;
   align-items: center;
   gap: 4px;
   min-width: 0;
 }
 
 .reader-toolbar .reader-toolbar__search {
-  flex: 1;
+  flex: none;
+  width: clamp(7.5rem, 19vw, 10.5rem);
   min-width: 0;
   margin: 0;
 }
@@ -2675,8 +2679,10 @@ body.story-video-open {
 }
 
 .reader-toolbar__pages #book-count {
-  flex: 1;
-  min-width: 9ch;
+  box-sizing: border-box;
+  flex: none;
+  min-width: 0;
+  width: clamp(9ch, 28vw, 15ch);
   margin: 0;
   padding: 0 2px;
   color: inherit;
@@ -2687,31 +2693,6 @@ body.story-video-open {
   text-align: center;
   white-space: nowrap;
 }
-
-@media (max-width: 720px) {
-  .reader-toolbar {
-    grid-template-columns: minmax(0, 1fr) max-content 44px 44px;
-  }
-  .reader-toolbar__find {
-    grid-column: 1 / -1;
-  }
-  .reader-toolbar__pages {
-    justify-content: center;
-  }
-}
-
-@media (max-width: 540px) {
-  .reader-toolbar {
-    grid-template-columns: minmax(0, 1fr) 44px 44px;
-  }
-  .reader-toolbar__pages {
-    grid-column: 1 / -1;
-  }
-  .reader-toolbar__size {
-    justify-self: end;
-  }
-}
-
 
 body.has-reader-toolbar .book-viewport {
   grid-template: auto minmax(0, 1fr) / minmax(0, 1fr);
@@ -2724,7 +2705,7 @@ body.has-reader-toolbar .book-stage {
 
 body.has-reader-toolbar .book-chrome > .reader-toolbar {
   z-index: 6;
-  width: min(calc(100% - 16px), 1120px);
+  max-width: calc(100% - 16px);
   margin-block: 4px;
 }
 
