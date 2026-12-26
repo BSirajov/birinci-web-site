@@ -1321,7 +1321,8 @@ window.__BIRINCI_STORY_ICONS__ = {"text": "<svg class=\"tools-bar__glyph\" viewB
 
     const book = new URL(link.href, location.href);
     const localFile = location.protocol === "file:" && book.protocol === "file:";
-    if ((!localFile && book.origin !== location.origin) || !/\/stories\/book\.html$/i.test(book.pathname)) return;
+    const novelBook = /\/az\/atamin-sesi\/book\.html$/i.test(book.pathname);
+    if ((!localFile && book.origin !== location.origin) || (!novelBook && !/\/stories\/book\.html$/i.test(book.pathname))) return;
     book.searchParams.set("reading", "1");
     const dialog = document.createElement("dialog");
     event.preventDefault();
@@ -1362,7 +1363,7 @@ window.__BIRINCI_STORY_ICONS__ = {"text": "<svg class=\"tools-bar__glyph\" viewB
       document.removeEventListener("webkitfullscreenchange", onFullscreenChange);
       window.removeEventListener("popstate", onBack);
       window.removeEventListener("message", onMessage);
-      try { sessionStorage.removeItem("birinci-book-reading"); } catch {}
+      try { sessionStorage.removeItem(novelBook ? "birinci-atamin-sesi-reading" : "birinci-book-reading"); } catch {}
       dialog.close();
       dialog.remove();
       if (!fromHistory && addedHistory && history.state?.birinciReaderOpen) {
@@ -3743,11 +3744,15 @@ window.__BIRINCI_STORY_ICONS__ = {"text": "<svg class=\"tools-bar__glyph\" viewB
     );
   };
 
+  const SHOW_STORY_CAPTION_MULTILINGUAL = false;
+
   const buildStoryMultilingualBtnHtml = (stem) => {
     const title = tUi("multilingual_view_title", "Open this story in Multilingual View");
     const urls = languageGlobeUrls(currentPageLang());
     return (
-      '<a class="story-multilingual-btn" href="' +
+      '<a class="story-multilingual-btn"' +
+      (SHOW_STORY_CAPTION_MULTILINGUAL ? "" : " hidden") +
+      ' href="' +
       hrefForStoryCompare(stem) +
       '" data-story-multilingual data-stem="' +
       stem +
@@ -3830,6 +3835,7 @@ window.__BIRINCI_STORY_ICONS__ = {"text": "<svg class=\"tools-bar__glyph\" viewB
     const title = tUi("multilingual_view_title", "Open this story in Multilingual View");
     const existing = header.querySelector("[data-story-multilingual]");
     if (existing) {
+      existing.hidden = !SHOW_STORY_CAPTION_MULTILINGUAL;
       existing.setAttribute("href", href);
       existing.setAttribute("data-stem", stem);
       existing.setAttribute("data-globe-lang", languageGlobeUrls(currentPageLang()).code);

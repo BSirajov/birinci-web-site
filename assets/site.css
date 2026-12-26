@@ -4545,11 +4545,11 @@ a.cat-card.story--playing {
 .story .card-header:has(.story-lang-switcher) {
   padding-right: 11.5rem;
 }
-.story .card-header:has(.story-multilingual-btn) {
+.story .card-header:has(.story-multilingual-btn:not([hidden])) {
   padding-left: 3.4rem;
   padding-right: 3.4rem;
 }
-.story .card-header:has(.story-multilingual-btn):has(.story-lang-switcher) {
+.story .card-header:has(.story-multilingual-btn:not([hidden])):has(.story-lang-switcher) {
   padding-right: 11.5rem;
 }
 .story .card-header .story__title,
@@ -4608,6 +4608,9 @@ body:not(.dev-story-edit) .story .card-header .card-title {
   touch-action: manipulation;
   pointer-events: auto;
   box-shadow: none;
+}
+.story-multilingual-btn[hidden] {
+  display: none;
 }
 .story-multilingual-btn__picture {
   display: block;
@@ -4779,7 +4782,7 @@ body.story-compare-open {
   .story .card-header:has(.story-lang-switcher) {
     padding-right: 14px;
   }
-  .story .card-header:has(.story-multilingual-btn) {
+  .story .card-header:has(.story-multilingual-btn:not([hidden])) {
     padding-inline: 3.4rem;
   }
   .story-multilingual-btn {
@@ -5237,14 +5240,14 @@ body.text-lightbox-open {
   border-bottom: 0;
   text-align: center;
 }
-.text-lightbox__header:has(.story-multilingual-btn) {
+.text-lightbox__header:has(.story-multilingual-btn:not([hidden])) {
   padding-left: 3.4rem;
   padding-right: 3.4rem;
 }
 .text-lightbox__header:has(.story-lang-switcher) {
   padding-right: 11.5rem;
 }
-.text-lightbox__header:has(.story-multilingual-btn):has(.story-lang-switcher) {
+.text-lightbox__header:has(.story-multilingual-btn:not([hidden])):has(.story-lang-switcher) {
   padding-right: 11.5rem;
 }
 .text-lightbox__title {
@@ -5368,7 +5371,7 @@ body.text-lightbox-open {
   .text-lightbox__header {
     padding: 0.5rem 3rem 0.5rem 0.75rem;
   }
-  .text-lightbox__header:has(.story-multilingual-btn) {
+  .text-lightbox__header:has(.story-multilingual-btn:not([hidden])) {
     padding-left: 0.75rem;
   }
   .text-lightbox__header:has(.story-lang-switcher) {

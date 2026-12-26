@@ -312,11 +312,11 @@ def page_html(lang: str) -> str:
 
   <nav class="book-nav" aria-label="Book pages">
     {contents_toggle(copy["contents"])}
-    <button type="button" id="book-first" aria-label="First"><span class="book-nav__glyph" aria-hidden="true">«</span></button>
-    <button type="button" id="book-prev" aria-label="Previous"><span class="book-nav__glyph" aria-hidden="true">‹</span></button>
+    <button type="button" id="book-first" aria-label="First" disabled></button>
+    <button type="button" id="book-prev" aria-label="Previous" disabled></button>
     <p class="book-nav__count" id="book-count"></p>
-    <button type="button" id="book-next" aria-label="Next"><span class="book-nav__glyph" aria-hidden="true">›</span></button>
-    <button type="button" id="book-last" aria-label="Last"><span class="book-nav__glyph" aria-hidden="true">»</span></button>
+    <button type="button" id="book-next" aria-label="Next" disabled></button>
+    <button type="button" id="book-last" aria-label="Last" disabled></button>
   </nav>
 
   <div class="audio-player" id="book-mini-player" hidden role="region" aria-label="Audio player">

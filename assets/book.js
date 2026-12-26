@@ -283,6 +283,42 @@
     if (!stage) return false;
     return stage.clientWidth >= 900 && stage.clientHeight >= 520;
   };
+  const novelReader = document.body.classList.contains("book-page--novel");
+  const novelLeaves = [els.left, els.right];
+  let novelColumns = 1;
+
+  const syncNovelSpread = () => {
+    const stage = document.getElementById("book-stage");
+    const { clientWidth, clientHeight } = stage;
+    const touchPhone = (navigator.maxTouchPoints > 0 || matchMedia("(any-pointer: coarse)").matches) &&
+      Math.min(innerWidth, innerHeight) < 500;
+    if (state.singlePage || touchPhone) {
+      novelColumns = 1;
+    } else if (state.reading) {
+      const styles = getComputedStyle(stage);
+      const width = clientWidth - parseFloat(styles.paddingLeft) - parseFloat(styles.paddingRight);
+      const height = clientHeight - parseFloat(styles.paddingTop) - parseFloat(styles.paddingBottom);
+      novelColumns = Math.max(1, Math.floor((width + 8) / (Math.max(1, height * .74) + 8)));
+    } else {
+      novelColumns = clientWidth >= 760 && clientHeight >= 420 ? 2 : 1;
+    }
+    while (novelLeaves.length < novelColumns) {
+      const leaf = document.createElement("article");
+      leaf.className = "leaf";
+      leaf.tabIndex = 0;
+      els.book.insertBefore(leaf, els.flip);
+      novelLeaves.push(leaf);
+    }
+    novelLeaves.forEach((leaf, slot) => {
+      leaf.hidden = slot >= novelColumns;
+      leaf.style.setProperty("--novel-slot", slot);
+    });
+    els.book.style.setProperty("--novel-columns", novelColumns);
+    els.book.classList.toggle("book--many-pages", novelColumns > 2);
+    document.body.classList.toggle("book-spread", novelColumns > 1);
+    return novelColumns > 1;
+  };
+
   const widePagesEnabled = () => document.body.dataset.bookWidePages === "true";
   const widePageCount = () => {
     if (state.singlePage) return 1;
@@ -307,6 +343,7 @@
     });
   };
   const syncSpreadClass = () => {
+    if (novelReader) return syncNovelSpread();
     ensureWideLeaves();
     const stage = document.getElementById("book-stage");
     const roomForSpread = !!(stage && stage.clientWidth >= 740);
@@ -328,11 +365,13 @@
   };
   const spreadMode = () => document.body.classList.contains("book-spread");
   const pageStep = () => {
+    if (novelReader) return novelColumns;
     if (document.body.classList.contains("book-pages-4")) return 4;
     if (document.body.classList.contains("book-pages-3")) return 3;
     return spreadMode() ? 2 : 1;
   };
   const visibleLeaves = () => {
+    if (novelReader) return novelLeaves.slice(0, novelColumns);
     const leaves = [els.left];
     if (pageStep() >= 2 && els.right) leaves.push(els.right);
     if (pageStep() >= 3) leaves.push(document.getElementById("page-wide-3"));
@@ -1680,15 +1719,6 @@
     }
   };
 
-  const setNavButton = (button, glyph, label) => {
-    if (!button) return;
-    if (button.getAttribute("aria-label") !== label || !button.querySelector(".book-nav__glyph")) {
-      button.innerHTML = `<span class="book-nav__glyph" aria-hidden="true">${glyph}</span>`;
-      button.setAttribute("aria-label", label);
-    }
-    button.title = label;
-  };
-
   const syncChrome = () => {
     const copy = ui();
     const total = state.pages.length;
@@ -1698,10 +1728,6 @@
     if (els.search) els.search.placeholder = `${copy.search}…`;
     if (els.searchLabel) els.searchLabel.textContent = copy.search;
     syncFilterChrome();
-    setNavButton(els.first, "«", copy.first);
-    setNavButton(els.prev, "‹", copy.prev);
-    setNavButton(els.next, "›", copy.next);
-    setNavButton(els.last, "»", copy.last);
     els.count.textContent = total
       ? (start + 1 === end ? `${end} / ${total}` : `${start + 1}–${end} / ${total}`)
       : "0 / 0";
@@ -1709,10 +1735,11 @@
       els.count.setAttribute("aria-live", "polite");
       els.count.setAttribute("aria-atomic", "true");
     }
-    els.first.disabled = start <= 0 || state.turning;
-    els.prev.disabled = start <= 0 || state.turning;
-    els.next.disabled = end >= total || state.turning;
-    els.last.disabled = end >= total || state.turning;
+    const navigationBusy = state.turning || state.paginating;
+    els.first.disabled = start <= 0 || navigationBusy;
+    els.prev.disabled = start <= 0 || navigationBusy;
+    els.next.disabled = end >= total || navigationBusy;
+    els.last.disabled = end >= total || navigationBusy;
     const showCorners = peelReading();
     cornerGrips?.show(showCorners && start > 0, showCorners && end < total);
     const focused = state.stories[state.focus];
@@ -2075,6 +2102,10 @@
     }
     setReadingMode(false, { force: true });
     const exit = leaveBookFullscreen();
+    if (novelReader && launch.get("reading") === "1") {
+      location.replace(new URL("./index.html", location.href));
+      return;
+    }
     if (returnToStoryList) {
       history.back();
       return;
@@ -2246,6 +2277,7 @@
   const startDeferredRelayout = (key, anchor, focusIndex) => {
     const token = ++layoutJobToken;
     state.paginating = true;
+    syncChrome();
     state.layoutKey = "";
     activeLayoutKey = key;
     showStoryPreview(anchor);
@@ -2343,7 +2375,7 @@
 
   const TURN_MS = 620;
   const reduceMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const peelReading = () => state.reading && !document.body.classList.contains("book-page--novel");
+  const peelReading = () => state.reading;
   const lightFlip = () =>
     document.documentElement.classList.contains("is-phone") ||
     window.innerWidth < 744 ||
@@ -2904,6 +2936,35 @@
     els.results.style.transform = "none";
   };
 
+  let novelSearchIndex = -1;
+  const searchNovel = (direction = 0) => {
+    const query = fold(els.search.value.trim());
+    if (!direction) novelSearchIndex = -1;
+    els.results.hidden = true;
+    if (!query || state.paginating) return;
+    const matches = [];
+    state.pages.forEach((page, pageIndex) => {
+      const block = pageBlocks(page).find(({ storyIndex, paragraphs }) =>
+        (pageIndex === storyFirstPage(storyIndex) && fold(state.stories[storyIndex].title).includes(query)) ||
+        fold((paragraphs || []).map((paragraph) => paragraph.text).join(" ")).includes(query));
+      if (block) matches.push({ pageIndex, storyIndex: block.storyIndex });
+    });
+    if (!matches.length) {
+      els.results.innerHTML = '<button type="button" disabled>' + escapeHtml(ui().empty) + '</button>';
+      els.results.hidden = false;
+      placeResults();
+      return;
+    }
+    novelSearchIndex = novelSearchIndex < 0
+      ? (direction < 0 ? matches.length - 1 : 0)
+      : (novelSearchIndex + direction + matches.length) % matches.length;
+    const match = matches[novelSearchIndex];
+    state.index = spreadStart(match.pageIndex);
+    state.focus = match.storyIndex;
+    renderSpread();
+    rememberPassage();
+  };
+
   const renderResults = () => {
     if (!els.search || !els.results) return;
     const query = fold(els.search.value.trim());
@@ -3298,7 +3359,8 @@
     }
     if (els.search) {
       els.search.addEventListener("input", () => {
-        renderResults();
+        if (novelReader) searchNovel();
+        else renderResults();
         paintBookHighlights();
       });
     }
@@ -3341,6 +3403,11 @@
     document.addEventListener("webkitfullscreenchange", onFullscreenChange);
     if (els.search) {
       els.search.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" && novelReader) {
+          event.preventDefault();
+          searchNovel(event.shiftKey ? -1 : 1);
+          return;
+        }
         if (event.key === "Enter") {
           const first = els.results && els.results.querySelector("[data-index]");
           if (first) first.click();
@@ -3376,6 +3443,11 @@
       if (event.target === els.search || event.target === els.author || event.target === els.category) return;
       if (els.contents && els.contents.contains(event.target)) return;
       if (event.target.closest && event.target.closest(".site-header, .breadcrumbs, .global-search, .nav-dropdown")) return;
+      if (novelReader && ["ArrowRight", "ArrowLeft", "PageDown", "PageUp", "Home", "End"].includes(event.key)) {
+        event.preventDefault();
+      }
+      if (novelReader && event.key === "PageDown") go(state.index + pageStep(), "next");
+      if (novelReader && event.key === "PageUp") go(state.index - pageStep(), "prev");
       if (event.key === "ArrowRight") go(state.index + pageStep(), "next");
       if (event.key === "ArrowLeft") go(state.index - pageStep(), "prev");
       if (event.key === "Home") go(0, "prev");
@@ -3454,6 +3526,10 @@
       }
       scheduleDeferredRelayout();
     });
+    if (novelReader) {
+      window.visualViewport?.addEventListener("resize", scheduleDeferredRelayout);
+      new ResizeObserver(scheduleDeferredRelayout).observe(document.getElementById("book-stage"));
+    }
     window.matchMedia(LANDSCAPE_SPREAD_QUERY).addEventListener("change", () => {
       scheduleDeferredRelayout();
     });
@@ -3472,13 +3548,14 @@
     toolbar.setAttribute("role", "group");
     toolbar.setAttribute("aria-label", label);
 
-    const appendGroup = (name, children) => {
-      const group = document.createElement("div");
+    const appendGroup = (name, children, groupLabel) => {
+      const group = document.createElement(groupLabel ? "nav" : "div");
+      if (groupLabel) group.setAttribute("aria-label", groupLabel);
       group.className = `reader-toolbar__${name}`;
       group.append(...children);
       toolbar.append(group);
     };
-    const { contents, search, pages, zoom, single, fullscreen } = controls;
+    const { contents, search, pages, pagesLabel, zoom, single, fullscreen } = controls;
     contents.innerHTML = readerToolbarIcon("M9 6h12M9 12h12M9 18h12M3 6h.01M3 12h.01M3 18h.01");
     search.className = "reader-toolbar__search";
     single.innerHTML = readerToolbarIcon("M6 3h12v18H6zM9 8h6m-6 4h6m-6 4h6");
@@ -3489,7 +3566,7 @@
       button.classList.add("reader-toolbar__button");
     }
     appendGroup("find", [contents, search]);
-    appendGroup("pages", pages);
+    appendGroup("pages", pages, pagesLabel);
     appendGroup("size", zoom);
     toolbar.append(single, fullscreen);
     anchor.before(toolbar);
@@ -3508,7 +3585,20 @@
       ru: ["Управление чтением", "Уменьшить шрифт", "Увеличить шрифт", "Одна страница"],
       ky: ["Окуу башкаргычтары", "Текстти кичирейтүү", "Текстти чоңойтуу", "Бир бет"],
     };
+    const pageLabels = { az: "Kitab səhifələri", en: "Book pages", de: "Buchseiten", ru: "Страницы книги", ky: "Китептин беттери" };
     const [label, smaller, larger, singleLabel] = labels[state.lang] || labels.en;
+    const copy = ui();
+    const pageButtons = [
+      [els.first, copy.first, "M10 5 3 12l7 7M20 5l-7 7 7 7"],
+      [els.prev, copy.prev, "M15 5l-7 7 7 7"],
+      [els.next, copy.next, "m9 5 7 7-7 7"],
+      [els.last, copy.last, "m4 5 7 7-7 7m10-14 7 7-7 7"],
+    ];
+    for (const [control, name, icon] of pageButtons) {
+      control.setAttribute("aria-label", name);
+      control.title = name;
+      control.innerHTML = readerToolbarIcon(icon);
+    }
     const button = (id, name, text = "") => {
       const el = document.createElement("button");
       el.type = "button";
@@ -3522,7 +3612,7 @@
     const zoomIn = button("book-zoom-in", larger, "A+");
     const single = button("book-single-page", singleLabel);
     single.setAttribute("aria-pressed", "false");
-    const bar = document.querySelector(".book-bar");
+    const bar = document.querySelector(".book-bar") || els.status;
     const search = els.search.closest("label");
     const nav = document.querySelector(".book-nav");
     els.contentsToggle.classList.remove("book-bar__contents");
@@ -3533,6 +3623,7 @@
       contents: els.contentsToggle,
       search,
       pages: [els.first, els.prev, els.count, els.next, els.last],
+      pagesLabel: pageLabels[state.lang] || pageLabels.en,
       zoom: [zoomOut, zoomIn],
       single,
       fullscreen: els.fullscreen,
@@ -3541,7 +3632,7 @@
     nav.remove();
     document.body.classList.add("has-reader-toolbar");
 
-    const textScaleKey = "birinci-book-text-scale-v1";
+    const textScaleKey = novelReader ? "birinci-atamin-sesi-text-scale-v1" : "birinci-book-text-scale-v1";
     const minScale = 90;
     const maxScale = 140;
     const scaleStep = 10;
@@ -3591,10 +3682,8 @@
 
   const start = async () => {
     state.lang = chosenLang();
-    if (!document.body.classList.contains("book-page--novel")) {
-      returnToStoryList = !embeddedReading && rememberBookLauncher();
-      installReaderToolbar();
-    }
+    if (!novelReader) returnToStoryList = !embeddedReading && rememberBookLauncher();
+    installReaderToolbar();
     syncSpreadClass();
     placeContents();
     bind();

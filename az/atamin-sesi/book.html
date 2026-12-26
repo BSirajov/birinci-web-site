@@ -12,10 +12,10 @@
   <link rel="alternate" hreflang="az" href="https://birinci.cloud/az/atamin-sesi/book.html" />
   <link rel="icon" href="../../assets/favicon-32.png" type="image/png" sizes="32x32" />
   <link rel="stylesheet" href="../../assets/fonts.css?v=20261223chrome" />
-  <link rel="stylesheet" href="../../assets/site.css?v=20261223chrome" />
-  <link rel="stylesheet" href="../../assets/book.css?v=20261223count" />
+  <link rel="stylesheet" href="../../assets/site.css?v=20261225caption1" />
+  <link rel="stylesheet" href="../../assets/book.css?v=20261225booknav2" />
 </head>
-<body id="top" class="book-page book-page--novel" data-lang="az" data-wisdom-static-breadcrumbs="true" data-book-catalog="../assets/atamin-sesi-data.js?v=20261216denav" data-book-global="__ATAMIN_SESI__" data-book-order="source" data-book-storage="birinci-atamin-sesi" data-book-lang-mode="site" data-book-paginate="defer" data-book-wide-pages="true">
+<body id="top" class="book-page book-page--novel" data-lang="az" data-wisdom-static-breadcrumbs="true" data-book-catalog="../assets/atamin-sesi-data.js?v=20261216denav" data-book-global="__ATAMIN_SESI__" data-book-order="source" data-book-storage="birinci-atamin-sesi" data-book-lang-mode="site" data-book-paginate="defer">
   <div class="book-viewport">
   <div class="book-chrome">
     <a class="skip-link" href="#book-stage">Məzmuna keç</a>
@@ -85,6 +85,13 @@
   </div>
 </div>
     <h1 class="visually-hidden">Atamın səsi</h1>
+    <div hidden>
+      <label class="book-bar__search">
+        <span class="visually-hidden" id="book-search-label">Kitabda axtar</span>
+        <input id="book-search" type="search" placeholder="Axtar…" autocomplete="off" spellcheck="false" />
+      </label>
+      <div class="book-bar__results" id="book-results" hidden></div>
+    </div>
     <p class="visually-hidden" id="book-status" aria-live="polite"></p>
   </div>
 
@@ -114,11 +121,11 @@
 
   <nav class="book-nav" aria-label="Book pages">
     <button type="button" class="book-bar__contents" id="book-contents-toggle" aria-expanded="false" aria-controls="book-contents" aria-label="Mündəricat" title="Mündəricat"><svg class="book-bar__contents-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 7h11M9 12h11M9 17h11"/><path d="M5 7h.01M5 12h.01M5 17h.01"/></svg><span class="book-bar__contents-label">Mündəricat</span></button>
-    <button type="button" id="book-first" aria-label="First"><span class="book-nav__glyph" aria-hidden="true">«</span></button>
-    <button type="button" id="book-prev" aria-label="Previous"><span class="book-nav__glyph" aria-hidden="true">‹</span></button>
+    <button type="button" id="book-first" aria-label="First" disabled></button>
+    <button type="button" id="book-prev" aria-label="Previous" disabled></button>
     <p class="book-nav__count" id="book-count"></p>
-    <button type="button" id="book-next" aria-label="Next"><span class="book-nav__glyph" aria-hidden="true">›</span></button>
-    <button type="button" id="book-last" aria-label="Last"><span class="book-nav__glyph" aria-hidden="true">»</span></button>
+    <button type="button" id="book-next" aria-label="Next" disabled></button>
+    <button type="button" id="book-last" aria-label="Last" disabled></button>
     <button type="button" class="book-bar__fullscreen" id="book-fullscreen" aria-pressed="false" title="Tam ekran" aria-label="Tam ekran">
       <svg class="book-bar__fullscreen-expand" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M16 3h3a2 2 0 0 1 2 2v3"/><path d="M8 21H5a2 2 0 0 1-2-2v-3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg>
       <svg class="book-bar__fullscreen-collapse" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" hidden fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3v3a2 2 0 0 1-2 2H3"/><path d="M16 3v3a2 2 0 0 0 2 2h3"/><path d="M8 21v-3a2 2 0 0 0-2-2H3"/><path d="M16 21v-3a2 2 0 0 1 2-2h3"/></svg>
@@ -222,7 +229,7 @@
   <script src="../assets/i18n.js?v=20261216denav"></script>
   <script src="../../assets/story-routes.js?v=20261223chrome76572f813e67" defer></script>
 <script src="../../assets/story-navigation.js?v=20261223chrome" defer></script>
-<script src="../../assets/site.js?v=20261223chrome" defer></script>
-  <script src="../../assets/book.js?v=20261223count"></script>
+<script src="../../assets/site.js?v=20261225caption1" defer></script>
+  <script src="../../assets/book.js?v=20261225booknav2"></script>
 </body>
 </html>

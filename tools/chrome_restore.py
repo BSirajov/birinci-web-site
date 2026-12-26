@@ -116,7 +116,7 @@ SITE_ASSET_VERSION = "20261216denav"
 # Help guide script and stylesheet. Bumped when the guide's language switch must reload.
 USER_MANUAL_ASSET_VERSION = "20261220help"
 # Full-screen story book stylesheet and script.
-BOOK_ASSET_VERSION = "20261225textsize1"
+BOOK_ASSET_VERSION = "20261225booknav2"
 # All active story illustration text panels synchronized with their Word sources.
 ILLUSTRATION_ASSET_VERSION = "20261109panels1530"
 # Newer story illustration / preview files keep their own cache stamps on rebuild.
@@ -131,7 +131,7 @@ PRESERVED_STORY_IMAGE_STAMPS = frozenset(
 # Root gateway script. Independent of SITE_ASSET_VERSION so a chrome pin cannot roll it back.
 ROOT_HOME_JS_ASSET_VERSION = "20261224rootlang"
 # Shared site.css / site.js (phone illustration-control chrome).
-SITE_CHROME_ASSET_VERSION = "20261223chrome"
+SITE_CHROME_ASSET_VERSION = "20261225caption1"
 INVENTIONS_BRIDGE_ASSET_VERSION = "20260924bg"
 # Discoveries catalog JS (view=list URL cache-bust). Independent of site chrome.
 KT_INVENTIONS_JS_VERSION = "20261004qa1"
