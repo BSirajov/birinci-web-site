@@ -218,12 +218,15 @@ a.tools-bar__view-btn {
 
 .story-read-actions {
   display: flex;
-  justify-content: flex-end;
-  margin-block-end: 0.5rem;
+  flex-wrap: nowrap;
+  align-items: center;
+  flex: none;
+  gap: 6px;
+  margin-inline-start: auto;
 }
 
 @media (min-width: 744px) {
-  html:not(.is-phone) .story-read-actions .tools-bar__book {
+  html:not(.is-phone) .story-read-actions :is(.tools-bar__book, .tools-bar__multilingual) {
     width: 2.75rem;
     height: 2.75rem;
   }

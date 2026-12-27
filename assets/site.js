@@ -1290,22 +1290,13 @@ window.__BIRINCI_STORY_ICONS__ = {"text": "<svg class=\"tools-bar__glyph\" viewB
     }
     if (/\/stories\/book\.html$/i.test(window.location.pathname || "")) return;
     bar.querySelectorAll('[data-home-view="book"]').forEach((el) => el.remove());
-    if (document.querySelector(".story-read-actions [data-book-open]")) {
-      bar.querySelector(".tools-bar__book-sep")?.remove();
-      bar.querySelector("[data-book-open]")?.remove();
-      placeStoryMultilingualControl(bar);
-      return;
-    }
+    const actions = bar.querySelector(":scope > .story-read-actions") || document.createElement("div");
+    actions.classList.add("story-read-actions");
+    bar.querySelector(":scope > .tools-bar__book-sep")?.remove();
     const lang = (document.documentElement.lang || "en").slice(0, 2).toLowerCase();
     const label = "Oxu: " + (BOOK_OPEN_LABELS[lang] || BOOK_OPEN_LABELS.en);
     const href = bar.getAttribute("data-tools") === "category" ? "../stories/book.html?reading=1" : "stories/book.html?reading=1";
-    let sep = bar.querySelector(":scope > .tools-bar__book-sep");
-    let link = bar.querySelector(":scope > [data-book-open]");
-    if (!sep) {
-      sep = document.createElement("span");
-      sep.className = "tools-bar__book-sep";
-      sep.setAttribute("aria-hidden", "true");
-    }
+    let link = actions.querySelector("[data-book-open]") || bar.querySelector(":scope > [data-book-open]");
     if (!link) {
       link = document.createElement("a");
       link.className = "tools-bar__book";
@@ -1315,9 +1306,9 @@ window.__BIRINCI_STORY_ICONS__ = {"text": "<svg class=\"tools-bar__glyph\" viewB
     link.setAttribute("href", href);
     link.setAttribute("aria-label", label);
     link.removeAttribute("title");
-    bar.appendChild(sep);
-    bar.appendChild(link);
-    placeStoryMultilingualControl(bar);
+    actions.prepend(link);
+    placeStoryMultilingualControl(bar, actions);
+    if (actions.parentElement !== bar) bar.appendChild(actions);
   };
 
   document.addEventListener("click", (event) => {
@@ -1545,9 +1536,8 @@ window.__BIRINCI_STORY_ICONS__ = {"text": "<svg class=\"tools-bar__glyph\" viewB
     btn.setAttribute("data-toolbar-compare-bound", "1");
   };
 
-  const placeStoryMultilingualControl = (bar) => {
-    if (!bar) return;
-    let btn = bar.querySelector(":scope > [data-toolbar-multilingual]");
+  const placeStoryMultilingualControl = (bar, actions) => {
+    let btn = actions.querySelector("[data-toolbar-multilingual]") || bar.querySelector(":scope > [data-toolbar-multilingual]");
     if (!btn) {
       btn = document.createElement("a");
       btn.className = "tools-bar__multilingual";
@@ -1559,7 +1549,7 @@ window.__BIRINCI_STORY_ICONS__ = {"text": "<svg class=\"tools-bar__glyph\" viewB
     btn.removeAttribute("rel");
     syncToolbarMultilingualBtn(btn);
     bindToolbarMultilingualBtn(btn);
-    bar.appendChild(btn);
+    if (btn.parentElement !== actions) actions.appendChild(btn);
   };
 
   window.__birinciEnsureStoryToolsSearchRow = ensureStoryToolsSearchRow;

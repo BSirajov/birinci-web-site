@@ -2209,23 +2209,8 @@ def _insert_before_story_toolbar_close(markup: str, block: str) -> str:
     return markup
 
 
-def _place_story_read_actions(markup: str, link: str, is_category: bool) -> str:
-    """Place the book shortcut in each independently visible content panel."""
-    row = f'\n      <div class="story-read-actions">{link}</div>'
-    targets = (
-        ('<div class="inventions-stack stories-stack category-main">',)
-        if is_category else
-        ('<div data-view="cards">', '<div class="inventions-stack stories-stack">')
-    )
-    for target in targets:
-        if target not in markup:
-            return markup
-    for target in targets:
-        markup = markup.replace(target, target + row, 1)
-    return markup
-
 def ensure_book_view_link(markup: str, lang: str, rel_path: str = "") -> str:
-    """Restore the panel book shortcut and toolbar multilingual button."""
+    """Restore the paired book and multilingual shortcuts."""
     path = (rel_path or "").replace("\\", "/")
     is_home = path.endswith("/index.html") or path == "index.html"
     is_category = "/categories/" in path and path.endswith(".html")
@@ -2256,8 +2241,8 @@ def ensure_book_view_link(markup: str, lang: str, rel_path: str = "") -> str:
         f'aria-label="Oxu: {label}">{_BOOK_ICON}'
         '<span class="tools-bar__book-label">Oxu</span></a>'
     )
-    block = (
-        f'\n  <a class="tools-bar__multilingual" data-toolbar-multilingual '
+    multilingual = (
+        f'<a class="tools-bar__multilingual" data-toolbar-multilingual '
         f'data-story-multilingual href="{compare_href}" '
         f'aria-label="{ml_label}" title="{ml_label}">'
         f'<picture class="story-multilingual-btn__picture">'
@@ -2265,16 +2250,14 @@ def ensure_book_view_link(markup: str, lang: str, rel_path: str = "") -> str:
         f'<img class="story-multilingual-btn__icon" src="{globe_png}" alt="" '
         f'width="28" height="28" decoding="async" draggable="false" '
         f'data-globe-lang="{lang}" />'
-        f"</picture></a>\n"
+        "</picture></a>"
     )
     cleaned = _BOOK_VIEW_LINK_RE.sub("", markup)
     cleaned = _BOOK_OPEN_RE.sub("", cleaned)
-    cleaned = re.sub(r'\s*<div class="story-read-actions">\s*<a\b[^>]*\bdata-book-open\b[^>]*>[\s\S]*?</a>\s*</div>', "", cleaned)
+    cleaned = re.sub(r'\s*<div class="story-read-actions">\s*<a\b[^>]*\bdata-book-open\b[^>]*>[\s\S]*?</a>(?:\s*<a\b[^>]*\bdata-toolbar-multilingual\b[^>]*>[\s\S]*?</a>)?\s*</div>', "", cleaned)
     cleaned = re.sub(r'\s*<a\b[^>]*\bdata-toolbar-multilingual\b[^>]*>[\s\S]*?</a>', "", cleaned)
-    with_panels = _place_story_read_actions(cleaned, link, is_category)
-    if with_panels == cleaned:
-        block = '\n  <span class="tools-bar__book-sep" aria-hidden="true"></span>\n  ' + link + block
-    return _insert_before_story_toolbar_close(with_panels, block)
+    block = f'\n  <div class="story-read-actions">{link}{multilingual}</div>\n'
+    return _insert_before_story_toolbar_close(cleaned, block)
 
 
 def ensure_story_toolbar_list_controls(markup: str, lang: str) -> str:
