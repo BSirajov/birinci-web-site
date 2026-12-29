@@ -131,7 +131,7 @@ PRESERVED_STORY_IMAGE_STAMPS = frozenset(
 # Root gateway script. Independent of SITE_ASSET_VERSION so a chrome pin cannot roll it back.
 ROOT_HOME_JS_ASSET_VERSION = "20261224rootlang"
 # Shared site.css / site.js (Oxu reader chrome and phone layout).
-SITE_CHROME_ASSET_VERSION = "20261226oxuedge"
+SITE_CHROME_ASSET_VERSION = "20261229searchpin"
 INVENTIONS_BRIDGE_ASSET_VERSION = "20260924bg"
 # Discoveries catalog JS (view=list URL cache-bust). Independent of site chrome.
 KT_INVENTIONS_JS_VERSION = "20261004qa1"

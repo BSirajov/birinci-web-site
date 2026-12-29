@@ -2404,6 +2404,31 @@ body.has-page-toolbar.page-category .category-layout > .category-hero {
 .tools-bar__search-chip:not([hidden]) {
   display: inline-flex;
 }
+/* Keep the search status out of the control-row flow so view, filter, and book
+   buttons stay put while a query is typed or cleared. */
+:is(.page-home, .page-category, .page-inventions) .tools-bar.tools-bar--inventions {
+  position: relative;
+}
+:is(.page-home, .page-category, .page-inventions) .tools-bar.tools-bar--inventions .tools-bar__search {
+  position: relative;
+}
+:is(.page-home, .page-category, .page-inventions)
+  .tools-bar.tools-bar--inventions
+  .tools-bar__search-chip:not([hidden]) {
+  position: absolute;
+  top: calc(100% + 0.28rem);
+  left: 0;
+  right: 0;
+  z-index: 2;
+  width: auto;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+:is(.page-home, .page-category, .page-inventions)
+  .page-toolbar
+  .tools-bar.tools-bar--inventions:has(.tools-bar__search-chip:not([hidden])) {
+  padding-bottom: 2.55rem;
+}
 .tools-bar__search-chip-dot {
   flex: 0 0 auto;
   width: 0.42rem;
@@ -3656,6 +3681,48 @@ body.has-page-toolbar.page-category .category-layout > .category-hero {
     text-overflow: ellipsis;
     white-space: nowrap;
   }
+  html:not(.is-phone) :is(.page-home, .page-category) .page-toolbar > .tools-bar.tools-bar--inventions:has(.tools-bar__search-chip:not([hidden])) {
+    padding-bottom: 2.7rem;
+  }
+}
+/* Wrapped toolbars keep the search chip below every control row. */
+@media (max-width: 743px) {
+  :is(.page-home, .page-category, .page-inventions) .tools-bar.tools-bar--inventions .tools-bar__search {
+    position: static;
+  }
+  :is(.page-home, .page-category, .page-inventions)
+    .tools-bar.tools-bar--inventions
+    .tools-bar__search-chip:not([hidden]) {
+    top: auto;
+    right: auto;
+    bottom: 0.42rem;
+    left: 0.48rem;
+    width: max-content;
+    max-width: calc(100% - 0.96rem);
+  }
+  :is(.page-home, .page-category, .page-inventions)
+    .tools-bar.tools-bar--inventions:has(.tools-bar__search-chip:not([hidden])) {
+    padding-bottom: 2.4rem;
+  }
+}
+html.is-phone :is(.page-home, .page-category, .page-inventions) .tools-bar.tools-bar--inventions .tools-bar__search {
+  position: static;
+}
+html.is-phone
+  :is(.page-home, .page-category, .page-inventions)
+  .tools-bar.tools-bar--inventions
+  .tools-bar__search-chip:not([hidden]) {
+  top: auto;
+  right: auto;
+  bottom: 0.42rem;
+  left: 0.48rem;
+  width: max-content;
+  max-width: calc(100% - 0.96rem);
+}
+html.is-phone
+  :is(.page-home, .page-category, .page-inventions)
+  .tools-bar.tools-bar--inventions:has(.tools-bar__search-chip:not([hidden])) {
+  padding-bottom: 2.4rem;
 }
 .story.story--text-hidden .story__text {
   display: none;
