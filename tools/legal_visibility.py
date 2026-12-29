@@ -31,7 +31,7 @@ FOOTER_PUBLIC_NAV = {
 }
 
 SITEMAP_PUBLIC_DESCRIPTION = {
-    "az": "Birİnci-nin bütün açıq səhifələri — ibrətamiz hekayələr, kəşflər, haqqımızda, rəy və kömək — bir yerdə.",
+    "az": "Birİnci-nin bütün açıq səhifələri — ibrətamiz hekayələr, kəşflər, haqqımızda, rəy və bələdçi — bir yerdə.",
     "de": "Eine Übersicht aller öffentlichen Birİnci-Seiten — Weisheitsgeschichten, Entdeckungen, Über uns, Feedback und Hilfe.",
     "en": "A map of every live Birİnci page — wisdom stories, discoveries, about, feedback, and help — in one place.",
     "ky": "Birİnciнин бардык ачык барактары — үлгүлүү аңгемелер, ачылыштар, биз жөнүндө, пикир жана жардам — бир жерде.",

@@ -4836,7 +4836,7 @@ def ensure_sitemap_nav_link(markup: str, lang: str) -> str:
     )
 
 
-HELP_NAV_LABELS = {"az": "Kömək", "de": "Hilfe", "en": "Help", "ky": "Жардам", "ru": "Помощь"}
+HELP_NAV_LABELS = {"az": "Bələdçi", "de": "Hilfe", "en": "Help", "ky": "Жардам", "ru": "Помощь"}
 
 
 def ensure_help_nav_link(markup: str, lang: str, rel_path: str = "") -> str:

@@ -23,7 +23,7 @@ from legal_meta import (  # noqa: E402
 )
 
 HELP_NAV_LABELS = {
-    "az": "Kömək",
+    "az": "Bələdçi",
     "de": "Hilfe",
     "en": "Help",
     "ky": "Жардам",

@@ -92,7 +92,8 @@ def build(lang):
             continue
         p=d.add_paragraph();p.alignment=WD_ALIGN_PARAGRAPH.CENTER;p.paragraph_format.space_after=Pt(2)
         width=2.35 if sec['shot']=='mobile' else 6.3
-        shape=p.add_run().add_picture(str(ROOT/'screenshots-20261031'/lang/(sec['shot']+'.png')),width=Inches(width))
+        shot_dir=data.get('screenshot_dir','screenshots-20261220')
+        shape=p.add_run().add_picture(str(ROOT/shot_dir/lang/(sec['shot']+'.png')),width=Inches(width))
         shape._inline.docPr.set('descr',sec['caption'])
         p.paragraph_format.keep_with_next=True
         figure_number += 1

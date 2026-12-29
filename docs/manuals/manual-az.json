@@ -1,19 +1,19 @@
 {
   "lang": "az",
-  "title": "Birİnci saytının istifadə qaydası",
-  "subtitle": "Azərbaycan dilində istifadəçi təlimatı",
+  "title": "Birİnci sayt bələdçisi",
+  "subtitle": "Azərbaycan dilində sayt bələdçisi",
   "date": "20 dekabr 2026",
   "contents": "Mündəricat",
   "figure": "Şəkil",
-  "intro": "Bu təlimatda Birİnci saytında hekayələrin axtarılması və oxunması, illüstrasiyalara baxılması, səs yazılarının dinlənilməsi, kitab görünüşü, müxtəlif dillərdəki mətnlərin müqayisəsi və rəy göndərilməsi izah olunur. Təlimata kompüter və telefondan istifadə qaydaları, ekran şəkilləri və qısa yaddaş vərəqi daxildir. Hekayələri oxumaq üçün qeydiyyatdan keçmək tələb olunmur. iPad və Android planşetlərində oflayn versiyanın quraşdırılması, dil paketlərinin yüklənməsi və Windows ilə macOS sistemlərində USB daşıyıcısından istifadə qaydaları da burada açıqlanır.",
-  "scope": "Təlimat saytın istifadəçilərə açıq olan hekayə səhifələrini, hazır səs yazılarını, kitab görünüşünü və çoxdilli görünüşü əhatə edir. İstifadəçi hesabının yaradılması nəzərdə tutulmayıb. Kəşf və ixtiralar bölməsi saytın yayımlanan versiyasına daxil deyil.",
+  "intro": "Bu bələdçidə Birİnci saytında hekayələrin axtarılması və oxunması, illüstrasiyalara baxılması, səs yazılarının dinlənilməsi, kitab görünüşü, müxtəlif dillərdəki mətnlərin müqayisəsi və rəy göndərilməsi izah olunur. Bələdçiyə kompüter və telefondan istifadə qaydaları, ekran şəkilləri və qısa yaddaş vərəqi daxildir. Hekayələri oxumaq üçün qeydiyyatdan keçmək tələb olunmur. iPad və Android planşetlərində oflayn versiyanın quraşdırılması, dil paketlərinin yüklənməsi və Windows ilə macOS sistemlərində USB daşıyıcısından istifadə qaydaları da burada açıqlanır.",
+  "scope": "Bu bələdçi saytın istifadəçilərə açıq olan hekayə səhifələrini, hazır səs yazılarını, kitab görünüşünü və çoxdilli görünüşü əhatə edir. İstifadəçi hesabının yaradılması nəzərdə tutulmayıb. Kəşf və ixtiralar bölməsi saytın yayımlanan versiyasına daxil deyil.",
   "sections": [
     {
       "title": "Saytda bölmələrə keçid və dilin seçilməsi",
       "shot": "home",
-      "caption": "Əsas menyu, Kömək düyməsi, dil seçicisi, hekayə alətləri və Kitab düyməsi olan ana səhifə.",
+      "caption": "Əsas menyu, Bələdçi düyməsi, dil seçicisi, hekayə alətləri və Kitab düyməsi olan ana səhifə.",
       "paras": [
-        "Sayta https://birinci.cloud ünvanından daxil olun. Birİnci loqosuna basdıqda saytın giriş səhifəsi açılır. Əsas menyuda «Ədəbiyyat və incəsənət», «Haqqımızda», «Rəy və təklif», «Saytın xəritəsi» və «Kömək» keçidləri yerləşir. «Haqqımızda» menyusundan saytın məramı və hüquqi məlumatlarla tanış ola bilərsiniz. «Kömək» düyməsi seçdiyiniz dildə istifadəçi təlimatını açır.",
+        "Sayta https://birinci.cloud ünvanından daxil olun. Birİnci loqosuna basdıqda saytın giriş səhifəsi açılır. Əsas menyuda «Ədəbiyyat və incəsənət», «Haqqımızda», «Rəy və təklif», «Saytın xəritəsi» və «Bələdçi» keçidləri yerləşir. «Haqqımızda» menyusundan saytın məramı və hüquqi məlumatlarla tanış ola bilərsiniz. «Bələdçi» düyməsi seçdiyiniz dildə sayt bələdçisini açır.",
         "Saytın yuxarı sağ hissəsindəki dil düyməsinə basaraq istədiyiniz dili seçin: AZ — Azərbaycan, DE — Deutsch, EN — English, KY — Кыргызча, RU — Русский. Dil kodları latın əlifbası sırası ilə düzülüb. Açıq olan səhifənin və ya hekayənin seçdiyiniz dildə qarşılığı varsa, həmin məzmuna keçəcəksiniz.",
         "Naviqasiya zolağının altında hekayə alətləri paneli yerləşir. Orada səhifə axtarışı, müəllif filtri, görünüş düymələri və sağ kənarda Kitab düyməsi var. Naviqasiya keçidləri ana səhifəyə və əvvəlki bölməyə qayıtmaq üçündür. Sağ aşağı küncdəki oxlar səhifənin əvvəlinə və sonuna keçir. Səhifənin aşağı hissəsində əlaqə, rəy, hüquqi məlumat və sayt xəritəsi keçidləri yerləşir. QR-kodu skan edərək saytı başqa cihazda aça bilərsiniz.",
         "Keçidlər və düymələr arasında hərəkət etmək üçün Tab düyməsindən istifadə edin. «Məzmuna keç» keçidi seçildikdə Enter düyməsini basaraq əsas məzmuna keçin. Seçilmiş düyməni Enter və ya boşluq düyməsi ilə aktivləşdirə bilərsiniz."
@@ -188,7 +188,7 @@
       "paras": [
         "Dil paketləri: AZ — Azərbaycan, DE — Deutsch, EN — English, KY — Кыргызча və RU — Русский. İnternetə qoşulduqdan sonra paketləri bir-bir yükləyin. Dil vərəqlərində göstərilən cari yükləmə həcmini və cihazınızdakı boş yeri yoxlayın. Yeniləmələr və brauzerin saxladığı məlumatlar üçün əlavə boş yer ayırın; brauzerin ayrıca saxlama limiti ola bilər.",
         "1. Quraşdırılmış tətbiqi açın və dil vərəqini tapın. Download düyməsinə toxunmazdan ƏVVƏL Include illustrations and guide screenshots seçimini işarələyin. Yalnız mətn istəyirsinizsə, seçimi işarələməyin.",
-        "2. Download düyməsinə toxunun. İlk yükləmə zamanı hekayələri oxumaq üçün lazım olan ümumi fayllar da saxlanılır. Təlimatın ekran görüntülərini də əhatə edən illüstrasiya paketləri yalnız mətn paketlərindən xeyli böyükdür. Sabit təxmini rəqəmə deyil, dil vərəqlərində göstərilən cari həcmə əsaslanın. Yükləmə başa çatanadək tətbiqi açıq saxlayın və ekranın sönməsinə imkan verməyin.",
+        "2. Download düyməsinə toxunun. İlk yükləmə zamanı hekayələri oxumaq üçün lazım olan ümumi fayllar da saxlanılır. Bələdçinin ekran görüntülərini də əhatə edən illüstrasiya paketləri yalnız mətn paketlərindən xeyli böyükdür. Sabit təxmini rəqəmə deyil, dil vərəqlərində göstərilən cari həcmə əsaslanın. Yükləmə başa çatanadək tətbiqi açıq saxlayın və ekranın sönməsinə imkan verməyin.",
         "3. Ready offline · with illustrations vəziyyətini gözləyin. Ready offline · text yalnız mətnin saxlandığını bildirir. Əvvəllər yalnız mətn yükləmisinizsə, illüstrasiya seçimini işarələyib Download / repair düyməsi ilə şəkilləri əlavə edin.",
         "4. Verify düyməsinə toxunun və All saved files verified bildirişini gözləyin. Fayllar çatışmırsa və ya zədələnibsə, internetə qoşulun, illüstrasiya seçimini işarəli saxlayaraq Download / repair, sonra isə yenidən Verify düyməsinə basın. Verify saxlanmış faylları yoxlayır, illüstrasiyaları avtomatik əlavə etmir.",
         "Lazım olduqda Pause download seçin. İnternetə qoşulduqdan sonra Download və ya Download / repair artıq yüklənmiş fayllardan istifadə edərək yükləməni davam etdirir. Eyni addımları digər dillər üçün də təkrarlayın. Aralarında keçid etmək və ya mətnlərini müqayisə etmək istədiyiniz hər iki dilin paketini yükləyin. Eyni quraşdırılmış tətbiq və brauzer profilindən istifadə edin; yükləmələr başqa cihaza avtomatik köçürülmür."
@@ -236,13 +236,13 @@
       "id": "help",
       "shot": "help",
       "topic": "navigation",
-      "title": "Kömək bölməsindən istifadə",
-      "caption": "Kömək düyməsi, təlimatda axtarış, mövzu filtri və Mündəricat paneli olan Kömək səhifəsi.",
+      "title": "Bələdçidən istifadə",
+      "caption": "Bələdçi düyməsi, bələdçidə axtarış, mövzu filtri və Mündəricat paneli olan Bələdçi səhifəsi.",
       "paras": [
-        "Seçdiyiniz dildə istifadəçi təlimatını açmaq üçün əsas menyunun sonundakı «Kömək» düyməsinə basın. Burada hekayələrin oxunması, illüstrasiyalara baxılması, səs yazılarının dinlənilməsi, kitab görünüşü, müxtəlif dillərdəki mətnlərin müqayisəsi, rəy göndərilməsi və oflayn versiyadan istifadə qaydaları izah olunur. Telefon və ya dar ekranlı planşetdə əvvəlcə üç üfüqi xətlə göstərilən menyu düyməsinə basın, sonra «Kömək» seçin.",
+        "Seçdiyiniz dildə sayt bələdçisini açmaq üçün əsas menyunun sonundakı «Bələdçi» düyməsinə basın. Burada hekayələrin oxunması, illüstrasiyalara baxılması, səs yazılarının dinlənilməsi, kitab görünüşü, müxtəlif dillərdəki mətnlərin müqayisəsi, rəy göndərilməsi və oflayn versiyadan istifadə qaydaları izah olunur. Telefon və ya dar ekranlı planşetdə əvvəlcə üç üfüqi xətlə göstərilən menyu düyməsinə basın, sonra «Bələdçi» seçin.",
         "Lazım olan izahı tapmaq üçün axtarış sahəsinə söz və ya ifadə yazın. Açılan siyahıdan kateqoriya seçdikdə yalnız həmin kateqoriyaya aid bölmələr göstərilir. Siyahıdakı kateqoriyalar «Mündəricat» panelindəki qruplarla eynidir. Axtarış və kateqoriya filtrindən birlikdə istifadə edə bilərsiniz. Bütün bölmələri yenidən göstərmək üçün axtarış sahəsini təmizləyin və «Bütün mövzular» seçin.",
         "«Mündəricat» panelində mövzular kateqoriyalar üzrə qruplaşdırılıb. Qrupu açmaq və ya yığmaq üçün kateqoriyanın başlığına, istədiyiniz bölməyə keçmək üçün isə həmin bölmənin başlığına basın. Oxuduğunuz bölmənin başlığı paneldə vurğulanır və aid olduğu qrup açılır. Geniş ekranda səhifəni sürüşdürdükdə də panel axtarış sahəsinin altında görünməyə davam edir. Dar ekranda paneli lazım olduqda açın. İzahın mətnini gizlətmək və ya göstərmək üçün əsas məzmun sahəsindəki bölmə başlığına basın.",
-        "Ekran şəklini böyütmək üçün üzərinə basın. Açılan pəncərəni × işarəsi və ya Esc düyməsi ilə bağlayın. «Bölməyə keçid» seçimi həmin izaha birbaşa keçid verir. Səhifədəki oxlarla əvvələ və sona keçə bilərsiniz. Təlimatı başqa dildə açmaq üçün dil düyməsindən, hekayələrə qayıtmaq üçün isə əsas menyudan istifadə edin."
+        "Ekran şəklini böyütmək üçün üzərinə basın. Açılan pəncərəni × işarəsi və ya Esc düyməsi ilə bağlayın. «Bölməyə keçid» seçimi həmin izaha birbaşa keçid verir. Səhifədəki oxlarla əvvələ və sona keçə bilərsiniz. Bələdçini başqa dildə açmaq üçün dil düyməsindən, hekayələrə qayıtmaq üçün isə əsas menyudan istifadə edin."
       ]
     }
   ],

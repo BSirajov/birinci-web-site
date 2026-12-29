@@ -9,11 +9,11 @@ COPY = {
   'Use the search field below the navigation trail to find instructions by a word or phrase. The topic dropdown narrows the guide to a subject. Search and the topic filter work together; clear the search field and choose “All topics” to show the complete guide again.',
   'Select a heading in Contents to jump to that section. On wider screens, Contents stays below the search panel as you scroll and highlights the section you are reading. On narrow screens, open the Contents panel when needed. Select a section heading to collapse or expand its instructions.',
   'Select a screenshot to enlarge it; close it with × or Esc. “Link to section” provides a direct link to the relevant instructions. The page arrows move to the top or bottom. Use the language selector to open another language’s guide, or the main navigation to return to stories.']),
- 'az': ('Kömək bölməsindən istifadə', 'Kömək düyməsi, təlimatda axtarış, mövzu filtri və Mündəricat paneli olan Kömək səhifəsi.', [
-  'Cari dildə istifadəçi təlimatını açmaq üçün əsas naviqasiya menyusunun sonundakı “Kömək” düyməsini seçin. Təlimat hekayələri oxumağı, illüstrasiyalardan və dil müqayisəsindən istifadəni, rəy göndərməyi və oflayn versiyanı izah edir. Telefon və ya dar planşet ekranında əvvəlcə üçxətli menyunu açın, sonra “Kömək” seçin.',
-  'Təlimatları söz və ya ifadə ilə tapmaq üçün naviqasiya yolunun altındakı axtarış sahəsindən istifadə edin. Açılan mövzu siyahısı təlimatı seçilmiş mövzu üzrə filtrləyir. Axtarış və mövzu filtri birlikdə işləyir; bütün təlimatı yenidən göstərmək üçün axtarış sahəsini boşaldın və “Bütün mövzular” seçin.',
-  'Bölməyə keçmək üçün Mündəricatda onun başlığını seçin. Geniş ekranda Mündəricat səhifəni sürüşdürərkən axtarış panelinin altında görünür və oxuduğunuz bölməni vurğulayır. Dar ekranda lazım olduqda Mündəricat panelini açın. Təlimatları yığmaq və ya açmaq üçün bölmənin başlığını seçin.',
-  'Ekran şəklini böyütmək üçün üzərinə basın; × və ya Esc ilə bağlayın. “Bölməyə keçid” müvafiq təlimata birbaşa keçid verir. Səhifədəki oxlar yuxarıya və aşağıya aparır. Başqa dildə təlimatı açmaq üçün dil seçicisindən, hekayələrə qayıtmaq üçün əsas naviqasiyadan istifadə edin.']),
+ 'az': ('Bələdçidən istifadə', 'Bələdçi düyməsi, bələdçidə axtarış, mövzu filtri və Mündəricat paneli olan Bələdçi səhifəsi.', [
+  'Cari dildə sayt bələdçisini açmaq üçün əsas naviqasiya menyusunun sonundakı “Bələdçi” düyməsini seçin. Bələdçi hekayələri oxumağı, illüstrasiyalardan və dil müqayisəsindən istifadəni, rəy göndərməyi və oflayn versiyanı izah edir. Telefon və ya dar planşet ekranında əvvəlcə üçxətli menyunu açın, sonra “Bələdçi” seçin.',
+  'İzahları söz və ya ifadə ilə tapmaq üçün naviqasiya yolunun altındakı axtarış sahəsindən istifadə edin. Açılan mövzu siyahısı bələdçini seçilmiş mövzu üzrə filtrləyir. Axtarış və mövzu filtri birlikdə işləyir; bütün bələdçini yenidən göstərmək üçün axtarış sahəsini boşaldın və “Bütün mövzular” seçin.',
+  'Bölməyə keçmək üçün Mündəricatda onun başlığını seçin. Geniş ekranda Mündəricat səhifəni sürüşdürərkən axtarış panelinin altında görünür və oxuduğunuz bölməni vurğulayır. Dar ekranda lazım olduqda Mündəricat panelini açın. İzahları yığmaq və ya açmaq üçün bölmənin başlığını seçin.',
+  'Ekran şəklini böyütmək üçün üzərinə basın; × və ya Esc ilə bağlayın. “Bölməyə keçid” müvafiq izaha birbaşa keçid verir. Səhifədəki oxlar yuxarıya və aşağıya aparır. Başqa dildə bələdçini açmaq üçün dil seçicisindən, hekayələrə qayıtmaq üçün əsas naviqasiyadan istifadə edin.']),
  'de': ('Die Hilfe verwenden', 'Die Hilfeseite mit der Schaltfläche Hilfe, der Suche, dem Themenfilter und dem Inhaltsverzeichnis.', [
   'Wählen Sie „Hilfe“ am Ende der Hauptnavigation, um das Benutzerhandbuch in der aktuellen Sprache zu öffnen. Es erklärt das Lesen von Geschichten, Illustrationen, den Sprachvergleich, Rückmeldungen und die Offlineversion. Öffnen Sie auf einem Smartphone oder schmalen Tablet zuerst das Menü mit den drei Linien und wählen Sie dann „Hilfe“.',
   'Suchen Sie im Feld unter dem Navigationspfad nach einem Wort oder einer Formulierung. Die Themenauswahl beschränkt das Handbuch auf ein Thema. Suche und Themenfilter wirken zusammen. Leeren Sie das Suchfeld und wählen Sie „Alle Themen“, um wieder das gesamte Handbuch anzuzeigen.',
@@ -49,7 +49,7 @@ for lang, (title, caption, paras) in COPY.items():
     sentence = paras[0].split('. ')[0] + '.'
     data['sections'][0]['paras'][0] = intro if sentence in intro else intro + ' ' + sentence
     data['sections'][0]['caption'] = {
-      'az':'Əsas menyu, Kömək düyməsi, dil seçicisi və kateqoriya kartları olan ana səhifə.',
+      'az':'Əsas menyu, Bələdçi düyməsi, dil seçicisi və kateqoriya kartları olan ana səhifə.',
       'en':'The home page with the main menu, Help button, language selector and category cards.',
       'de':'Die Startseite mit Hauptmenü, Hilfe, Sprachauswahl und Themenkarten.',
       'ru':'Главная страница с основным меню, кнопкой «Помощь», выбором языка и карточками категорий.',

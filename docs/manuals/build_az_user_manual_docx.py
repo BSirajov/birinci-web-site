@@ -207,7 +207,7 @@ def style_defaults(doc):
 def build():
     doc = Document()
     style_defaults(doc)
-    title = "Birİnci saytının istifadə qaydası"
+    title = "Birİnci sayt bələdçisi"
     setup_header_footer(doc, title)
     enable_update_fields(doc)
 
@@ -225,7 +225,7 @@ def build():
     p = doc.add_paragraph()
     p.alignment = WD_ALIGN_PARAGRAPH.CENTER
     set_paragraph_spacing(p, before=18, after=8)
-    r = p.add_run("Saytın istifadə qaydası")
+    r = p.add_run("Sayt bələdçisi")
     set_run_font(r, size=22, bold=True, color=DARK)
     p = doc.add_paragraph()
     p.alignment = WD_ALIGN_PARAGRAPH.CENTER
@@ -241,12 +241,12 @@ def build():
     heading(doc, "Giriş", 1)
     body(
         doc,
-        "Bu təlimat Birİnci veb-saytının Azərbaycan dilindəki ictimai səhifələrini — ana səhifəni, hekayə kateqoriyalarını, sayt xəritəsini və «Məramımız, Baxış və Dəyərlərimiz» səhifəsini — addım-addım izah edir. Bütün düymə, menyu və sahə adları saytda gördüyünüz Azərbaycan etiketləridir.",
+        "Bu bələdçi Birİnci veb-saytının Azərbaycan dilindəki ictimai səhifələrini — ana səhifəni, hekayə kateqoriyalarını, sayt xəritəsini və «Məramımız, Baxış və Dəyərlərimiz» səhifəsini — addım-addım izah edir. Bütün düymə, menyu və sahə adları saytda gördüyünüz Azərbaycan etiketləridir.",
         first_line=False,
     )
     body(
         doc,
-        "Təlimat dərc olunan (ictimai) sayta əsaslanır. Yerli inkişaf nüsxəsində bəzən «Kəşf və ixtiralar» menyusu görünə bilər; bu bölmə dərc olunan saytın ictimai funksiyası deyil və burada öyrədilmir. «Haqqımızda» altında hüquqi səhifələr (məxfilik, şərtlər, kukilər, rekvizitlər) və «Rəy» menyuda durur, lakin onların məzmunu bu sənədə daxil edilməyib.",
+        "Bələdçi dərc olunan (ictimai) sayta əsaslanır. Yerli inkişaf nüsxəsində bəzən «Kəşf və ixtiralar» menyusu görünə bilər; bu bölmə dərc olunan saytın ictimai funksiyası deyil və burada öyrədilmir. «Haqqımızda» altında hüquqi səhifələr (məxfilik, şərtlər, kukilər, rekvizitlər) və «Rəy» menyuda durur, lakin onların məzmunu bu sənədə daxil edilməyib.",
         first_line=False,
     )
     body(
@@ -314,9 +314,9 @@ def build():
     bullets(
         doc,
         [
-            ui("Məramımız, Baxış və Dəyərlərimiz") + " — ocağın məqsədi və dəyərləri (bu təlimatda izah olunur).",
-            ui("Rəy") + " — şərh göndərmək üçün; bu təlimatda məzmunu izah edilmir.",
-            ui("Hüquqi məlumat") + " — içində məxfilik, istifadə şərtləri, kuki siyasəti və hüquqi rekvizitlər; bu təlimatda sənədlərin mətni izah edilmir.",
+            ui("Məramımız, Baxış və Dəyərlərimiz") + " — ocağın məqsədi və dəyərləri (bu bələdçidə izah olunur).",
+            ui("Rəy") + " — şərh göndərmək üçün; bu bələdçidə məzmunu izah edilmir.",
+            ui("Hüquqi məlumat") + " — içində məxfilik, istifadə şərtləri, kuki siyasəti və hüquqi rekvizitlər; bu bələdçidə sənədlərin mətni izah edilmir.",
             ui("Saytın xəritəsi") + " — Haqqımızda panelində də eyni xəritəyə keçid.",
         ],
     )
@@ -433,7 +433,7 @@ def build():
     )
     body(
         doc,
-        "Ən altdakı hüquqi zolaqda keçidlər durur (məzmunları bu təlimatda izah olunmur): " + ui("Rəy") + ", " + ui("Məxfilik bildirişi") + ", " + ui("İstifadə şərtləri") + ", " + ui("Kuki siyasəti") + ", " + ui("Hüquqi rekvizitlər") + ", " + ui("Saytın xəritəsi") + ". Sağda müəllif sətri: «© Birİnci - All rights reserved». Yığım məlumatı yüklənibsə, eyni sətirdə « | Build …» əlavə olunur.",
+        "Ən altdakı hüquqi zolaqda keçidlər durur (məzmunları bu bələdçidə izah olunmur): " + ui("Rəy") + ", " + ui("Məxfilik bildirişi") + ", " + ui("İstifadə şərtləri") + ", " + ui("Kuki siyasəti") + ", " + ui("Hüquqi rekvizitlər") + ", " + ui("Saytın xəritəsi") + ". Sağda müəllif sətri: «© Birİnci - All rights reserved». Yığım məlumatı yüklənibsə, eyni sətirdə « | Build …» əlavə olunur.",
         first_line=False,
     )
 
@@ -682,7 +682,7 @@ def build():
                 for r in p.runs:
                     set_run_font(r, size=10, color=DARK)
 
-    heading(doc, "Əlavə: bu təlimatda olmayanlar", 1)
+    heading(doc, "Əlavə: bu bələdçidə olmayanlar", 1)
     bullets(
         doc,
         [

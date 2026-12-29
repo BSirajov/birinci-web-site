@@ -48,7 +48,7 @@ const server=http.createServer((req,res)=>{const p=path.resolve(root,'.'+decodeU
     if(images.some(img=>!img.naturalWidth||img.getBoundingClientRect().height>26))throw Error('Missing or oversized button reference');
   });
   assert.equal(await page.locator('[data-nav-help]').getAttribute('href'),'user-manual.html');
-  assert(await page.locator('#help').textContent().then(t=>t.includes({az:'Kömək',en:'Help',de:'Hilfe',ru:'Помощь',ky:'Жардам'}[lang])));
+  assert(await page.locator('#help').textContent().then(t=>t.includes({az:'Bələdçi',en:'Help',de:'Hilfe',ru:'Помощь',ky:'Жардам'}[lang])));
   assert.equal(await page.locator('.manual-tools button').count(),0);
   assert(await page.evaluate(()=>{const a=document.querySelector('.manual-tools').getBoundingClientRect(),b=document.querySelector('.breadcrumbs').getBoundingClientRect();return Math.abs(a.left-b.left)<1&&Math.abs(a.width-b.width)<1;}));
   await page.evaluate(()=>scrollTo(0,1200));
