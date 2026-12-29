@@ -1,6 +1,6 @@
 """Verify all five languages' active DOCX sources, catalogs, HTML and search."""
 from story_note_markup import strip_moral_label
-from story_source_policy import APHORISM_STEMS, is_german_editorial_review, is_story_collection
+from story_source_policy import APHORISM_STEMS, is_german_editorial_review, is_non_story_source_path, is_story_collection
 from unpublished_stories import UNPUBLISHED_STEMS
 from pathlib import Path
 from copy import deepcopy
@@ -19,7 +19,7 @@ def text(n):
     n=deepcopy(n)
     for b in n.xpath('.//br'):b.text='\n'
     return norm(n.text_content())
-def active(p):return not any(v.lower() in {'backup','_backups','_reviews','archive'} for v in p.parts) and not p.name.startswith('~$') and not is_story_collection(p)
+def active(p):return not is_non_story_source_path(p) and not p.name.startswith('~$') and not is_story_collection(p)
 def _docx_paragraphs(path, stem):
     # Poems keep blank Word paragraphs as stanza breaks; prose drops them.
     if stem in POEMS:

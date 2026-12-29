@@ -4192,6 +4192,7 @@ window.__BIRINCI_STORY_ICONS__ = {"text": "<svg class=\"tools-bar__glyph\" viewB
 
   window.__birinciSyncToolsBarTooltips = syncToolsBarTooltips;
 
+  const MUSICIANS_NAV_ENABLED = false;
   const MUSICIANS_PROD_HREF = "https://mircavad.birinci.cloud/";
   const MUSICIANS_DEV_HREF = "http://127.0.0.1:8879/";
   const musiciansHrefForEnv = () => {
@@ -4204,8 +4205,17 @@ window.__BIRINCI_STORY_ICONS__ = {"text": "<svg class=\"tools-bar__glyph\" viewB
     return local ? MUSICIANS_DEV_HREF : MUSICIANS_PROD_HREF;
   };
   const syncMusiciansHref = () => {
+    const links = document.querySelectorAll("[data-nav-musicians]");
+    if (!MUSICIANS_NAV_ENABLED) {
+      links.forEach((link) => {
+        link.hidden = true;
+      });
+      return;
+    }
     const href = musiciansHrefForEnv();
-    document.querySelectorAll("[data-nav-musicians]").forEach((link) => {
+    links.forEach((link) => {
+      link.hidden = false;
+      link.removeAttribute("hidden");
       link.setAttribute("href", href);
     });
   };

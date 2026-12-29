@@ -21,7 +21,7 @@ from normalize_runtime_html import normalize as normalize_html
 
 from chrome_restore import pin_asset_versions
 from story_note_markup import MORAL, strip_moral_label
-from story_source_policy import APHORISM_STEMS, is_generic_story_notice, is_german_editorial_review, is_story_collection
+from story_source_policy import APHORISM_STEMS, is_generic_story_notice, is_german_editorial_review, is_non_story_source_path, is_story_collection
 from unpublished_stories import UNPUBLISHED_STEMS
 from story_routes import routes_script
 
@@ -196,7 +196,7 @@ def plan_build(root, langs):
             p.relative_to(root).as_posix() for p in (root / lang / 'wisdom-stories').rglob('*.docx')
             if not is_story_collection(p) and not is_german_editorial_review(p) and not p.name.startswith('~$')
             and p.stem not in UNPUBLISHED_STEMS
-            and not any(v.lower() in {'backup', '_backups', '_reviews', 'archive'} for v in p.parts)
+            and not is_non_story_source_path(p)
         }
         if active != registered:
             raise ValueError(f"Source manifest mismatch in {lang}: unregistered={sorted(active - registered)}, missing={sorted(registered - active)}")

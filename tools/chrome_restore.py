@@ -130,8 +130,8 @@ PRESERVED_STORY_IMAGE_STAMPS = frozenset(
 )
 # Root gateway script. Independent of SITE_ASSET_VERSION so a chrome pin cannot roll it back.
 ROOT_HOME_JS_ASSET_VERSION = "20261224rootlang"
-# Shared site.css / site.js (phone illustration-control chrome).
-SITE_CHROME_ASSET_VERSION = "20261225caption1"
+# Shared site.css / site.js (Oxu reader chrome and phone layout).
+SITE_CHROME_ASSET_VERSION = "20261226oxuedge"
 INVENTIONS_BRIDGE_ASSET_VERSION = "20260924bg"
 # Discoveries catalog JS (view=list URL cache-bust). Independent of site chrome.
 KT_INVENTIONS_JS_VERSION = "20261004qa1"
@@ -240,9 +240,10 @@ _NOT_FOUND_HTML = """\
         <p>
           <a href="/">Home</a> ·
           <a href="/az/index.html" hreflang="az">AZ</a> ·
+          <a href="/de/index.html" hreflang="de">DE</a> ·
           <a href="/en/index.html" hreflang="en">EN</a> ·
-          <a href="/ru/index.html" hreflang="ru">RU</a> ·
-          <a href="/ky/index.html" hreflang="ky">KY</a>
+          <a href="/ky/index.html" hreflang="ky">KY</a> ·
+          <a href="/ru/index.html" hreflang="ru">RU</a>
         </p>
       </div>
     </div>
@@ -412,6 +413,8 @@ NAV_NOVELS_ITEM_LABEL = {
 NAV_MUSICIANS_ITEM_LABEL = {
     "az": "Musiqi dünyası",
 }
+# Keep the Mircavad destination wired, but omit the submenu item until it is ready.
+MUSICIANS_NAV_ENABLED = False
 NOVEL_LANDING_REL = "atamin-sesi/index.html"
 MUSICIANS_HREF = "https://mircavad.birinci.cloud/"
 # Local Mircavad preview: python -m http.server 8879 in C:\dev\Mircavad-web-site.
@@ -3709,13 +3712,16 @@ def _build_literature_nav_dropdown(source: str, lang: str) -> str:
             f"</span></a>"
         )
     musicians_link = ""
-    if lang in NAV_MUSICIANS_ITEM_LABEL:
+    if MUSICIANS_NAV_ENABLED and lang in NAV_MUSICIANS_ITEM_LABEL:
         musicians_link = (
             f'<a class="nav-dropdown-link" href="{musicians_href}" data-nav-musicians>{_ICON_MUSIC}'
             f'<span class="nav-dropdown-link-copy">'
             f'<span class="nav-dropdown-link-title">{musicians_label}</span>'
             f"</span></a>"
         )
+    extra_links = f"          {novels_link}\n"
+    if musicians_link:
+        extra_links += f"          {musicians_link}\n"
     return (
         f'<details class="nav-dropdown nav-dropdown--literature">\n'
         f'        <summary class="nav-dropdown__summary">\n'
@@ -3727,15 +3733,14 @@ def _build_literature_nav_dropdown(source: str, lang: str) -> str:
         f'<span class="nav-dropdown-link-copy">'
         f'<span class="nav-dropdown-link-title">{stories_label}</span>'
         f"</span></a>\n"
-        f"          {novels_link}\n"
-        f"          {musicians_link}\n"
+        f"{extra_links}"
         f"        </div>\n"
         f"      </details>"
     )
 
 
 def ensure_literature_submenu(source: str, lang: str) -> str:
-    """AZ stories nav is a dropdown: Hekayələr, Romanlar, and Musiqi dünyası. Other languages stay a stories link."""
+    """AZ stories nav is a dropdown: Hekayələr and Romanlar. Musiqi dünyası is omitted while disabled. Other languages stay a stories link."""
     use_dropdown = lang == "az" and _novels_available(lang)
     replacement = (
         _build_literature_nav_dropdown(source, lang)
@@ -4233,10 +4238,16 @@ def ensure_shared_site_js_tags(markup: str, lang: str, rel_path: str = "") -> st
         i18n_src = f"../assets/i18n.js?v={i18n_ver}"
         tts_src = f"../../assets/tts-proxy.js?v={SITE_ASSET_VERSION}"
         site_src = f"../../assets/site.js?v={SITE_ASSET_VERSION}"
-    # Idempotent: drop every existing i18n tag first so repeated restores
-    # cannot leave 2–4 copies on category footers.
+    # Idempotent: drop every existing i18n/tts-proxy tag first so repeated
+    # restores cannot leave extra copies when story-routes sits before site.js.
     markup = re.sub(
         r"[ \t]*<script src=\"[^\"]*assets/i18n\.js[^\"]*\"[^>]*></script>\s*",
+        "",
+        markup,
+        flags=re.I,
+    )
+    markup = re.sub(
+        r"[ \t]*<script src=\"[^\"]*assets/tts-proxy\.js[^\"]*\"[^>]*></script>\s*",
         "",
         markup,
         flags=re.I,
@@ -5850,7 +5861,7 @@ def _root_entry_locale_pack(lang: str) -> dict:
         or NAV_STORIES_BY_CATEGORY.get(lang, "By Category"),
         "stories_all_href": f"{lang}/index.html?view=list",
         "novels_href": f"{lang}/{NOVEL_LANDING_REL}" if _novels_available(lang) else "",
-        "musicians_href": MUSICIANS_HREF if lang in NAV_MUSICIANS_ITEM_LABEL else "",
+        "musicians_href": MUSICIANS_HREF if MUSICIANS_NAV_ENABLED and lang in NAV_MUSICIANS_ITEM_LABEL else "",
         "nav_stories_item": NAV_STORIES_ITEM_LABEL.get(lang, ""),
         "nav_novels_item": NAV_NOVELS_ITEM_LABEL.get(lang, ""),
         "nav_musicians_item": NAV_MUSICIANS_ITEM_LABEL.get(lang, ""),

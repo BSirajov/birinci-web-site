@@ -6216,6 +6216,17 @@ body.articles-drawer-open .articles-drawer-backdrop:not([hidden]) {
     width: 2.75rem;
     height: 2.75rem;
   }
+  /* Floating jump buttons sit over the right edge of home cards at ~390px. */
+  .page-home:not(.page-root-home) .cat-card.page-card {
+    padding-right: 3.15rem;
+  }
+  .page-home:not(.page-root-home) .story .card-header,
+  .page-home:not(.page-root-home) .story .card-body,
+  .page-home:not(.page-root-home) .story .card-header:has(.story-lang-switcher),
+  .page-home:not(.page-root-home) .story .card-header:has(.story-multilingual-btn:not([hidden])),
+  .page-home:not(.page-root-home) .story .card-header:has(.story-multilingual-btn:not([hidden])):has(.story-lang-switcher) {
+    padding-right: 3.15rem;
+  }
 }
 
 /* Print / PDF sits beside the jump arrows and stays on screen. */
@@ -6735,6 +6746,7 @@ body.articles-drawer-open .articles-drawer-backdrop:not([hidden]) {
 .page-editorial-board .editorial-board {
   margin: 0 auto;
   max-width: var(--legal-column-max, 46rem);
+  min-width: 0;
   padding: 0.35rem var(--legal-gutter, 20px) 2.5rem;
 }
 .page-editorial-board .editorial-board__scroll {
@@ -6742,6 +6754,8 @@ body.articles-drawer-open .articles-drawer-backdrop:not([hidden]) {
   border-radius: 18px;
   background: var(--surface, #fff);
   box-shadow: 0 12px 28px rgba(0, 78, 140, 0.08);
+  max-width: 100%;
+  min-width: 0;
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
 }
@@ -6814,10 +6828,36 @@ body.articles-drawer-open .articles-drawer-backdrop:not([hidden]) {
 .page-editorial-board .editorial-board__table th[aria-sort="none"] .editorial-board__sort-arrow {
   opacity: 0.4;
 }
-/* Sticky first column when the table scrolls horizontally on narrow viewports. */
+/* Fit the editor table in the narrow column so headers stay fully visible. */
 @media (max-width: 640px) {
   .page-editorial-board .editorial-board {
     padding-inline: 1rem;
+  }
+  .page-editorial-board .editorial-board__table {
+    table-layout: fixed;
+    width: 100%;
+  }
+  .page-editorial-board .editorial-board__table th,
+  .page-editorial-board .editorial-board__table td {
+    padding: 0.8rem 0.55rem;
+    white-space: normal;
+    overflow-wrap: break-word;
+    word-break: break-word;
+  }
+  .page-editorial-board .editorial-board__col--code {
+    width: 4.85rem;
+  }
+  .page-editorial-board .editorial-board__col--language {
+    width: 38%;
+  }
+  .page-editorial-board .editorial-board__sort {
+    white-space: normal;
+    flex-wrap: wrap;
+    max-width: 100%;
+    text-align: left;
+  }
+  .page-editorial-board .editorial-board__sort-label {
+    white-space: normal;
   }
   .page-editorial-board .editorial-board__table th:first-child,
   .page-editorial-board .editorial-board__table td:first-child {

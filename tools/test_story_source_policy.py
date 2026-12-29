@@ -1,5 +1,5 @@
 from pathlib import Path
-from story_source_policy import is_story_collection
+from story_source_policy import is_non_story_source_path, is_story_collection
 
 
 def test_only_generic_notices_are_removed():
@@ -23,3 +23,9 @@ def test_compiled_collections_are_not_stories():
         assert is_story_collection(Path(name))
     for name in ["collecting-kindness.docx", "collection.docx", "telling-lies.docx"]:
         assert not is_story_collection(Path(name))
+
+def test_video_scripts_are_not_story_sources():
+    assert is_non_story_source_path(Path("az/wisdom-stories/video/credit-ledger/Credit Ledger script.docx"))
+    assert is_non_story_source_path(Path("az/wisdom-stories/archive/old-story.docx"))
+    assert not is_non_story_source_path(Path("az/wisdom-stories/humanity.docx"))
+    assert not is_non_story_source_path(Path("de/wisdom-stories/Etibar Siracsoy/being-human.docx"))

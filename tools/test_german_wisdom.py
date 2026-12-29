@@ -45,7 +45,8 @@ def canonical_stem(stem: str) -> str:
 
 
 def skip_wisdom_part(path: Path) -> bool:
-    return any(part.lower() in {"backup", "_backups", "_reviews"} for part in path.parts)
+    from story_source_policy import is_non_story_source_path
+    return is_non_story_source_path(path)
 
 
 def docx_paragraphs(path: Path) -> list[str]:

@@ -419,7 +419,7 @@ def discover_sources(lang: str, published: set[str]) -> tuple[dict[str, Parsed],
         for p in ws.iterdir()
         if p.is_dir()
         and p.name.lower()
-        not in {"audio", "illustrations", "originals", "backup", "_backups", "_reviews"}
+        not in {"audio", "illustrations", "originals", "backup", "_backups", "_reviews", "archive", "video"}
     ]
     # Process author folders; also any other non-standard folders with docx.
     docx_files: list[Path] = []

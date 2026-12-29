@@ -29,6 +29,14 @@ def visible_story_paragraphs(paragraphs):
     return [p for p in paragraphs if not is_generic_story_notice(p)]
 
 
+NON_STORY_SOURCE_PARTS = frozenset({"backup", "_backups", "_reviews", "archive", "video"})
+
+
+def is_non_story_source_path(path):
+    """Skip backups, archives, and video-script folders under wisdom-stories."""
+    return any(part.lower() in NON_STORY_SOURCE_PARTS for part in Path(path).parts)
+
+
 def is_story_collection(path):
     stem = re.sub(r"[ _-]+", "-", path.stem.casefold())
     return "combined" in stem or stem.endswith("-stories-collection")

@@ -11,7 +11,7 @@ import copy
 import json
 import posixpath
 import re
-from story_source_policy import is_story_collection, visible_story_paragraphs
+from story_source_policy import is_non_story_source_path, is_story_collection, visible_story_paragraphs
 from pathlib import Path
 from urllib.parse import quote, urlsplit, urlunsplit
 
@@ -124,7 +124,7 @@ def inventory() -> tuple[dict, dict]:
     for path in sorted((ROOT / "de/wisdom-stories").rglob("*.docx")):
         if is_story_collection(path) or is_german_editorial_review(path):
             continue
-        if any(part.lower() in {"backup", "_backups", "_reviews"} for part in path.parts):
+        if is_non_story_source_path(path):
             continue
         stem = source_ids.get(path.resolve(), canonical_stem(path.stem))
         if stem in UNPUBLISHED_STEMS:
